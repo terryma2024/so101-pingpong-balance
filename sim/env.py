@@ -2,7 +2,7 @@
 
 obs_mode:
     "controller"  flat float32 vector for the PPO controller:
-                  [0:4] ball (u, w) / blade radius, (vu, vw) / 0.5 m/s, in the blade frame
+                  [0:4] ball (u, w) / 8 cm, (vu, vw) / 0.5 m/s, in the blade frame
                   [4:9] joint angles - home, / 0.2 rad    [9:14] joint velocities * 0.1    [14:] last act_hist actions, newest first
     "image"       {"image": wrist camera (96x128 RGB)}
 Action: 5 joint-angle deltas in [-1, 1] (x action_scale rad), 30 Hz. The gripper stays closed on the paddle.
@@ -20,6 +20,8 @@ import gymnasium as gym
 import mujoco
 import numpy as np
 from gymnasium import spaces
+
+from sim import fan_tray
 
 SCENE = Path(__file__).parent.parent / "assets" / "so101" / "scene_balance.xml"
 ARM_JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
@@ -75,6 +77,7 @@ class BalanceEnv(gym.Env):
         ball_noise: float = 0.0,  # >0: controller sees estimator-like noisy positions + FdVel velocity (1 = measured error)
         act_hist: int = 1,  # past actions in the controller obs (covers commands still in flight under latency)
         seed: int | None = None,
+        tray: str | None = None,  # paddle (published baseline) or fan; defaults to SO101_TRAY
     ):
         assert obs_mode in ("image", "controller")
         self.obs_mode, self.image_hw = obs_mode, image_hw
@@ -87,10 +90,13 @@ class BalanceEnv(gym.Env):
         self._hist = np.zeros((act_hist, 5))
         self.rng = np.random.default_rng(seed)
 
+        self.tray = os.environ.get("SO101_TRAY", "paddle") if tray is None else tray
+        if self.tray not in ("paddle", "fan"):
+            raise ValueError(f"Unknown tray {self.tray!r}. Choose 'paddle' or 'fan'.")
         self.grip_rot_deg = grip_rot_deg
         # wrist roll compensates the grip rotation, so the blade has the same world pose
         self.home_q = HOME_Q.copy(); self.home_q[4] -= np.deg2rad(grip_rot_deg)
-        self.m = self._load_model(light=(obs_mode == "controller") if light_model is None else light_model, grip_rot_deg=grip_rot_deg)
+        self.m = self._load_model(light=(obs_mode == "controller") if light_model is None else light_model, grip_rot_deg=grip_rot_deg, tray=self.tray)
         self.m.opt.timestep = 1.0 / 480.0
         self.n_substeps = 16
         self.d = mujoco.MjData(self.m)
@@ -102,10 +108,20 @@ class BalanceEnv(gym.Env):
         self.ball_qadr = m.joint("ball_joint").qposadr[0]
         self.ball_vadr = m.joint("ball_joint").dofadr[0]
         self.ball_body, self.ball_geom = m.body("ball").id, m.geom("ball_geom").id
-        self.blade_geom, self.grip_body = m.geom("paddle_blade").id, m.body("gripper").id
+        self.grip_body = m.body("gripper").id
+        if self.tray == "fan":
+            self.blade_radius = fan_tray.OUTER_RADIUS
+            self.face_site = m.site("tray_fan_center").id
+            self.contact_geoms = [i for i in range(m.ngeom) if (m.geom(i).name or "").startswith("tray_fan_strip_")]
+            self.half_thickness = fan_tray.THICKNESS / 2
+        else:
+            self.blade_geom = m.geom("paddle_blade").id
+            self.blade_radius = float(m.geom_size[self.blade_geom][0])
+            self.contact_geoms = [self.blade_geom]
+            self.half_thickness = float(m.geom_size[self.blade_geom][1])
         self.floor_geom = m.geom("floor").id
         self.cam_id = m.camera("wrist").id
-        self.blade_radius = float(m.geom_size[self.blade_geom][0])
+        self.position_unit = 0.08  # published controller, estimator and FdVel use 8 cm
         self.ball_radius = float(m.geom_size[self.ball_geom][0])
         jids = [m.joint(j).id for j in ARM_JOINTS]
         self.q_lo, self.q_hi = m.jnt_range[jids, 0].copy(), m.jnt_range[jids, 1].copy()
@@ -113,7 +129,7 @@ class BalanceEnv(gym.Env):
             cam_pos=m.cam_pos[self.cam_id].copy(), cam_quat=m.cam_quat[self.cam_id].copy(), cam_fovy=float(m.cam_fovy[self.cam_id]),
             ball_rgba=m.geom_rgba[self.ball_geom].copy(), ball_mass=float(m.body_mass[self.ball_body]),
             ball_inertia=m.body_inertia[self.ball_body].copy(), ball_fric=m.geom_friction[self.ball_geom].copy(),
-            blade_fric=m.geom_friction[self.blade_geom].copy(), headlight=m.vis.headlight.diffuse.copy(),
+            blade_fric=m.geom_friction[self.contact_geoms].copy(), headlight=m.vis.headlight.diffuse.copy(),
             ambient=m.vis.headlight.ambient.copy(),
             gain=m.actuator_gainprm[self.act_ids, 0].copy(), bias=m.actuator_biasprm[self.act_ids, :3].copy(), frc=m.actuator_forcerange[self.act_ids].copy(),
         )
@@ -134,14 +150,21 @@ class BalanceEnv(gym.Env):
         self.t = 0
 
     @staticmethod
-    def _load_model(light: bool, grip_rot_deg: float = 0.0):
+    def _load_model(light: bool, grip_rot_deg: float = 0.0, tray: str = "paddle"):
         """light=True drops visual-only geoms, meshes, materials and textures (~15 MB less per env; collision geometry is untouched)."""
-        if not light and grip_rot_deg == 0.0:
+        if not light and grip_rot_deg == 0.0 and tray == "paddle":
             return mujoco.MjModel.from_xml_path(str(SCENE))
         spec = mujoco.MjSpec.from_file(str(SCENE))
+        if tray == "fan":
+            spec.delete(spec.body("paddle"))
+            fan = mujoco.MjSpec.from_file(str(fan_tray.MODEL))
+            spec.attach(fan, frame=spec.body("gripper").add_frame(), prefix="tray_")
+            ball = spec.body("ball")
+            ball.inertia = np.asarray(ball.inertia) * (fan_tray.BALL_MASS / ball.mass)
+            ball.mass = fan_tray.BALL_MASS
         if grip_rot_deg != 0.0:  # rotate the paddle about the gripper z (tool) axis
             h = np.deg2rad(grip_rot_deg) / 2
-            spec.body("paddle").quat = [np.cos(h), 0.0, 0.0, np.sin(h)]
+            spec.body("tray_paddle" if tray == "fan" else "paddle").quat = [np.cos(h), 0.0, 0.0, np.sin(h)]
         if not light:
             return spec.compile()
         for g in [g for g in spec.geoms if g.contype == 0 and g.conaffinity == 0 and g.group != 3]:
@@ -160,8 +183,12 @@ class BalanceEnv(gym.Env):
     def blade_frame(self):
         """Blade centre, normal, and in-plane axes u (paddle width) and w (along the tool axis)."""
         d = self.d
-        c = d.geom_xpos[self.blade_geom].copy()
-        n = d.geom_xmat[self.blade_geom].reshape(3, 3)[:, 2].copy()
+        if self.tray == "fan":
+            c = d.site_xpos[self.face_site].copy()
+            n = d.site_xmat[self.face_site].reshape(3, 3)[:, 2].copy()
+        else:
+            c = d.geom_xpos[self.blade_geom].copy()
+            n = d.geom_xmat[self.blade_geom].reshape(3, 3)[:, 2].copy()
         g = d.xmat[self.grip_body].reshape(3, 3)
         th = np.deg2rad(self.grip_rot_deg)  # paddle width axis = gripper x rotated by the grip angle
         return c, n, g @ np.array([np.cos(th), np.sin(th), 0.0]), -g[:, 2].copy()
@@ -187,7 +214,7 @@ class BalanceEnv(gym.Env):
         s = r.uniform(0.85, 1.2)
         m.body_mass[self.ball_body] = n["ball_mass"] * s; m.body_inertia[self.ball_body] = n["ball_inertia"] * s
         m.geom_friction[self.ball_geom] = n["ball_fric"] * np.array([r.uniform(0.6, 1.4), 1, 1])
-        m.geom_friction[self.blade_geom] = n["blade_fric"] * np.array([r.uniform(0.6, 1.4), 1, 1])
+        m.geom_friction[self.contact_geoms] = n["blade_fric"] * np.array([r.uniform(0.6, 1.4), 1, 1])
         m.vis.headlight.diffuse[:] = n["headlight"] * r.uniform(0.5, 1.3)
         m.vis.headlight.ambient[:] = n["ambient"] * r.uniform(0.5, 1.5)
         # control latency, servos, image contrast/brightness/noise
@@ -269,7 +296,7 @@ class BalanceEnv(gym.Env):
         # ball near the blade centre, 3 mm above the surface
         c, n, u, w = self.blade_frame()
         ang, rad = r.uniform(0, 2 * np.pi), self.ball_start_radius * np.sqrt(r.uniform())
-        pos = c + n * (m.geom_size[self.blade_geom][1] + self.ball_radius + 0.003) + u * rad * np.cos(ang) + w * rad * np.sin(ang)
+        pos = c + n * (self.half_thickness + self.ball_radius + 0.003) + u * rad * np.cos(ang) + w * rad * np.sin(ang)
         d.qpos[self.ball_qadr : self.ball_qadr + 3] = pos
         d.qpos[self.ball_qadr + 3 : self.ball_qadr + 7] = [1, 0, 0, 0]
         d.qvel[self.ball_vadr : self.ball_vadr + 3] = r.uniform(-self.ball_start_speed, self.ball_start_speed, 3)
@@ -296,8 +323,9 @@ class BalanceEnv(gym.Env):
 
         u, w, h, speed = self.ball_in_blade()
         dist = float(np.hypot(u, w))
+        edge = fan_tray.edge_radius(np.arctan2(w, u)) if self.tray == "fan" else self.blade_radius
         # reward (true ball state): near the centre, slow ball, smooth actions
-        reward = (1.0 - min(dist / self.blade_radius, 1.0)) - 0.05 * speed - 0.01 * float(np.sum((a - self._prev_action) ** 2))
+        reward = (1.0 - min(dist / edge, 1.0)) - 0.05 * speed - 0.01 * float(np.sum((a - self._prev_action) ** 2))
         if self.home_penalty:
             reward -= self.home_penalty * float(np.sum(((self.d.qpos[self.q_adr] - self.home_q) / 0.349) ** 2))
         if self.ball_noise:
@@ -305,7 +333,7 @@ class BalanceEnv(gym.Env):
             self._noisy_ball()
         self._prev_action = a
         self._hist = np.roll(self._hist, 1, axis=0); self._hist[0] = a
-        fell = dist > self.blade_radius - 0.5 * self.ball_radius or h < -0.01 or h > 0.08
+        fell = dist > edge - 0.5 * self.ball_radius or h < -0.01 or h > 0.08
         bad = bool(self.d.warning[mujoco.mjtWarning.mjWARN_BADQACC].number)
         terminated = bool(fell or bad)
         if terminated:
@@ -336,7 +364,7 @@ class BalanceEnv(gym.Env):
         u, w, h, _ = self.ball_in_blade()
         vel = self.d.qvel[self.ball_vadr : self.ball_vadr + 3]
         _, _, uu, ww = self.blade_frame()
-        ball = np.array([u / self.blade_radius, w / self.blade_radius, vel @ uu / 0.5, vel @ ww / 0.5])
+        ball = np.array([u / self.position_unit, w / self.position_unit, vel @ uu / 0.5, vel @ ww / 0.5])
         if self.ball_noise:
             ball = self._ball_obs
         return np.concatenate([ball, q / 0.2, qd, self._hist.ravel()]).astype(np.float32)
@@ -345,7 +373,7 @@ class BalanceEnv(gym.Env):
         """Once per step: noisy ball position + FdVel velocity, cached for controller_obs()."""
         u, w, _, _ = self.ball_in_blade()
         b = self._bn
-        p = np.array([u, w]) / self.blade_radius * b["gain"] + b["bias"] + b["ou"] + self.rng.normal(0, 1, 2) * BN_WHITE * b["k"]
+        p = np.array([u, w]) / self.position_unit * b["gain"] + b["bias"] + b["ou"] + self.rng.normal(0, 1, 2) * BN_WHITE * b["k"]
         self._ball_obs = self._fd.update(p)
 
     def _info(self, **extra):

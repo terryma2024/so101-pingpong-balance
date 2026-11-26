@@ -111,3 +111,7 @@ Things that mattered on the real arm:
 ## License
 
 Code and weights: MIT. SO-101 model files: Apache-2.0 (TheRobotStudio). Paddle mesh: MIT. See `assets/so101/README.md`.
+
+### Four-lobed fan tray
+
+Use `SO101_TRAY=fan python -m sim.view_controller` for the 34.48 g fan tray and 2.75 g ball. The same setting works with the state and camera evaluation commands. See the [model dimensions and preview](assets/so101/README.md#four-lobed-fan-tray) and the [local reproduction plan (中文)](docs/superpowers/plans/2026-11-25-local-reproduction.md).
