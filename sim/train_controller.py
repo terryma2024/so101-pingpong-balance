@@ -48,6 +48,9 @@ def main():
     p.add_argument("--servo-rand", action="store_true", help="randomize servo stiffness, damping and force limit per episode")
     p.add_argument("--ball-noise", type=float, default=0.0, help="estimator-like error on the ball obs, scale U(0.5, 1.5) x this per episode (1 = as measured)")
     p.add_argument("--grip-rot", type=float, default=0.0, help="paddle grip angle (real grip: -90 = blade seen edge-on by the wrist camera)")
+    p.add_argument("--session-center", help="local fan session .npz: recorded home, holding goals, elbow equilibrium and fitted wrist")
+    p.add_argument("--measured-mount", action="store_true", help="use the laser-constrained fan mount and fitted camera with --session-center")
+    p.add_argument("--residual-tilt-deg", type=float, help="initial elevation limit on each tray axis; 20%% level starts. 0 = always level; omit for native model gravity")
     p.add_argument("--save-every", type=int, default=50)
     p.add_argument("--wandb", action="store_true")
     p.add_argument("--wandb-entity", default=None, help="wandb username or team (needed if the account has no default entity)")
@@ -73,13 +76,22 @@ def main():
         a.iters = a.iters or ckpt["args"]["iters"]
         if ckpt["iter"] >= a.iters:
             raise SystemExit(f"already at iteration {ckpt['iter']} of {a.iters}; pass a larger --iters to train further")
+    if a.residual_tilt_deg is not None and not 0 <= a.residual_tilt_deg < 45:
+        p.error("--residual-tilt-deg must be in [0, 45)")
+    if a.session_center and (not Path(a.session_center).is_file() or a.grip_rot != 0):
+        p.error("--session-center requires a readable local session file and --grip-rot 0")
+    if a.measured_mount and not a.session_center:
+        p.error("--measured-mount requires --session-center")
     a.iters = a.iters or 500
     start_it = ckpt["iter"] if ckpt else 0
     (run_dir / "args.json").write_text(json.dumps(vars(a), indent=1))
 
+    session_settings = dict(tray="fan", wrist_model="my_follower", session_center=a.session_center,
+                            session_elbow_bias=True) if a.session_center else {}
     env = VecBalanceEnv(a.workers, a.envs_per_worker, seed=a.seed * 1000 + start_it * 50, domain_rand=not a.no_domain_rand,
                         max_latency=a.max_latency, act_hist=a.act_hist, grip_rot_deg=a.grip_rot,
-                        home_penalty=a.home_penalty, servo_rand=a.servo_rand, ball_noise=a.ball_noise)
+                        home_penalty=a.home_penalty, servo_rand=a.servo_rand, ball_noise=a.ball_noise,
+                        residual_tilt_deg=a.residual_tilt_deg, measured_mount=a.measured_mount, **session_settings)
     N, T = env.n_envs, a.steps
     ac = ActorCritic(env.obs_dim, env.act_dim).to(dev)
     opt = torch.optim.Adam(ac.parameters(), lr=a.lr, eps=1e-5)

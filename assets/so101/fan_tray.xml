@@ -21,18 +21,18 @@
       <frame pos="0 0.001175 -0.17721" quat="0.7071067812 -0.7071067812 0 0">
         <site name="fan_center" size="0.001" rgba="0 0 0 0" />
         <geom name="fan_visual" type="mesh" mesh="fan_outline" material="fan_face_mat" contype="0" conaffinity="0" mass="0" group="2" />
-        <geom name="fan_strip_0" type="mesh" mesh="fan_strip_0" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_strip_10" type="mesh" mesh="fan_strip_10" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_strip_11" type="mesh" mesh="fan_strip_11" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_strip_12" type="mesh" mesh="fan_strip_12" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_strip_13" type="mesh" mesh="fan_strip_13" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_strip_14" type="mesh" mesh="fan_strip_14" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_strip_34" type="mesh" mesh="fan_strip_34" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_strip_35" type="mesh" mesh="fan_strip_35" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_strip_36" type="mesh" mesh="fan_strip_36" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_strip_37" type="mesh" mesh="fan_strip_37" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_strip_38" type="mesh" mesh="fan_strip_38" group="3" density="615.834003" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
-        <geom name="fan_handle" type="mesh" mesh="fan_handle_mesh" pos="0 -0.09521 0.003825" density="615.834003" rgba="0.57 0.38 0.19 1" />
+        <geom name="fan_strip_0" type="mesh" mesh="fan_strip_0" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_strip_10" type="mesh" mesh="fan_strip_10" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_strip_11" type="mesh" mesh="fan_strip_11" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_strip_12" type="mesh" mesh="fan_strip_12" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_strip_13" type="mesh" mesh="fan_strip_13" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_strip_14" type="mesh" mesh="fan_strip_14" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_strip_34" type="mesh" mesh="fan_strip_34" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_strip_35" type="mesh" mesh="fan_strip_35" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_strip_36" type="mesh" mesh="fan_strip_36" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_strip_37" type="mesh" mesh="fan_strip_37" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_strip_38" type="mesh" mesh="fan_strip_38" group="3" density="621.277498" rgba="0.92 0.90 0.84 1" friction="1 0.005 0.0001" condim="4" solref="0.004 1" />
+        <geom name="fan_handle" type="mesh" mesh="fan_handle_mesh" pos="0 -0.09521 0.003825" mass="0.00354" rgba="0.57 0.38 0.19 1" />
       </frame>
     </body>
   </worldbody>

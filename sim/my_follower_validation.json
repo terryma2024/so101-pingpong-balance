@@ -1,0 +1,12 @@
+{
+  "sessions": ["logs/real_110536_dry.npz", "logs/real_103016_dry.npz"],
+  "placements": "outputs/vision-points/20261126-round2-five",
+  "releases": [
+    "outputs/ball-response/slope-20261127-110245/release-buffer-111238",
+    "outputs/ball-response/reverse-20261127-112720-ZjFM/release-buffer-113937"
+  ],
+  "affine": "hardware/my_follower_vision.json",
+  "estimator": "weights/estimator.pt",
+  "radius_divisor": 1.1,
+  "initial_right_tip_deg": [[0, 0], [0, -1]]
+}

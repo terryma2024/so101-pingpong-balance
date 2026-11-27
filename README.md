@@ -16,7 +16,7 @@ the full camera pipeline; balances on the real arm.
 wrist camera (640x480 -> 128x96)
   -> detector     orange-blob colour threshold: x, y, radius, visible            perception/detector.py
   -> estimator    MLP on the last 3 detections -> ball position on the paddle    perception/estimator.py  (trained in sim)
-  -> FdVel        velocity = filtered finite differences of the positions        sim/env.py
+  -> FdVel        velocity = filtered finite differences of the positions        perception/velocity.py
   -> controller   PPO MLP -> 5 joint-position deltas, 30 Hz                      sim/ppo.py, sim/train_controller.py
 ```
 
@@ -65,6 +65,28 @@ uv run python -m sim.train_controller --name my_controller --iters 9500 --act-hi
 ```
 Add `--wandb` for logging (after `uv sync --extra wandb`, plus `--extra hardware` if you also use the arm). `weights/controller.pt` is the best checkpoint of a run with this command.
 
+本机四瓣扇训练可用 `--session-center` 指定手动调平后保存的五轴实测角和持位目标。训练器采用本机腕俯仰模型，并按本轮实测角和目标之差补偿肘部静态偏差。例如：
+
+```bash
+.venv/bin/python -m sim.train_controller --name fan_tilt_05 --act-hist 3 \
+  --session-center logs/real_110536_dry.npz --measured-mount --residual-tilt-deg 0.5
+```
+
+`--residual-tilt-deg 0.5` 表示每回合分别为左右、柄尖两个方向采样 ±0.5° 以内的初始坡度，其中 20% 的回合从水平开始。重力方向在整回合固定，策略从球与关节观测中获得反馈。运行水平对照时换一个训练名并设为 `--residual-tilt-deg 0`。省略倾角选项时使用模型原始重力方向。默认从头训练。
+
+`--measured-mount` 载入本机激光测距约束的扇托位置和九点拟合的腕相机位姿。PPO 使用球状态训练。下列离线评测可单独检验腕相机对闭环的影响。
+
+### 本机 Real2Sim 离线验收
+
+在项目根目录运行以下命令。默认使用发布权重、五个留出点的原图、两轮持位日志和两段松手录像提取的轨迹与收帧时间。数据位置见 [输入清单](sim/my_follower_validation.json)，原始实验记录保存在本机的 `logs/` 和 `outputs/`。
+
+```bash
+.venv/bin/python -m sim.validate_follower \
+  --out outputs/assembly/20261127/integrated/paired-report.json
+```
+
+每组使用相同的 10 个球起点，比较精确状态、每拍新腕图及按实测节奏更新的腕图。终端打印每组成功数与持球时间中位数，JSON 还保存逐点投影误差、五轴持位误差、松手后轨迹误差和每个起点的结果。用 `--controller PATH` 可评测其他权重。回放以主机收帧时刻近似曝光时刻，图像按 480 Hz 物理步生成，30 Hz 控制周期读取最近一帧。
+
 ### Train the estimator
 
 ```bash
@@ -75,15 +97,15 @@ Collects 500k frames of simulated wrist-camera detections while the controller b
 
 ## Real arm
 
-Hardware: SO-101 follower, wrist camera, a standard paddle clamped in the gripper, edge-on to the camera, an orange ball.
+Hardware: SO-101 follower, wrist camera, a paddle or fan tray already secured in the gripper, edge-on to the camera, an orange ball.
 
 **Safety:** the arm moves on its own and stays powered after the scripts exit. Keep clear of it and be ready to press Ctrl+C. To release it, hold the arm and run `hardware.torque_off`.
 
 ```bash
-uv run lerobot-calibrate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_follower_arm   # once, if not calibrated yet
-uv run python -m hardware.run_real --grip-only   # type o: the arm lifts, the gripper opens, hold the paddle in the jaws, Enter -> it squeezes
+uv run lerobot-calibrate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_follower_arm   # initial calibration, before fitting the tray
+uv run python -m hardware.run_real --grip-only   # close on the mounted tray, then go home if saved
 uv run python -m hardware.pose_guide      # once: hold the arm, it goes limp; level the paddle, Ctrl+C -> hardware/home.json
-uv run python -m hardware.run_real        # Enter keeps the paddle (o inserts it) -> it goes home, waits for the ball
+uv run python -m hardware.run_real        # clamp the mounted tray, go home and wait for the ball
 uv run python -m hardware.torque_off      # arm goes limp (hold it!)
 ```
 If your arm is already calibrated under another name, pass `--id <name>` to the hardware scripts.
@@ -94,9 +116,169 @@ The home pose depends on each arm's calibration, so everyone makes their own (`h
 Things that mattered on the real arm:
 - **Servo P gain 32**, not LeRobot's default 16: at 16 the arm sags and ignores 4–7° commands. `run_real.py` sets it.
 - **Level home pose.** A few degrees of tilt and the ball runs off: the policy has no integral action.
-- **Gripper:** squeeze by load (~10%), never command "fully closed" on the paddle. A stall trips the Feetech overload protection and the
+- **Gripper:** squeeze by indicated load (default 7%), never command "fully closed" on the paddle. A stall trips the Feetech overload protection and the
   motor drops off the bus until a power cycle.
 - Measure your own latency with `uv run python -m hardware.measure_latency PORT CAMERA` (after `--grip-only`, paddle in): the controller is trained for 0-4 extra 33 ms steps.
+
+### 本机卸力前回位
+
+取下球，给扇托留出回位空间，并准备承托机械臂。在仓库根目录运行：
+
+```bash
+HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python \
+  -m hardware.torque_off --id my_follower \
+  --port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00
+```
+
+这台从臂的五轴会以最高 10°/s 回到[实测卸力位](hardware/my_follower_park.json)。回位期间夹爪保持原有夹持。五轴连续三次读回均在目标 ±2° 内后，程序提示承托，2 秒后给六个舵机卸力并读回确认。若五轴已经全部卸力，程序直接完成卸力确认。回位遇到温度保护或跟踪超差时，程序停止回位。此时如需立即卸力，先实际托稳机械臂和扇托，再在同一条命令后加 `--immediate`。
+
+### 本机扇托盘初始化
+
+扇柄用胶带和垫片固定在上下两爪之间后，取下乒乓球，清空托盘的运动范围，在仓库根目录运行以下命令。命令启动后机械臂会自动动作。
+
+```bash
+HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python \
+  -m hardware.init_tray --id my_follower --retighten \
+  --port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00
+```
+
+程序先原位夹紧扇柄，再缓慢驱动五轴到预设姿态。夹爪全程只收紧，默认目标为舵机负载读数 7%（`--grip-load 70`）。对本机 `my_follower`，加上 `--retighten` 会在到位后按需补紧，再根据编码器回读依次调整肘关节、腕滚转和腕俯仰。如果五轴已上力、底座和肩关节在容差内，且肘部和两腕各自距实测参考不超过 1°，程序沿用当前持位目标直接微调。最终仍按下述容差验收。粗回位时用停球姿态的实测参考检查 5° 误差，另行检查指令与实测角之间的跟踪偏差。腕俯仰须连续 5 秒保持在 **25.495° ±0.15°** 内，同时其余四轴须各自处于下表实测参考的 ±0.35° 内。若指定 `--wrist-roll`，滚转轴按指定角度核对。
+
+| 角度（°） | 底座 | 肩关节 | 肘关节 | 腕俯仰 | 腕滚转 |
+|---|---:|---:|---:|---:|---:|
+| 粗回位指令 | 0.132 | −37.055 | 10.857 | 23.736 | 4.352 |
+| 手调姿态实测参考 | 0.044 | −36.967 | 15.780 | 25.495 | 4.615 |
+
+看到“持位复核通过”和“已到达预设姿态”后，将球轻放在中心观察 5 秒。微调每个可调轴最多发出 15 次指令，若达到行程或次数限制仍超差，程序报告最后的实测角并停止微调。只运行 `hardware.init_tray --id my_follower` 时，五轴使用[粗回位目标](hardware/my_follower_tray_goals.json)。
+
+#### 查询舵机温度
+
+在仓库根目录、从臂串口空闲时运行。命令只读查询一次，显示时间、六个关节的当前温度、配置温度上限、上力状态和状态码。
+
+```bash
+HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python -m hardware.temperature
+```
+
+默认使用本机从臂的 USB by-id 路径和校准 ID `my_follower`，可用 `--port` 和 `--id` 指定其他设备。
+
+#### 用方向键微调扇面俯仰和侧倾
+
+机械臂已经夹紧并持位时，在仓库根目录的交互终端运行以下命令。程序直接从当前角度进入手调，按下方向键才会移动手腕。
+
+```bash
+HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python \
+  -m hardware.init_tray --manual --id my_follower \
+  --port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00
+```
+
+若要先初始化，取下球后使用 `--retighten --manual`，完成粗回位和补紧后直接进入手调，最终姿态由本次放球结果确定。每点按一次方向键，对应的腕部关节目标改变 1°。左右方向以从扇柄看向扇面远端为准。
+
+| 按键 | 扇面动作 | 关节 |
+|---|---|---|
+| ↑ / ↓ | 抬高 / 降低远端 | 腕俯仰 |
+| ← / → | 降低左边缘 / 降低右边缘 | 腕滚转 |
+| q | 退出并保持最后的目标角 | 两轴持位 |
+
+终端分别显示两轴的目标角、实测关节角和累计调整量。每轴每次运行的微调范围为起始目标 ±15°。球在中心停稳后按 **q**，`init_tray` 会打印五轴实测角和持位目标，机械臂继续持位。若装配方向相反，可用独立命令 `hardware.trim_tray` 的 `--reverse` 或 `--reverse-roll` 反转对应按键。
+
+微调只作用于当前持位。下次执行 `hardware.init_tray` 会重新使用原来的预设角度。
+
+#### 双相机轻推录像中的调平
+
+机械臂和夹爪已持位时，在仓库根目录打开录像窗口。
+
+```bash
+HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python \
+  -m hardware.release_trial --session outputs/physical-zero-live
+```
+
+点按方向键可直接微调手腕，每次 1°，方向同上表。先把球轻放在扇面中心，移开手，停稳后按 **C** 记录本次中心和五轴角度。再次微调后需重新按 **C**。向扇尖轻推一次，松手后立即在录像窗口按 **Enter**；球可以继续滚动。程序再录 2 秒并保存最近最多 60 秒的本次录像。**Esc** 结束待采集，机械臂继续持位。
+
+每次运行的数据位于独立的 `release-trim-*` 目录。每次调节记录在 `events.jsonl`，`capture.npz` 保存双相机帧时间和对应的中心文件路径。Enter 标记的是按键时刻，实际松手时刻可从侧视录像回看。
+
+测从静止开始的滚动时，在同一条录像命令加 `--stationary`。窗口只读舵机，保持空托姿态量好四点高度，再将球扶在中心至静止，轻轻抬手并立即按 **Enter**。双相机继续录 5 秒。每次试验单独保存至 `release-stationary-*`，其中 `release-pose.npz` 记录本次按键时的五轴实测角和持位目标。
+
+#### 从本轮停球姿态启动动态平衡
+
+1. 已经持位时用 `hardware.init_tray --id my_follower --manual` 微调。如果从卸力状态开始，先取下球，运行 `hardware.init_tray --id my_follower --retighten --manual`。
+2. 将球轻放在中心，确认松手后能停稳 5 秒。按 **q** 退出手调，保持上力。已确认停稳的姿态可以直接用于下一步。
+3. 在仓库根目录运行下方命令。启动命令即确认使用此刻姿态。程序读取五轴实测角作为本轮零位，读取五轴持位指令作为控制输出起点，沿用当前舵机增益和夹紧状态。连续检测到球后开始闭环。第一次核对时在命令末尾加 `--dry --seconds 5`，只计算并记录动作。
+
+```bash
+HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python \
+  -m hardware.run_real --from-current --id my_follower \
+  --port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00 \
+  --cam /dev/v4l/by-id/usb-icSpring_icspring_camera-video-index0
+```
+
+本机 `--from-current` 的干跑和实机会使用同一份五点视觉校正。关节观测和 `--max-dev` 均以本轮零位为基准。按 **Ctrl+C** 结束并保持最后目标。日志中的 `home_deg` 和 `hold_goal_deg` 保存本轮起点，`joint_names` 记录关节顺序。下次运行会重新读取当时的姿态。
+
+#### 九点视觉采样时微调并记录角度
+
+让从臂保持调平姿态，从仓库根目录打开采样窗口。本轮续采使用同一个目录。
+
+```bash
+HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python \
+  -m hardware.vision_points --id my_follower \
+  --port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00 \
+  --session outputs/vision-points/20261126-round1
+```
+
+按屏幕提示摆球。在每个点的准备界面，四个方向键按上表微调，每次 1°。移开手和尺，待球在标点静止后按 **Enter** 采 30 帧。采完再按 **Enter** 确认保存，或输入 **r** 后按 **Enter** 返回该点重新微调。**q** 暂停，续采时跳过已保存的点。
+
+每个点的 `sample.json` 都包含 30 帧各自的舵机实测角、目标角和回读时间，以及该点的实测中位数 `summary.median_actual_deg` 和末帧目标 `summary.last_goal_deg`。每帧时间取自相机读帧返回时，随后读取六个舵机。五轴使用 LeRobot 校准角，夹爪使用相对校准闭合端的舵机轴角，单位均为度。夹爪仅回读，方向键只控制腕俯仰和腕滚转。
+
+#### 用五个新点验证九点校正
+
+保持第二轮的相机安装和扇托装配，在持位姿态运行：
+
+```bash
+HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python \
+  -m hardware.vision_points --validate-from outputs/vision-points/20261126-round2 \
+  --port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00
+```
+
+依次重新摆放中心、左前、右前、左后、右后。前是扇尖方向，后是扇柄方向；四个斜向点沿宽度和长度分别量 2 cm。方向键和两次 Enter 的操作同上。默认输出到参考目录旁的 `20261126-round2-five`，暂停后用同一命令续采。五点完成后，`validation.json` 记录从九点拟合的矩阵、各点检出数、校正前后的坐标中位数及误差。统计按有检出的点等权汇总，同时列出有效点数。验证只做离线位置评估。
+
+#### 用腕部相机观察校正后的球坐标
+
+保持第二轮的腕部相机和扇托装配，在仓库根目录运行：
+
+```bash
+HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python \
+  -m hardware.run_real --dry --id my_follower \
+  --port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00 \
+  --cam /dev/v4l/by-id/usb-icSpring_icspring_camera-video-index0
+```
+
+`--dry --id my_follower` 自动加载 `hardware/my_follower_vision.json` 中经过五点验证的矩阵。先把球放在中心，再缓慢移向左后；终端每秒在同一行刷新一次，先显示校正坐标，再显示原始坐标，单位为厘米，朝左和朝柄分别对应两轴负方向。速度和模拟控制动作使用校正后的位置。按 Ctrl+C 结束；`logs/real_*_dry.npz` 保存 `raw_uw_cm`、`corrected_uw_cm` 和本次矩阵，漏检帧的两个坐标字段记为 NaN。可用 `--vision-calibration 路径/validation.json` 指定其他五点报告。
+
+同一帧对照两种定位方法时，在上述命令末尾加 `--compare-centroid`。左列的「现有校正」用于计算模拟控制动作。右列的「球心定零」来自第二轮九点的图像球心单应映射，以该轮扇面中心的读数为基准，仅在映射后的 `w` 上减去 0.30417 cm。两列均为扇面上的 `(u,w)` 厘米坐标。沿左侧标线 A → B → C → B → A 移球，每次停稳并移开手后按 Enter 标记，最后按 Ctrl+C。日志中的 `centroid_uw_cm` 为定零前坐标，`centered_centroid_uw_cm` 为右列显示值，同时保存单应矩阵、带符号的 `centroid_w_offset_cm` 和标记时间 `marker_times_s`。
+
+#### 在 dry 中比较实物 0 点定零前后的控制动作
+
+手调后按 `q` 保持机械臂姿态。将球心摆到希望控制器维持的实物 0 点，运行上面的只读命令并加上 `--from-current --compare-centroid`。移开手，停稳至少 1 秒后第一次按 Enter，按 Ctrl+C 保存日志。程序取第一个标记前 1 秒内有效仿射校正坐标的中位数作为本次视觉零点，同时扣除横向和纵向偏移。重新调平、移动相机或更换托盘后，使用新采的标记日志。
+
+下面的命令使用本机四点实测日志。新一轮请将文件名换为该轮采集的零点日志。
+
+```bash
+HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python \
+  -m hardware.run_real --from-current --dry --id my_follower \
+  --port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00 \
+  --cam /dev/v4l/by-id/usb-icSpring_icspring_camera-video-index0 \
+  --compare-physical-zero logs/real_164204_dry.npz --compare-centroid \
+  --seconds 2 --max-dev 2 --max-ball 2 --lost 1
+```
+
+`--compare-physical-zero` 仅供只读预演。终端每秒显示位置（cm）和两路腕俯仰目标偏移（°）。两路使用相同的检测和关节观测，各自处理动作历史、限幅、HOLD 和重启。`--compare-centroid` 可选，可同时查看球心映射。
+
+日志的 `act`、`tgt` 和 `mode` 对应原控制器。实物定零分支记录 `physical_zero_uw_cm`、`physical_zero_act`、`physical_zero_tgt` 和 `physical_zero_mode`。两路的 `tgt` 都是五轴目标偏移（°），`mode=True` 表示正在等待球进入。逐帧的 `original_stop_reason` 和 `physical_zero_stop_reason` 记录触发 HOLD 的原因。零点来源、标记时间和坐标分别保存在 `physical_zero_reference`、`physical_zero_marker_s`、`physical_zero_cm`。
+
+上述命令中将 `--compare-physical-zero` 换为 `--physical-zero`，即可让主控制器使用实物零点。`--dry` 可用于核对这一路的动作。真机试验使用 `--from-current --physical-zero <标记日志> --seconds 1 --max-dev 2 --max-ball 2 --lost 1`，省略 `--dry` 和 `--compare-centroid`。真机日志的 `control_input` 为 `physical_zero`，`physical_zero_uw_cm` 是控制输入的位置，`corrected_uw_cm` 保留定零前的仿射读数。
+
+若要判断球何时越过中心，可在同一命令加上 `--observe-after 5 --record 6`。控制窗口为 1 秒（含最初等待识球的时间）。到时或首次触发 HOLD，机械臂保持最后目标，腕相机继续观察 5 秒。保留 `--dry` 即可只读预演完整流程。
+
+日志的 `control_end_s` 给出切换时刻，`last_command_s` 给出最后一次发送动作的时刻（只读时为 NaN）。观察段的采样时刻、检测和五轴实测角分别在 `post_t`、`post_det`、`post_q` 中。`frame_s` 和 `post_frame_s` 是两段图像在主机上的接收时间，均相对同一次启动计时。
 
 ## Layout
 

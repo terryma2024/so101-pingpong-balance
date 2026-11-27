@@ -15,18 +15,30 @@ KERNEL = np.ones((3, 3), np.uint8)
 MIN_AREA, MAX_AREA = 40, 1200  # px; the ball is ~180 px at the blade centre. 40 rejects small orange specks in the background
 
 
+def _orange_mask(hsv: np.ndarray) -> np.ndarray:
+    return cv2.morphologyEx(cv2.inRange(hsv, LO, HI), cv2.MORPH_OPEN, KERNEL)
+
+
 def mask(rgb: np.ndarray) -> np.ndarray:
     """Orange pixels, with a 3x3 opening to remove speckle."""
-    return cv2.morphologyEx(cv2.inRange(cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV), LO, HI), cv2.MORPH_OPEN, KERNEL)
+    return _orange_mask(cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV))
 
 
 def detect(rgb: np.ndarray) -> np.ndarray:
-    n, _, st, cen = cv2.connectedComponentsWithStats(mask(rgb), connectivity=8)
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    n, labels, st, cen = cv2.connectedComponentsWithStats(_orange_mask(hsv), connectivity=8)
     if n <= 1:
         return np.zeros(4, np.float32)
     a, bw, bh = st[1:, cv2.CC_STAT_AREA], st[1:, cv2.CC_STAT_WIDTH], st[1:, cv2.CC_STAT_HEIGHT]
     # ball-like: size in range, fills its bounding box (a disc fills pi/4), not a long stripe (e.g. the red band on the gripper)
     ok = (a >= MIN_AREA) & (a <= MAX_AREA) & (a / (bw * bh) > 0.45) & (np.maximum(bw, bh) <= 2.5 * np.minimum(bw, bh))
+    # Brown wood passes the broad mask. Require a patch of vivid orange inside
+    # each candidate, while retaining the full silhouette for radius and centre.
+    # The wrist camera sees the real ball redder than the simulated ball.
+    red_orange = cv2.inRange(hsv, (3, 150, 110), (12, 255, 255))
+    saturated_orange = cv2.inRange(hsv, (3, 205, 120), (22, 255, 255))
+    core_pixels = np.bincount(labels[(red_orange | saturated_orange) != 0], minlength=n)[1:]
+    ok &= core_pixels >= 0.20 * a
     if not ok.any():
         return np.zeros(4, np.float32)
     k = 1 + int(np.argmax(np.where(ok, a, -1)))  # largest ball-like blob

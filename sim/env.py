@@ -9,6 +9,7 @@ Action: 5 joint-angle deltas in [-1, 1] (x action_scale rad), 30 Hz. The gripper
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -21,9 +22,11 @@ import mujoco
 import numpy as np
 from gymnasium import spaces
 
+from perception.velocity import FdVel
 from sim import fan_tray
 
 SCENE = Path(__file__).parent.parent / "assets" / "so101" / "scene_balance.xml"
+FOLLOWER_MOUNT = SCENE.with_name("my_follower_mount.json")
 ARM_JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
 # blade level, centre at ~(0.415, 0, 0.297) m, far from all joint limits
 HOME_Q = np.array([0.0, -0.65, 0.15, 0.5, -1.52212])
@@ -34,25 +37,15 @@ BN_BIAS = np.array([0.3, 1.2]) / 8
 BN_OU = np.array([0.15, 0.5]) / 8
 BN_WHITE = np.array([0.03, 0.06]) / 8
 BN_A = float(np.exp(-1 / 60))
-FD_ALPHA = 0.5
 
 
-class FdVel:
-    """Ball velocity from successive positions: smoothed finite differences. The same code runs in training and on the robot."""
-
-    def __init__(self, blade_radius: float = 0.08, dt: float = 1 / 30):
-        self.k = blade_radius / dt / 0.5
-        self.reset()
-
-    def reset(self):
-        self.p, self.v = None, np.zeros(2)
-
-    def update(self, p) -> np.ndarray:
-        p = np.asarray(p, np.float64)
-        if self.p is not None:
-            self.v = (1 - FD_ALPHA) * self.v + FD_ALPHA * (p - self.p) * self.k
-        self.p = p.copy()
-        return np.r_[p, self.v]
+def follower_angles(degrees):
+    """Map a my_follower five-axis encoder vector to simulation radians."""
+    q = np.deg2rad(degrees)
+    if q.shape != (5,) or not np.isfinite(q).all():
+        raise ValueError("expected five finite joint angles in degrees")
+    q[ARM_JOINTS.index("wrist_roll")] -= np.pi / 2
+    return q
 
 
 class BalanceEnv(gym.Env):
@@ -78,6 +71,11 @@ class BalanceEnv(gym.Env):
         act_hist: int = 1,  # past actions in the controller obs (covers commands still in flight under latency)
         seed: int | None = None,
         tray: str | None = None,  # paddle (published baseline) or fan; defaults to SO101_TRAY
+        wrist_model: str | None = None,  # nominal or fitted my_follower wrist pitch
+        session_center: Path | None = None,  # operator-confirmed real fan pose (.npz)
+        residual_tilt_deg: float | None = None,  # per-axis elevation about an initially level face
+        session_elbow_bias: bool = False,  # local static fit from measured angle and holding goal
+        measured_mount: bool = False,  # 224 mm fan mount and fitted wrist-camera extrinsics
     ):
         assert obs_mode in ("image", "controller")
         self.obs_mode, self.image_hw = obs_mode, image_hw
@@ -89,21 +87,53 @@ class BalanceEnv(gym.Env):
         self._ball_obs = np.zeros(4)
         self._hist = np.zeros((act_hist, 5))
         self.rng = np.random.default_rng(seed)
+        if residual_tilt_deg is not None and not 0 <= residual_tilt_deg < 45:
+            raise ValueError("residual_tilt_deg must be in [0, 45) degrees")
+        if session_elbow_bias and session_center is None:
+            raise ValueError("session_elbow_bias requires a measured session_center")
+        self.residual_tilt_deg = residual_tilt_deg
+        self.session_elbow_bias = session_elbow_bias
 
         self.tray = os.environ.get("SO101_TRAY", "paddle") if tray is None else tray
         if self.tray not in ("paddle", "fan"):
             raise ValueError(f"Unknown tray {self.tray!r}. Choose 'paddle' or 'fan'.")
         self.grip_rot_deg = grip_rot_deg
+        if measured_mount and (self.tray != "fan" or grip_rot_deg != 0):
+            raise ValueError("the measured mount requires tray=fan and grip_rot_deg=0")
         # wrist roll compensates the grip rotation, so the blade has the same world pose
         self.home_q = HOME_Q.copy(); self.home_q[4] -= np.deg2rad(grip_rot_deg)
+        self.wrist_model = os.environ.get("SO101_WRIST_MODEL", "nominal") if wrist_model is None else wrist_model
+        if self.wrist_model not in ("nominal", "my_follower"):
+            raise ValueError(f"unknown wrist model {self.wrist_model!r}")
+        if self.wrist_model == "my_follower" and self.tray != "fan":
+            raise ValueError("the local wrist pitch fit requires the fan tray")
+        self.session_hold = None
+        if session_center is not None:
+            if self.tray != "fan" or grip_rot_deg != 0:
+                raise ValueError("a my_follower center requires the local fan mount (tray=fan, grip_rot_deg=0)")
+            with np.load(session_center, allow_pickle=False) as z:
+                names = z["joint_names"].tolist()
+                if sorted(names) != sorted(ARM_JOINTS):
+                    raise ValueError("center file must contain the five arm joint names")
+                order = [names.index(j) for j in ARM_JOINTS]
+                self.home_q = follower_angles(z["home_deg"][order])
+                self.session_hold = follower_angles(z["hold_goal_deg"][order])
         self.m = self._load_model(light=(obs_mode == "controller") if light_model is None else light_model, grip_rot_deg=grip_rot_deg, tray=self.tray)
         self.m.opt.timestep = 1.0 / 480.0
         self.n_substeps = 16
         self.d = mujoco.MjData(self.m)
         m = self.m
+        self.gravity_strength = np.linalg.norm(m.opt.gravity)
         self.q_adr = np.array([m.joint(j).qposadr[0] for j in ARM_JOINTS])
         self.v_adr = np.array([m.joint(j).dofadr[0] for j in ARM_JOINTS])
         self.act_ids = np.array([m.actuator(j).id for j in ARM_JOINTS])
+        if self.wrist_model == "my_follower":
+            # Frozen two-trial empty-fan fit, with the nominal velocity damping.
+            pitch = ARM_JOINTS.index("wrist_flex")
+            actuator = self.act_ids[pitch]
+            m.actuator_gainprm[actuator, 0] = 9.8
+            m.actuator_biasprm[actuator, 1] = -9.8
+            m.dof_frictionloss[self.v_adr[pitch]] = 0.2320419
         self.grip_act = m.actuator("gripper").id
         self.ball_qadr = m.joint("ball_joint").qposadr[0]
         self.ball_vadr = m.joint("ball_joint").dofadr[0]
@@ -121,6 +151,14 @@ class BalanceEnv(gym.Env):
             self.half_thickness = float(m.geom_size[self.blade_geom][1])
         self.floor_geom = m.geom("floor").id
         self.cam_id = m.camera("wrist").id
+        if measured_mount:
+            mount = json.loads(FOLLOWER_MOUNT.read_text())
+            # Handle to tip is the negative gripper Z direction.
+            m.body("tray_paddle").pos[2] -= mount["handle_to_tip_translation_m"]
+            m.cam_pos[self.cam_id] = mount["gripper_camera_position_m"]
+            m.cam_quat[self.cam_id] = mount["gripper_camera_quaternion_wxyz"]
+            m.cam_fovy[self.cam_id] = mount["fixed_fovy_deg"]
+            mujoco.mj_setConst(m, self.d)
         self.position_unit = 0.08  # published controller, estimator and FdVel use 8 cm
         self.ball_radius = float(m.geom_size[self.ball_geom][0])
         jids = [m.joint(j).id for j in ARM_JOINTS]
@@ -280,6 +318,7 @@ class BalanceEnv(gym.Env):
             mujoco.mjr_uploadTexture(m, self._renderer._mjr_context, tid)
 
     def reset(self, *, seed=None, options=None):
+        """Optional initial_q and hold_target are five joint angles in simulation radians."""
         super().reset(seed=seed)
         if seed is not None:
             self.rng = np.random.default_rng(seed)
@@ -287,11 +326,25 @@ class BalanceEnv(gym.Env):
             self._randomize()
         m, d, r = self.m, self.d, self.rng
         mujoco.mj_resetData(m, d)
-        q0 = self.home_q + r.uniform(-0.03, 0.03, 5)
+        options = options or {}
+        if self.session_hold is not None:
+            q0 = np.asarray(options.get("initial_q", self.home_q), dtype=float)
+            hold = np.asarray(options.get("hold_target", self.session_hold), dtype=float)
+        else:
+            q0 = (np.asarray(options["initial_q"], dtype=float) if "initial_q" in options
+                  else self.home_q + r.uniform(-0.03, 0.03, 5))
+            hold = np.asarray(options.get("hold_target", q0), dtype=float)
+        for name, angles in (("initial_q", q0), ("hold_target", hold)):
+            if angles.shape != (5,) or not np.all((self.q_lo <= angles) & (angles <= self.q_hi)):
+                raise ValueError(f"{name} must contain five finite angles within the joint limits")
         d.qpos[self.q_adr] = q0
-        self._q_target = q0.copy()
-        d.ctrl[self.act_ids] = q0
+        self._q_target = hold.copy()
+        d.ctrl[self.act_ids] = hold
         d.ctrl[self.grip_act] = 0.0
+        if self.session_elbow_bias:
+            elbow = ARM_JOINTS.index("elbow_flex")
+            aid = self.act_ids[elbow]
+            m.actuator_biasprm[aid, 0] = m.actuator_gainprm[aid, 0] * (q0[elbow] - hold[elbow])
         mujoco.mj_forward(m, d)
         # ball near the blade centre, 3 mm above the surface
         c, n, u, w = self.blade_frame()
@@ -300,6 +353,14 @@ class BalanceEnv(gym.Env):
         d.qpos[self.ball_qadr : self.ball_qadr + 3] = pos
         d.qpos[self.ball_qadr + 3 : self.ball_qadr + 7] = [1, 0, 0, 0]
         d.qvel[self.ball_vadr : self.ball_vadr + 3] = r.uniform(-self.ball_start_speed, self.ball_start_speed, 3)
+        if self.residual_tilt_deg is not None:
+            # Draw after the ball reset so matched seeds start at the same point.
+            signed = r.uniform(-1, 1, size=2) * self.residual_tilt_deg
+            if r.random() < .2:
+                signed[:] = 0
+            su, sw = np.sin(np.deg2rad(signed))
+            up = su * u + sw * w + np.sqrt(1 - su**2 - sw**2) * n
+            m.opt.gravity[:] = -self.gravity_strength * up
         mujoco.mj_forward(m, d)
         self.t, self._prev_action = 0, np.zeros(5)
         self._hist = np.zeros((self.act_hist, 5))
@@ -342,10 +403,10 @@ class BalanceEnv(gym.Env):
         success = bool(truncated and not terminated and dist < self.success_radius)
         return self._obs(), float(reward), terminated, truncated, self._info(dist=dist, fell=bool(fell), bad_qacc=bad, is_success=success)
 
-    def _render(self):
+    def _render(self, data=None):
         if self._renderer is None:
             self._renderer = mujoco.Renderer(self.m, *self.image_hw)
-        self._renderer.update_scene(self.d, camera=self.cam_id)
+        self._renderer.update_scene(self.d if data is None else data, camera=self.cam_id)
         img = self._renderer.render()
         if self.domain_rand:
             c, b, s = self._img_aug

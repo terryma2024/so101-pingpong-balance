@@ -14,6 +14,7 @@ from lerobot.robots.so_follower.config_so_follower import SOFollowerRobotConfig
 from lerobot.robots.so_follower.so_follower import SOFollower
 
 from hardware.camera import open_camera
+from hardware.pose_guide import configure_arm
 
 STEP_MS = 1000 / 30
 
@@ -50,8 +51,7 @@ def main():
 
     robot = SOFollower(SOFollowerRobotConfig(port=a.port, id=a.id, disable_torque_on_disconnect=False, position_p_coefficient=a.kp))
     robot.bus.connect()
-    robot.bus.sync_write("Goal_Position", {k: float(v) for k, v in robot.bus.sync_read("Present_Position").items()})  # goal = present, so torque on does not jump
-    robot.configure()  # gains (P=--kp), then torque ON
+    configure_arm(robot)
     key = "wrist_flex.pos"
     base = robot.get_observation()[key]
     th = threading.Thread(target=grab, daemon=True); th.start()

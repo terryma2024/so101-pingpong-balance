@@ -1,0 +1,18 @@
+{
+  "fixed_fovy_deg": 62.0,
+  "gripper_camera_position_m": [
+    -0.05509070759745258,
+    0.005591208557953401,
+    -0.03356655318543922
+  ],
+  "gripper_camera_quaternion_wxyz": [
+    0.6929074980635453,
+    -0.19895007568664866,
+    -0.1749475485434132,
+    0.6705903531741602
+  ],
+  "handle_to_tip_translation_m": -0.014714508896621318,
+  "measured_horizontal_span_m": 0.224,
+  "source_laser": "outputs/assembly/20261127/profile-ITJd/wrist-to-center.json",
+  "source_camera": "outputs/assembly/20261127/wrist-projection/results.json"
+}

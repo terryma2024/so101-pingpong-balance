@@ -21,6 +21,32 @@ PARTS = ["base turn", "upper arm", "forearm", "wrist tilt", "wrist twist"]
 TARGET = [0.0, -37.2, 8.6, 28.6, 92.8]  # sim home in real readings (wrist_roll: real = sim + 90)
 
 
+def configure_arm(robot):
+    """Hold and configure only the five pose axes. The fixed tray keeps its own preload."""
+    bus = robot.bus
+    if not bus.is_calibrated or any(bus.sync_read("Operating_Mode", JOINTS).values()):
+        raise RuntimeError("Verify arm calibration and position mode before motion.")
+    bus.sync_write("Goal_Position", bus.sync_read("Present_Position", JOINTS))
+    gains = {"P_Coefficient": robot.config.position_p_coefficient,
+             "I_Coefficient": robot.config.position_i_coefficient,
+             "D_Coefficient": robot.config.position_d_coefficient}
+    # Mirror the driver's Feetech setup, scoped to the five arm motors.
+    settings = {**gains, "Acceleration": 254, "Return_Delay_Time": 0}
+    if bus.protocol_version == 0:
+        settings["Maximum_Acceleration"] = 254
+    for joint in JOINTS:
+        changes = {key: value for key, value in settings.items() if bus.read(key, joint) != value}
+        if bus.motors[joint].model == "sts3215":
+            phase = bus.read("Phase", joint, normalize=False)
+            if phase & 0x10:
+                changes["Phase"] = phase & ~0x10
+        if changes:
+            with bus.torque_disabled(joint):
+                for key, value in changes.items():
+                    bus.write(key, joint, value)
+    bus.enable_torque(JOINTS, num_retry=2)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", default="/dev/ttyACM0")

@@ -9,7 +9,8 @@ import xml.etree.ElementTree as ET
 MODEL = Path(__file__).resolve().parents[1] / "assets" / "so101" / "fan_tray.xml"
 THICKNESS = 0.00171
 HANDLE_LENGTH, HANDLE_WIDTH, HANDLE_THICKNESS = 0.04642, 0.02456, 0.00594
-MASS = 0.03448
+FACE_MASS = 0.03094
+HANDLE_MASS = 0.00354
 BALL_MASS = 0.00275
 OUTER_RADIUS = 0.100
 INNER_RADIUS = 0.090
@@ -75,8 +76,7 @@ def build():
     side[0], side[-1] = (0., -OUTER_RADIUS), (0., OUTER_RADIUS)
     area = sum((x1+x2)*(y2-y1) for (x1,y1),(x2,y2) in zip(side, side[1:]))
     tip_length = 0.008  # pointed end visible in the photo
-    handle_area = HANDLE_WIDTH * (HANDLE_LENGTH - tip_length / 2)
-    density = MASS / (area*THICKNESS + handle_area*HANDLE_THICKNESS)
+    face_density = FACE_MASS / (area * THICKNESS)
     begin = 0
     last_slope = float("inf")
     ends = []
@@ -92,7 +92,7 @@ def build():
         name = f"fan_strip_{begin}"
         add_prism(asset, name, polygon)
         ET.SubElement(frame, "geom", name=name, type="mesh", mesh=name, group="3",
-                      density=numbers([density]), rgba="0.92 0.90 0.84 1",
+                      density=numbers([face_density]), rgba="0.92 0.90 0.84 1",
                       friction="1 0.005 0.0001", condim="4", solref="0.004 1")
         begin = end
     handle_y = -OUTER_RADIUS - EXPOSED + HANDLE_LENGTH/2
@@ -101,7 +101,7 @@ def build():
     add_prism(asset, "fan_handle_mesh", handle, thickness=HANDLE_THICKNESS)
     ET.SubElement(frame, "geom", name="fan_handle", type="mesh", mesh="fan_handle_mesh",
                   pos=numbers([0, handle_y, (THICKNESS+HANDLE_THICKNESS)/2]),
-                  density=numbers([density]), rgba="0.57 0.38 0.19 1")
+                  mass=numbers([HANDLE_MASS]), rgba="0.57 0.38 0.19 1")
     ET.indent(model, space="  ")
     return model
 
