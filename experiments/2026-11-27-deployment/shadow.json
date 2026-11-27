@@ -1,0 +1,859 @@
+{
+  "cases": {
+    "affine": [
+      {
+        "clip": "level-table-20261127-145302-bE8h/release-stationary-20261127-145606-677778",
+        "phase": 0.0,
+        "release_s": [
+          -0.1991804489516653,
+          0.0008663010085001588
+        ],
+        "gate": {
+          "s": 0.13333333333333333,
+          "frame": 912,
+          "distinct_in_5": 3
+        },
+        "first_command": {
+          "s": 0.16666666666666666,
+          "frame": 912,
+          "q_offset_deg": [
+            0.16406318491632935,
+            -0.007392304900813541,
+            0.23049289775257256,
+            0.03989521831837712,
+            0.024654810116517385
+          ],
+          "after_hand_release_s": [
+            0.1658003656581665,
+            0.36584711561833194
+          ]
+        },
+        "sends": 5,
+        "stop": {
+          "s": 0.3333333333333333,
+          "reason": "ball estimate 2.1 cm from centre"
+        }
+      },
+      {
+        "clip": "level-table-20261127-145302-bE8h/release-stationary-20261127-145606-677778",
+        "phase": 0.5,
+        "release_s": [
+          -0.1991804489516653,
+          0.0008663010085001588
+        ],
+        "gate": {
+          "s": 0.15,
+          "frame": 912,
+          "distinct_in_5": 3
+        },
+        "first_command": {
+          "s": 0.18333333333333332,
+          "frame": 912,
+          "q_offset_deg": [
+            0.18102696023604772,
+            0.0041514230784538,
+            0.21358413747218452,
+            0.008360264102144674,
+            -0.006286566726673566
+          ],
+          "after_hand_release_s": [
+            0.18246703232483316,
+            0.38251378228499866
+          ]
+        },
+        "sends": 5,
+        "stop": {
+          "s": 0.35,
+          "reason": "ball estimate 2.4 cm from centre"
+        }
+      },
+      {
+        "clip": "level-table-reverse-20261127-150352-SsSO/release-stationary-20261127-150442-642949",
+        "phase": 0.0,
+        "release_s": [
+          -0.17443699500290677,
+          -0.07441095600370318
+        ],
+        "gate": {
+          "s": 0.13333333333333333,
+          "frame": 864,
+          "distinct_in_5": 4
+        },
+        "first_command": {
+          "s": 0.16666666666666666,
+          "frame": 864,
+          "q_offset_deg": [
+            0.0212202705032123,
+            -0.08605224601209482,
+            0.03573625676880752,
+            0.007547128080422672,
+            -0.047642934013632655
+          ],
+          "after_hand_release_s": [
+            0.24107762267036983,
+            0.3411036616695734
+          ]
+        },
+        "sends": 12,
+        "stop": {
+          "s": 0.5666666666666667,
+          "reason": "joint target would exceed 2.0 deg: [ 2.1 -0.5  0.6  0.2  0.9]"
+        }
+      },
+      {
+        "clip": "level-table-reverse-20261127-150352-SsSO/release-stationary-20261127-150442-642949",
+        "phase": 0.5,
+        "release_s": [
+          -0.17443699500290677,
+          -0.07441095600370318
+        ],
+        "gate": {
+          "s": 0.15,
+          "frame": 864,
+          "distinct_in_5": 4
+        },
+        "first_command": {
+          "s": 0.18333333333333332,
+          "frame": 865,
+          "q_offset_deg": [
+            0.05694829636046142,
+            -0.10193360977113806,
+            0.04984758767661253,
+            0.010931967061840006,
+            -0.027535112228693003
+          ],
+          "after_hand_release_s": [
+            0.2577442893370365,
+            0.3577703283362401
+          ]
+        },
+        "sends": 12,
+        "stop": {
+          "s": 0.5833333333333334,
+          "reason": "joint target would exceed 2.0 deg: [ 2.3 -0.6  0.6  0.2  1.1]"
+        }
+      },
+      {
+        "clip": "tip-low-repeat-20261127-154900-Se9i/repeat-01/release-stationary-20261127-161154-886798",
+        "phase": 0.0,
+        "release_s": [
+          -0.5223900289856829,
+          -0.3184605279820971
+        ],
+        "gate": {
+          "s": 0.13333333333333333,
+          "frame": 911,
+          "distinct_in_5": 2
+        },
+        "first_command": {
+          "s": 0.16666666666666666,
+          "frame": 912,
+          "q_offset_deg": [
+            0.29713897550707447,
+            0.06676224433124499,
+            0.08374449584627677,
+            -0.29137285510455563,
+            -0.09972190914052331
+          ],
+          "after_hand_release_s": [
+            0.48512719464876375,
+            0.6890566956523495
+          ]
+        },
+        "sends": 1,
+        "stop": {
+          "s": 0.2,
+          "reason": "ball estimate 2.4 cm from centre"
+        }
+      },
+      {
+        "clip": "tip-low-repeat-20261127-154900-Se9i/repeat-01/release-stationary-20261127-161154-886798",
+        "phase": 0.5,
+        "release_s": [
+          -0.5223900289856829,
+          -0.3184605279820971
+        ],
+        "gate": {
+          "s": 0.15,
+          "frame": 912,
+          "distinct_in_5": 3
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.18333333333333332,
+          "reason": "ball estimate 2.4 cm from centre"
+        }
+      },
+      {
+        "clip": "tip-low-repeat-20261127-154900-Se9i/repeat-02/release-stationary-20261127-161913-536241",
+        "phase": 0.0,
+        "release_s": [
+          -0.1732253530062735,
+          0.026844034029636532
+        ],
+        "gate": {
+          "s": 0.3,
+          "frame": 173,
+          "distinct_in_5": 4
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.3333333333333333,
+          "reason": "ball estimate 2.5 cm from centre"
+        }
+      },
+      {
+        "clip": "tip-low-repeat-20261127-154900-Se9i/repeat-02/release-stationary-20261127-161913-536241",
+        "phase": 0.5,
+        "release_s": [
+          -0.1732253530062735,
+          0.026844034029636532
+        ],
+        "gate": {
+          "s": 0.2833333333333333,
+          "frame": 173,
+          "distinct_in_5": 4
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.31666666666666665,
+          "reason": "ball estimate 2.5 cm from centre"
+        }
+      },
+      {
+        "clip": "lateral-profile-20261127-162514-GvQG/repeat-01/release-stationary-20261127-162613-971505",
+        "phase": 0.0,
+        "release_s": [
+          -0.34252849500626326,
+          -0.1424657499883324
+        ],
+        "gate": {
+          "s": 0.13333333333333333,
+          "frame": 907,
+          "distinct_in_5": 3
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.16666666666666666,
+          "reason": "ball estimate 2.8 cm from centre"
+        }
+      },
+      {
+        "clip": "lateral-profile-20261127-162514-GvQG/repeat-01/release-stationary-20261127-162613-971505",
+        "phase": 0.5,
+        "release_s": [
+          -0.34252849500626326,
+          -0.1424657499883324
+        ],
+        "gate": {
+          "s": 0.15,
+          "frame": 907,
+          "distinct_in_5": 3
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.18333333333333332,
+          "reason": "ball estimate 3.1 cm from centre"
+        }
+      },
+      {
+        "clip": "lateral-profile-20261127-162514-GvQG/repeat-02/release-stationary-20261127-163059-157675",
+        "phase": 0.0,
+        "release_s": [
+          0.00034617003984749317,
+          0.2003021000418812
+        ],
+        "gate": {
+          "s": 0.3,
+          "frame": 110,
+          "distinct_in_5": 2
+        },
+        "first_command": {
+          "s": 0.3333333333333333,
+          "frame": 111,
+          "q_offset_deg": [
+            0.36059730259031086,
+            -0.00080456639381225,
+            0.22771551872046325,
+            -0.08627946319381015,
+            0.0158538729146446
+          ],
+          "after_hand_release_s": [
+            0.1330312332914521,
+            0.3329871632934858
+          ]
+        },
+        "sends": 4,
+        "stop": {
+          "s": 0.4666666666666667,
+          "reason": "ball estimate 2.0 cm from centre"
+        }
+      },
+      {
+        "clip": "lateral-profile-20261127-162514-GvQG/repeat-02/release-stationary-20261127-163059-157675",
+        "phase": 0.5,
+        "release_s": [
+          0.00034617003984749317,
+          0.2003021000418812
+        ],
+        "gate": {
+          "s": 0.2833333333333333,
+          "frame": 110,
+          "distinct_in_5": 2
+        },
+        "first_command": {
+          "s": 0.31666666666666665,
+          "frame": 110,
+          "q_offset_deg": [
+            0.2223680942501515,
+            -0.012742198144334804,
+            0.171361962416002,
+            -0.045255449393382635,
+            -0.027330690136321945
+          ],
+          "after_hand_release_s": [
+            0.11636456662478545,
+            0.31632049662681916
+          ]
+        },
+        "sends": 5,
+        "stop": {
+          "s": 0.48333333333333334,
+          "reason": "ball estimate 2.2 cm from centre"
+        }
+      },
+      {
+        "clip": "left-low-20261127-164858-hKSc/repeat-01/release-stationary-20261127-165032-824888",
+        "phase": 0.0,
+        "release_s": [
+          0.149317875970155,
+          0.249311082996428
+        ],
+        "gate": {
+          "s": 0.43333333333333335,
+          "frame": 916,
+          "distinct_in_5": 3
+        },
+        "first_command": {
+          "s": 0.4666666666666667,
+          "frame": 917,
+          "q_offset_deg": [
+            -0.24500246070550105,
+            -0.025653713609945183,
+            -0.08429475296128593,
+            -0.017292714962309934,
+            -0.1650155160578701
+          ],
+          "after_hand_release_s": [
+            0.21735558367023866,
+            0.3173487906965117
+          ]
+        },
+        "sends": 3,
+        "stop": {
+          "s": 0.5666666666666667,
+          "reason": "ball estimate 2.2 cm from centre"
+        }
+      },
+      {
+        "clip": "left-low-20261127-164858-hKSc/repeat-01/release-stationary-20261127-165032-824888",
+        "phase": 0.5,
+        "release_s": [
+          0.149317875970155,
+          0.249311082996428
+        ],
+        "gate": {
+          "s": 0.45,
+          "frame": 916,
+          "distinct_in_5": 3
+        },
+        "first_command": {
+          "s": 0.48333333333333334,
+          "frame": 917,
+          "q_offset_deg": [
+            -0.22898238540936838,
+            -0.04340223697764769,
+            -0.09936409794146456,
+            -0.024202728633193903,
+            -0.16480656829816326
+          ],
+          "after_hand_release_s": [
+            0.23402225033690532,
+            0.33401545736317834
+          ]
+        },
+        "sends": 3,
+        "stop": {
+          "s": 0.5833333333333334,
+          "reason": "ball estimate 2.2 cm from centre"
+        }
+      },
+      {
+        "clip": "left-low-20261127-164858-hKSc/repeat-02/release-stationary-20261127-165427-023945",
+        "phase": 0.0,
+        "release_s": [
+          0.09603394399164245,
+          0.29606466297991574
+        ],
+        "gate": {
+          "s": 0.13333333333333333,
+          "frame": 177,
+          "distinct_in_5": 2
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.16666666666666666,
+          "reason": "ball estimate 5.3 cm from centre"
+        }
+      },
+      {
+        "clip": "left-low-20261127-164858-hKSc/repeat-02/release-stationary-20261127-165427-023945",
+        "phase": 0.5,
+        "release_s": [
+          0.09603394399164245,
+          0.29606466297991574
+        ],
+        "gate": {
+          "s": 0.15,
+          "frame": 177,
+          "distinct_in_5": 2
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.18333333333333332,
+          "reason": "ball estimate 4.3 cm from centre"
+        }
+      }
+    ],
+    "archived_center": [
+      {
+        "clip": "level-table-20261127-145302-bE8h/release-stationary-20261127-145606-677778",
+        "phase": 0.0,
+        "release_s": [
+          -0.1991804489516653,
+          0.0008663010085001588
+        ],
+        "gate": {
+          "s": 0.13333333333333333,
+          "frame": 912,
+          "distinct_in_5": 3
+        },
+        "first_command": {
+          "s": 0.16666666666666666,
+          "frame": 912,
+          "q_offset_deg": [
+            0.2029739588648854,
+            0.05275510715881572,
+            0.27065430335054175,
+            -0.012816111263221722,
+            0.028312381419639175
+          ],
+          "after_hand_release_s": [
+            0.1658003656581665,
+            0.36584711561833194
+          ]
+        },
+        "sends": 6,
+        "stop": {
+          "s": 0.36666666666666664,
+          "reason": "ball estimate 2.1 cm from centre"
+        }
+      },
+      {
+        "clip": "level-table-20261127-145302-bE8h/release-stationary-20261127-145606-677778",
+        "phase": 0.5,
+        "release_s": [
+          -0.1991804489516653,
+          0.0008663010085001588
+        ],
+        "gate": {
+          "s": 0.15,
+          "frame": 912,
+          "distinct_in_5": 3
+        },
+        "first_command": {
+          "s": 0.18333333333333332,
+          "frame": 912,
+          "q_offset_deg": [
+            0.222572946564399,
+            0.06419349956383179,
+            0.2551907550696329,
+            -0.04605141322563374,
+            -0.002037606470801301
+          ],
+          "after_hand_release_s": [
+            0.18246703232483316,
+            0.38251378228499866
+          ]
+        },
+        "sends": 5,
+        "stop": {
+          "s": 0.35,
+          "reason": "ball estimate 2.1 cm from centre"
+        }
+      },
+      {
+        "clip": "level-table-reverse-20261127-150352-SsSO/release-stationary-20261127-150442-642949",
+        "phase": 0.0,
+        "release_s": [
+          -0.17443699500290677,
+          -0.07441095600370318
+        ],
+        "gate": {
+          "s": 0.13333333333333333,
+          "frame": 864,
+          "distinct_in_5": 4
+        },
+        "first_command": {
+          "s": 0.16666666666666666,
+          "frame": 864,
+          "q_offset_deg": [
+            0.07305705739409848,
+            -0.026403246830074747,
+            0.08317801703198884,
+            -0.05315800827856714,
+            -0.04094344891772243
+          ],
+          "after_hand_release_s": [
+            0.24107762267036983,
+            0.3411036616695734
+          ]
+        },
+        "sends": 10,
+        "stop": {
+          "s": 0.5,
+          "reason": "joint target would exceed 2.0 deg: [ 2.1 -0.3  0.5 -0.2  1. ]"
+        }
+      },
+      {
+        "clip": "level-table-reverse-20261127-150352-SsSO/release-stationary-20261127-150442-642949",
+        "phase": 0.5,
+        "release_s": [
+          -0.17443699500290677,
+          -0.07441095600370318
+        ],
+        "gate": {
+          "s": 0.15,
+          "frame": 864,
+          "distinct_in_5": 4
+        },
+        "first_command": {
+          "s": 0.18333333333333332,
+          "frame": 865,
+          "q_offset_deg": [
+            0.10829258925959266,
+            -0.042247891652222556,
+            0.09699173445290245,
+            -0.04947626617661251,
+            -0.020963569782748204
+          ],
+          "after_hand_release_s": [
+            0.2577442893370365,
+            0.3577703283362401
+          ]
+        },
+        "sends": 10,
+        "stop": {
+          "s": 0.5166666666666667,
+          "reason": "joint target would exceed 2.0 deg: [ 2.2 -0.3  0.5 -0.2  1.1]"
+        }
+      },
+      {
+        "clip": "tip-low-repeat-20261127-154900-Se9i/repeat-01/release-stationary-20261127-161154-886798",
+        "phase": 0.0,
+        "release_s": [
+          -0.5223900289856829,
+          -0.3184605279820971
+        ],
+        "gate": {
+          "s": 0.13333333333333333,
+          "frame": 911,
+          "distinct_in_5": 2
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.16666666666666666,
+          "reason": "ball estimate 2.4 cm from centre"
+        }
+      },
+      {
+        "clip": "tip-low-repeat-20261127-154900-Se9i/repeat-01/release-stationary-20261127-161154-886798",
+        "phase": 0.5,
+        "release_s": [
+          -0.5223900289856829,
+          -0.3184605279820971
+        ],
+        "gate": {
+          "s": 0.15,
+          "frame": 912,
+          "distinct_in_5": 3
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.18333333333333332,
+          "reason": "ball estimate 2.9 cm from centre"
+        }
+      },
+      {
+        "clip": "tip-low-repeat-20261127-154900-Se9i/repeat-02/release-stationary-20261127-161913-536241",
+        "phase": 0.0,
+        "release_s": [
+          -0.1732253530062735,
+          0.026844034029636532
+        ],
+        "gate": {
+          "s": 0.3,
+          "frame": 173,
+          "distinct_in_5": 4
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.3333333333333333,
+          "reason": "ball estimate 2.9 cm from centre"
+        }
+      },
+      {
+        "clip": "tip-low-repeat-20261127-154900-Se9i/repeat-02/release-stationary-20261127-161913-536241",
+        "phase": 0.5,
+        "release_s": [
+          -0.1732253530062735,
+          0.026844034029636532
+        ],
+        "gate": {
+          "s": 0.2833333333333333,
+          "frame": 173,
+          "distinct_in_5": 4
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.31666666666666665,
+          "reason": "ball estimate 2.9 cm from centre"
+        }
+      },
+      {
+        "clip": "lateral-profile-20261127-162514-GvQG/repeat-01/release-stationary-20261127-162613-971505",
+        "phase": 0.0,
+        "release_s": [
+          -0.34252849500626326,
+          -0.1424657499883324
+        ],
+        "gate": {
+          "s": 0.13333333333333333,
+          "frame": 907,
+          "distinct_in_5": 3
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.16666666666666666,
+          "reason": "ball estimate 3.2 cm from centre"
+        }
+      },
+      {
+        "clip": "lateral-profile-20261127-162514-GvQG/repeat-01/release-stationary-20261127-162613-971505",
+        "phase": 0.5,
+        "release_s": [
+          -0.34252849500626326,
+          -0.1424657499883324
+        ],
+        "gate": {
+          "s": 0.15,
+          "frame": 907,
+          "distinct_in_5": 3
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.18333333333333332,
+          "reason": "ball estimate 3.5 cm from centre"
+        }
+      },
+      {
+        "clip": "lateral-profile-20261127-162514-GvQG/repeat-02/release-stationary-20261127-163059-157675",
+        "phase": 0.0,
+        "release_s": [
+          0.00034617003984749317,
+          0.2003021000418812
+        ],
+        "gate": {
+          "s": 0.3,
+          "frame": 110,
+          "distinct_in_5": 2
+        },
+        "first_command": {
+          "s": 0.3333333333333333,
+          "frame": 111,
+          "q_offset_deg": [
+            0.3879618418501587,
+            0.060019126732936676,
+            0.2620785205999147,
+            -0.13229816288156857,
+            0.016671164412785468
+          ],
+          "after_hand_release_s": [
+            0.1330312332914521,
+            0.3329871632934858
+          ]
+        },
+        "sends": 3,
+        "stop": {
+          "s": 0.43333333333333335,
+          "reason": "ball estimate 2.1 cm from centre"
+        }
+      },
+      {
+        "clip": "lateral-profile-20261127-162514-GvQG/repeat-02/release-stationary-20261127-163059-157675",
+        "phase": 0.5,
+        "release_s": [
+          0.00034617003984749317,
+          0.2003021000418812
+        ],
+        "gate": {
+          "s": 0.2833333333333333,
+          "frame": 110,
+          "distinct_in_5": 2
+        },
+        "first_command": {
+          "s": 0.31666666666666665,
+          "frame": 110,
+          "q_offset_deg": [
+            0.26522227524797176,
+            0.047334721727335834,
+            0.21388710705468483,
+            -0.1005635031721026,
+            -0.022766731385998308
+          ],
+          "after_hand_release_s": [
+            0.11636456662478545,
+            0.31632049662681916
+          ]
+        },
+        "sends": 3,
+        "stop": {
+          "s": 0.4166666666666667,
+          "reason": "ball estimate 2.1 cm from centre"
+        }
+      },
+      {
+        "clip": "left-low-20261127-164858-hKSc/repeat-01/release-stationary-20261127-165032-824888",
+        "phase": 0.0,
+        "release_s": [
+          0.149317875970155,
+          0.249311082996428
+        ],
+        "gate": {
+          "s": 0.43333333333333335,
+          "frame": 916,
+          "distinct_in_5": 3
+        },
+        "first_command": {
+          "s": 0.4666666666666667,
+          "frame": 917,
+          "q_offset_deg": [
+            -0.21920458274631166,
+            0.03469410597163844,
+            -0.04828926067416495,
+            -0.06293038814494883,
+            -0.16455361117503478
+          ],
+          "after_hand_release_s": [
+            0.21735558367023866,
+            0.3173487906965117
+          ]
+        },
+        "sends": 3,
+        "stop": {
+          "s": 0.5666666666666667,
+          "reason": "ball estimate 2.5 cm from centre"
+        }
+      },
+      {
+        "clip": "left-low-20261127-164858-hKSc/repeat-01/release-stationary-20261127-165032-824888",
+        "phase": 0.5,
+        "release_s": [
+          0.149317875970155,
+          0.249311082996428
+        ],
+        "gate": {
+          "s": 0.45,
+          "frame": 916,
+          "distinct_in_5": 3
+        },
+        "first_command": {
+          "s": 0.48333333333333334,
+          "frame": 917,
+          "q_offset_deg": [
+            -0.20290058769216066,
+            0.01697618672059542,
+            -0.06322419300096516,
+            -0.06996819772345278,
+            -0.16426247436166297
+          ],
+          "after_hand_release_s": [
+            0.23402225033690532,
+            0.33401545736317834
+          ]
+        },
+        "sends": 2,
+        "stop": {
+          "s": 0.55,
+          "reason": "ball estimate 2.0 cm from centre"
+        }
+      },
+      {
+        "clip": "left-low-20261127-164858-hKSc/repeat-02/release-stationary-20261127-165427-023945",
+        "phase": 0.0,
+        "release_s": [
+          0.09603394399164245,
+          0.29606466297991574
+        ],
+        "gate": {
+          "s": 0.13333333333333333,
+          "frame": 177,
+          "distinct_in_5": 2
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.16666666666666666,
+          "reason": "ball estimate 5.8 cm from centre"
+        }
+      },
+      {
+        "clip": "left-low-20261127-164858-hKSc/repeat-02/release-stationary-20261127-165427-023945",
+        "phase": 0.5,
+        "release_s": [
+          0.09603394399164245,
+          0.29606466297991574
+        ],
+        "gate": {
+          "s": 0.15,
+          "frame": 177,
+          "distinct_in_5": 2
+        },
+        "first_command": null,
+        "sends": 0,
+        "stop": {
+          "s": 0.18333333333333332,
+          "reason": "ball estimate 4.8 cm from centre"
+        }
+      }
+    ]
+  },
+  "archived_center_cm": [
+    -0.1266472117311641,
+    -0.5023149000473497
+  ],
+  "method": "Cold start aligned to Enter; polls reuse the latest receipt, including the latest pre-Enter receipt. Joint offsets and velocities set to zero for these stationary trials. Only through first HOLD or 1s. Commands hypothetical; after first send the stored images do not include feedback. Two phase offsets and two calibration assumptions are paired comparisons, not independent trials."
+}
