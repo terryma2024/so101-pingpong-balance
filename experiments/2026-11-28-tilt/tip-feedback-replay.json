@@ -1,0 +1,109 @@
+{
+  "setting": {
+    "preview_s": 0.6,
+    "deadband_mm": 1.0,
+    "takeup_counts": 14.0,
+    "counts_per_mm": 1.0
+  },
+  "limits": {
+    "command_counts": 20,
+    "slew_counts_per_tick": 2,
+    "loop_hz": 30
+  },
+  "scenarios": [
+    {
+      "threshold_counts": 14,
+      "rate": 0.7,
+      "frame_lag_ticks": 1,
+      "acceleration_scale": 1.0
+    },
+    {
+      "threshold_counts": 16,
+      "rate": 0.5,
+      "frame_lag_ticks": 2,
+      "acceleration_scale": 0.7
+    },
+    {
+      "threshold_counts": 12,
+      "rate": 0.8,
+      "frame_lag_ticks": 1,
+      "acceleration_scale": 1.3
+    }
+  ],
+  "runs": {
+    "fit_right_active_braking": [
+      {
+        "peak_tip": 9.349134123329202,
+        "peak_radius": 18.48537387275661,
+        "last_tip": 9.349134123329202,
+        "max_pitch": 0.6996923076923077,
+        "observed_peak_tip": 11.48458351136339,
+        "observed_peak_radius": 19.651931121115656,
+        "horizon_s": 0.9666666666666667,
+        "observed_last_tick_tip": 11.48458351136339
+      },
+      {
+        "peak_tip": 10.609183425893304,
+        "peak_radius": 19.153524775451736,
+        "last_tip": 10.609183425893304,
+        "max_pitch": 0.45054945054945056,
+        "observed_peak_tip": 11.48458351136339,
+        "observed_peak_radius": 19.651931121115656,
+        "horizon_s": 0.9666666666666667,
+        "observed_last_tick_tip": 11.48458351136339
+      },
+      {
+        "peak_tip": 7.458767658664977,
+        "peak_radius": 17.60499796493998,
+        "last_tip": 7.458767658664977,
+        "max_pitch": 0.8805274725274725,
+        "observed_peak_tip": 11.48458351136339,
+        "observed_peak_radius": 19.651931121115656,
+        "horizon_s": 0.9666666666666667,
+        "observed_last_tick_tip": 11.48458351136339
+      }
+    ],
+    "heldout_early_brake_real": [
+      {
+        "peak_tip": 14.248285238964325,
+        "peak_radius": 15.51110901142105,
+        "last_tip": 13.158741540524439,
+        "max_pitch": 0.7109353846153847,
+        "observed_peak_tip": 19.07899347108855,
+        "observed_peak_radius": 20.771374911249936,
+        "horizon_s": 1.8333333333333333,
+        "observed_last_tick_tip": 19.07899347108855
+      },
+      {
+        "peak_tip": 14.501362231772308,
+        "peak_radius": 16.6652791879085,
+        "last_tip": 14.501362231772308,
+        "max_pitch": 0.45054945054945056,
+        "observed_peak_tip": 19.07899347108855,
+        "observed_peak_radius": 20.771374911249936,
+        "horizon_s": 1.8333333333333333,
+        "observed_last_tick_tip": 19.07899347108855
+      },
+      {
+        "peak_tip": 14.704535895322996,
+        "peak_radius": 15.949997513238886,
+        "last_tip": 11.55530134562823,
+        "max_pitch": 0.7044219780219781,
+        "observed_peak_tip": 19.07899347108855,
+        "observed_peak_radius": 20.771374911249936,
+        "horizon_s": 1.8333333333333333,
+        "observed_last_tick_tip": 19.07899347108855
+      }
+    ]
+  },
+  "measured_asymmetric_pitch_holdout": {
+    "peak_tip": 15.226179453994531,
+    "peak_radius": 17.299669493927016,
+    "last_tip": 15.226179453994531,
+    "max_pitch": 0.28307692307692306,
+    "observed_peak_tip": 19.07899347108855,
+    "observed_peak_radius": 20.771374911249936,
+    "horizon_s": 1.8333333333333333,
+    "observed_last_tick_tip": 19.07899347108855
+  }
+}
