@@ -1,0 +1,34 @@
+{
+  "start_mm": [
+    11.770148617794971,
+    -0.12483043165482544
+  ],
+  "baseline_distinct_frames": 51,
+  "smallest_radius_mm": 11.41457008523621,
+  "first_3mm_frame_s": 0.834190629015211,
+  "first_3mm_xy_mm": [
+    15.253160154024162,
+    -1.3889465589489347
+  ],
+  "stop_s": 1.2014693950186484,
+  "stop_xy_mm": [
+    19.49913802182922,
+    -6.910107782981019
+  ],
+  "first_command_reversal_read_s": 0.1335018430254422,
+  "first_encoder_below_start_s": 0.46683545102132484,
+  "initial_raw": 2092,
+  "peak_raw": 2095,
+  "end_raw": 2084,
+  "register_limits_raw": [
+    2077,
+    2102
+  ],
+  "max_command_step": 2,
+  "control": "Raise wrist roll until encoder first rises one count, ball displacement reaches 1.2 mm or ten 30 Hz ticks elapse. Then ramp to the braking register and hold. Stop on missing ball or radius >=20 mm.",
+  "stop_reason": "physical position stop",
+  "pitch_encoder_span_counts": 0,
+  "peak_elbow_temperature_at_park_C": 62,
+  "parked_six_torque_off_zero_status": "2026-11-28T23:02:59+08:00",
+  "preflight": "First read-only preflight stopped before motor writes because the wrist-flex raw conversion used an incorrect origin. The run used the calibrated starting count and validated it against hardware."
+}

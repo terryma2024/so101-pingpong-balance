@@ -1,0 +1,46 @@
+{
+  "operator_outcome": "released and stationary; pressed Enter",
+  "marker_source": "enter",
+  "initial_staged_roll_deg": 3.8241758241758244,
+  "observed_q_deg": [
+    0.9230769230769231,
+    -37.05494505494506,
+    13.758241758241759,
+    26.63736263736264,
+    3.912087912087912
+  ],
+  "observed_interval_after_enter_s": [
+    0,
+    8
+  ],
+  "distinct_wrist_frames": 133,
+  "observed_xy_mm": [
+    11.179104722866267,
+    -0.3977179952329335
+  ],
+  "max_from_median_mm": 1.3218551849148747,
+  "encoder_span_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "measured_grade_deg": [
+    0.17582417582417564,
+    0.1758241758241823
+  ],
+  "zero_speed_forecasts_at_observed_release": {
+    "uniform": {
+      "grade_norm_deg": 0.9179213447990664,
+      "threshold_deg": 0.956358217693905,
+      "would_start": false
+    },
+    "local": {
+      "grade_norm_deg": 1.0313027215566952,
+      "threshold_deg": 0.9993050357641909,
+      "would_start": true
+    }
+  },
+  "interpretation": "Passive baseline. The roll encoder had changed by one count by the final release. Compare at the observed pose and position."
+}

@@ -1,0 +1,158 @@
+{
+  "right-active-braking": {
+    "wrist_delay_s": 0.04,
+    "stop_s": 1.001043602998834,
+    "last_comparison_s": 0.9455716050369665,
+    "measured_change_mm": [
+      -28.923277711710135,
+      11.417119518027858
+    ],
+    "cases": {
+      "uniform_common": {
+        "last_change_mm": [
+          -8.088279672139699,
+          -0.9288009706958746
+        ],
+        "path_rmse_mm": 11.633881057525816
+      },
+      "uniform_launch_zero": {
+        "last_change_mm": [
+          -15.92064593829022,
+          0.0
+        ],
+        "path_rmse_mm": 8.471048838605498
+      },
+      "local_common": {
+        "last_change_mm": [
+          -9.42164884598068,
+          -0.7188463571011852
+        ],
+        "path_rmse_mm": 11.03255318773484
+      },
+      "local_launch_zero": {
+        "last_change_mm": [
+          -14.053666546066399,
+          0.0
+        ],
+        "path_rmse_mm": 9.096509322265245
+      }
+    }
+  },
+  "early-brake-real": {
+    "wrist_delay_s": 0.035,
+    "stop_s": 1.8676028749905527,
+    "last_comparison_s": 1.8135449549625628,
+    "measured_change_mm": [
+      -4.213272312496137,
+      20.947971817263817
+    ],
+    "cases": {
+      "uniform_common": {
+        "last_change_mm": [
+          18.27095134865325,
+          -1.8188138382242847
+        ],
+        "path_rmse_mm": 21.02777225882016
+      },
+      "uniform_launch_zero": {
+        "last_change_mm": [
+          -11.000811452241898,
+          0.0
+        ],
+        "path_rmse_mm": 11.76988608695888
+      },
+      "local_common": {
+        "last_change_mm": [
+          7.100600947255344,
+          -1.1611948742036522
+        ],
+        "path_rmse_mm": 17.21035332148593
+      },
+      "local_launch_zero": {
+        "last_change_mm": [
+          -8.916821500312926,
+          0.0
+        ],
+        "path_rmse_mm": 12.586963850325978
+      }
+    }
+  },
+  "paired-brake-real": {
+    "wrist_delay_s": 0.045,
+    "stop_s": 1.7682391740381718,
+    "last_comparison_s": 1.7001080140308478,
+    "measured_change_mm": [
+      2.630691200944254,
+      20.736780219277964
+    ],
+    "cases": {
+      "uniform_common": {
+        "last_change_mm": [
+          10.239535231152187,
+          5.746885464858316
+        ],
+        "path_rmse_mm": 12.090292250654375
+      },
+      "uniform_launch_zero": {
+        "last_change_mm": [
+          -5.474021996601205,
+          7.237433864339117
+        ],
+        "path_rmse_mm": 7.833552639318959
+      },
+      "local_common": {
+        "last_change_mm": [
+          4.667562081724023,
+          4.991977076044574
+        ],
+        "path_rmse_mm": 10.88499339854806
+      },
+      "local_launch_zero": {
+        "last_change_mm": [
+          -2.659157101225137,
+          6.313685643898947
+        ],
+        "path_rmse_mm": 8.576340029315082
+      }
+    }
+  },
+  "near-threshold-active": {
+    "wrist_delay_s": 0.04,
+    "stop_s": 1.2014693950186484,
+    "last_comparison_s": 1.1460966640524566,
+    "measured_change_mm": [
+      7.72898940403425,
+      -6.785277351326213
+    ],
+    "cases": {
+      "uniform_common": {
+        "last_change_mm": [
+          -9.35479504876432,
+          -0.2080342693519524
+        ],
+        "path_rmse_mm": 9.923830909780692
+      },
+      "uniform_launch_zero": {
+        "last_change_mm": [
+          0.0,
+          0.0
+        ],
+        "path_rmse_mm": 4.545311039983304
+      },
+      "local_common": {
+        "last_change_mm": [
+          -13.615873929354649,
+          0.18026611203381682
+        ],
+        "path_rmse_mm": 12.596960039403893
+      },
+      "local_launch_zero": {
+        "last_change_mm": [
+          0.0,
+          0.0
+        ],
+        "path_rmse_mm": 4.545311039983304
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "training": [
+    "right-active-braking",
+    "early-brake-real",
+    "paired-brake-real"
+  ],
+  "test": "near-threshold-active",
+  "tuning_leave_one_trial_out_rmse_mm": [
+    4.898858933372155,
+    9.41852738304929,
+    9.971073342711952
+  ],
+  "damping_per_s": 6.0,
+  "encoder_delay_s": 0.05,
+  "use_scaled_rate_features": false,
+  "ridge_penalty": 0.001,
+  "gain_rows_roll_pitch_columns_right_tip": [
+    [
+      -227.1253091104396,
+      33.21650609736225
+    ],
+    [
+      51.633626861416026,
+      113.57978118262514
+    ]
+  ],
+  "evaluation": {
+    "rmse_mm": 3.0387416177308872,
+    "measured_end_change_mm": [
+      7.72898940403425,
+      -6.785277351326213
+    ],
+    "predicted_end_change_mm": [
+      8.682541801498383,
+      -1.2697999347568854
+    ]
+  },
+  "limitations": "Short-horizon local response assumes the ball starts stationary. Static friction and sustained equilibrium are not identified. The test trajectory was available before this model family was chosen; its samples are excluded from fitting and parameter selection."
+}

@@ -1,0 +1,402 @@
+{
+  "parameters_order": [
+    "counts_per_mm",
+    "preview_seconds",
+    "encoder_deadband_counts",
+    "max_desired_counts"
+  ],
+  "candidate": [
+    0.24,
+    0.12,
+    1.0,
+    3.0
+  ],
+  "passing": 14,
+  "cases": [
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        33.0
+      ],
+      "servo": [
+        9,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 1.7667114547036333,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.5283918199535138e-12
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        33.0
+      ],
+      "servo": [
+        9,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 1.7667114547036333,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.5283918199535138e-12
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        33.0
+      ],
+      "servo": [
+        10,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 2.4945757175156165,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.5283917742036667e-12
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        33.0
+      ],
+      "servo": [
+        10,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 2.4945757175156165,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.5283917742036667e-12
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        33.0
+      ],
+      "servo": [
+        12,
+        7,
+        0.65
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 11.20714058089752,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 0.0
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        33.0
+      ],
+      "servo": [
+        12,
+        7,
+        0.65
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 11.20714058089752,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 0.0
+    },
+    {
+      "ball_dynamics": [
+        180.0,
+        4.0,
+        55.0
+      ],
+      "servo": [
+        9,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 3.1716738621931553,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 2.9117004687822026e-12
+    },
+    {
+      "ball_dynamics": [
+        180.0,
+        4.0,
+        55.0
+      ],
+      "servo": [
+        9,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 3.1716738621931553,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 2.9117004687822026e-12
+    },
+    {
+      "ball_dynamics": [
+        180.0,
+        4.0,
+        55.0
+      ],
+      "servo": [
+        10,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 2.8974206155860607,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 2.12317526118369e-12
+    },
+    {
+      "ball_dynamics": [
+        180.0,
+        4.0,
+        55.0
+      ],
+      "servo": [
+        10,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 2.8974206155860607,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 2.12317526118369e-12
+    },
+    {
+      "ball_dynamics": [
+        180.0,
+        4.0,
+        55.0
+      ],
+      "servo": [
+        12,
+        7,
+        0.65
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 11.20714058089752,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 0.0
+    },
+    {
+      "ball_dynamics": [
+        180.0,
+        4.0,
+        55.0
+      ],
+      "servo": [
+        12,
+        7,
+        0.65
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 11.20714058089752,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 0.0
+    },
+    {
+      "ball_dynamics": [
+        270.0,
+        7.0,
+        20.0
+      ],
+      "servo": [
+        9,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 1.2978346894106152,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.5462251029407333e-12
+    },
+    {
+      "ball_dynamics": [
+        270.0,
+        7.0,
+        20.0
+      ],
+      "servo": [
+        9,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 1.2978346894106152,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.5462251029407333e-12
+    },
+    {
+      "ball_dynamics": [
+        270.0,
+        7.0,
+        20.0
+      ],
+      "servo": [
+        10,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 2.1744178205880975,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.546225102933841e-12
+    },
+    {
+      "ball_dynamics": [
+        270.0,
+        7.0,
+        20.0
+      ],
+      "servo": [
+        10,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 2.174417820587998,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.5462251029337218e-12
+    },
+    {
+      "ball_dynamics": [
+        270.0,
+        7.0,
+        20.0
+      ],
+      "servo": [
+        12,
+        7,
+        0.65
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 11.20714058089752,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 0.0
+    },
+    {
+      "ball_dynamics": [
+        270.0,
+        7.0,
+        20.0
+      ],
+      "servo": [
+        12,
+        7,
+        0.65
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 11.20714058089752,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 0.0
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        150.0
+      ],
+      "servo": [
+        9,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 6.216843217362455,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.8128775788976654e-12
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        150.0
+      ],
+      "servo": [
+        9,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 6.216843217362455,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.8128775788976654e-12
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        150.0
+      ],
+      "servo": [
+        10,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 5.937366141399213,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.8128775246322142e-12
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        150.0
+      ],
+      "servo": [
+        10,
+        5,
+        0.4
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 5.937366141399213,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 1.8128775246322142e-12
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        150.0
+      ],
+      "servo": [
+        12,
+        7,
+        0.65
+      ],
+      "image_lag_ticks": 1,
+      "last_two_seconds_peak_mm": 11.20714058089752,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 0.0
+    },
+    {
+      "ball_dynamics": [
+        227.0,
+        6.0,
+        150.0
+      ],
+      "servo": [
+        12,
+        7,
+        0.65
+      ],
+      "image_lag_ticks": 2,
+      "last_two_seconds_peak_mm": 11.20714058089752,
+      "maximum_radius_mm": 11.20714058089752,
+      "last_two_seconds_max_speed_mm_s": 0.0
+    }
+  ],
+  "conditions": "10.4 seconds from right 11.2 mm, handle 0.4 mm at rest. Pass when radius stays below 20 mm, last 2 s radius <=6 mm and speed <3 mm/s. Screen varies the moving response and motor breakaway. Ball static friction is omitted and requires a hardware test."
+}
