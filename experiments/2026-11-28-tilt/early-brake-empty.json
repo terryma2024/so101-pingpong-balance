@@ -1,0 +1,88 @@
+{
+  "note": "Hypothesis only. All cases replay the empty fan bench trajectory from the previous real ball position. Terminal angle held fixed after recording; camera feedback may alter brake duration.",
+  "cases": [
+    {
+      "stop20_s": null,
+      "xy_at_stop_or_end_mm": [
+        12.148546807035297,
+        0.6437048902903819
+      ],
+      "xy_at_one_second": [
+        12.148546807035297,
+        0.6437048902903819
+      ],
+      "parameters": "frozen",
+      "drag": 0.6267914299244585,
+      "bias": [
+        0.7419393324282652,
+        -0.15880247914322257
+      ],
+      "old_active_rmse_mm": 11.57696724984923
+    },
+    {
+      "stop20_s": null,
+      "xy_at_stop_or_end_mm": [
+        12.148546807035297,
+        0.6437048902903819
+      ],
+      "xy_at_one_second": [
+        12.148546807035297,
+        0.6437048902903819
+      ],
+      "parameters": "active fitted",
+      "drag": 0.2,
+      "bias": [
+        1.4000000000000001,
+        -0.8499999999999994
+      ],
+      "old_active_rmse_mm": 1.3741051569069156
+    },
+    {
+      "stop20_s": null,
+      "xy_at_stop_or_end_mm": [
+        12.148546807035297,
+        0.6437048902903819
+      ],
+      "xy_at_one_second": [
+        12.148546807035297,
+        0.6437048902903819
+      ],
+      "parameters": "active fitted",
+      "drag": 0.6267914299244585,
+      "bias": [
+        1.8,
+        -0.9999999999999996
+      ],
+      "old_active_rmse_mm": 1.3676556427145745
+    }
+  ],
+  "bench": {
+    "short": {
+      "command_reversal_s": 0.2333926239516586,
+      "first_peak_s": 0.26672537700505927,
+      "first_encoder_retreat_s": 0.5667242569616064,
+      "range_raw": [
+        2070,
+        2089
+      ]
+    },
+    "middle": {
+      "command_reversal_s": 0.26672319194767624,
+      "first_peak_s": 0.3000563549576327,
+      "first_encoder_retreat_s": 0.6333918299642392,
+      "range_raw": [
+        2072,
+        2091
+      ]
+    }
+  },
+  "limitations": "All three scenarios share the same static threshold. These forecasts use empty-tray measured angles, an initial resting ball and fixed pitch. The selected real controller only strengthens the reverse command when wrist vision detects inward motion.",
+  "next_trial": {
+    "target_right_mm": 13,
+    "range_radius_stop_mm": 20,
+    "maximum_raise_goal_raw": 2100,
+    "reverse_at_present_raw": 2090,
+    "confirmed_inward_mm": 1.2,
+    "confirmed_inward_speed_mm_s": 3
+  }
+}
