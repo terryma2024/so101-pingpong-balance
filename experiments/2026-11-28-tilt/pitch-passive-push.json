@@ -1,0 +1,61 @@
+{
+  "parent_live": "real_204709.npz",
+  "time_reference": "seconds from operator Enter; -7.65 s is a conservative cutoff after visible finger separation, not the instant of release",
+  "commanded_during_capture": false,
+  "encoder_deg_after": [
+    0.8351648351648352,
+    -36.967032967032964,
+    15.780219780219781,
+    25.054945054945055,
+    2.769230769230769
+  ],
+  "hold_deg_after": [
+    0.9230769230769231,
+    -37.05494505494506,
+    10.32967032967033,
+    22.857142857142858,
+    2.241758241758242
+  ],
+  "start_before_push_mm": [
+    -1.2493143690091024,
+    -7.66973888726057
+  ],
+  "post_release_median_mm": [
+    0.13385182154793362,
+    -0.9314765832545371
+  ],
+  "fresh_frames": 212,
+  "visible_span_s": 12.748728299047798,
+  "max_radius_mm": 1.1839673848449006,
+  "max_distance_from_median_mm": 0.29991084556888786,
+  "matched_at_s": 1.0160321430303156,
+  "real_displacement_mm": [
+    0.04358270872897663,
+    0.2994914430683213
+  ],
+  "marked_level_world_up": {
+    "effective_grade_deg": [
+      -0.1032790361976311,
+      -0.5278198110603795
+    ],
+    "zero_speed_pred_displacement_mm": [
+      5.485605337914081,
+      28.034457860855
+    ],
+    "predicted_edge_s": 1.8625
+  },
+  "level_at_current_pose": {
+    "zero_speed_pred_displacement_mm": [
+      -7.639201771159065e-11,
+      -1.6333722568928621e-10
+    ],
+    "predicted_edge_s": null
+  },
+  "park": {
+    "readback": "2026-11-28T20:51:00+08:00",
+    "torque_off_count": 6,
+    "nonzero_status_count": 0
+  },
+  "source": "pitch-passive-push.npz",
+  "release_image": "pitch-passive-release.jpg"
+}

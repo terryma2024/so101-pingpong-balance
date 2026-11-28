@@ -1,0 +1,139 @@
+{
+  "fit": [
+    "193453",
+    "202343",
+    "202911"
+  ],
+  "holdout": [
+    "204000",
+    "204709"
+  ],
+  "parameters": "static_deg, sliding_deg, bias_right_deg, bias_tip_deg, local_slope_right_and_tip_deg_per_20mm",
+  "model": "Initially at rest. Drive projected hollow-shell gravity with measured angles. Integrate at 60 Hz; static breakaway then sliding resistance. Score continuous detections before 40 mm. Clip position error at 200 mm for scoring.",
+  "rigid": {
+    "parameter": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "trials": {
+      "193453": {
+        "full_rmse_mm": 58.16201472427198,
+        "action_window_rmse_mm": 15.899180574327094,
+        "pred_first_3mm_s": 0.7666666666666666,
+        "observed_first_3mm_s": 0.9166666666666666
+      },
+      "202343": {
+        "full_rmse_mm": 173.55562801730906,
+        "action_window_rmse_mm": 165.49289580499905,
+        "pred_first_3mm_s": 0.8,
+        "observed_first_3mm_s": null
+      },
+      "202911": {
+        "full_rmse_mm": 11.232528907526136,
+        "action_window_rmse_mm": 7.172108945509904,
+        "pred_first_3mm_s": 0.3333333333333333,
+        "observed_first_3mm_s": 1.25
+      },
+      "204000": {
+        "full_rmse_mm": 156.94831736425073,
+        "action_window_rmse_mm": 154.2244518237999,
+        "pred_first_3mm_s": 0.4,
+        "observed_first_3mm_s": 6.0
+      },
+      "204709": {
+        "full_rmse_mm": 173.61300874991807,
+        "action_window_rmse_mm": 165.5697195271094,
+        "pred_first_3mm_s": 0.5333333333333333,
+        "observed_first_3mm_s": null
+      }
+    }
+  },
+  "uniform": {
+    "parameter": [
+      1.3172646296950898,
+      0.4263212274803569,
+      0.663565149121008,
+      -0.23971666954598203,
+      0.0,
+      0.0
+    ],
+    "trials": {
+      "193453": {
+        "full_rmse_mm": 11.691746471221153,
+        "action_window_rmse_mm": 7.661602164171333,
+        "pred_first_3mm_s": 0.8166666666666667,
+        "observed_first_3mm_s": 0.9166666666666666
+      },
+      "202343": {
+        "full_rmse_mm": 0.44221240506759624,
+        "action_window_rmse_mm": 0.44626030064431865,
+        "pred_first_3mm_s": null,
+        "observed_first_3mm_s": null
+      },
+      "202911": {
+        "full_rmse_mm": 16.830236755588476,
+        "action_window_rmse_mm": 2.311587337572625,
+        "pred_first_3mm_s": null,
+        "observed_first_3mm_s": 1.25
+      },
+      "204000": {
+        "full_rmse_mm": 10.362909561341342,
+        "action_window_rmse_mm": 6.057133054695186,
+        "pred_first_3mm_s": null,
+        "observed_first_3mm_s": 6.0
+      },
+      "204709": {
+        "full_rmse_mm": 2.377375934685833,
+        "action_window_rmse_mm": 2.258349330482481,
+        "pred_first_3mm_s": null,
+        "observed_first_3mm_s": null
+      }
+    }
+  },
+  "local": {
+    "parameter": [
+      1.3630110179623054,
+      0.6817145685016942,
+      0.2201248680164781,
+      -0.10819407476644813,
+      0.929722037420902,
+      0.7413729475769303
+    ],
+    "trials": {
+      "193453": {
+        "full_rmse_mm": 18.51490142652239,
+        "action_window_rmse_mm": 11.883459557705939,
+        "pred_first_3mm_s": 0.8,
+        "observed_first_3mm_s": 0.9166666666666666
+      },
+      "202343": {
+        "full_rmse_mm": 0.44221240506759624,
+        "action_window_rmse_mm": 0.44626030064431865,
+        "pred_first_3mm_s": null,
+        "observed_first_3mm_s": null
+      },
+      "202911": {
+        "full_rmse_mm": 6.952836563289739,
+        "action_window_rmse_mm": 2.3245342531166555,
+        "pred_first_3mm_s": 1.7333333333333334,
+        "observed_first_3mm_s": 1.25
+      },
+      "204000": {
+        "full_rmse_mm": 10.362909561341342,
+        "action_window_rmse_mm": 6.057133054695186,
+        "pred_first_3mm_s": null,
+        "observed_first_3mm_s": 6.0
+      },
+      "204709": {
+        "full_rmse_mm": 2.377375934685833,
+        "action_window_rmse_mm": 2.258349330482481,
+        "pred_first_3mm_s": null,
+        "observed_first_3mm_s": null
+      }
+    }
+  }
+}
