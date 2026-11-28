@@ -1,0 +1,117 @@
+{
+  "stop_reason": "time",
+  "initial_xy_mm": [
+    -2.086600930771562,
+    -0.05551374596238556
+  ],
+  "active_s": 0.8677334049716592,
+  "encoder_first_motion_s": 0.27573037397814915,
+  "encoder_min_relative_counts": -4.0,
+  "encoder_max_relative_counts": 2.0,
+  "first_observe_goal_and_encoder_raw": [
+    2080.0,
+    2082.0
+  ],
+  "final_encoder_raw": 2082.0,
+  "scored_distinct_frames": 100,
+  "last_scored_s": 5.943090056643511,
+  "last_scored_xy_mm": [
+    -2.177833132034155,
+    -0.13761147174106259
+  ],
+  "max_travel_mm": 0.9186637399222878,
+  "fit_free_replay": {
+    "rigid": {
+      "active_rmse_mm": 1.876351968830153,
+      "all_rmse_mm": 68.90847397499692,
+      "unbounded_plane_end_xy_mm": [
+        -179.3117175302245,
+        -0.05551374596238556
+      ]
+    },
+    "uniform": {
+      "active_rmse_mm": 0.35688455641551187,
+      "all_rmse_mm": 0.2182495579376589,
+      "unbounded_plane_end_xy_mm": [
+        -2.086600930771562,
+        -0.05551374596238556
+      ]
+    },
+    "local": {
+      "active_rmse_mm": 0.35688455641551187,
+      "all_rmse_mm": 0.2182495579376589,
+      "unbounded_plane_end_xy_mm": [
+        -2.086600930771562,
+        -0.05551374596238556
+      ]
+    }
+  },
+  "replay_assumptions": "Prior contact-holdout parameters, measured roll only, zero initial speed, pitch slope zero at launch, flat unbounded plane. Scores after a predicted blade exit do not describe a ball still on the blade.",
+  "side": {
+    "units": "side camera pixels, relative to a frame near -1s; affine projection of printed-mark flow evaluated at the ball silhouette centre; this is not a metric position on the fan surface",
+    "baseline": {
+      "frames": 9,
+      "median_ball_displacement_px": [
+        0.1064647440977069,
+        -0.07753476226029932
+      ],
+      "median_print_compensated_px": [
+        0.10345345034787462,
+        -0.04837542192398696
+      ],
+      "min_tracked_marks": 44
+    },
+    "outbound": {
+      "frames": 4,
+      "median_ball_displacement_px": [
+        0.042410282957746404,
+        -0.2726599874523714
+      ],
+      "median_print_compensated_px": [
+        -0.034567657052334846,
+        -0.14470028553054087
+      ],
+      "min_tracked_marks": 44
+    },
+    "post": {
+      "frames": 15,
+      "median_ball_displacement_px": [
+        0.11524082660207569,
+        -0.14121879954862493
+      ],
+      "median_print_compensated_px": [
+        0.14811082363105316,
+        -0.24321067230430088
+      ],
+      "min_tracked_marks": 44
+    },
+    "one_to_two_seconds": {
+      "frames": 10,
+      "median_ball_displacement_px": [
+        0.12031253226928129,
+        -0.09586857850633379
+      ],
+      "median_print_compensated_px": [
+        0.1366655279881362,
+        -0.19886055727243646
+      ],
+      "min_tracked_marks": 44
+    }
+  },
+  "side_trace_columns": [
+    "relative_time_s",
+    "ball_dx_px",
+    "ball_dy_px",
+    "print_dx_px",
+    "print_dy_px",
+    "ball_minus_print_dx_px",
+    "ball_minus_print_dy_px",
+    "tracked_marks"
+  ],
+  "encoder_unit_deg": 0.08791208791208792,
+  "pose_difference_from_centered_release_deg": {
+    "roll": 0.0,
+    "summed_pitch": -0.35164835164836106
+  },
+  "time_origin": "First command sequence after two seconds of stationary baseline; camera times use host receipt, wrist scoring assumes 1/30 s exposure lag."
+}
