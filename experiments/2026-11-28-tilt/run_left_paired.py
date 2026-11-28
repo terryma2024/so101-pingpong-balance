@@ -1,0 +1,308 @@
+"""Run the measured left-placement pitch pulse on the already held, preloaded fan."""
+
+import argparse
+import json
+import threading
+import time
+import tkinter as tk
+from functools import partial
+from pathlib import Path
+from typing import NamedTuple
+
+import cv2
+import numpy as np
+from left_paired_control import LeftPairedControl, limited_goals
+from wrist_silhouette import SessionBallObserver
+
+from hardware.init_tray import check_arm
+from hardware.release_trial import CAMERAS, Stream, Trial, save_capture
+from hardware.run_real import held_reference
+from hardware.temperature import SOFollower, SOFollowerRobotConfig
+
+ROOT = Path(__file__).resolve().parent
+AXES = ("wrist_roll", "wrist_flex")
+
+
+class Sample(NamedTuple):
+    host_s: float
+    phase: str
+    goal: np.ndarray
+    encoder: np.ndarray
+    frame_s: float
+    xy: np.ndarray
+
+
+def placed(xy):
+    return -17 <= xy[0] <= -9 and 1 <= xy[1] <= 11 and np.linalg.norm(xy) < 18
+
+
+def fresh_wrist(streams):
+    now = time.monotonic()
+    for stream in streams.values():
+        if stream.error or stream.latest is None or now - stream.latest[0] > 0.25:
+            raise RuntimeError(f"{stream.name} 相机数据过期或采集失败")
+    return streams["wrist"].latest
+
+
+def wait_for_placement(streams, observer, health):
+    window = tk.Tk()
+    window.title("SO101 球心轮廓 · 双腕制动")
+    tk.Label(window, text="在绿圈静止松手，手移开后按 Enter。放不稳按 Esc。", font=("Sans", 16)).pack()
+    label = tk.Label(window)
+    label.pack()
+    status = tk.StringVar()
+    tk.Label(window, textvariable=status, font=("Sans", 16)).pack()
+    center = tuple(np.rint(observer.pixel([-14.0, 7.0])).astype(int))
+    accepted = False
+    fault = None
+    next_health = 0.0
+
+    def check(event=None):
+        nonlocal accepted, fault, next_health
+        try:
+            if time.monotonic() >= next_health:
+                health()
+                next_health = time.monotonic() + 2
+            _, frame, detection = fresh_wrist(streams)
+            xy, circle = observer.observe(frame, detection)
+            if event is not None:
+                if placed(xy):
+                    accepted = True
+                    window.quit()
+                return
+            display = frame.copy()
+            cv2.circle(display, center, 8, (0, 255, 0), 2)
+            if circle is None:
+                status.set("等待球")
+            else:
+                cv2.circle(display, tuple(np.rint(circle[:2]).astype(int)), 3, (255, 255, 255), -1)
+                status.set(
+                    f"向右 {xy[0]:+.1f} mm，向尖 {xy[1]:+.1f} mm。"
+                    + ("位置合适" if placed(xy) else "请稍向绿圈移动")
+                )
+            label.photo = tk.PhotoImage(data=cv2.imencode(".ppm", display)[1].tobytes(), format="PPM")
+            label.configure(image=label.photo)
+            window.after(75, check)
+        except Exception as exc:  # noqa: BLE001 - propagate Tk callback exceptions to the control thread
+            fault = exc
+            window.quit()
+
+    window.bind("<Return>", check)
+    window.bind("<KP_Enter>", check)
+    window.bind("<Escape>", lambda _: window.quit())
+    window.protocol("WM_DELETE_WINDOW", window.quit)
+    window.after(80, check)
+    try:
+        window.mainloop()
+    finally:
+        window.destroy()
+    if fault is not None:
+        raise fault
+    if not accepted:
+        raise RuntimeError("放球窗口已关闭")
+
+
+def baseline_and_review(sample, side, out, health):
+    time.sleep(0.6)
+    end = time.monotonic() + 3
+    positions = []
+    while time.monotonic() < end:
+        health()
+        positions.append(sample("baseline").xy)
+        time.sleep(0.04)
+    initial = np.median(positions, axis=0)
+    if not placed(initial) or np.max(np.linalg.norm(positions - initial, axis=1)) > 2:
+        raise RuntimeError("放球位置或静止基线超出范围")
+    end = time.monotonic() + 120
+    next_picture = 0.0
+    while time.monotonic() < end:
+        health()
+        if np.linalg.norm(sample("baseline").xy - initial) > 2:
+            raise RuntimeError("等待侧视核对时球已移动")
+        if (out / "path-reviewed").exists():
+            return initial
+        if time.monotonic() >= next_picture:
+            frames = side.snapshot(time.monotonic() - 1.2)
+            if len(frames) < 6:
+                raise RuntimeError("侧视基线缺帧")
+            images = [cv2.imdecode(frames[i][1], cv2.IMREAD_COLOR) for i in (0, len(frames) // 2, -1)]
+            tmp = out / "clearance-next.jpg"
+            if not cv2.imwrite(str(tmp), np.vstack(images)):
+                raise OSError("无法保存侧视画面")
+            tmp.replace(out / "clearance.jpg")
+            next_picture = time.monotonic() + 2
+        time.sleep(0.05)
+    raise RuntimeError("侧视核对超时")
+
+
+def read_pair(bus, register):
+    return np.array([bus.read(register, axis, normalize=False, num_retry=2) for axis in AXES])
+
+
+def write_step(bus, sample, goals, launch_pitch, health):
+    if not (2077 <= goals[0] <= 2102 and launch_pitch - 40 <= goals[1] <= launch_pitch):
+        raise RuntimeError("双腕目标超出本轮空载验证范围")
+    if np.any(abs(goals - sample.goal) > 2) or np.any(abs(goals - sample.encoder) > [32, 42]):
+        raise RuntimeError("双腕单步或跟踪误差超限")
+    health()
+    for i in (1, 0):
+        if goals[i] != sample.goal[i]:
+            axis, raw = AXES[i], int(goals[i])
+            bus.write("Goal_Position", axis, raw, normalize=False, num_retry=2)
+            if bus.read("Goal_Position", axis, normalize=False, num_retry=2) != raw:
+                raise RuntimeError(f"{axis} 写入后读回不符")
+
+
+def run(bus, streams, observer, ref, out):
+    with np.load(ref) as archive:
+        level = archive["home_deg"]
+        hold = archive["hold_goal_deg"]
+        origin = np.array([archive["launch_roll_raw"], archive["pitch_launch_raw"]], dtype=int)
+        preload = np.array([archive["hold_roll_raw"], archive["pitch_hold_raw"]], dtype=int)
+    q, bias, limits = held_reference(bus)
+    health = partial(check_arm, bus, limits)
+    if max(abs(q - level)) > 0.18 or max(abs(q + bias - hold)) > 0.10:
+        raise ValueError("持位角度已变化")
+    if not np.array_equal(preload, [2097, origin[1] - 20]) or not np.array_equal(
+        read_pair(bus, "Goal_Position"), preload
+    ):
+        raise ValueError("双腕预加载目标不符")
+    enc = read_pair(bus, "Present_Position")
+    if np.any(abs(enc - origin) > 1):
+        raise ValueError("双腕起始编码器不符")
+    for axis, low, high in zip(AXES, (2077, origin[1] - 40), (2102, origin[1]), strict=True):
+        cal = bus.calibration[axis]
+        if not cal.range_min <= low < high <= cal.range_max:
+            raise ValueError(f"{axis} 校准范围不足")
+
+    rows = []
+
+    def sample(phase):
+        host = time.monotonic()
+        stamp, frame, det = fresh_wrist(streams)
+        xy, _ = observer.observe(frame, det)
+        encoder = read_pair(bus, "Present_Position")
+        goal = read_pair(bus, "Goal_Position")
+        row = Sample(host, phase, goal, encoder, stamp, xy)
+        rows.append(row)
+        if phase == "observe":
+            return row
+        if not np.isfinite(xy).all() or np.linalg.norm(xy) >= 20:
+            raise RuntimeError("球心丢失或达到 20 mm 停止线")
+        if np.any(abs(encoder - [enc[0], origin[1]]) > 20) or np.any(abs(encoder - goal) > [32, 42]):
+            raise RuntimeError("双腕编码器超限")
+        return row
+
+    trial = Trial(stationary=True)
+    stop = threading.Event()
+    threads = [threading.Thread(target=s.acquire, args=(stop,), daemon=True) for s in streams.values()]
+    reason = "time"
+    try:
+        for thread in threads:
+            thread.start()
+        time.sleep(2)
+        wait_for_placement(streams, observer, health)
+        initial = baseline_and_review(sample, streams["side"], out, health)
+        pose, _, _ = held_reference(bus)
+        launch = read_pair(bus, "Present_Position")
+        if (
+            abs(sum(pose[1:4] - level[1:4])) > 0.3
+            or abs(pose[4] - level[4]) > 0.26
+            or abs(launch[1] - origin[1]) > 2
+            or not 2088 <= launch[0] <= 2092
+            or abs(launch[0] - enc[0]) > 2
+        ):
+            raise RuntimeError("带球起始姿态变化")
+        policy = LeftPairedControl(initial, rows[-1].frame_s, launch[0], origin[1])
+        trial.marked = time.monotonic()
+        (out / "activation-host-s").write_text(str(trial.marked))
+        deadline = trial.marked
+        previous_goals = preload
+        while time.monotonic() - trial.marked < 10.4:
+            row = sample(policy.phase)
+            if not np.array_equal(row.goal, previous_goals):
+                raise RuntimeError("双腕目标与上次读回不符")
+            elapsed = time.monotonic() - trial.marked
+            if elapsed >= 10.4:
+                break
+            goals = limited_goals(policy, elapsed, row.xy, row.frame_s, row.encoder, row.goal)
+            write_step(bus, row, goals, origin[1], health)
+            previous_goals = goals
+            deadline = max(deadline + 1 / 30, time.monotonic() + 0.015)
+            time.sleep(max(0, deadline - time.monotonic()))
+    except BaseException as exc:
+        reason = str(exc) or type(exc).__name__
+        raise
+    finally:
+        try:
+            if trial.marked is not None:
+                end = time.monotonic() + 5
+                while time.monotonic() < end:
+                    try:
+                        sample("observe")
+                    except (RuntimeError, OSError) as exc:
+                        print("只读观测中断", exc, flush=True)
+                        time.sleep(max(0, end - time.monotonic()))
+                        break
+                    time.sleep(0.04)
+        finally:
+            stop.set()
+            for thread in threads:
+                if thread.is_alive():
+                    thread.join(2)
+            if rows:
+                goal, encoder = (np.stack([getattr(r, k) for r in rows]) for k in ("goal", "encoder"))
+                np.savez_compressed(
+                    out / "motor.npz",
+                    host_s=[r.host_s for r in rows],
+                    phase=[r.phase for r in rows],
+                    goal=goal[:, 0],
+                    present=encoder[:, 0],
+                    pitch_goal=goal[:, 1],
+                    pitch_present=encoder[:, 1],
+                    frame_host_s=[r.frame_s for r in rows],
+                    xy_mm=np.stack([r.xy for r in rows]),
+                    reason=reason,
+                    observer="session_silhouette",
+                    observer_weights=observer.weights,
+                    observer_zero=observer.zero,
+                )
+            print(reason, "samples", len(rows), flush=True)
+            save_capture(
+                out,
+                streams,
+                trial,
+                ref,
+                marker_source="activation" if trial.marked is not None else "unmarked",
+            )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("reference", type=Path, help="本轮空载预加载后保存的 preloaded.npz")
+    parser.add_argument(
+        "--out", type=Path, required=True, help="新的采集目录，核对 clearance.jpg 后创建 path-reviewed"
+    )
+    args = parser.parse_args()
+    cv2.setNumThreads(1)
+    observer = SessionBallObserver(
+        json.loads((ROOT / "silhouette-calibration.json").read_text()),
+        json.loads((ROOT / "silhouette-session.json").read_text()),
+    )
+    cfg = json.loads((ROOT.parents[1] / "hardware/my_follower_park.json").read_text())
+    bus = SOFollower(
+        SOFollowerRobotConfig(
+            id=cfg["robot_id"], port=cfg["port_by_id"], use_degrees=True, disable_torque_on_disconnect=False
+        )
+    ).bus
+    streams = {name: Stream(name, device) for name, device in CAMERAS.items()}
+    args.out.mkdir(exist_ok=False)
+    bus.connect()
+    try:
+        run(bus, streams, observer, args.reference, args.out)
+    finally:
+        bus.disconnect(disable_torque=False)
+
+
+if __name__ == "__main__":
+    main()

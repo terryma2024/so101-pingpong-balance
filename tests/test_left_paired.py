@@ -1,0 +1,116 @@
+import importlib.util
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+import numpy as np
+
+EXPERIMENT = Path(__file__).resolve().parents[1] / "experiments/2026-11-28-tilt"
+with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
+    from left_paired_control import LeftPairedControl, limited_goals
+
+    if importlib.util.find_spec("lerobot"):
+        import run_left_paired as live
+
+
+class RecordedWristSteps(unittest.TestCase):
+    def test_left_roll_readback_matches_next_logged_goal(self):
+        with np.load(EXPERIMENT / "left-catch-real.npz") as trace:
+            t = trace["host_s"] - trace["action_start_host_s"]
+            active = np.flatnonzero((t >= 0) & (trace["phase"] != "observe"))
+            positions, stamps = trace["xy_mm"], trace["frame_host_s"]
+            measured, logged = trace["present"], trace["goal"]
+        i = active[0]
+        initial = np.median(positions[(t < 0) & (t > -2)], axis=0)
+        policy = LeftPairedControl(initial, stamps[i - 1], measured[i], 2373)
+        goals = np.array([2097, 2353])
+        # Readback at the next tick measures the command issued on this tick.
+        self.assertEqual(len(active[:-1]), 47)
+        for i in active[:-1]:
+            goals = limited_goals(policy, t[i], positions[i], stamps[i], [measured[i], 2373], goals)
+            self.assertEqual(goals[0], logged[i + 1])
+
+    def test_pitch_matches_both_independent_empty_tray_sequences(self):
+        with np.load(EXPERIMENT / "left-pitch-empty.npz") as trace:
+            for k in (1, 2):
+                steps = np.flatnonzero((trace["sequence"] == k) & (trace["phase"] != "preload"))
+                t = trace["t"] - trace["t"][steps[0]]
+                initial, anchor = [-14.0, 7.0], int(trace["anchor"])
+                policy = LeftPairedControl(initial, -0.04, 2092, anchor)
+                goals = np.array([2097, anchor - 20])
+                self.assertEqual(len(steps), 81)
+                for i in steps:
+                    goals = limited_goals(policy, t[i], initial, t[i], [2092, trace["present"][i]], goals)
+                    self.assertEqual(goals[1], trace["goal"][i])
+
+
+@unittest.skipUnless(importlib.util.find_spec("lerobot"), "requires the hardware extra")
+class LivePitchTrial(unittest.TestCase):
+    def test_position_stop_persists_partial_run_and_issues_no_further_commands(self):
+        now = [100.0]
+        clock = SimpleNamespace(monotonic=lambda: now[0], sleep=lambda dt: now.__setitem__(0, now[0] + dt))
+        goals = dict(zip(live.AXES, (2097, 2353)))
+        encoder = dict(zip(live.AXES, (2092, 2373)))
+        bus = Mock(calibration=dict.fromkeys(live.AXES, SimpleNamespace(range_min=0, range_max=4095)))
+        bus.read.side_effect = lambda reg, axis, **kw: (goals if reg == "Goal_Position" else encoder)[axis]
+        writes = []
+
+        def write(reg, axis, raw, **kw):
+            goals[axis] = raw
+            writes.append((now[0], axis, raw))
+
+        bus.write.side_effect = write
+
+        class Stream:
+            error = None
+
+            @property
+            def latest(self):
+                return now[0], None, None
+
+            def acquire(self, stop):
+                stop.wait()
+
+        observer = Mock(weights=np.ones((3, 2)), zero=np.zeros(2))
+        limit_at = 102.95
+        observer.observe.side_effect = lambda *_: (
+            np.array([-14.0, 7.0] if now[0] < limit_at else [21.0, 0.0]),
+            None,
+        )
+
+        def review(sample, *_):
+            return sample("baseline").xy
+
+        pose = np.zeros(5)
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            ref = out / "preloaded.npz"
+            np.savez(
+                ref,
+                home_deg=pose,
+                hold_goal_deg=pose,
+                launch_roll_raw=2092,
+                pitch_launch_raw=2373,
+                hold_roll_raw=2097,
+                pitch_hold_raw=2353,
+            )
+            with (
+                patch.object(live, "time", clock),
+                patch.object(live, "held_reference", return_value=(pose, pose, {})),
+                patch.object(live, "check_arm"),
+                patch.object(live, "wait_for_placement"),
+                patch.object(live, "baseline_and_review", side_effect=review),
+                patch.object(live, "save_capture") as save,
+                self.assertRaisesRegex(RuntimeError, "20 mm"),
+            ):
+                live.run(bus, {axis: Stream() for axis in ("side", "wrist")}, observer, ref, out)
+            with np.load(out / "motor.npz") as record:
+                self.assertIn("20 mm", str(record["reason"]))
+                self.assertGreater(np.sum(record["phase"] == "observe"), 2)
+                self.assertEqual(record["xy_mm"][-1, 0], 21.0)
+                self.assertTrue(np.any(record["pitch_goal"] < 2353))
+            self.assertLess(max(t for t, _, _ in writes), limit_at)
+            self.assertEqual(save.call_args.kwargs["marker_source"], "activation")

@@ -4,6 +4,12 @@ import numpy as np
 from launch_roll_feedback import requested_goal
 
 
+def limited_goals(policy, elapsed, xy, frame_time, encoder, current):
+    """Compute one 30 Hz command in raw counts, in roll/pitch order."""
+    desired = policy.targets(elapsed, xy, frame_time, encoder)
+    return current + np.clip(desired - current, -2, 2)
+
+
 class LeftPairedControl:
     def __init__(self, initial_mm, frame_time, launch_roll, launch_pitch):
         self.initial = np.asarray(initial_mm, dtype=float)

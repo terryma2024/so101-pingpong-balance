@@ -7,7 +7,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from left_paired_control import LeftPairedControl, TwoWristPreview
+from left_paired_control import LeftPairedControl, TwoWristPreview, limited_goals
 from servo_brake_transfer import step
 from sim.env import BalanceEnv, follower_angles
 
@@ -63,8 +63,7 @@ def episode(resistance, grade_deg, active, preview=None, initial_mm=(-14., 7.), 
                 break
             if active:
                 measured = np.rint(enc).astype(int)
-                desired = policy.targets(now, seen, frame, measured)
-                goals += np.clip(desired-goals, -2, 2)
+                goals = limited_goals(policy, now, seen, frame, measured, goals)
             future, plateau = step(enc, plateau, goals, DT, parameters)
             for k in range(substeps):
                 q = q0.copy()
