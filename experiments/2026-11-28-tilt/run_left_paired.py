@@ -11,6 +11,7 @@ from typing import NamedTuple
 
 import cv2
 import numpy as np
+from center_step_control import CenterBrakeProbe, CenterStep
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
 
@@ -102,7 +103,7 @@ def wait_for_placement(streams, observer, health):
         raise RuntimeError("放球窗口已关闭")
 
 
-def baseline_and_review(sample, side, out, health):
+def baseline_and_review(sample, side, out, health, in_target=placed):
     time.sleep(0.6)
     end = time.monotonic() + 3
     positions = []
@@ -111,7 +112,7 @@ def baseline_and_review(sample, side, out, health):
         positions.append(sample("baseline").xy)
         time.sleep(0.04)
     initial = np.median(positions, axis=0)
-    if not placed(initial) or np.max(np.linalg.norm(positions - initial, axis=1)) > 2:
+    if not in_target(initial) or np.max(np.linalg.norm(positions - initial, axis=1)) > 2:
         raise RuntimeError("放球位置或静止基线超出范围")
     end = time.monotonic() + 120
     next_picture = 0.0
@@ -139,8 +140,12 @@ def read_pair(bus, register):
     return np.array([bus.read(register, axis, normalize=False, num_retry=2) for axis in AXES])
 
 
-def write_step(bus, sample, goals, launch_pitch, health):
-    if not (2077 <= goals[0] <= 2102 and launch_pitch - 40 <= goals[1] <= launch_pitch):
+def write_step(bus, sample, goals, launch_pitch, health, center_step=False):
+    if center_step:
+        in_range = 2062 <= goals[0] <= 2096 and goals[1] == sample.goal[1]
+    else:
+        in_range = 2077 <= goals[0] <= 2102 and launch_pitch - 40 <= goals[1] <= launch_pitch
+    if not in_range:
         raise RuntimeError("双腕目标超出本轮空载验证范围")
     if np.any(abs(goals - sample.goal) > 2) or np.any(abs(goals - sample.encoder) > [32, 42]):
         raise RuntimeError("双腕单步或跟踪误差超限")
@@ -153,7 +158,8 @@ def write_step(bus, sample, goals, launch_pitch, health):
                 raise RuntimeError(f"{axis} 写入后读回不符")
 
 
-def run(bus, streams, observer, ref, out):
+def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False):
+    center_step = center_step or early_brake_probe
     with np.load(ref) as archive:
         level = archive["home_deg"]
         hold = archive["hold_goal_deg"]
@@ -163,16 +169,22 @@ def run(bus, streams, observer, ref, out):
     health = partial(check_arm, bus, limits)
     if max(abs(q - level)) > 0.18 or max(abs(q + bias - hold)) > 0.10:
         raise ValueError("持位角度已变化")
-    if not np.array_equal(preload, [2097, origin[1] - 20]) or not np.array_equal(
-        read_pair(bus, "Goal_Position"), preload
-    ):
+    if center_step:
+        preload_ok = abs(preload[0] - 2073) <= 1
+        low, high = (2062, min(preload[1], origin[1]) - 1), (2096, max(preload[1], origin[1]) + 1)
+        launch_window = (2079, 2081)
+    else:
+        preload_ok = np.array_equal(preload, [2097, origin[1] - 20])
+        low, high = (2077, origin[1] - 40), (2102, origin[1])
+        launch_window = (2088, 2092)
+    if not preload_ok or not np.array_equal(read_pair(bus, "Goal_Position"), preload):
         raise ValueError("双腕预加载目标不符")
     enc = read_pair(bus, "Present_Position")
     if np.any(abs(enc - origin) > 1):
         raise ValueError("双腕起始编码器不符")
-    for axis, low, high in zip(AXES, (2077, origin[1] - 40), (2102, origin[1]), strict=True):
+    for axis, lower, upper in zip(AXES, low, high, strict=True):
         cal = bus.calibration[axis]
-        if not cal.range_min <= low < high <= cal.range_max:
+        if not cal.range_min <= lower < upper <= cal.range_max:
             raise ValueError(f"{axis} 校准范围不足")
 
     rows = []
@@ -201,19 +213,31 @@ def run(bus, streams, observer, ref, out):
         for thread in threads:
             thread.start()
         time.sleep(2)
-        wait_for_placement(streams, observer, health)
-        initial = baseline_and_review(sample, streams["side"], out, health)
+        if center_step:
+            initial = baseline_and_review(
+                sample, streams["side"], out, health, lambda xy: np.linalg.norm(xy) <= 6
+            )
+        else:
+            wait_for_placement(streams, observer, health)
+            initial = baseline_and_review(sample, streams["side"], out, health)
         pose, _, _ = held_reference(bus)
         launch = read_pair(bus, "Present_Position")
         if (
             abs(sum(pose[1:4] - level[1:4])) > 0.3
             or abs(pose[4] - level[4]) > 0.26
             or abs(launch[1] - origin[1]) > 2
-            or not 2088 <= launch[0] <= 2092
+            or not launch_window[0] <= launch[0] <= launch_window[1]
             or abs(launch[0] - enc[0]) > 2
         ):
             raise RuntimeError("带球起始姿态变化")
-        policy = LeftPairedControl(initial, rows[-1].frame_s, launch[0], origin[1])
+        if early_brake_probe:
+            if launch[0] != 2080 or preload[0] != 2073:
+                raise RuntimeError("起始编码器或预加载目标与空载制动试验不同")
+            policy = CenterBrakeProbe(*preload)
+        elif center_step:
+            policy = CenterStep(initial, rows[-1].frame_s, launch[0], preload[1])
+        else:
+            policy = LeftPairedControl(initial, rows[-1].frame_s, launch[0], origin[1])
         trial.marked = time.monotonic()
         (out / "activation-host-s").write_text(str(trial.marked))
         deadline = trial.marked
@@ -226,7 +250,7 @@ def run(bus, streams, observer, ref, out):
             if elapsed >= 10.4:
                 break
             goals = limited_goals(policy, elapsed, row.xy, row.frame_s, row.encoder, row.goal)
-            write_step(bus, row, goals, origin[1], health)
+            write_step(bus, row, goals, origin[1], health, center_step)
             previous_goals = goals
             deadline = max(deadline + 1 / 30, time.monotonic() + 0.015)
             time.sleep(max(0, deadline - time.monotonic()))
@@ -280,6 +304,13 @@ def run(bus, streams, observer, ref, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path, help="本轮空载预加载后保存的 preloaded.npz")
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument(
+        "--early-brake-probe", action="store_true", help="中心静止松手后复测空载验证的 0.20 秒制动时机"
+    )
+    profiles.add_argument(
+        "--center-step", action="store_true", help="复用已确认手移开的中心静止放球，仅滚转右移再回中"
+    )
     parser.add_argument(
         "--out", type=Path, required=True, help="新的采集目录，核对 clearance.jpg 后创建 path-reviewed"
     )
@@ -299,7 +330,15 @@ def main():
     args.out.mkdir(exist_ok=False)
     bus.connect()
     try:
-        run(bus, streams, observer, args.reference, args.out)
+        run(
+            bus,
+            streams,
+            observer,
+            args.reference,
+            args.out,
+            center_step=args.center_step,
+            early_brake_probe=args.early_brake_probe,
+        )
     finally:
         bus.disconnect(disable_torque=False)
 

@@ -1,0 +1,95 @@
+{
+  "operator": "Could not establish a stable placement. Esc closed the window; no control was activated.",
+  "pose_deg": [
+    1.010989010989011,
+    -36.79120879120879,
+    13.582417582417582,
+    26.54945054945055,
+    3.8241758241758244
+  ],
+  "roll_pitch_encoder_counts": [
+    2091,
+    2371
+  ],
+  "hand_clear_side_coverage_s": [
+    57.25054601900047,
+    57.90256449399749
+  ],
+  "side_displacement_px": [
+    19.333765350397357,
+    2.092747297474176
+  ],
+  "wrist_time_s": [
+    57.31294604198774,
+    57.40095459797885,
+    57.488905687991064,
+    57.53286478394875,
+    57.576881411951035,
+    57.620869259000756,
+    57.66493815195281,
+    57.708904001978226,
+    57.75299130298663,
+    57.80093781900359,
+    57.88897912797984
+  ],
+  "wrist_xy_mm": [
+    [
+      -18.93218560098444,
+      13.092444783137466
+    ],
+    [
+      -20.166402809275326,
+      13.470398424549785
+    ],
+    [
+      -21.739657130807814,
+      14.73610242116149
+    ],
+    [
+      -22.812583563901512,
+      15.062154859458701
+    ],
+    [
+      -23.919822590688796,
+      15.565595246469911
+    ],
+    [
+      -24.967563326018137,
+      16.315952167196087
+    ],
+    [
+      -26.112319486783463,
+      16.974040465650546
+    ],
+    [
+      -27.232771020980806,
+      17.86459805657057
+    ],
+    [
+      -28.435116890431857,
+      18.747691072525868
+    ],
+    [
+      -29.940320995441766,
+      19.229692748510956
+    ],
+    [
+      -32.21220842340995,
+      22.23968673515958
+    ]
+  ],
+  "wrist_change_mm": [
+    -13.280022822425508,
+    9.147241952022114
+  ],
+  "quadratic_initial_velocity_mm_s": [
+    -15.837192933149552,
+    4.334641281316657
+  ],
+  "quadratic_acceleration_mm_s2": [
+    -27.357557145629865,
+    38.07144072435903
+  ],
+  "fit_assumptions": "Time since first side frame. Wrist ball centers use the frozen session silhouette calibration. Fit both initial velocity and constant acceleration over the visibly hand-clear interval. Absolute slope, release velocity and release time are not independently known.",
+  "parked": "00:20:16 +0800, six torque enables off and status zero"
+}

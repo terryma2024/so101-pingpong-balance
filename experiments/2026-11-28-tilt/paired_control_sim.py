@@ -7,6 +7,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from center_step_control import CenterServoFeedback, CenterStep
 from left_paired_control import LeftPairedControl, TwoWristPreview, limited_goals
 from servo_brake_transfer import step
 from sim.env import BalanceEnv, follower_angles
@@ -16,20 +17,33 @@ DT = 1/30
 RAD_PER_COUNT = 2*np.pi/4095
 
 
-def episode(resistance, grade_deg, active, preview=None, initial_mm=(-14., 7.), roll_grade=0.):
+def episode(resistance, grade_deg, active, preview=None, initial_mm=(-14., 7.), roll_grade=0.,
+            *, center_step=None, roll_servo=None, center_feedback=None):
     servo = json.loads((ROOT/"servo-brake-transfer.json").read_text())
     parameters = np.array([servo[k]["parameter"] for k in ("roll", "pitch")]).T
-    with np.load(ROOT/"left-catch-real.npz") as z:
-        q0 = z["launch_q_deg"].copy()
-        q0[4] += (2092 - z["launch_raw"])*360/4095
+    xy0 = np.array(initial_mm)
+    if center_step is None and center_feedback is None:
+        with np.load(ROOT/"left-catch-real.npz") as z:
+            q0 = z["launch_q_deg"].copy()
+            q0[4] += (2092 - z["launch_raw"])*360/4095
+        launch = np.array([2092, 2373])
+        goals = np.array([2097, 2353])
+        policy = (LeftPairedControl(xy0, -.04, *launch) if preview is None
+                  else TwoWristPreview(xy0, -.04, *launch, *preview))
+    else:
+        with np.load(ROOT/"center-step-real.npz") as z:
+            q0 = z["launch_q_deg"].copy()
+            launch = np.array([z["launch_raw"], z["pitch_present"][0]], dtype=int)
+            goals = np.array([z["goal"][0], z["pitch_goal"][0]], dtype=int)
+        if center_feedback is None:
+            policy = CenterStep(xy0, -.04, launch[0], goals[1], *center_step)
+        else:
+            policy = CenterServoFeedback(xy0, -.04, launch[0], goals[1], *center_feedback)
+    if roll_servo is not None:
+        parameters[:, 0] = roll_servo
     q0 = follower_angles(q0)
-    launch = np.array([2092, 2373])
     enc = launch.astype(float)
     plateau = enc.copy()
-    goals = np.array([2097, 2353])
-    xy0 = np.array(initial_mm)
-    policy = (LeftPairedControl(xy0, -.04, *launch) if preview is None
-              else TwoWristPreview(xy0, -.04, *launch, *preview))
     env = BalanceEnv(tray="fan", wrist_model="my_follower", measured_mount=True)
     try:
         env.reset(seed=0, options={"initial_q": q0, "hold_target": q0})
@@ -38,9 +52,10 @@ def episode(resistance, grade_deg, active, preview=None, initial_mm=(-14., 7.), 
         c, n, u, w = env.blade_frame()
         up = n + w*np.tan(np.radians(grade_deg)) + u*np.tan(np.radians(roll_grade))
         m.opt.gravity[:] = -9.81 * up / np.linalg.norm(up)
-        contacts = [env.ball_geom, *env.contact_geoms]
-        m.geom_condim[contacts] = 6
-        m.geom_friction[contacts, 2] = env.ball_radius*np.tan(np.radians(resistance))
+        if resistance is not None:
+            contacts = [env.ball_geom, *env.contact_geoms]
+            m.geom_condim[contacts] = 6
+            m.geom_friction[contacts, 2] = env.ball_radius*np.tan(np.radians(resistance))
         d.qpos[env.ball_qadr:env.ball_qadr+3] = c+n*(env.half_thickness+env.ball_radius)+(xy0[0]*u+xy0[1]*w)/1000
         d.qvel[:] = 0
         substeps = round(DT/m.opt.timestep)
@@ -78,7 +93,8 @@ def episode(resistance, grade_deg, active, preview=None, initial_mm=(-14., 7.), 
         speed = np.linalg.norm(np.diff(path,axis=0), axis=1)/DT
         terminal_radius, terminal_speed = float(r[-60:].max()), float(speed[-60:].max())
         full = len(path)==312 and np.linalg.norm(seen)<20
-        return dict(seconds_until_stop=10.4 if full else now, start_mm=xy0.tolist(),
+        step_result = {} if center_step is None and center_feedback is None else dict(max_right_displacement_mm=float(path[:,0].max()-xy0[0]))
+        return dict(**step_result, seconds_until_stop=10.4 if full else now, start_mm=xy0.tolist(),
                     closest_radius_mm=float(r.min()), final_mm=path[-1].tolist(),
                     tail_peak_radius_mm=terminal_radius, tail_peak_speed_mm_s=terminal_speed,
                     passed=bool(full and terminal_radius<=6 and terminal_speed<3))

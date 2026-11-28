@@ -1,0 +1,686 @@
+{
+  "assumptions": "All cases start at (-1.96,-2.56) mm at rest. Step is +6 mm relative to launch. A successful round trip moves right by 3\u20139 mm and remains within 6 mm of absolute center below 3 mm/s for the last two seconds. Contact None uses the original contact model. Grade is relative to the initially level plane.",
+  "original_six": [
+    {
+      "duration_s": 0.85,
+      "resistance_deg": 0.6268,
+      "roll_grade_deg": -0.25,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 14.770749145967898,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.5645059917592916,
+      "final_mm": [
+        5.418514614934413,
+        -2.559948347815885
+      ],
+      "tail_peak_radius_mm": 6.215715487403297,
+      "tail_peak_speed_mm_s": 5.696348737839672,
+      "passed": false
+    },
+    {
+      "duration_s": 0.85,
+      "resistance_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 9.977481020124692,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.550519788232674,
+      "final_mm": [
+        0.3713475627109866,
+        -2.5442828234445827
+      ],
+      "tail_peak_radius_mm": 2.607692765237662,
+      "tail_peak_speed_mm_s": 4.033309177575428,
+      "passed": false
+    },
+    {
+      "duration_s": 0.85,
+      "resistance_deg": 0.6268,
+      "roll_grade_deg": 0.25,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 5.674162767987649,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.5612825670406596,
+      "final_mm": [
+        -5.410755809670048,
+        -2.559974660488249
+      ],
+      "tail_peak_radius_mm": 6.00615221702518,
+      "tail_peak_speed_mm_s": 6.246517245007714,
+      "passed": false
+    },
+    {
+      "duration_s": 0.85,
+      "resistance_deg": 0.9564,
+      "roll_grade_deg": -0.25,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 7.789000870454282,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.5601693478969696,
+      "final_mm": [
+        5.829000870454282,
+        -2.5599676485585254
+      ],
+      "tail_peak_radius_mm": 6.366371455501402,
+      "tail_peak_speed_mm_s": 4.538965469347529,
+      "passed": false
+    },
+    {
+      "duration_s": 0.85,
+      "resistance_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": true,
+      "max_right_displacement_mm": 5.626336049948893,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.6380853738883063,
+      "final_mm": [
+        0.3951527567728373,
+        -2.6992792960286387
+      ],
+      "tail_peak_radius_mm": 2.759038936844222,
+      "tail_peak_speed_mm_s": 2.000764261962819,
+      "passed": true
+    },
+    {
+      "duration_s": 0.85,
+      "resistance_deg": 0.9564,
+      "roll_grade_deg": 0.25,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 4.189982805425651,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.5595655924523895,
+      "final_mm": [
+        -4.450686195523004,
+        -2.5596600747912714
+      ],
+      "tail_peak_radius_mm": 5.538541184241521,
+      "tail_peak_speed_mm_s": 4.853553207970219,
+      "passed": false
+    }
+  ],
+  "measured_encoder_replay": {
+    "None": {
+      "horizon_s": 0.9306194020109251,
+      "simulated_delta_mm": [
+        17.154472604263127,
+        0.05215510124580813
+      ],
+      "measured_delta_mm": [
+        19.073620630071417,
+        1.563601991086557
+      ],
+      "edge_time_s": null,
+      "rmse_mm": 1.418781652351324
+    },
+    "0.6268": {
+      "horizon_s": 0.9306194020109251,
+      "simulated_delta_mm": [
+        9.27347952774312,
+        -0.05228473662468547
+      ],
+      "measured_delta_mm": [
+        19.073620630071417,
+        1.563601991086557
+      ],
+      "edge_time_s": null,
+      "rmse_mm": 3.226510721796196
+    },
+    "0.9564": {
+      "horizon_s": 0.9306194020109251,
+      "simulated_delta_mm": [
+        5.3633878690272105,
+        -0.2117864027490266
+      ],
+      "measured_delta_mm": [
+        19.073620630071417,
+        1.563601991086557
+      ],
+      "edge_time_s": null,
+      "rmse_mm": 4.725162017650267
+    }
+  },
+  "servo": {
+    "original": [
+      10.0,
+      10.0,
+      5.0,
+      5.0,
+      0.4
+    ],
+    "fitted_on_center_step": [
+      16.0,
+      10.0,
+      3.0,
+      9.0,
+      0.4
+    ],
+    "rmse_counts_original_and_refit": {
+      "center-step-real": [
+        2.6459650298188913,
+        0.8897348641071388
+      ],
+      "single-roll-reversal": [
+        1.3929688318674494,
+        5.52157333322497
+      ]
+    }
+  },
+  "timing_screen": [
+    {
+      "duration_s": 0.36,
+      "completed": 2,
+      "displaced_and_settled": 0,
+      "mean_cost": 37.715191996464355
+    },
+    {
+      "duration_s": 0.85,
+      "completed": 2,
+      "displaced_and_settled": 0,
+      "mean_cost": 39.32082613567773
+    },
+    {
+      "duration_s": 0.18,
+      "completed": 1,
+      "displaced_and_settled": 0,
+      "mean_cost": 36.969533649155935
+    },
+    {
+      "duration_s": 0.22,
+      "completed": 1,
+      "displaced_and_settled": 0,
+      "mean_cost": 37.12201264047557
+    },
+    {
+      "duration_s": 0.26,
+      "completed": 1,
+      "displaced_and_settled": 0,
+      "mean_cost": 37.387771217898305
+    },
+    {
+      "duration_s": 0.3,
+      "completed": 1,
+      "displaced_and_settled": 0,
+      "mean_cost": 37.83326046451564
+    }
+  ],
+  "selected_training": [
+    {
+      "duration_s": 0.36,
+      "resistance_deg": null,
+      "roll_grade_deg": -0.2,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 24.970847204255307,
+      "seconds_until_stop": 1.0,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.560053975125455,
+      "final_mm": [
+        23.010847204255306,
+        -2.5600009944374253
+      ],
+      "tail_peak_radius_mm": 23.15281179790275,
+      "tail_peak_speed_mm_s": 48.06057938482647,
+      "passed": false
+    },
+    {
+      "duration_s": 0.36,
+      "resistance_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 17.79209518444483,
+      "seconds_until_stop": 2.4,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.5568796454575278,
+      "final_mm": [
+        -21.882700189682303,
+        -2.556759770102618
+      ],
+      "tail_peak_radius_mm": 22.031558912467748,
+      "tail_peak_speed_mm_s": 44.93425982630694,
+      "passed": false
+    },
+    {
+      "duration_s": 0.36,
+      "resistance_deg": null,
+      "roll_grade_deg": 0.2,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 5.5419068243592475,
+      "seconds_until_stop": 1.7333333333333334,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.5611354309377115,
+      "final_mm": [
+        -22.709243948567785,
+        -2.5599344728977522
+      ],
+      "tail_peak_radius_mm": 22.853074743261416,
+      "tail_peak_speed_mm_s": 53.89937961329118,
+      "passed": false
+    },
+    {
+      "duration_s": 0.36,
+      "resistance_deg": 0.6268,
+      "roll_grade_deg": -0.2,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 22.240329239828185,
+      "seconds_until_stop": 4.666666666666667,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.560072649120652,
+      "final_mm": [
+        20.280329239828184,
+        -2.559987410383527
+      ],
+      "tail_peak_radius_mm": 20.441264384013827,
+      "tail_peak_speed_mm_s": 11.779366554014977,
+      "passed": false
+    },
+    {
+      "duration_s": 0.36,
+      "resistance_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 22.768852447802853,
+      "seconds_until_stop": 4.466666666666667,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.6712551411986563,
+      "final_mm": [
+        20.808852447802852,
+        -2.715392657031264
+      ],
+      "tail_peak_radius_mm": 20.985273347666695,
+      "tail_peak_speed_mm_s": 13.74211970014148,
+      "passed": false
+    },
+    {
+      "duration_s": 0.36,
+      "resistance_deg": 0.6268,
+      "roll_grade_deg": 0.2,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 22.269803212844963,
+      "seconds_until_stop": 9.533333333333333,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.5599526880205534,
+      "final_mm": [
+        20.30980321284496,
+        -2.5696839816174206
+      ],
+      "tail_peak_radius_mm": 20.471721527753076,
+      "tail_peak_speed_mm_s": 7.072569089063553,
+      "passed": false
+    },
+    {
+      "duration_s": 0.36,
+      "resistance_deg": 0.9564,
+      "roll_grade_deg": -0.2,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 21.916465365587495,
+      "seconds_until_stop": 8.4,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.56129558396295,
+      "final_mm": [
+        19.956465365587494,
+        -2.5599846433597913
+      ],
+      "tail_peak_radius_mm": 20.119990836531986,
+      "tail_peak_speed_mm_s": 4.296171319457529,
+      "passed": false
+    },
+    {
+      "duration_s": 0.36,
+      "resistance_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 21.610781619012275,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.6080728986013018,
+      "final_mm": [
+        19.650781619012275,
+        -2.693257603803393
+      ],
+      "tail_peak_radius_mm": 19.83448650100515,
+      "tail_peak_speed_mm_s": 4.33169480823527,
+      "passed": false
+    },
+    {
+      "duration_s": 0.36,
+      "resistance_deg": 0.9564,
+      "roll_grade_deg": 0.2,
+      "tip_grade_deg": 0.0,
+      "displaced_and_settled": false,
+      "max_right_displacement_mm": 13.088189410671141,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -1.96,
+        -2.56
+      ],
+      "closest_radius_mm": 2.55969172094857,
+      "final_mm": [
+        11.12818941067114,
+        -2.559506989054069
+      ],
+      "tail_peak_radius_mm": 11.41874229443812,
+      "tail_peak_speed_mm_s": 6.945593519915636,
+      "passed": false
+    }
+  ],
+  "heldout_grades_and_original_servo": {
+    "completed": 0,
+    "displaced_and_settled": 0,
+    "mean_cost": 30.002850431422885,
+    "cases": [
+      {
+        "duration_s": 0.36,
+        "resistance_deg": null,
+        "roll_grade_deg": -0.12,
+        "tip_grade_deg": -0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 24.168180800279483,
+        "seconds_until_stop": 1.0,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 1.6841653457638324,
+        "final_mm": [
+          22.208180800279482,
+          5.163437498506673
+        ],
+        "tail_peak_radius_mm": 22.800534670460845,
+        "tail_peak_speed_mm_s": 42.3191349977244,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": null,
+        "roll_grade_deg": -0.12,
+        "tip_grade_deg": 0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 21.933415499067234,
+        "seconds_until_stop": 0.9333333333333333,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 3.2237487830053593,
+        "final_mm": [
+          19.973415499067233,
+          -9.36112771713617
+        ],
+        "tail_peak_radius_mm": 22.05828730511311,
+        "tail_peak_speed_mm_s": 42.8488026580482,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": null,
+        "roll_grade_deg": 0.12,
+        "tip_grade_deg": -0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 14.178135400155064,
+        "seconds_until_stop": 1.7333333333333334,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 0.8361968789271175,
+        "final_mm": [
+          4.185924168129777,
+          20.84212758287333
+        ],
+        "tail_peak_radius_mm": 21.25832174283996,
+        "tail_peak_speed_mm_s": 39.93593626024544,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": null,
+        "roll_grade_deg": 0.12,
+        "tip_grade_deg": 0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 13.907583203743258,
+        "seconds_until_stop": 1.4,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 3.224158805021835,
+        "final_mm": [
+          10.909388844713263,
+          -17.628109245806687
+        ],
+        "tail_peak_radius_mm": 20.730774238972586,
+        "tail_peak_speed_mm_s": 27.25989826933754,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": 0.6268,
+        "roll_grade_deg": -0.12,
+        "tip_grade_deg": -0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 11.242980140162913,
+        "seconds_until_stop": 4.733333333333333,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 1.7951734346771464,
+        "final_mm": [
+          1.3796903100952513,
+          20.226708451685017
+        ],
+        "tail_peak_radius_mm": 20.273709086924296,
+        "tail_peak_speed_mm_s": 8.755643494671626,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": 0.6268,
+        "roll_grade_deg": -0.12,
+        "tip_grade_deg": 0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 11.464385308219633,
+        "seconds_until_stop": 3.8,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 3.136284262046741,
+        "final_mm": [
+          1.3643070761141676,
+          -20.443429337587766
+        ],
+        "tail_peak_radius_mm": 20.488902773913477,
+        "tail_peak_speed_mm_s": 10.024817565350434,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": 0.6268,
+        "roll_grade_deg": 0.12,
+        "tip_grade_deg": -0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 5.751351183216523,
+        "seconds_until_stop": 4.8,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 1.2450720232071832,
+        "final_mm": [
+          -1.2721782117208837,
+          20.491743463490767
+        ],
+        "tail_peak_radius_mm": 20.531195473617554,
+        "tail_peak_speed_mm_s": 8.932486866721172,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": 0.6268,
+        "roll_grade_deg": 0.12,
+        "tip_grade_deg": 0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 5.427661450496109,
+        "seconds_until_stop": 3.7333333333333334,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 3.224158805021835,
+        "final_mm": [
+          -1.144294914537877,
+          -20.380887397152275
+        ],
+        "tail_peak_radius_mm": 20.412985620600374,
+        "tail_peak_speed_mm_s": 9.022130088049343,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": 0.9564,
+        "roll_grade_deg": -0.12,
+        "tip_grade_deg": -0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 5.675439793081791,
+        "seconds_until_stop": 10.333333333333334,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 1.870009555225681,
+        "final_mm": [
+          1.617451131349626,
+          20.228712247155308
+        ],
+        "tail_peak_radius_mm": 20.293273450592324,
+        "tail_peak_speed_mm_s": 5.092477599314007,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": 0.9564,
+        "roll_grade_deg": -0.12,
+        "tip_grade_deg": 0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 5.4477399288184,
+        "seconds_until_stop": 7.866666666666666,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 3.074150770105063,
+        "final_mm": [
+          0.8541492332809878,
+          -20.141377596003654
+        ],
+        "tail_peak_radius_mm": 20.15948070703986,
+        "tail_peak_speed_mm_s": 5.954979956798354,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": 0.9564,
+        "roll_grade_deg": 0.12,
+        "tip_grade_deg": -0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 3.1732671469845792,
+        "seconds_until_stop": 10.266666666666666,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 0.4652357115662148,
+        "final_mm": [
+          -2.004780537345502,
+          20.116504050198976
+        ],
+        "tail_peak_radius_mm": 20.216153941949273,
+        "tail_peak_speed_mm_s": 6.201560930841291,
+        "passed": false
+      },
+      {
+        "duration_s": 0.36,
+        "resistance_deg": 0.9564,
+        "roll_grade_deg": 0.12,
+        "tip_grade_deg": 0.15,
+        "displaced_and_settled": false,
+        "max_right_displacement_mm": 3.182739754549319,
+        "seconds_until_stop": 7.933333333333334,
+        "start_mm": [
+          -1.96,
+          -2.56
+        ],
+        "closest_radius_mm": 3.224158805021835,
+        "final_mm": [
+          -1.4127411329790285,
+          -20.060698555749482
+        ],
+        "tail_peak_radius_mm": 20.110381996706582,
+        "tail_peak_speed_mm_s": 5.970746682215779,
+        "passed": false
+      }
+    ]
+  }
+}

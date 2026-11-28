@@ -10,6 +10,7 @@ import numpy as np
 
 EXPERIMENT = Path(__file__).resolve().parents[1] / "experiments/2026-11-28-tilt"
 with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
+    from center_step_control import CenterBrakeProbe, CenterStep
     from left_paired_control import LeftPairedControl, limited_goals
 
     if importlib.util.find_spec("lerobot"):
@@ -17,6 +18,36 @@ with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
 
 
 class RecordedWristSteps(unittest.TestCase):
+    def test_early_brake_reproduces_both_empty_repeats(self):
+        with np.load(EXPERIMENT / "center-brake-empty.npz") as trace:
+            for sequence in (1, 3):
+                keep = (trace["sequence"] == sequence) & np.isin(trace["phase"], ["drive", "brake", "return"])
+                steps = np.flatnonzero(keep)
+                self.assertEqual(len(steps), 75)
+                policy = CenterBrakeProbe(2073, 2355)
+                goals = np.array([2073, 2355])
+                for i in steps:
+                    t = trace["t"][i]
+                    goals = limited_goals(policy, t, [0,0], t, [trace["present"][i],2354], goals)
+                    np.testing.assert_array_equal(goals, [trace["written"][i],2355])
+
+    def test_center_step_reproduces_roll_and_holds_pitch(self):
+        with np.load(EXPERIMENT / "center-step-real.npz") as trace:
+            t = trace["host_s"] - trace["action_start_host_s"]
+            active = np.flatnonzero((t >= 0) & (trace["phase"] != "observe"))
+            xy, stamps = trace["xy_mm"], trace["frame_host_s"]
+            encoders = np.column_stack((trace["present"], trace["pitch_present"]))
+            readback = np.column_stack((trace["goal"], trace["pitch_goal"]))
+        first = active[0]
+        goals = readback[first]
+        policy = CenterStep(
+            np.median(xy[(t < 0) & (t > -3)], axis=0), stamps[first - 1], encoders[first, 0], goals[1]
+        )
+        self.assertEqual(len(active[:-1]), 30)
+        for i in active[:-1]:
+            goals = limited_goals(policy, t[i], xy[i], stamps[i], encoders[i], goals)
+            np.testing.assert_array_equal(goals, readback[i + 1])
+
     def test_left_roll_readback_matches_next_logged_goal(self):
         with np.load(EXPERIMENT / "left-catch-real.npz") as trace:
             t = trace["host_s"] - trace["action_start_host_s"]

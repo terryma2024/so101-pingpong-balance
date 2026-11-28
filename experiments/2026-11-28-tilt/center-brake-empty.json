@@ -1,0 +1,135 @@
+{
+  "assumptions": "Empty-tray measurements start with roll goal 2073 and encoder 2080. Replay substitutes only relative roll at the loaded center-start pose. Ball starts at rest on an initially level fan. No ball was present for these three encoder histories.",
+  "bench_pitch_sum_difference_deg": -0.527472527472522,
+  "cases": [
+    {
+      "seq": 1,
+      "first_brake_tick_s": 0.20267013204284012,
+      "first_reverse_s": 0.5692892340011895,
+      "encoder_start_min_max_final": [
+        2080,
+        2074,
+        2089,
+        2080
+      ],
+      "replay": {
+        "None": {
+          "rightward_change_at_093_s_mm": 13.017211562058003,
+          "peak_rightward_change_mm": 13.148836731052945,
+          "last_s": 2.466666666666667,
+          "final_mm": [
+            -15.759520214112703,
+            -2.2143915857982885
+          ],
+          "edge_time_s": null
+        },
+        "0.6268": {
+          "rightward_change_at_093_s_mm": 5.174938486509687,
+          "peak_rightward_change_mm": 6.09377349440391,
+          "last_s": 2.466666666666667,
+          "final_mm": [
+            -8.281728360354645,
+            -2.2144141136442994
+          ],
+          "edge_time_s": null
+        },
+        "0.9564": {
+          "rightward_change_at_093_s_mm": 2.1232149649272563,
+          "peak_rightward_change_mm": 3.5411306270481857,
+          "last_s": 2.466666666666667,
+          "final_mm": [
+            -4.460516425666067,
+            -2.2145778593013152
+          ],
+          "edge_time_s": null
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "first_brake_tick_s": 0.5026795699959621,
+      "first_reverse_s": 0.8694114430109039,
+      "encoder_start_min_max_final": [
+        2080,
+        2074,
+        2089,
+        2080
+      ],
+      "replay": {
+        "None": {
+          "rightward_change_at_093_s_mm": 18.154332444595887,
+          "peak_rightward_change_mm": 31.08086071201664,
+          "last_s": 2.466666666666667,
+          "final_mm": [
+            26.388280522843832,
+            -2.291970100148941
+          ],
+          "edge_time_s": null
+        },
+        "0.6268": {
+          "rightward_change_at_093_s_mm": 9.490930136994573,
+          "peak_rightward_change_mm": 10.793530358997675,
+          "last_s": 2.466666666666667,
+          "final_mm": [
+            -2.7364127807317518,
+            -2.416909456118392
+          ],
+          "edge_time_s": null
+        },
+        "0.9564": {
+          "rightward_change_at_093_s_mm": 5.473853147169434,
+          "peak_rightward_change_mm": 5.723458580195158,
+          "last_s": 2.466666666666667,
+          "final_mm": [
+            -2.102751652305405,
+            -2.3558359671495825
+          ],
+          "edge_time_s": null
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "first_brake_tick_s": 0.20273444900522009,
+      "first_reverse_s": 0.56925834401045,
+      "encoder_start_min_max_final": [
+        2080,
+        2074,
+        2089,
+        2080
+      ],
+      "replay": {
+        "None": {
+          "rightward_change_at_093_s_mm": 12.72587644111687,
+          "peak_rightward_change_mm": 12.892063565835869,
+          "last_s": 2.466666666666667,
+          "final_mm": [
+            -15.172588643519617,
+            -2.314529382349858
+          ],
+          "edge_time_s": null
+        },
+        "0.6268": {
+          "rightward_change_at_093_s_mm": 5.085611739734566,
+          "peak_rightward_change_mm": 6.044923892003445,
+          "last_s": 2.466666666666667,
+          "final_mm": [
+            -8.311858937895991,
+            -2.2342267005340015
+          ],
+          "edge_time_s": null
+        },
+        "0.9564": {
+          "rightward_change_at_093_s_mm": 1.9709290647808626,
+          "peak_rightward_change_mm": 3.362270467500416,
+          "last_s": 2.466666666666667,
+          "final_mm": [
+            -5.0261240894873405,
+            -2.2458219947879416
+          ],
+          "edge_time_s": null
+        }
+      }
+    }
+  ]
+}
