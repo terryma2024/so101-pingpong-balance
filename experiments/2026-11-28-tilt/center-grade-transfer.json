@@ -1,0 +1,184 @@
+{
+  "assumptions": "Standard MuJoCo contact, zero initial ball velocity. Fit only the two effective grade offsets on the first 0.8 s of this static release. Estimate an independent offset for each endpoint/midpoint of the observed hand-separation interval. Wrist/side relative latency and release velocity were not independently measured.",
+  "relative_grade_at_enter_deg": [
+    -0.5274725274725274,
+    -0.0879120879120947
+  ],
+  "measured_roll_deg": 2.32967032967033,
+  "cases": [
+    {
+      "release_relative_to_enter_s": -0.2490152139798738,
+      "start_mm": [
+        -0.49766516682416306,
+        -0.8553421615159049
+      ],
+      "first_frame_over_3mm_s": 0.2871523880166933,
+      "travel_at_half_second_mm": [
+        9.550145192353686,
+        1.5120225096380604
+      ],
+      "travel_at_one_second_mm": [
+        32.858037364728986,
+        8.885588127506795
+      ],
+      "prior_at_one_second_mm": [
+        27.2082704397911,
+        4.534586720697416
+      ],
+      "inferred_bias_deg": [
+        -0.18,
+        -0.03
+      ],
+      "train_rmse_mm": 0.6170822658363231,
+      "last_02s_rmse_mm": 3.422011575987574,
+      "neutral_pose_predicted_1s_change_mm": [
+        9.149629353318575,
+        1.524958921247666
+      ],
+      "independent_encoder_replays": {
+        "center-step-real": {
+          "horizon_s": 0.9306194020109251,
+          "simulated_delta_mm": [
+            25.130689074704033,
+            1.317343277915267
+          ],
+          "measured_delta_mm": [
+            19.073620630071417,
+            1.563601991086557
+          ],
+          "edge_time_s": null,
+          "rmse_mm": 4.276925814758494
+        },
+        "center-early-real": {
+          "horizon_s": 0.8750179449934512,
+          "simulated_delta_mm": [
+            17.214447807343056,
+            1.19084436970225
+          ],
+          "measured_delta_mm": [
+            24.119348513529502,
+            2.55875204364861
+          ],
+          "edge_time_s": null,
+          "rmse_mm": 2.4010360519221488
+        }
+      }
+    },
+    {
+      "release_relative_to_enter_s": -0.1989899479667656,
+      "start_mm": [
+        0.01304664228941721,
+        -0.7183836432049182
+      ],
+      "first_frame_over_3mm_s": 0.2810998909990303,
+      "travel_at_half_second_mm": [
+        10.948102810589615,
+        1.8632538090217101
+      ],
+      "travel_at_one_second_mm": [
+        35.322179490458,
+        9.95752280043594
+      ],
+      "prior_at_one_second_mm": [
+        27.212711121094586,
+        4.535344063673733
+      ],
+      "inferred_bias_deg": [
+        -0.24,
+        -0.05
+      ],
+      "train_rmse_mm": 0.8016479883214261,
+      "last_02s_rmse_mm": 4.01815844185067,
+      "neutral_pose_predicted_1s_change_mm": [
+        12.275504469242128,
+        2.5573796245435423
+      ],
+      "independent_encoder_replays": {
+        "center-step-real": {
+          "horizon_s": 0.9306194020109251,
+          "simulated_delta_mm": [
+            28.072389360849794,
+            2.213762624707796
+          ],
+          "measured_delta_mm": [
+            19.073620630071417,
+            1.563601991086557
+          ],
+          "edge_time_s": null,
+          "rmse_mm": 5.512965302264611
+        },
+        "center-early-real": {
+          "horizon_s": 0.8750179449934512,
+          "simulated_delta_mm": [
+            19.738693313696146,
+            1.9881920176397891
+          ],
+          "measured_delta_mm": [
+            24.119348513529502,
+            2.55875204364861
+          ],
+          "edge_time_s": null,
+          "rmse_mm": 1.6479810004256346
+        }
+      }
+    },
+    {
+      "release_relative_to_enter_s": -0.14896468195365742,
+      "start_mm": [
+        0.5343419392356816,
+        -0.7763156810876239
+      ],
+      "first_frame_over_3mm_s": 0.23107462498592213,
+      "travel_at_half_second_mm": [
+        12.407104400824519,
+        2.422689390397907
+      ],
+      "travel_at_one_second_mm": [
+        38.02580933584203,
+        11.534004143606403
+      ],
+      "prior_at_one_second_mm": [
+        26.829362874501427,
+        4.471463462813085
+      ],
+      "inferred_bias_deg": [
+        -0.33,
+        -0.08
+      ],
+      "train_rmse_mm": 1.1367593253719865,
+      "last_02s_rmse_mm": 5.203872581414599,
+      "neutral_pose_predicted_1s_change_mm": [
+        16.973266427448046,
+        4.114695483431529
+      ],
+      "independent_encoder_replays": {
+        "center-step-real": {
+          "horizon_s": 0.9306194020109251,
+          "simulated_delta_mm": [
+            32.01346506059579,
+            3.5964603530770045
+          ],
+          "measured_delta_mm": [
+            19.073620630071417,
+            1.563601991086557
+          ],
+          "edge_time_s": null,
+          "rmse_mm": 7.509751820150642
+        },
+        "center-early-real": {
+          "horizon_s": 0.8750179449934512,
+          "simulated_delta_mm": [
+            22.864268696854495,
+            3.0864489355618723
+          ],
+          "measured_delta_mm": [
+            24.119348513529502,
+            2.55875204364861
+          ],
+          "edge_time_s": null,
+          "rmse_mm": 1.5667546724904073
+        }
+      }
+    }
+  ]
+}
