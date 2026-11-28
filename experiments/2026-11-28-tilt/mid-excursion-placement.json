@@ -1,0 +1,76 @@
+{
+  "operator_report": "Unable to place the ball stably; pressed Escape.",
+  "encoder_before_placement": 2086,
+  "roll_deg_before_placement": 3.3846153846153846,
+  "holding_register": 2078,
+  "action_started": false,
+  "manual_release_marker": false,
+  "recording_seconds": {
+    "side": 59.91302978800377,
+    "wrist": 59.98498610703973
+  },
+  "frames": {
+    "side": 612,
+    "wrist": 995
+  },
+  "observations": "Side images show repeated finger contact while positioning, then removal by hand. A hand-free release with a trackable initial velocity cannot be established from the reviewed frames.",
+  "parked_at": "2026-11-28T23:35:21+08:00",
+  "torque_enable": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "highest_temperature_C": 63,
+  "park_ramp_s": 8.5463,
+  "left_start_replay": {
+    "source": "near-threshold-active",
+    "assumed_left_tip_start_mm": [
+      -10.0,
+      5.0
+    ],
+    "same_right_start_motion_assumed": true,
+    "checkpoints": [
+      {
+        "time_s": 0.4780604600091465,
+        "xy_mm": [
+          -10.370739243334803,
+          4.5367180748393565
+        ]
+      },
+      {
+        "time_s": 0.834190629015211,
+        "xy_mm": [
+          -6.51698846377081,
+          3.735883872705891
+        ]
+      },
+      {
+        "time_s": 1.010097468039021,
+        "xy_mm": [
+          -4.681722886096248,
+          0.4733533630685347
+        ]
+      },
+      {
+        "time_s": 1.1420777030289173,
+        "xy_mm": [
+          -3.14138167422786,
+          -1.5376968412255927
+        ]
+      }
+    ],
+    "last_speed_mm_s": 19.10920600168034,
+    "limits": "Translates the prior measured ball path; does not estimate local static friction on the left or the outcome of reversal. Free placement and braking require a prospective hardware check."
+  }
+}
