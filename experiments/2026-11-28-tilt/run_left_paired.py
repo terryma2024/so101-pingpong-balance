@@ -11,6 +11,7 @@ from typing import NamedTuple
 
 import cv2
 import numpy as np
+from center_predictive_control import CenterPredictiveCatch
 from center_step_control import CenterBrakeProbe, CenterStep
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
@@ -37,6 +38,10 @@ def placed(xy):
     return -17 <= xy[0] <= -9 and 1 <= xy[1] <= 11 and np.linalg.norm(xy) < 18
 
 
+def catch_placement(xy):
+    return -12 <= xy[0] <= -7 and abs(xy[1]) <= 4
+
+
 def fresh_wrist(streams):
     now = time.monotonic()
     for stream in streams.values():
@@ -45,15 +50,16 @@ def fresh_wrist(streams):
     return streams["wrist"].latest
 
 
-def wait_for_placement(streams, observer, health):
+def wait_for_placement(streams, observer, health, *, predictive=False):
     window = tk.Tk()
-    window.title("SO101 球心轮廓 · 双腕制动")
+    window.title("SO101 左侧放球 · 预测回中" if predictive else "SO101 球心轮廓 · 双腕制动")
+    in_target = catch_placement if predictive else placed
     tk.Label(window, text="在绿圈静止松手，手移开后按 Enter。放不稳按 Esc。", font=("Sans", 16)).pack()
     label = tk.Label(window)
     label.pack()
     status = tk.StringVar()
     tk.Label(window, textvariable=status, font=("Sans", 16)).pack()
-    center = tuple(np.rint(observer.pixel([-14.0, 7.0])).astype(int))
+    center = tuple(np.rint(observer.pixel([-9.5, 0.] if predictive else [-14., 7.])).astype(int))
     accepted = False
     fault = None
     next_health = 0.0
@@ -67,7 +73,7 @@ def wait_for_placement(streams, observer, health):
             _, frame, detection = fresh_wrist(streams)
             xy, circle = observer.observe(frame, detection)
             if event is not None:
-                if placed(xy):
+                if in_target(xy):
                     accepted = True
                     window.quit()
                 return
@@ -79,7 +85,7 @@ def wait_for_placement(streams, observer, health):
                 cv2.circle(display, tuple(np.rint(circle[:2]).astype(int)), 3, (255, 255, 255), -1)
                 status.set(
                     f"向右 {xy[0]:+.1f} mm，向尖 {xy[1]:+.1f} mm。"
-                    + ("位置合适" if placed(xy) else "请稍向绿圈移动")
+                    + ("位置合适" if in_target(xy) else "请稍向绿圈移动")
                 )
             label.photo = tk.PhotoImage(data=cv2.imencode(".ppm", display)[1].tobytes(), format="PPM")
             label.configure(image=label.photo)
@@ -158,8 +164,8 @@ def write_step(bus, sample, goals, launch_pitch, health, center_step=False):
                 raise RuntimeError(f"{axis} 写入后读回不符")
 
 
-def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False):
-    center_step = center_step or early_brake_probe
+def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False):
+    center_step = center_step or early_brake_probe or predictive
     with np.load(ref) as archive:
         level = archive["home_deg"]
         hold = archive["hold_goal_deg"]
@@ -213,7 +219,10 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         for thread in threads:
             thread.start()
         time.sleep(2)
-        if center_step:
+        if predictive:
+            wait_for_placement(streams, observer, health, predictive=True)
+            initial = baseline_and_review(sample, streams["side"], out, health, catch_placement)
+        elif center_step:
             initial = baseline_and_review(
                 sample, streams["side"], out, health, lambda xy: np.linalg.norm(xy) <= 6
             )
@@ -230,10 +239,11 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             or abs(launch[0] - enc[0]) > 2
         ):
             raise RuntimeError("带球起始姿态变化")
-        if early_brake_probe:
+        if predictive or early_brake_probe:
             if launch[0] != 2080 or preload[0] != 2073:
                 raise RuntimeError("起始编码器或预加载目标与空载制动试验不同")
-            policy = CenterBrakeProbe(*preload)
+            policy = (CenterPredictiveCatch(initial, rows[-1].frame_s, launch[0], preload[1])
+                      if predictive else CenterBrakeProbe(*preload))
         elif center_step:
             policy = CenterStep(initial, rows[-1].frame_s, launch[0], preload[1])
         else:
@@ -305,6 +315,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path, help="本轮空载预加载后保存的 preloaded.npz")
     profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--predictive-catch", action="store_true", help="从中心左侧静止释放，按视觉和编码器反馈预测滚转制动")
     profiles.add_argument(
         "--early-brake-probe", action="store_true", help="中心静止松手后复测空载验证的 0.20 秒制动时机"
     )
@@ -338,6 +349,7 @@ def main():
             args.out,
             center_step=args.center_step,
             early_brake_probe=args.early_brake_probe,
+            predictive=args.predictive_catch,
         )
     finally:
         bus.disconnect(disable_torque=False)

@@ -1,0 +1,318 @@
+{
+  "assumptions": "Start at rest. Model rightward movement, then sticking as speed reaches zero at the brake angle. Linear acceleration interpolation by measured encoder. Breakaway count is unknown. No leftward reversal, longitudinal motion or tray inertial impulse is modeled. Empty pulse forecasts hold 2089 beyond the recorded brake phase.",
+  "drive_fit": {
+    "n": 11,
+    "first_s": -0.09390201198402792,
+    "last_s": 0.48216407804284245,
+    "first_mm": [
+      1.1141965122539546,
+      -0.9517897580503814
+    ],
+    "last_mm": [
+      18.24094818964818,
+      2.5121933571863337
+    ],
+    "initial_velocity_mm_s": [
+      12.624795035504174,
+      3.0263076110633502
+    ],
+    "acceleration_mm_s2": [
+      63.11250085085364,
+      13.178906212830169
+    ],
+    "rmse_mm": 0.2822208418049016
+  },
+  "passive_brake_fit": {
+    "n": 12,
+    "first_s": -0.4793808260001242,
+    "last_s": 0.1846155829844065,
+    "first_mm": [
+      18.182666427753873,
+      -1.8708694739743805
+    ],
+    "last_mm": [
+      37.71513370293138,
+      8.876955880818286
+    ],
+    "initial_velocity_mm_s": [
+      35.601389558799525,
+      1.6872824463326772
+    ],
+    "acceleration_mm_s2": [
+      -18.108355487800193,
+      42.62398362218429
+    ],
+    "rmse_mm": 0.3296754951570309
+  },
+  "active_brake_fit": {
+    "n": 9,
+    "first_s": 0.7868586760386824,
+    "last_s": 1.3191871579992585,
+    "first_mm": [
+      13.727152532493221,
+      1.2102763289639142
+    ],
+    "last_mm": [
+      37.14439749257531,
+      0.046848772381054005
+    ],
+    "initial_velocity_mm_s": [
+      54.405860582211915,
+      5.503211982380257
+    ],
+    "acceleration_mm_s2": [
+      -41.122857676105035,
+      -29.82269449228789
+    ],
+    "rmse_mm": 0.2826218982085882
+  },
+  "passive_only_training": {
+    "thresholds": [
+      2075,
+      2076,
+      2077,
+      2078
+    ],
+    "active_comparison": {
+      "center-step-real": {
+        "end_s": 0.9306194020109251,
+        "measured_mm": 19.073316405524395,
+        "cases": [
+          {
+            "threshold": 2075,
+            "predicted_mm": 18.341000895430515,
+            "rmse_mm": 1.2810056404347052
+          },
+          {
+            "threshold": 2076,
+            "predicted_mm": 19.023117739637335,
+            "rmse_mm": 1.5697253610296864
+          },
+          {
+            "threshold": 2077,
+            "predicted_mm": 19.72884715346984,
+            "rmse_mm": 1.9036895190813399
+          },
+          {
+            "threshold": 2078,
+            "predicted_mm": 20.298423476804377,
+            "rmse_mm": 2.1901433373802335
+          }
+        ]
+      },
+      "center-early-real": {
+        "end_s": 0.8750179449934512,
+        "measured_mm": 24.118188216224667,
+        "cases": [
+          {
+            "threshold": 2075,
+            "predicted_mm": 11.831595409012104,
+            "rmse_mm": 4.737670462819659
+          },
+          {
+            "threshold": 2076,
+            "predicted_mm": 13.127238058963227,
+            "rmse_mm": 4.145592029043535
+          },
+          {
+            "threshold": 2077,
+            "predicted_mm": 13.55183331486007,
+            "rmse_mm": 3.9535884555611647
+          },
+          {
+            "threshold": 2078,
+            "predicted_mm": 13.872204630616954,
+            "rmse_mm": 3.8098691540610155
+          }
+        ]
+      }
+    },
+    "short_pulses_at_held_brake": [
+      {
+        "seq": 1,
+        "min_count": 2078,
+        "travel_mm": [
+          0.0,
+          0.0,
+          0.0,
+          11.24420073709739
+        ]
+      },
+      {
+        "seq": 2,
+        "min_count": 2076,
+        "travel_mm": [
+          0.0,
+          11.940430276039388,
+          13.027904585211402,
+          14.04211576152927
+        ]
+      },
+      {
+        "seq": 3,
+        "min_count": 2074,
+        "travel_mm": [
+          29.27797602916766,
+          31.102528965694233,
+          32.36601131885149,
+          33.320228136149176
+        ]
+      },
+      {
+        "seq": 4,
+        "min_count": 2076,
+        "travel_mm": [
+          0.0,
+          9.815531627845905,
+          11.976601000109776,
+          13.958110010487246
+        ]
+      },
+      {
+        "seq": 5,
+        "min_count": 2076,
+        "travel_mm": [
+          0.0,
+          11.923132772473277,
+          14.146351758800938,
+          14.934137719501335
+        ]
+      },
+      {
+        "seq": 6,
+        "min_count": 2074,
+        "travel_mm": [
+          29.500319522906125,
+          31.33210090141863,
+          33.039828292556194,
+          34.60688917817038
+        ]
+      }
+    ]
+  },
+  "active_brake_sensitivity": {
+    "thresholds": [
+      2075,
+      2076,
+      2077,
+      2078
+    ],
+    "active_comparison": {
+      "center-step-real": {
+        "end_s": 0.9306194020109251,
+        "measured_mm": 19.073316405524395,
+        "cases": [
+          {
+            "threshold": 2075,
+            "predicted_mm": 18.310352532139717,
+            "rmse_mm": 1.2742362082023515
+          },
+          {
+            "threshold": 2076,
+            "predicted_mm": 18.96467934953016,
+            "rmse_mm": 1.5490077650523988
+          },
+          {
+            "threshold": 2077,
+            "predicted_mm": 19.61620313238709,
+            "rmse_mm": 1.8547971970536838
+          },
+          {
+            "threshold": 2078,
+            "predicted_mm": 20.116371724617814,
+            "rmse_mm": 2.104198732514698
+          }
+        ]
+      },
+      "center-early-real": {
+        "end_s": 0.8750179449934512,
+        "measured_mm": 24.118188216224667,
+        "cases": [
+          {
+            "threshold": 2075,
+            "predicted_mm": 11.109880124958233,
+            "rmse_mm": 4.93065626526417
+          },
+          {
+            "threshold": 2076,
+            "predicted_mm": 12.351881365211701,
+            "rmse_mm": 4.365561941533143
+          },
+          {
+            "threshold": 2077,
+            "predicted_mm": 12.743345497081098,
+            "rmse_mm": 4.189144595124222
+          },
+          {
+            "threshold": 2078,
+            "predicted_mm": 13.0246597935613,
+            "rmse_mm": 4.063200362911288
+          }
+        ]
+      }
+    },
+    "short_pulses_at_held_brake": [
+      {
+        "seq": 1,
+        "min_count": 2078,
+        "travel_mm": [
+          0.0,
+          0.0,
+          0.0,
+          5.343752406962586
+        ]
+      },
+      {
+        "seq": 2,
+        "min_count": 2076,
+        "travel_mm": [
+          0.0,
+          6.233295183500244,
+          6.800219123839227,
+          7.304718857565202
+        ]
+      },
+      {
+        "seq": 3,
+        "min_count": 2074,
+        "travel_mm": [
+          16.42164570805395,
+          17.408808868477827,
+          18.066441140076805,
+          18.538947430589975
+        ]
+      },
+      {
+        "seq": 4,
+        "min_count": 2076,
+        "travel_mm": [
+          0.0,
+          5.086603200383947,
+          6.21289850581073,
+          7.196588711346194
+        ]
+      },
+      {
+        "seq": 5,
+        "min_count": 2076,
+        "travel_mm": [
+          0.0,
+          6.210459934822812,
+          7.369497456937975,
+          7.761130076586813
+        ]
+      },
+      {
+        "seq": 6,
+        "min_count": 2074,
+        "travel_mm": [
+          16.530087219803633,
+          17.521100510796963,
+          18.41209515301601,
+          19.19176439085013
+        ]
+      }
+    ]
+  },
+  "validation": "Both active pulses are independent of the passive-only fits. The sensitivity check uses the same brake segment from center-early-real, so only center-step-real is independent there."
+}

@@ -1,0 +1,45 @@
+{
+  "hardware": "Same ball, same placement and identical held angles for the preceding hands-off baseline and this push. No motor actions in either recording.",
+  "initial_rest_mm": [
+    5.1642623673312755,
+    -2.311532413816508
+  ],
+  "operator_outcome": "Ball rolled off after the nudge.",
+  "contact_review_side_s": [
+    -0.6842121310182847,
+    -0.5842131120152771,
+    -0.48415531899081543
+  ],
+  "conservative_release_bounds_s": [
+    -0.6842121310182847,
+    -0.48415531899081543
+  ],
+  "first_frame_outside_20mm_s": -0.3913814679835923,
+  "first_frame_outside_20mm_xy_mm": [
+    21.182020583560472,
+    -1.2416002046873018
+  ],
+  "rightward_free_roll_fit": {
+    "n": 12,
+    "first_s": -0.4793808260001242,
+    "last_s": 0.1846155829844065,
+    "first_mm": [
+      18.182666427753873,
+      -1.8708694739743805
+    ],
+    "last_mm": [
+      37.71513370293138,
+      8.876955880818286
+    ],
+    "initial_velocity_mm_s": [
+      35.601389558799525,
+      1.6872824463326772
+    ],
+    "acceleration_mm_s2": [
+      -18.108355487800193,
+      42.62398362218429
+    ],
+    "rmse_mm": 0.3296754951570309
+  },
+  "park": "2026-11-29T00:54:20+08:00 all six torque enables off and all status codes zero"
+}

@@ -1,0 +1,30 @@
+{
+  "type": "Hardware-in-the-loop, empty tray. Real wrist encoder increments set the simulated joint motion. The ball is virtual and observed at 15 Hz with 40 ms latency; no wrist image is used as a ball observation. MuJoCo contact uses 0.6268 degree rolling resistance and a locally level starting surface.",
+  "frames": 312,
+  "span_s": 10.366727802029345,
+  "virtual_start_mm": [
+    -9.000000000000007,
+    -2.000000000000011
+  ],
+  "virtual_end_mm": [
+    -1.1208928950432178,
+    -2.0209714998506594
+  ],
+  "last2_peak_radius_mm": 2.462966515332411,
+  "last2_peak_speed_mm_s": 2.238422838558615,
+  "control_ms_quantiles_50_95_max": [
+    0.09729049634188414,
+    0.8517356269294396,
+    1.4463330153375864
+  ],
+  "max_loop_gap_s": 0.03430395800387487,
+  "offline_prescribed_motion_vs_online_rmse_mm": 0.6739627439644709,
+  "raw_encoder_minmax": [
+    2070,
+    2085
+  ],
+  "raw_register_minmax": [
+    2062,
+    2094
+  ]
+}

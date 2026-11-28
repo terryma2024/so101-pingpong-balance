@@ -7,6 +7,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from center_predictive_control import CenterPredictiveCatch
 from center_step_control import CenterServoFeedback, CenterStep
 from left_paired_control import LeftPairedControl, TwoWristPreview, limited_goals
 from servo_brake_transfer import step
@@ -18,11 +19,12 @@ RAD_PER_COUNT = 2*np.pi/4095
 
 
 def episode(resistance, grade_deg, active, preview=None, initial_mm=(-14., 7.), roll_grade=0.,
-            *, center_step=None, roll_servo=None, center_feedback=None):
+            *, center_step=None, roll_servo=None, center_feedback=None, predictive=None):
     servo = json.loads((ROOT/"servo-brake-transfer.json").read_text())
     parameters = np.array([servo[k]["parameter"] for k in ("roll", "pitch")]).T
     xy0 = np.array(initial_mm)
-    if center_step is None and center_feedback is None:
+    center_launch = any(settings is not None for settings in (center_step, center_feedback, predictive))
+    if not center_launch:
         with np.load(ROOT/"left-catch-real.npz") as z:
             q0 = z["launch_q_deg"].copy()
             q0[4] += (2092 - z["launch_raw"])*360/4095
@@ -35,7 +37,9 @@ def episode(resistance, grade_deg, active, preview=None, initial_mm=(-14., 7.), 
             q0 = z["launch_q_deg"].copy()
             launch = np.array([z["launch_raw"], z["pitch_present"][0]], dtype=int)
             goals = np.array([z["goal"][0], z["pitch_goal"][0]], dtype=int)
-        if center_feedback is None:
+        if predictive is not None:
+            policy = CenterPredictiveCatch(xy0, -.04, launch[0], goals[1], *predictive)
+        elif center_feedback is None:
             policy = CenterStep(xy0, -.04, launch[0], goals[1], *center_step)
         else:
             policy = CenterServoFeedback(xy0, -.04, launch[0], goals[1], *center_feedback)
@@ -93,7 +97,7 @@ def episode(resistance, grade_deg, active, preview=None, initial_mm=(-14., 7.), 
         speed = np.linalg.norm(np.diff(path,axis=0), axis=1)/DT
         terminal_radius, terminal_speed = float(r[-60:].max()), float(speed[-60:].max())
         full = len(path)==312 and np.linalg.norm(seen)<20
-        step_result = {} if center_step is None and center_feedback is None else dict(max_right_displacement_mm=float(path[:,0].max()-xy0[0]))
+        step_result = {} if not center_launch else dict(max_right_displacement_mm=float(path[:,0].max()-xy0[0]))
         return dict(**step_result, seconds_until_stop=10.4 if full else now, start_mm=xy0.tolist(),
                     closest_radius_mm=float(r.min()), final_mm=path[-1].tolist(),
                     tail_peak_radius_mm=terminal_radius, tail_peak_speed_mm_s=terminal_speed,

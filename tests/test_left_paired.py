@@ -10,6 +10,7 @@ import numpy as np
 
 EXPERIMENT = Path(__file__).resolve().parents[1] / "experiments/2026-11-28-tilt"
 with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
+    from center_predictive_control import CenterPredictiveCatch
     from center_step_control import CenterBrakeProbe, CenterStep
     from left_paired_control import LeftPairedControl, limited_goals
 
@@ -18,6 +19,20 @@ with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
 
 
 class RecordedWristSteps(unittest.TestCase):
+    def test_predictive_catch_replays_empty_fan_with_virtual_ball(self):
+        with np.load(EXPERIMENT / "center-predictive-hil.npz") as trace:
+            rows = trace["rows"]
+        self.assertEqual(len(rows), 312)
+        policy = CenterPredictiveCatch([-9., -2.], -.04, 2080, 2355)
+        frame = -.04
+        for index, (t, encoder, previous, written, _, _, seen_x, seen_y, _) in enumerate(rows):
+            if index % 2 == 0:
+                frame = t
+            goal = limited_goals(policy, t, [seen_x, seen_y], frame, [encoder, 2354], np.array([previous, 2355]))
+            np.testing.assert_array_equal(goal, [written, 2355])
+            self.assertLessEqual(abs(written - previous), 2)
+            self.assertTrue(2062 <= written <= 2096)
+
     def test_early_brake_reproduces_both_empty_repeats(self):
         with np.load(EXPERIMENT / "center-brake-empty.npz") as trace:
             for sequence in (1, 3):
