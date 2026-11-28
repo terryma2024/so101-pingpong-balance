@@ -1,0 +1,306 @@
+{
+  "fit": [
+    "193453",
+    "202343",
+    "202911"
+  ],
+  "held_out": [
+    "204000",
+    "204709",
+    "211306",
+    "211746",
+    "single-roll-reversal",
+    "right-release-correction"
+  ],
+  "common_reference_deg": [
+    0.5714285714285714,
+    -36.967032967032964,
+    15.780219780219781,
+    24.703296703296704,
+    3.7362637362637363
+  ],
+  "pulse_local_reference_deg": [
+    0.5714285714285714,
+    -36.967032967032964,
+    15.692307692307692,
+    24.52747252747253,
+    2.857142857142857
+  ],
+  "assumptions": "Pitch grade follows the sum of shoulder lift, elbow and wrist flex. Relating different clamping events by encoder angles assumes the fan mount has not shifted. Score through first loss or 40 mm. The two roll pulses sample only the roll encoder during motion.",
+  "trial_reference": {
+    "uniform": {
+      "parameter": [
+        1.3172646296950898,
+        0.4263212274803569,
+        0.663565149121008,
+        -0.23971666954598203,
+        0.0,
+        0.0
+      ],
+      "scores": {
+        "193453": {
+          "rmse_mm": 11.691746471221153,
+          "active_rmse_mm": 7.661602164171333,
+          "predicted_first_3mm_s": 0.8166666666666667,
+          "observed_first_3mm_s": 0.9166666666666666
+        },
+        "202343": {
+          "rmse_mm": 0.44221240506759624,
+          "active_rmse_mm": 0.44626030064431865,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "202911": {
+          "rmse_mm": 16.830236755588476,
+          "active_rmse_mm": 2.311587337572625,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": 1.25
+        },
+        "204000": {
+          "rmse_mm": 10.362909561341342,
+          "active_rmse_mm": 6.057133054695186,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": 6.0
+        },
+        "204709": {
+          "rmse_mm": 2.377375934685833,
+          "active_rmse_mm": 2.258349330482481,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "211306": {
+          "rmse_mm": 2.1988144167645802,
+          "active_rmse_mm": 2.2124690358904724,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": 3.0833333333333335
+        },
+        "211746": {
+          "rmse_mm": 0.23512140409633775,
+          "active_rmse_mm": 0.23711936356010374,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "single-roll-reversal": {
+          "rmse_mm": 0.2092383956954191,
+          "active_rmse_mm": 0.3893174356386627,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "right-release-correction": {
+          "rmse_mm": 0.9251304728676762,
+          "active_rmse_mm": 0.9045947914535749,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        }
+      },
+      "heldout_median_rmse_mm": 1.5619724448161283,
+      "heldout_wrist_3mm_classification_correct": 4
+    },
+    "local": {
+      "parameter": [
+        1.3630110179623054,
+        0.6817145685016942,
+        0.2201248680164781,
+        -0.10819407476644813,
+        0.929722037420902,
+        0.7413729475769303
+      ],
+      "scores": {
+        "193453": {
+          "rmse_mm": 18.51490142652239,
+          "active_rmse_mm": 11.883459557705939,
+          "predicted_first_3mm_s": 0.8,
+          "observed_first_3mm_s": 0.9166666666666666
+        },
+        "202343": {
+          "rmse_mm": 0.44221240506759624,
+          "active_rmse_mm": 0.44626030064431865,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "202911": {
+          "rmse_mm": 6.952836563289739,
+          "active_rmse_mm": 2.3245342531166555,
+          "predicted_first_3mm_s": 1.7333333333333334,
+          "observed_first_3mm_s": 1.25
+        },
+        "204000": {
+          "rmse_mm": 10.362909561341342,
+          "active_rmse_mm": 6.057133054695186,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": 6.0
+        },
+        "204709": {
+          "rmse_mm": 2.377375934685833,
+          "active_rmse_mm": 2.258349330482481,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "211306": {
+          "rmse_mm": 2.1988144167645802,
+          "active_rmse_mm": 2.2124690358904724,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": 3.0833333333333335
+        },
+        "211746": {
+          "rmse_mm": 0.23512140409633775,
+          "active_rmse_mm": 0.23711936356010374,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "single-roll-reversal": {
+          "rmse_mm": 0.2092383956954191,
+          "active_rmse_mm": 0.3893174356386627,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "right-release-correction": {
+          "rmse_mm": 16.191613851247567,
+          "active_rmse_mm": 15.958261979730493,
+          "predicted_first_3mm_s": 0.55,
+          "observed_first_3mm_s": null
+        }
+      },
+      "heldout_median_rmse_mm": 2.2880951757252066,
+      "heldout_wrist_3mm_classification_correct": 3
+    }
+  },
+  "common_encoder_reference": {
+    "uniform": {
+      "parameter": [
+        0.956358217693905,
+        0.6267914299244585,
+        0.7419393324282652,
+        -0.15880247914322257,
+        0.0,
+        0.0
+      ],
+      "scores": {
+        "193453": {
+          "rmse_mm": 4.321368659832417,
+          "active_rmse_mm": 4.173231959095268,
+          "predicted_first_3mm_s": 0.7833333333333333,
+          "observed_first_3mm_s": 0.9166666666666666
+        },
+        "202343": {
+          "rmse_mm": 0.44221240506759624,
+          "active_rmse_mm": 0.44626030064431865,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "202911": {
+          "rmse_mm": 6.201001572994175,
+          "active_rmse_mm": 2.3249536083782716,
+          "predicted_first_3mm_s": 1.8,
+          "observed_first_3mm_s": 1.25
+        },
+        "204000": {
+          "rmse_mm": 10.362909561341342,
+          "active_rmse_mm": 6.057133054695186,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": 6.0
+        },
+        "204709": {
+          "rmse_mm": 2.377375934685833,
+          "active_rmse_mm": 2.258349330482481,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "211306": {
+          "rmse_mm": 2.1988144167645802,
+          "active_rmse_mm": 2.2124690358904724,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": 3.0833333333333335
+        },
+        "211746": {
+          "rmse_mm": 0.23512140409633775,
+          "active_rmse_mm": 0.23711936356010374,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "single-roll-reversal": {
+          "rmse_mm": 0.2092383956954191,
+          "active_rmse_mm": 0.3893174356386627,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "right-release-correction": {
+          "rmse_mm": 0.9251304728676762,
+          "active_rmse_mm": 0.9045947914535749,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        }
+      },
+      "heldout_median_rmse_mm": 1.5619724448161283,
+      "heldout_wrist_3mm_classification_correct": 4
+    },
+    "local": {
+      "parameter": [
+        0.9993050357641909,
+        0.6799034285637122,
+        0.760250609337309,
+        -0.1867072649829135,
+        0.17025810561850402,
+        0.01805626520986251
+      ],
+      "scores": {
+        "193453": {
+          "rmse_mm": 5.114445106809811,
+          "active_rmse_mm": 4.745094411216879,
+          "predicted_first_3mm_s": 0.75,
+          "observed_first_3mm_s": 0.9166666666666666
+        },
+        "202343": {
+          "rmse_mm": 0.44221240506759624,
+          "active_rmse_mm": 0.44626030064431865,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "202911": {
+          "rmse_mm": 6.177112054810395,
+          "active_rmse_mm": 2.3329012925777484,
+          "predicted_first_3mm_s": 1.7666666666666666,
+          "observed_first_3mm_s": 1.25
+        },
+        "204000": {
+          "rmse_mm": 10.362909561341342,
+          "active_rmse_mm": 6.057133054695186,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": 6.0
+        },
+        "204709": {
+          "rmse_mm": 2.377375934685833,
+          "active_rmse_mm": 2.258349330482481,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "211306": {
+          "rmse_mm": 2.1988144167645802,
+          "active_rmse_mm": 2.2124690358904724,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": 3.0833333333333335
+        },
+        "211746": {
+          "rmse_mm": 0.23512140409633775,
+          "active_rmse_mm": 0.23711936356010374,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "single-roll-reversal": {
+          "rmse_mm": 0.2092383956954191,
+          "active_rmse_mm": 0.3893174356386627,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        },
+        "right-release-correction": {
+          "rmse_mm": 0.9251304728676762,
+          "active_rmse_mm": 0.9045947914535749,
+          "predicted_first_3mm_s": null,
+          "observed_first_3mm_s": null
+        }
+      },
+      "heldout_median_rmse_mm": 1.5619724448161283,
+      "heldout_wrist_3mm_classification_correct": 4
+    }
+  }
+}

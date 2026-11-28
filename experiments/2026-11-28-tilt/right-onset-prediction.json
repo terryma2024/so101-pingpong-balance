@@ -1,0 +1,65 @@
+{
+  "source": "real_193453.npz",
+  "recorded_onset_plateau_s": 0.7011975650093518,
+  "recorded_motor_deg": [
+    0.5714285714285714,
+    -36.879120879120876,
+    15.780219780219781,
+    24.703296703296704,
+    4.351648351648351
+  ],
+  "hold_goal_deg": [
+    0.13186813186813184,
+    -37.05494505494506,
+    10.857142857142858,
+    23.736263736263737,
+    4.8791208791208796
+  ],
+  "release_xy_mm": [
+    14,
+    0.5
+  ],
+  "assumptions": "Release from rest at the measured encoder configuration; frozen contact models in a common encoder frame, evaluated without any feedback or command after release.",
+  "rows": [
+    {
+      "pose": "baseline",
+      "model": "uniform",
+      "first_3mm_s": null,
+      "crossing_s": null,
+      "xy_at_half_second": [
+        14.0,
+        0.5
+      ]
+    },
+    {
+      "pose": "baseline",
+      "model": "local",
+      "first_3mm_s": null,
+      "crossing_s": null,
+      "xy_at_half_second": [
+        14.0,
+        0.5
+      ]
+    },
+    {
+      "pose": "onset_plateau",
+      "model": "uniform",
+      "first_3mm_s": 0.2791666666666667,
+      "crossing_s": 0.6083333333333333,
+      "xy_at_half_second": [
+        4.489295188348006,
+        2.228717321888036
+      ]
+    },
+    {
+      "pose": "onset_plateau",
+      "model": "local",
+      "first_3mm_s": 0.26666666666666666,
+      "crossing_s": 0.5833333333333334,
+      "xy_at_half_second": [
+        3.5798058577683536,
+        2.435413018212306
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "passive": {
+    "clearance_s_relative_to_enter": -4.92,
+    "continuous_visible_frames": 216,
+    "visible_span_s": 13.012627740972675,
+    "first_clear_window_median_xy_mm": [
+      14.329090922203262,
+      3.6749389427232297
+    ],
+    "settled_xy_mm": [
+      16.157350324800618,
+      3.2427434431839046
+    ],
+    "settled_duration_s": 8.056334454973694,
+    "settled_axis_range_mm": [
+      0.02106891442348413,
+      0.16094631788045044
+    ],
+    "actual_push_direction": "positive lateral",
+    "release_speed": "unresolved; wrist view occluded near hand release",
+    "side": {
+      "units": "side camera pixels, relative to a frame after hand clearance near -4.92s; affine projection of printed-mark flow evaluated at the ball silhouette centre; this is not a metric position on the fan surface",
+      "baseline": {
+        "frames": 3,
+        "median_ball_displacement_px": [
+          0.1921182902370333,
+          0.23777220281405675
+        ],
+        "median_print_compensated_px": [
+          0.02900969646249993,
+          0.21837249853739854
+        ],
+        "min_tracked_marks": 46
+      },
+      "outbound": {
+        "frames": 4,
+        "median_ball_displacement_px": [
+          -1.3236608767575433,
+          0.6704830124608776
+        ],
+        "median_print_compensated_px": [
+          -1.4407771311729283,
+          0.6147526330493807
+        ],
+        "min_tracked_marks": 46
+      },
+      "last_two_seconds": {
+        "frames": 21,
+        "median_ball_displacement_px": [
+          -1.1747971568863136,
+          0.8848604924480981
+        ],
+        "median_print_compensated_px": [
+          -1.2983277748857278,
+          0.86832219002288
+        ],
+        "min_tracked_marks": 46
+      },
+      "post": {
+        "frames": 20,
+        "median_ball_displacement_px": [
+          -1.1494093852077185,
+          0.8104353490806346
+        ],
+        "median_print_compensated_px": [
+          -1.249386608766744,
+          0.7866207734825255
+        ],
+        "min_tracked_marks": 46
+      }
+    }
+  },
+  "active": {
+    "stop_reason": "time",
+    "initial_xy_mm": [
+      15.598214226588974,
+      2.325408140393757
+    ],
+    "active_s": 10.40006018098211,
+    "encoder_first_motion_s": 0.24005902401404455,
+    "encoder_min_relative_counts": -4.0,
+    "encoder_max_relative_counts": 5.0,
+    "first_observe_goal_and_encoder_raw": [
+      2080.0,
+      2076.0
+    ],
+    "final_encoder_raw": 2076.0,
+    "scored_distinct_frames": 258,
+    "last_scored_s": 15.428712578657239,
+    "last_scored_xy_mm": [
+      16.19104968261713,
+      2.1704287243317704
+    ],
+    "max_travel_mm": 1.706827361025295,
+    "fit_free_replay": {
+      "rigid": {
+        "predicted_first_three_mm_s": 0.37916666666666665,
+        "scope": "The unbounded plane departs the physical blade; only report early displacement onset."
+      },
+      "uniform": {
+        "predicted_xy_at_last_scored_frame_mm": [
+          15.598214226588974,
+          2.325408140393757
+        ],
+        "predicted_first_three_mm_s": null,
+        "peak_predicted_displacement_mm": 0.0,
+        "active_rmse_mm": 0.9245346619422455,
+        "all_rmse_mm": 0.9403233970562129
+      },
+      "local": {
+        "predicted_xy_at_last_scored_frame_mm": [
+          0.976796372231418,
+          -2.4946394690611795
+        ],
+        "predicted_first_three_mm_s": 0.5208333333333334,
+        "peak_predicted_displacement_mm": 15.395412272139327,
+        "active_rmse_mm": 15.622049584951846,
+        "all_rmse_mm": 15.855913006165672
+      }
+    },
+    "final_two_seconds_xy_mm": [
+      16.465878538025287,
+      2.5083336074106315
+    ],
+    "side": {
+      "units": "side camera pixels, relative to a frame near -1s; affine projection of printed-mark flow evaluated at the ball silhouette centre; this is not a metric position on the fan surface",
+      "baseline": {
+        "frames": 9,
+        "median_ball_displacement_px": [
+          -0.13038228789065442,
+          -0.0008720945514824052
+        ],
+        "median_print_compensated_px": [
+          -0.05293345651797286,
+          0.0
+        ],
+        "min_tracked_marks": 43
+      },
+      "outbound": {
+        "frames": 4,
+        "median_ball_displacement_px": [
+          0.05367566872874363,
+          -0.01362320150191465
+        ],
+        "median_print_compensated_px": [
+          0.23911997503246402,
+          -0.09274327601509419
+        ],
+        "min_tracked_marks": 43
+      },
+      "last_two_seconds": {
+        "frames": 20,
+        "median_ball_displacement_px": [
+          -0.33327497594726196,
+          0.8927768793943471
+        ],
+        "median_print_compensated_px": [
+          -0.5257142931430344,
+          1.1771276314006398
+        ],
+        "min_tracked_marks": 43
+      },
+      "post": {
+        "frames": 41,
+        "median_ball_displacement_px": [
+          -0.33940705446366337,
+          0.693782840412382
+        ],
+        "median_print_compensated_px": [
+          -0.5351026823508652,
+          1.0102034773577397
+        ],
+        "min_tracked_marks": 43
+      }
+    },
+    "first_encoder_roll_rel_to_level_counts": 2
+  },
+  "pose": "Other joints held during pulse; pitch grade +0.35165 degrees relative to preceding centered reference. Roll origin 2080. Fit-free replay uses the previously fitted contact parameters.",
+  "park_readback_local": "2026-11-28 21:35:24 +0800",
+  "torque_off_count": 6,
+  "status_nonzero_count": 0
+}
