@@ -1,0 +1,244 @@
+{
+  "dry": {
+    "actual_pitch_range_deg": 0.0,
+    "actual_roll_range_deg": 0.0,
+    "tail2_radius_max_mm": 17.801814163790976,
+    "valid_post_frames": 17,
+    "unique_post_frames": 17,
+    "source": "real_203948_dry.npz",
+    "why": "time",
+    "active_or_preview_s": 2.8663832799647935,
+    "unique_active_frames": 47,
+    "first_uw_mm": [
+      -16.739205041440563,
+      -7.326172505017042
+    ],
+    "last_uw_mm": [
+      -16.36508186139557,
+      -6.710371605258686
+    ],
+    "min_radius_mm": 17.661712550714554,
+    "max_radius_mm": 18.322808041454604,
+    "initial_roll_deg": 2.857142857142857,
+    "actual_roll_extrema_deg": [
+      2.857142857142857,
+      2.857142857142857
+    ],
+    "final_roll_deg": 2.857142857142857,
+    "peak_goal_offset_deg": [
+      0.0,
+      0.0,
+      0.0,
+      1.5824175824175826,
+      0.5274725274725275
+    ],
+    "last_send_s": null,
+    "post_last_mm": [
+      -16.43091835896929,
+      -6.811385859402724
+    ],
+    "post_max_mm": 17.801814163790976
+  },
+  "live": {
+    "actual_pitch_range_deg": 0.5274725274725292,
+    "actual_roll_range_deg": 0.5274725274725274,
+    "tail2_radius_max_mm": 20.672249825800765,
+    "valid_post_frames": 33,
+    "unique_post_frames": 51,
+    "source": "real_204000.npz",
+    "why": "ball centroid outside position limit",
+    "active_or_preview_s": 6.815061355009675,
+    "unique_active_frames": 113,
+    "first_uw_mm": [
+      -16.68644510097397,
+      -7.252848750038233
+    ],
+    "last_uw_mm": [
+      -9.967432642213497,
+      16.09778397674219
+    ],
+    "min_radius_mm": 14.558349746865884,
+    "max_radius_mm": 20.672249825800765,
+    "initial_roll_deg": 2.857142857142857,
+    "actual_roll_extrema_deg": [
+      2.32967032967033,
+      2.857142857142857
+    ],
+    "final_roll_deg": 2.32967032967033,
+    "peak_goal_offset_deg": [
+      0.0,
+      0.0,
+      0.0,
+      1.758241758241758,
+      0.8791208791208792
+    ],
+    "last_send_s": 6.915911505988333
+  },
+  "launch": {
+    "home_deg": [
+      0.5714285714285714,
+      -36.967032967032964,
+      15.604395604395604,
+      24.35164835164835,
+      2.857142857142857
+    ],
+    "hold_goal_deg": [
+      0.9230769230769231,
+      -37.05494505494506,
+      15.252747252747254,
+      23.384615384615383,
+      2.241758241758242
+    ],
+    "marked_home_deg": [
+      0.5714285714285714,
+      -36.967032967032964,
+      15.780219780219781,
+      24.52747252747253,
+      2.857142857142857
+    ],
+    "marked_hold_deg": [
+      0.13186813186813184,
+      -37.05494505494506,
+      10.857142857142858,
+      23.384615384615383,
+      2.241758241758242
+    ],
+    "difference_to_right_start_encoder_deg": [
+      0.0,
+      0.0,
+      -0.17582417582417698,
+      -0.0879120879120876,
+      0.0
+    ],
+    "difference_to_right_start_hold_deg": [
+      0.0,
+      0.0,
+      4.395604395604396,
+      0.0,
+      0.0
+    ]
+  },
+  "stop": {
+    "hold_start_s": 6.9486526569817215,
+    "side_last_on_tray_s": 7.86,
+    "side_first_clearly_below_tray_s": 8.26,
+    "operator_reported_fall": true,
+    "time_origin": "live process recording start"
+  },
+  "placement": {
+    "requested_right_tip_mm": [
+      -14.4,
+      -6.6
+    ],
+    "baseline_median_right_tip_mm": [
+      -16.43091836,
+      -6.85051162
+    ],
+    "allowed_distance_from_request_mm": 3
+  },
+  "sim": {
+    "model": "Rigid quasi-static fan, rotating gravity and measured actuator play; 640x480 rendered camera, delayed pose and real receipt pattern. No translational acceleration or real surface irregularities.",
+    "recorded_start": "real_204000.npz",
+    "launch_from": "real_204000.npz",
+    "initial_effective_grade_deg": [
+      0.0,
+      0.17582417582417875
+    ],
+    "grade_reference": "zero gravity slope at the marked pose; the launch wrist offsets add to the specified grade",
+    "rows": [
+      {
+        "uv_mm": [
+          -16.672160575769997,
+          -7.217775958091571
+        ],
+        "speed_mm_s": [
+          0,
+          0
+        ],
+        "initial_grade_deg": [
+          0,
+          0
+        ],
+        "active": false,
+        "latency_frames": 1,
+        "play_delta_counts": [
+          0,
+          0
+        ],
+        "response": 0.065,
+        "why": "time",
+        "observed_s": 10.366666666666667,
+        "command_count": 0,
+        "control_s": 0.0,
+        "peak_mm": 63.753474419603066,
+        "final_mm": 63.558795965878794,
+        "last2_max_mm": 63.55879596593829
+      },
+      {
+        "uv_mm": [
+          -16.672160575769997,
+          -7.217775958091571
+        ],
+        "speed_mm_s": [
+          0,
+          0
+        ],
+        "initial_grade_deg": [
+          0,
+          0
+        ],
+        "active": true,
+        "latency_frames": 1,
+        "play_delta_counts": [
+          0,
+          0
+        ],
+        "response": 0.065,
+        "why": "time",
+        "observed_s": 10.366666666666667,
+        "command_count": 307,
+        "control_s": 10.200000000000001,
+        "peak_mm": 18.395611852470054,
+        "final_mm": 2.591011158290299,
+        "last2_max_mm": 2.669848808371745
+      }
+    ]
+  },
+  "encoder_driven_mujoco": [
+    {
+      "static": true,
+      "n": 115,
+      "control_rmse_mm": 5.351678265970566,
+      "final_at_s": 6.945771568978671,
+      "final_pred_mm": [
+        -16.670499478052562,
+        -7.703920110349186
+      ],
+      "measured_mm": [
+        -9.012428603799291,
+        18.604247996673784
+      ],
+      "forecast_edge_s": null
+    },
+    {
+      "static": false,
+      "n": 40,
+      "control_rmse_mm": 39.42321088994344,
+      "final_at_s": 2.3375883830012754,
+      "final_pred_mm": [
+        56.556818738139505,
+        56.24369294498433
+      ],
+      "measured_mm": [
+        -16.430224442230717,
+        -5.852435898146859
+      ],
+      "forecast_edge_s": 2.34375
+    }
+  ],
+  "park": {
+    "verified_at": "2026-11-28T20:41:02+08:00",
+    "torque_off_count": 6,
+    "status_nonzero_count": 0
+  }
+}
