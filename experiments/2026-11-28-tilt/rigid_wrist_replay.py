@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 OUTLINE_TRACES = {"left-catch-real": "moving", "stable-hold-active": "stationary"}
 
 
-def evaluate(name, resistance_deg=None, grade_reference=None, pitch_bench=None):
+def evaluate(name, resistance_deg=None, grade_reference=None, pitch_bench=None, side_motion=None):
     with np.load(ROOT / (name + ".npz")) as z:
         origin = z["action_start_host_s"]
         motor = z["host_s"] - origin
@@ -43,6 +43,11 @@ def evaluate(name, resistance_deg=None, grade_reference=None, pitch_bench=None):
         if pitch_bench is not None:
             bench_t, delta = pitch_bench
             angles[:, 3] = q0[3] + np.interp(motor[window], bench_t, delta)*360/4095
+        if side_motion is not None:
+            side_t, rotation = side_motion
+            for axis, delta in zip((4, 3), rotation.T, strict=True):
+                interp = np.interp(motor[window], side_t, delta)
+                angles[:, axis] = q0[axis] + interp - interp[0]
     env = BalanceEnv(tray="fan", wrist_model="my_follower", measured_mount=True)
     try:
         if resistance_deg is not None:
