@@ -1,0 +1,97 @@
+{
+  "source": "experiments/2026-11-28-tilt/real_191859.npz",
+  "first_real_mm": [
+    -3.412083289481793,
+    7.585731289135023
+  ],
+  "last_visible_real_mm": [
+    -3.879120180676472,
+    6.510880282957665
+  ],
+  "roll_response": {
+    "measured_span_deg": 0.35164835164835173,
+    "relative": {
+      "rmse_deg": 0.341245099430369,
+      "span_deg": 0.0
+    },
+    "encoder_start": {
+      "rmse_deg": 0.08047743614241278,
+      "span_deg": 0.4083692504373424
+    }
+  },
+  "cases": [
+    {
+      "five_axis_bias": false,
+      "feedback": false,
+      "fixed_pose": false,
+      "roll_play_from_encoder": false,
+      "reason": "tray edge",
+      "seconds": 1.8364888459909707,
+      "last_xy_mm": [
+        102.56828788689246,
+        11.168122364987054
+      ],
+      "paired_rmse_mm": 47.22405285196729
+    },
+    {
+      "five_axis_bias": false,
+      "feedback": true,
+      "fixed_pose": false,
+      "roll_play_from_encoder": false,
+      "reason": "ball centroid outside position limit",
+      "seconds": 1.135286044969689,
+      "last_xy_mm": [
+        23.81004020455526,
+        3.28677162135388
+      ],
+      "paired_rmse_mm": 15.467896438943367
+    },
+    {
+      "five_axis_bias": true,
+      "feedback": false,
+      "fixed_pose": false,
+      "roll_play_from_encoder": false,
+      "reason": "tray edge",
+      "seconds": 9.683273150003515,
+      "last_xy_mm": [
+        -3.02960457252471,
+        100.64864120000007
+      ],
+      "paired_rmse_mm": 39.49251809469054
+    },
+    {
+      "five_axis_bias": true,
+      "feedback": true,
+      "fixed_pose": false,
+      "roll_play_from_encoder": false,
+      "reason": "end of observed controls",
+      "seconds": 10.384493917983491,
+      "last_xy_mm": [
+        -3.2037145303404224,
+        0.28152246743979803
+      ],
+      "final_joint_change_deg": [
+        9.210749574186144e-06,
+        0.0004548753240873637,
+        -0.03291622103774133,
+        0.034472582423643726,
+        -1.0776937082463709e-05
+      ],
+      "paired_rmse_mm": 5.911202922190578
+    },
+    {
+      "five_axis_bias": true,
+      "feedback": true,
+      "fixed_pose": false,
+      "roll_play_from_encoder": true,
+      "reason": "ball centroid outside position limit",
+      "seconds": 1.669540279021021,
+      "last_xy_mm": [
+        22.774733621743884,
+        -2.64583717953773
+      ],
+      "paired_rmse_mm": 13.551640810201643
+    }
+  ],
+  "assumptions": "Level rigid surface, stationary ball at first observation, zero spin. Simulated and real camera each use their own marked-center pixel location. Rendered receipts use the closest available substep, never rewind across a command."
+}

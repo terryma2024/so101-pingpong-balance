@@ -1,0 +1,138 @@
+{
+  "source": "experiments/2026-11-28-tilt/real_191825.npz",
+  "first_real_mm": [
+    -3.861160247183352,
+    6.549772152708641
+  ],
+  "last_visible_real_mm": [
+    -3.6295303279604187,
+    6.868449170338735
+  ],
+  "roll_response": {
+    "measured_span_deg": 0.0,
+    "relative": {
+      "rmse_deg": 0.0,
+      "span_deg": 0.0
+    },
+    "encoder_start": {
+      "rmse_deg": 0.20879894593217063,
+      "span_deg": 0.240694436613488
+    }
+  },
+  "cases": [
+    {
+      "five_axis_bias": false,
+      "feedback": false,
+      "fixed_pose": false,
+      "roll_play_from_encoder": false,
+      "reason": "end of observed controls",
+      "seconds": 1.9701024999958463,
+      "last_xy_mm": [
+        79.20880002910322,
+        10.489464647976392
+      ],
+      "final_joint_change_deg": [
+        -0.43904719924953317,
+        -0.06641111422617002,
+        0.03483590504938535,
+        0.15127442259603183,
+        -0.439690209443845
+      ],
+      "paired_rmse_mm": 37.954671440359505
+    },
+    {
+      "five_axis_bias": false,
+      "feedback": true,
+      "fixed_pose": false,
+      "roll_play_from_encoder": false,
+      "reason": "end of observed controls",
+      "seconds": 1.9701024999958463,
+      "last_xy_mm": [
+        6.244661398368637,
+        3.337877085323641
+      ],
+      "final_joint_change_deg": [
+        -0.43905202073352245,
+        -0.0687202156376424,
+        0.0949497798715936,
+        0.18790974439268124,
+        -0.3306692267290504
+      ],
+      "paired_rmse_mm": 15.539275320883975
+    },
+    {
+      "five_axis_bias": true,
+      "feedback": false,
+      "fixed_pose": false,
+      "roll_play_from_encoder": false,
+      "reason": "end of observed controls",
+      "seconds": 1.9701024999958463,
+      "last_xy_mm": [
+        -3.8584502558218525,
+        8.027540722451272
+      ],
+      "final_joint_change_deg": [
+        9.443232769062464e-06,
+        0.00047350003636215555,
+        0.0005532817588556027,
+        0.017009300964713852,
+        -9.76337544779232e-06
+      ],
+      "paired_rmse_mm": 0.7789224808698588
+    },
+    {
+      "five_axis_bias": true,
+      "feedback": true,
+      "fixed_pose": false,
+      "roll_play_from_encoder": false,
+      "reason": "end of observed controls",
+      "seconds": 1.9701024999958463,
+      "last_xy_mm": [
+        -3.777878007502032,
+        0.6019219142770778
+      ],
+      "final_joint_change_deg": [
+        8.91917439160917e-06,
+        0.003295283539008244,
+        -0.1499118318655226,
+        0.014346408027335054,
+        -9.876025287666799e-06
+      ],
+      "paired_rmse_mm": 4.517321746023127
+    },
+    {
+      "five_axis_bias": true,
+      "feedback": true,
+      "fixed_pose": false,
+      "roll_play_from_encoder": true,
+      "reason": "end of observed controls",
+      "seconds": 1.9701024999958463,
+      "last_xy_mm": [
+        15.869448576806624,
+        0.8737278596426655
+      ],
+      "final_joint_change_deg": [
+        1.1203919229298117e-05,
+        0.00584017527923677,
+        0.14156619045068905,
+        0.011782951603135474,
+        0.3088382731703653
+      ],
+      "paired_rmse_mm": 9.53535913527601
+    },
+    {
+      "five_axis_bias": null,
+      "feedback": false,
+      "fixed_pose": true,
+      "roll_play_from_encoder": false,
+      "reason": "end of observed controls",
+      "seconds": 1.9701024999958463,
+      "last_xy_mm": [
+        -3.861160247185579,
+        6.549772152710125
+      ],
+      "paired_rmse_mm": 0.5772831207943557
+    }
+  ],
+  "assumptions": "Level rigid surface, stationary ball at first observation, zero spin. Simulated and real camera each use their own marked-center pixel location. Rendered receipts use the closest available substep, never rewind across a command."
+}

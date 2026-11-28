@@ -49,7 +49,14 @@ class CurrentPoseStartTest(unittest.TestCase):
     def test_observation_tail_starts_at_first_hold(self):
         self.check_first_live_command(observe=True, lose_ball=True)
 
-    def check_first_live_command(self, physical_zero=False, observe=False, lose_ball=False):
+    def test_tilt_feedback_uses_marked_centroid_and_only_moves_roll_and_elbow(self):
+        self.check_first_live_command(physical_zero=True, observe=True, tilt=True)
+
+    def test_tilt_feedback_dry_writes_no_commands(self):
+        self.check_first_live_command(physical_zero=True, observe=True, tilt=True, dry=True)
+
+    def check_first_live_command(self, physical_zero=False, observe=False, lose_ball=False,
+                                 tilt=False, dry=False):
         import json
         run = self.run
         robot = MagicMock(bus=self.bus)
@@ -73,11 +80,24 @@ class CurrentPoseStartTest(unittest.TestCase):
             offset = np.array([.3, -.6])
             if physical_zero:
                 source = Path(temp) / "source.npz"
+                fields = {}
+                if tilt:
+                    cfg = json.loads(run.LOCAL_VISION.read_text())
+                    h = np.array(cfg["centroid_homography"])
+                    tip = cfg["centroid_w_offset_cm"]
+                    absolute = run.centroid_position([.2, 0, 0, 1], h) + [0, tip]
+                    fields.update(centroid_homography=h, centroid_w_offset_cm=tip,
+                                  joint_names=run.JOINTS, hold_goal_deg=self.hold,
+                                  centered_centroid_uw_cm=np.tile(absolute - [.5, .6], (10, 1)))
                 np.savez(source, t=np.arange(10)/10, marker_times_s=[.9], vision_matrix=matrix,
-                         corrected_uw_cm=np.tile(offset, (10, 1)))
+                         corrected_uw_cm=np.tile(offset, (10, 1)), **fields)
                 args += ["--physical-zero", str(source)]
             if observe:
                 args += ["--seconds", ".48", "--observe-after", ".2", "--lost", "1", "--max-dev", "20"]
+            if tilt:
+                args += ["--tilt-feedback"]
+            if dry:
+                args += ["--dry"]
             stack.enter_context(patch("sys.argv", args))
             mock("SOFollower", return_value=robot)
             mock("open_camera", return_value=cam)
@@ -98,6 +118,24 @@ class CurrentPoseStartTest(unittest.TestCase):
             self.bus.enable_torque.assert_not_called()
             if observe:
                 with np.load(next((Path(temp) / "logs").glob("*.npz"))) as log:
+                    if tilt:
+                        self.assertEqual(str(log["control_input"]), "centroid_tilt_feedback")
+                        np.testing.assert_allclose(log["physical_zero_uw_cm"][-1], [.5, .6])
+                        self.assertGreater(log["tgt"][-1, 4], 0.)
+                        self.assertLess(log["tgt"][-1, 2], 0.)
+                        np.testing.assert_equal(log["tgt"][:, [0, 1, 3]], 0.)
+                        self.assertLessEqual(np.max(np.abs(np.diff(log["tgt"],axis=0))), .1800001)
+                        policy.assert_not_called()
+                        if dry:
+                            robot.send_action.assert_not_called()
+                            self.assertTrue(np.isnan(log["last_command_s"]))
+                        else:
+                            self.assertGreater(robot.send_action.call_count, 0)
+                            sent = robot.send_action.call_args.args[0]
+                            self.assertEqual(set(sent), {"wrist_roll.pos", "elbow_flex.pos"})
+                            np.testing.assert_allclose([sent["wrist_roll.pos"], sent["elbow_flex.pos"]],
+                                                       (self.hold + log["tgt"][-1])[[4, 2]])
+                        return
                     self.assertGreater(robot.send_action.call_count, 0)
                     self.assertEqual(robot.send_action.call_count, policy.call_count)
                     self.assertEqual(len(log["t"]), 8 if lose_ball else detector.call_count - len(log["post_t"]))
@@ -163,6 +201,20 @@ class CurrentPoseStartTest(unittest.TestCase):
             np.testing.assert_allclose(loops[0].target, 0)
             np.testing.assert_allclose(loops[1].target, .1 * run.ACTION_SCALE)
             self.assertTrue(results[1].send)
+
+    def test_tilt_feedback_returns_to_marked_goals_across_restarts(self):
+        from types import SimpleNamespace
+        det = np.array([.2, 0., 1., 1.])
+        limits = SimpleNamespace(max_ball=2., max_dev=2.)
+        neutral = np.radians([0., 0., .6, 0., -.35])
+        loop = self.run.TiltFeedbackLoop(np.eye(3), 0., [.2, 0.], limits, neutral)
+        for i in range(16):
+            loop.step(det, (i//2)/15, i/30)
+        np.testing.assert_allclose(loop.target, neutral)
+        step = loop.step(np.zeros(4), .54, .55)
+        self.assertFalse(step.send)
+        self.assertIsNotNone(step.stop_reason)
+        np.testing.assert_allclose(loop.target, neutral)
 
     def test_physical_zero_option_rejected_before_live_hardware_access(self):
         with patch('sys.argv', ['run_real', '--compare-physical-zero', 'source.npz']), \

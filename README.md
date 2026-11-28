@@ -213,6 +213,14 @@ HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/pyt
 
 本机 `--from-current` 的干跑和实机会使用同一份五点视觉校正。关节观测和 `--max-dev` 均以本轮零位为基准。按 **Ctrl+C** 结束并保持最后目标。日志中的 `home_deg` 和 `hold_goal_deg` 保存本轮起点，`joint_names` 记录关节顺序。下次运行会重新读取当时的姿态。
 
+本机两轴候选控制器使用 `--tilt-feedback`。在同一姿态下用双相机调平窗口的 **C** 键记录中心，取生成的 `center-*.npz` 作为 `--physical-zero`。在上方命令中追加以下参数做只读预演，将文件名替换为本轮中心记录。
+
+```bash
+--tilt-feedback --physical-zero "$center_file" --dry --seconds 3 --observe-after 1 --max-dev 2 --max-ball 2 --lost 1
+```
+
+该模式用腕相机球心相对标记位置及其速度计算肘部和腕滚转的目标角。目标相对标记时的持位角最多偏移 1.8°，每个控制周期最多变化 0.18°。任一有效球心距离超过 2 cm、控制中丢球或摄像头超过 250 ms 没有新帧时，控制停止。试验时让出运动范围，移除 `--dry` 后程序才会发送动作。日志的 `control_input` 为 `centroid_tilt_feedback`，`physical_zero_uw_cm` 是标记中心坐标系中的球位置，`tgt` 是相对于启动时持位目标的五轴偏移，`marked_hold_deg` 记录标记时的持位目标。
+
 #### 九点视觉采样时微调并记录角度
 
 让从臂保持调平姿态，从仓库根目录打开采样窗口。本轮续采使用同一个目录。

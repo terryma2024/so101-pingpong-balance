@@ -64,14 +64,20 @@ def centroid_position(det, homography):
     return np.full(2, np.nan)
 
 
-def load_physical_zero(path, matrix):
+def load_physical_zero(path, matrix, *, homography=None, tip_offset=None):
     """The operator marks the physical origin first. Median over the preceding second, in cm."""
     with np.load(path, allow_pickle=False) as log:
         if not np.array_equal(log["vision_matrix"], matrix):
             raise ValueError("零点日志和本轮的视觉校正矩阵不同")
         t = log["t"]
         marks = log["marker_times_s"]
-        coords = log["corrected_uw_cm"]
+        if homography is None:
+            coords = log["corrected_uw_cm"]
+        else:
+            if (not np.array_equal(log["centroid_homography"], homography)
+                    or float(log["centroid_w_offset_cm"]) != tip_offset):
+                raise ValueError("标记与当前球心映射不同")
+            coords = log["centered_centroid_uw_cm"]
         if (t.ndim != 1 or not t.size or coords.shape != (len(t), 2)
                 or marks.ndim != 1 or not marks.size or not np.isfinite(t).all()
                 or not t[0] <= marks[0] <= t[-1]):
@@ -141,6 +147,66 @@ class BalanceLoop:
         return BalanceStep(raw, b, idle, False, reason)
 
 
+class TiltFeedbackLoop:
+    """Absolute roll/elbow offsets from fresh camera centroids at a marked origin."""
+
+    def __init__(self, homography, tip_offset, zero, limits, neutral_offset=None):
+        self.homography = homography
+        self.offset = np.array([0., tip_offset])
+        self.zero = zero
+        self.max_ball_cm = min(2., limits.max_ball)
+        self.max_angle = np.radians(min(1.8, limits.max_dev))
+        self.axes = [JOINTS.index("wrist_roll"), JOINTS.index("elbow_flex")]
+        self.neutral = (np.zeros(2) if neutral_offset is None else
+                        np.asarray(neutral_offset)[self.axes])
+        if not np.isfinite(self.neutral).all() or np.any(np.abs(self.neutral) > self.max_angle):
+            raise ValueError("当前两轴目标与本轮标记的水平持位目标相差过大，请重新调平并记录中心")
+        # d(right, tip elevation) / d(roll, elbow), at the measured working pose.
+        self.inverse = np.linalg.inv([[.99999983, -.00000826], [0., -.99986321]])
+        self.velocity = np.zeros(2)
+        self.previous = self.last_tick = self.last_frame = None
+        self.target = np.zeros(len(JOINTS))
+        self.armed = True
+        self.seen_run = 0
+
+    def step(self, det, frame_time, tick):
+        raw_cm = centroid_position(det, self.homography) + self.offset
+        pos_m = (raw_cm - self.zero) / 100
+        valid = np.isfinite(pos_m).all()
+        if valid and self.last_frame != frame_time:
+            if self.previous is not None:
+                dt = tick - self.last_tick
+                if dt <= 0:
+                    raise ValueError("non-increasing camera poll time")
+                self.velocity = .55*self.velocity + .45*(pos_m-self.previous)/dt
+            self.previous = pos_m.copy()
+            self.last_frame, self.last_tick = frame_time, tick
+        state = np.r_[pos_m/.08, self.velocity/.5]
+        action = np.zeros(len(JOINTS))
+        reason = None
+        if self.armed:
+            eligible = valid and abs(det[0] - .2) < .25
+            self.seen_run = self.seen_run + 1 if eligible else 0
+            if self.seen_run >= 5:
+                self.armed = False
+        elif not valid:
+            reason = "ball centroid lost"
+        elif np.linalg.norm(pos_m)*100 > self.max_ball_cm:
+            reason = "ball centroid outside position limit"
+        else:
+            wanted = np.clip(self.inverse @ (.7*pos_m + .5*self.velocity),
+                             -self.max_angle, self.max_angle)
+            wanted = np.clip(self.neutral + wanted, -self.max_angle, self.max_angle)
+            delta = np.clip(wanted - self.target[self.axes], -np.radians(.18), np.radians(.18))
+            self.target[self.axes] += delta
+            action[self.axes] = delta / ACTION_SCALE
+            return BalanceStep(raw_cm/8, state, action, True, None)
+        if reason:
+            self.armed = True
+            self.seen_run = 0
+        return BalanceStep(raw_cm/8, state, action, False, reason)
+
+
 # Sim reference for --tilt-test: ball displacement (du, dw) in cm, 0.4 s after release on a blade held tilted +2 deg by one joint.
 # Only the signs are compared. shoulder_pan is not tested: it cannot tilt a level blade (its sign is checked with --jog).
 SIM_TILT = {"wrist_flex": (0.0, 1.64), "elbow_flex": (0.0, 1.64), "wrist_roll": (-1.63, 0.0)}
@@ -197,6 +263,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--est", default=str(ROOT / "weights/estimator.pt"))
     ap.add_argument("--controller", default=str(ROOT / "weights/controller.pt"))
+    ap.add_argument("--tilt-feedback", action="store_true",
+                    help="use bounded centroid feedback on wrist roll and elbow on my_follower")
     origin = ap.add_mutually_exclusive_group()
     origin.add_argument("--from-current", action="store_true", help="use the currently held, manually leveled tray as this run's home; preserve live hold goals")
     origin.add_argument("--home", default=str(ROOT / "hardware/home.json"), help="your level-paddle home pose (made by hardware.pose_guide)")
@@ -243,6 +311,10 @@ def main():
         ap.error("--compare-physical-zero requires --dry and a vision calibration")
     if a.physical_zero and not (a.from_current and calibration):
         ap.error("--physical-zero requires --from-current and a vision calibration")
+    if a.tilt_feedback and not (a.id == "my_follower" and a.from_current and a.physical_zero
+                                and a.observe_after > 0 and a.max_dev > 0 and a.max_ball > 0):
+        ap.error("--tilt-feedback requires my_follower, --from-current, --physical-zero, "
+                 "a timed observation tail and positive travel and ball limits")
     matrix = None
     homography = None
     centroid_w_offset = None
@@ -252,7 +324,7 @@ def main():
             matrix = np.array(data["matrix"], dtype=float)
             if data["transform"] != "[u_cm, w_cm, 1] @ matrix" or matrix.shape != (3, 2) or not np.isfinite(matrix).all():
                 raise ValueError("expected a finite 3 x 2 affine matrix in centimetres")
-            if a.compare_centroid:
+            if a.compare_centroid or a.tilt_feedback:
                 homography = np.asarray(data["centroid_homography"], dtype=float)
                 if homography.shape != (3, 3) or not np.isfinite(homography).all() or np.linalg.matrix_rank(homography) < 3:
                     raise ValueError("expected a finite full-rank 3 x 3 centroid_homography")
@@ -266,7 +338,18 @@ def main():
     zero_source = a.physical_zero or a.compare_physical_zero
     if zero_source:
         try:
-            physical_zero, zero_marker = load_physical_zero(zero_source, matrix)
+            if a.tilt_feedback:
+                if centroid_w_offset is None:
+                    raise ValueError("需要本机球心映射的纵向零点")
+                with np.load(zero_source, allow_pickle=False) as marked:
+                    if marked["joint_names"].tolist() != list(JOINTS):
+                        raise ValueError("中心记录的关节顺序与本机不同")
+                    marked_hold_deg = marked["hold_goal_deg"]
+                    if marked_hold_deg.shape != (5,) or not np.isfinite(marked_hold_deg).all():
+                        raise ValueError("中心记录缺少有效持位目标")
+            physical_zero, zero_marker = load_physical_zero(
+                zero_source, matrix, homography=homography if a.tilt_feedback else None,
+                tip_offset=centroid_w_offset)
         except (ValueError, OSError, KeyError, EOFError) as exc:
             ap.error(f"invalid physical zero log {zero_source}: {exc}")
         print("实物零点 (u,w) cm", np.round(physical_zero, 3), flush=True)
@@ -277,9 +360,10 @@ def main():
     if not (have_home or a.grip_only or a.from_current):
         raise SystemExit(f"no home pose at {a.home}: clamp the paddle with `--grip-only`, then run `uv run python -m hardware.pose_guide` (format: hardware/home_example.json)")
     home = np.array([json.load(open(a.home))[f"{j}.pos"] for j in JOINTS] if have_home else TARGET)  # no saved home yet: the sim home
-    controller = load_controller(a.controller)
-    estimator_model = load_est(a.est)
-    est = EstRunner(estimator_model)
+    if not a.tilt_feedback:
+        controller = load_controller(a.controller)
+        estimator_model = load_est(a.est)
+        est = EstRunner(estimator_model)
     cap = None if a.grip_only and not a.dry else open_camera(a.cam)  # clamping the paddle needs no camera
     latest, stop = {}, [False]
 
@@ -300,7 +384,7 @@ def main():
     bus = robot.bus
     bus.connect()
     def read():
-        if a.dry:
+        if a.dry or a.tilt_feedback:
             d = bus.sync_read("Present_Position", JOINTS, num_retry=2)
         else:
             d = bus.sync_read("Present_Position")
@@ -316,6 +400,9 @@ def main():
     if a.from_current:
         try:
             home, bias, limits = held_reference(bus)
+            if a.tilt_feedback:
+                neutral = np.radians(marked_hold_deg - (home + bias))
+                primary = TiltFeedbackLoop(homography, centroid_w_offset, physical_zero, a, neutral)
         except BaseException:
             stop[0] = True
             time.sleep(0.1)
@@ -378,10 +465,11 @@ def main():
         return tilt_test(a, robot, read, latest, est, home, bias, stop, cap, bus)
 
     initial_target = np.radians(q0 - home)
-    if zero_source:
+    if zero_source and not a.tilt_feedback:
         shifted = matrix.copy()
         shifted[2] -= physical_zero
-    primary = BalanceLoop(controller, est, shifted if a.physical_zero else matrix, initial_target, a)
+    if not a.tilt_feedback:
+        primary = BalanceLoop(controller, est, shifted if a.physical_zero else matrix, initial_target, a)
     comparison = None
     if a.compare_physical_zero:
         comparison = BalanceLoop(controller, EstRunner(estimator_model), shifted, initial_target, a)
@@ -461,7 +549,10 @@ def main():
             qd = 0.7 * qd + 0.3 * np.radians(q - q_prev) / max(dt, 1e-3); q_prev, t_prev = q, tick
             joint_state, joint_velocity = np.radians(q - home) / 0.2, qd * 0.1
             was_armed = primary.armed
-            step = primary.step(det, joint_state, joint_velocity)
+            if a.tilt_feedback:
+                step = primary.step(det, frame_time, tick)
+            else:
+                step = primary.step(det, joint_state, joint_velocity)
             raw, b, act = step.raw, step.state, step.action
             armed, tgt = primary.armed, primary.target
             if matrix is not None:
@@ -474,7 +565,9 @@ def main():
                     print(f"\nCONTROL ON  (ball at u {b[0]*8:+.1f} w {b[1]*8:+.1f} cm)", flush=True)
             if step.send and not a.dry and (not a.observe_after or time.perf_counter() - t_start < a.seconds):
                 last_command_s = time.perf_counter() - t_start
-                robot.send_action({f"{j}.pos": float(v) for j, v in zip(JOINTS, home + bias + np.degrees(tgt))})
+                goals = home + bias + np.degrees(tgt)
+                axes = primary.axes if a.tilt_feedback else range(len(JOINTS))
+                robot.send_action({f"{JOINTS[i]}.pos": float(goals[i]) for i in axes})
             if step.stop_reason:
                 episodes.append((time.perf_counter() - t0, step.stop_reason))
                 if a.observe_after:
@@ -571,7 +664,10 @@ def main():
         metadata.update(control_end_s=(control_end - t_start if control_end is not None else np.nan),
                         last_command_s=last_command_s)
     if a.physical_zero:
-        metadata["control_input"] = "physical_zero"
+        metadata["control_input"] = "centroid_tilt_feedback" if a.tilt_feedback else "physical_zero"
+    if a.tilt_feedback:
+        metadata.update(centroid_homography=homography, centroid_w_offset_cm=centroid_w_offset,
+                        marked_hold_deg=marked_hold_deg)
     if comparison or a.compare_centroid:
         metadata["marker_times_s"] = np.array(markers, dtype=float)
     if comparison:
