@@ -8,7 +8,7 @@ from pathlib import Path
 from lerobot.robots.so_follower.config_so_follower import SOFollowerRobotConfig
 from lerobot.robots.so_follower.so_follower import SOFollower
 
-from hardware.init_tray import check_arm, ramp
+from hardware.init_tray import LOCAL_POSE_SPEED_DEG_S, check_arm, ramp
 from hardware.pose_guide import JOINTS
 
 
@@ -30,9 +30,9 @@ def park(bus, target):
             raise ValueError(f"{joint} 卸力位超出校准行程。")
     limits = bus.sync_read("Max_Temperature_Limit", num_retry=2)
     check_arm(bus, limits)
-    print("五轴正在缓慢回到卸力位。", flush=True)
+    print(f"五轴正在回到卸力位，峰值速度上限为 {LOCAL_POSE_SPEED_DEG_S:g}°/s。", flush=True)
     try:
-        ramp(bus, target, 10.0, temperature_limits=limits)
+        ramp(bus, target, LOCAL_POSE_SPEED_DEG_S, temperature_limits=limits)
         # Allow settling, then require three consecutive readbacks within tolerance.
         stable = 0
         for _ in range(15):

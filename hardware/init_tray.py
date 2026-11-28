@@ -27,6 +27,7 @@ BALANCED_POSE = {
 }
 PITCH = "wrist_flex"
 PITCH_TOLERANCE = 0.15
+LOCAL_POSE_SPEED_DEG_S = 15.0
 
 
 def pose_tolerance(joint):
@@ -194,7 +195,8 @@ def main():
             bus.sync_write("Goal_Position", present)
             bus.enable_torque(JOINTS, num_retry=2)
             cancel_ramp_on_error = True
-            ramp(bus, target, 10.0, temperature_limits=limits)
+            speed = LOCAL_POSE_SPEED_DEG_S if args.id == "my_follower" else 10.0
+            ramp(bus, target, speed, temperature_limits=limits)
             time.sleep(0.5)
         q = bus.sync_read("Present_Position", JOINTS, num_retry=2)
         print("五轴实测角度（度）", {j: round(q[j], 3) for j in JOINTS}, flush=True)

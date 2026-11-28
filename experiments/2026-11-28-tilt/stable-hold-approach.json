@@ -1,0 +1,43 @@
+{
+  "command_limit_deg_s": 15,
+  "empty_tray": true,
+  "init_ramp_s": 9.050142939027864,
+  "park_ramp_s": 8.635662918968592,
+  "timing": "Elapsed time inside the bounded five-axis ramp, including serial I/O. Grip, trim, settling and release checks fall outside these times.",
+  "pitch_sum_difference_deg": -1.7763568394002505e-15,
+  "roll": {
+    "prepare": {
+      "initial_encoder": 2107,
+      "final_encoder": 2082,
+      "final_register": 2075,
+      "min_encoder": 2082,
+      "max_encoder": 2107,
+      "elapsed_s": 0.8478415969875641
+    },
+    "launch": {
+      "initial_encoder": 2082,
+      "final_encoder": 2091,
+      "final_register": 2097,
+      "min_encoder": 2082,
+      "max_encoder": 2091,
+      "elapsed_s": 0.9521554340026341
+    },
+    "extend": {
+      "initial_encoder": 2091,
+      "final_encoder": 2097,
+      "final_register": 2102,
+      "min_encoder": 2091,
+      "max_encoder": 2097,
+      "elapsed_s": 1.0605653320089914
+    },
+    "settle": {
+      "initial_encoder": 2097,
+      "final_encoder": 2097,
+      "final_register": 2085,
+      "min_encoder": 2097,
+      "max_encoder": 2097,
+      "elapsed_s": 0.7695004689740017
+    }
+  },
+  "park_readback": "2026-11-28 23:24:37 +0800, six torque enable and status registers zero"
+}

@@ -34,11 +34,18 @@ class TorqueOffTest(unittest.TestCase):
             runpy.run_module("hardware.torque_off", run_name="__main__")
 
     def test_returns_five_axes_before_disabling(self):
+        joint = "shoulder_lift"
+        self.q[joint] = self.target[joint] + 60
+        initial = self.q[joint]
         self.run_cli()
         for j in self.target:
             self.assertAlmostEqual(self.q[j], self.target[j])
         self.assertTrue(self.bus.sync_write.called)
         self.assertTrue(all(set(c.args[1]) == set(self.q) for c in self.bus.sync_write.call_args_list))
+        positions = [initial] + [c.args[1][joint] for c in self.bus.sync_write.call_args_list]
+        peak_speed = max(abs(b - a) for a, b in zip(positions, positions[1:])) / 0.05
+        self.assertGreater(peak_speed, 14)
+        self.assertLessEqual(peak_speed, 15)
         self.assertFalse(any(self.power.values()))
 
     def test_refuses_release_when_position_does_not_follow(self):

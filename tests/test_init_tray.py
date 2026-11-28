@@ -75,6 +75,7 @@ class InitTrayTest(unittest.TestCase):
         self.assertEqual(clamp.call_count, 2)
         self.assertGreaterEqual(sum(c.args[0] == "Present_Position" for c in bus.sync_read.call_args_list), 13)
         move.assert_called_once()
+        self.assertEqual(move.call_args.args[2], 15.0)
         commanded = move.call_args.args[1]
         self.assertEqual(commanded.keys(), target.keys())
         for joint in target:
