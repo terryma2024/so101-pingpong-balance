@@ -11,6 +11,47 @@ from sim.env import BalanceEnv, follower_angles
 from sim.fan_tray import edge_radius
 
 
+def prescribed_motion(env, t, q, init, initial_grade_deg=None):
+    """Prescribe measured angles in radians with initial ball coordinates in meters and optional initial tray grade."""
+    env.reset(seed=0, options={"initial_q": q[0], "hold_target": q[0]})
+    m, d = env.m, env.d
+    center, n, u, w = env.blade_frame()
+    d.qpos[env.ball_qadr : env.ball_qadr + 3] = (
+        center + n * (env.half_thickness + env.ball_radius) + u * init[0] + w * init[1]
+    )
+    d.qvel[:] = 0
+    # Prescribe both angles and velocities at each solver step. Large joint
+    # armature suppresses feedback of contact or actuation onto the given arm path.
+    m.dof_armature[env.v_adr] = 1e5
+    up = n
+    if initial_grade_deg is not None:
+        slope = np.tan(np.radians(initial_grade_deg))
+        up = n + slope[0] * u + slope[1] * w
+        up = up / np.linalg.norm(up)
+    m.opt.gravity[:] = -9.81 * up
+    dt = m.opt.timestep
+    grid = np.arange(int(np.ceil(t[-1] / dt)) + 2) * dt
+    angle = np.stack([np.interp(grid, t, col) for col in q.T], axis=1)
+    vel = np.diff(angle, axis=0) / dt
+    pred = []
+    edge = None
+    for k in range(len(vel)):
+        d.qpos[env.q_adr] = angle[k]
+        d.qvel[env.v_adr] = vel[k]
+        mujoco.mj_forward(m, d)
+        c, n, u, w = env.blade_frame()
+        rel = d.qpos[env.ball_qadr : env.ball_qadr + 3] - c
+        xy = rel @ np.stack([u, w]).T
+        pred.append(xy)
+        if np.linalg.norm(xy) > edge_radius(np.arctan2(xy[1], xy[0])):
+            edge = grid[k]
+            break
+        mujoco.mj_step(m, d)
+    grid = grid[: len(pred)]
+    pred = np.array(pred)
+    return grid, pred, edge
+
+
 def replay(path, stationary=False):
     with np.load(path) as z:
         t = np.r_[z["t"], z.get("post_t", z["t"][:0])]
@@ -27,38 +68,8 @@ def replay(path, stationary=False):
         q = np.stack([follower_angles(v) for v in q])
         if stationary:
             q[:] = q[0]
-        env.reset(seed=0, options={"initial_q": q[0], "hold_target": q[0]})
-        m, d = env.m, env.d
-        center, n, u, w = env.blade_frame()
         init = np.median(observed[take & (t < t[0] + 0.25)], axis=0)
-        d.qpos[env.ball_qadr : env.ball_qadr + 3] = (
-            center + n * (env.half_thickness + env.ball_radius) + u * init[0] + w * init[1]
-        )
-        d.qvel[:] = 0
-        # Prescribe both angles and velocities at each solver step. Large joint
-        # armature suppresses feedback of contact or actuation onto the given arm path.
-        m.dof_armature[env.v_adr] = 1e5
-        m.opt.gravity[:] = -9.81 * n
-        dt = m.opt.timestep
-        grid = np.arange(int(np.ceil(t[-1] / dt)) + 2) * dt
-        angle = np.stack([np.interp(grid, t, col) for col in q.T], axis=1)
-        vel = np.diff(angle, axis=0) / dt
-        pred = []
-        edge = None
-        for k in range(len(vel)):
-            d.qpos[env.q_adr] = angle[k]
-            d.qvel[env.v_adr] = vel[k]
-            mujoco.mj_forward(m, d)
-            c, n, u, w = env.blade_frame()
-            rel = d.qpos[env.ball_qadr : env.ball_qadr + 3] - c
-            xy = rel @ np.stack([u, w]).T
-            pred.append(xy)
-            if np.linalg.norm(xy) > edge_radius(np.arctan2(xy[1], xy[0])):
-                edge = grid[k]
-                break
-            mujoco.mj_step(m, d)
-        grid = grid[: len(pred)]
-        pred = np.array(pred)
+        grid, pred, edge = prescribed_motion(env, t, q, init)
         idx = take & (t <= grid[-1]) & (t < deadline)
         aligned = np.stack([np.interp(t[idx], grid, col) for col in pred.T], axis=1)
         err = (aligned - observed[idx]) * 1000

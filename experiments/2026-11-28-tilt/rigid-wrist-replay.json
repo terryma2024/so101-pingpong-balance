@@ -1,0 +1,367 @@
+{
+  "resistance_deg": {
+    "published_contact": null,
+    "rolling_drag": 0.6267914299244585,
+    "breakaway": 0.956358217693905,
+    "breakaway_with_fitted_grade": 0.956358217693905
+  },
+  "assumptions": "Measured mount and wrist encoder histories. Other axes fixed, launch stationary. Compare camera positions at receipt time minus 40 ms, through control stop or two seconds. All variants assume an initially level fan except the last, which uses the previously fitted uniform grade at the measured launch pose. The two rolling contact coefficients are effective lengths computed as ball radius times tangent of a previously identified resistance angle.",
+  "trials": {
+    "left-catch-real": {
+      "published_contact": {
+        "horizon_s": 1.5104224090254865,
+        "simulated_delta_mm": [
+          26.40504985145975,
+          -0.038324806316389015
+        ],
+        "measured_delta_mm": [
+          5.0648955158148965,
+          11.028676543096026
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 8.91198009002801
+      },
+      "rolling_drag": {
+        "horizon_s": 1.5104224090254865,
+        "simulated_delta_mm": [
+          11.92739445056683,
+          0.004437350189614442
+        ],
+        "measured_delta_mm": [
+          5.0648955158148965,
+          11.028676543096026
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 4.800415519196791
+      },
+      "breakaway": {
+        "horizon_s": 1.5104224090254865,
+        "simulated_delta_mm": [
+          5.902375457323258,
+          0.30438609212151935
+        ],
+        "measured_delta_mm": [
+          5.0648955158148965,
+          11.028676543096026
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 3.677180352126638
+      },
+      "breakaway_with_fitted_grade": {
+        "horizon_s": 1.5104224090254865,
+        "simulated_delta_mm": [
+          -13.255450935701358,
+          -0.31374416426151974
+        ],
+        "measured_delta_mm": [
+          5.0648955158148965,
+          11.028676543096026
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 10.522594997447928
+      }
+    },
+    "stable-hold-active": {
+      "published_contact": {
+        "horizon_s": 1.945705307975877,
+        "simulated_delta_mm": [
+          -37.11912078057027,
+          0.0565624874084929
+        ],
+        "measured_delta_mm": [
+          -0.07870473536681288,
+          -0.020492976180946698
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 17.875892130429687
+      },
+      "rolling_drag": {
+        "horizon_s": 1.945705307975877,
+        "simulated_delta_mm": [
+          -9.011880842688708,
+          -0.16622680212759855
+        ],
+        "measured_delta_mm": [
+          -0.07870473536681288,
+          -0.020492976180946698
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 6.233295841974593
+      },
+      "breakaway": {
+        "horizon_s": 1.945705307975877,
+        "simulated_delta_mm": [
+          -3.7438087009796055,
+          -0.06213908496276188
+        ],
+        "measured_delta_mm": [
+          -0.07870473536681288,
+          -0.020492976180946698
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 2.9875854777602977
+      },
+      "breakaway_with_fitted_grade": {
+        "horizon_s": 1.945705307975877,
+        "simulated_delta_mm": [
+          -56.47736245409733,
+          8.203861523908518
+        ],
+        "measured_delta_mm": [
+          -0.07870473536681288,
+          -0.020492976180946698
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 29.071271743550554
+      }
+    },
+    "near-threshold-active": {
+      "published_contact": {
+        "horizon_s": 1.1460966640524566,
+        "simulated_delta_mm": [
+          7.913097268347096,
+          0.04434738805462632
+        ],
+        "measured_delta_mm": [
+          7.72898940403425,
+          -6.785277351326213
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 3.85368346277544
+      },
+      "rolling_drag": {
+        "horizon_s": 1.1460966640524566,
+        "simulated_delta_mm": [
+          6.080838407071381,
+          0.04140793432390108
+        ],
+        "measured_delta_mm": [
+          7.72898940403425,
+          -6.785277351326213
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 3.515591701010901
+      },
+      "breakaway": {
+        "horizon_s": 1.1460966640524566,
+        "simulated_delta_mm": [
+          4.0373664971370005,
+          0.027873829425154914
+        ],
+        "measured_delta_mm": [
+          7.72898940403425,
+          -6.785277351326213
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 3.589335244811634
+      },
+      "breakaway_with_fitted_grade": {
+        "horizon_s": 1.1460966640524566,
+        "simulated_delta_mm": [
+          -10.55868160742458,
+          -0.2720266300095762
+        ],
+        "measured_delta_mm": [
+          7.72898940403425,
+          -6.785277351326213
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 10.69025678094558
+      }
+    },
+    "early-brake-real": {
+      "published_contact": {
+        "horizon_s": 1.8085449549625627,
+        "simulated_delta_mm": [
+          -53.693149468371686,
+          -0.05449550423319627
+        ],
+        "measured_delta_mm": [
+          -4.213272312496137,
+          20.947971817263817
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 24.351810044970044
+      },
+      "rolling_drag": {
+        "horizon_s": 1.8085449549625627,
+        "simulated_delta_mm": [
+          -11.818151891005765,
+          -0.008676243924239824
+        ],
+        "measured_delta_mm": [
+          -4.213272312496137,
+          20.947971817263817
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 9.515468971186321
+      },
+      "breakaway": {
+        "horizon_s": 1.8085449549625627,
+        "simulated_delta_mm": [
+          -3.7033779874589,
+          0.08791931351655191
+        ],
+        "measured_delta_mm": [
+          -4.213272312496137,
+          20.947971817263817
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 12.507979929854207
+      },
+      "breakaway_with_fitted_grade": {
+        "horizon_s": 1.8085449549625627,
+        "simulated_delta_mm": [
+          11.176036939966718,
+          -2.854198138940308
+        ],
+        "measured_delta_mm": [
+          -4.213272312496137,
+          20.947971817263817
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 19.11913199270844
+      }
+    },
+    "paired-brake-real": {
+      "published_contact": {
+        "horizon_s": 1.7051080140308477,
+        "simulated_delta_mm": [
+          -54.67103659034091,
+          24.020407307385607
+        ],
+        "measured_delta_mm": [
+          2.635329659268386,
+          20.761259178735184
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 25.09784223960938
+      },
+      "rolling_drag": {
+        "horizon_s": 1.7051080140308477,
+        "simulated_delta_mm": [
+          -14.128394533346992,
+          11.452204658878529
+        ],
+        "measured_delta_mm": [
+          2.635329659268386,
+          20.761259178735184
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 7.994649646549168
+      },
+      "breakaway": {
+        "horizon_s": 1.7051080140308477,
+        "simulated_delta_mm": [
+          -5.635487817563577,
+          6.163815706544837
+        ],
+        "measured_delta_mm": [
+          2.635329659268386,
+          20.761259178735184
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 7.7296241945595865
+      },
+      "breakaway_with_fitted_grade": {
+        "horizon_s": 1.7051080140308477,
+        "simulated_delta_mm": [
+          5.987671707837817,
+          4.332212736941521
+        ],
+        "measured_delta_mm": [
+          2.635329659268386,
+          20.761259178735184
+        ],
+        "edge_time_s": null,
+        "rmse_mm": 11.214371003729129
+      }
+    }
+  },
+  "left_paired_forecast_from_empty_pitch": {
+    "1": {
+      "published_contact": {
+        "paired_change_mm": [
+          26.571330114806337,
+          -14.883824558174409
+        ],
+        "incremental_pitch_effect_mm": [
+          0.16628026334658585,
+          -14.84549975185802
+        ]
+      },
+      "rolling_drag": {
+        "paired_change_mm": [
+          12.96012325472583,
+          -10.783848991250263
+        ],
+        "incremental_pitch_effect_mm": [
+          1.0327288041589995,
+          -10.788286341439878
+        ]
+      },
+      "breakaway": {
+        "paired_change_mm": [
+          6.271963743182395,
+          -6.572603587515912
+        ],
+        "incremental_pitch_effect_mm": [
+          0.3695882858591375,
+          -6.876989679637432
+        ]
+      },
+      "breakaway_with_fitted_grade": {
+        "paired_change_mm": [
+          -13.737598918211951,
+          -7.140457153413176
+        ],
+        "incremental_pitch_effect_mm": [
+          -0.4821479825105932,
+          -6.826712989151656
+        ]
+      }
+    },
+    "2": {
+      "published_contact": {
+        "paired_change_mm": [
+          26.473830954649184,
+          -15.18159531624059
+        ],
+        "incremental_pitch_effect_mm": [
+          0.06878110318943342,
+          -15.143270509924202
+        ]
+      },
+      "rolling_drag": {
+        "paired_change_mm": [
+          12.52198166916411,
+          -10.793315459908964
+        ],
+        "incremental_pitch_effect_mm": [
+          0.5945872185972796,
+          -10.79775281009858
+        ]
+      },
+      "breakaway": {
+        "paired_change_mm": [
+          6.550393114915645,
+          -7.012128271305605
+        ],
+        "incremental_pitch_effect_mm": [
+          0.648017657592387,
+          -7.316514363427125
+        ]
+      },
+      "breakaway_with_fitted_grade": {
+        "paired_change_mm": [
+          -13.565028449592994,
+          -7.263824137991691
+        ],
+        "incremental_pitch_effect_mm": [
+          -0.3095775138916359,
+          -6.950079973730171
+        ]
+      }
+    }
+  }
+}

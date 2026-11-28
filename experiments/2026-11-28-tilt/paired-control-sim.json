@@ -1,0 +1,221 @@
+{
+  "conditions": "One left placement at rest. Moving rigid fan with the identified asymmetric two-wrist servo model. Position sampled at 15 Hz with a 40 ms delay. Observation is the simulated ball position. Six contact/grade scenarios, each with a passive control.",
+  "cases": [
+    {
+      "resistance_deg": 0.6267914299244585,
+      "tip_grade_deg": -0.25,
+      "active": false,
+      "seconds_until_stop": 1.2666666666666666,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 15.650163806370921,
+      "final_mm": [
+        -14.000002152595181,
+        14.992723353365431
+      ],
+      "tail_peak_radius_mm": 20.512966967828397,
+      "tail_peak_speed_mm_s": 8.835337760448818,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.6267914299244585,
+      "tip_grade_deg": -0.25,
+      "active": true,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 0.3149052796952922,
+      "final_mm": [
+        -0.4213718384033408,
+        4.40017143433569
+      ],
+      "tail_peak_radius_mm": 10.37174964071666,
+      "tail_peak_speed_mm_s": 11.428808251964025,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.6267914299244585,
+      "tip_grade_deg": 0.0,
+      "active": false,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 15.592150817307743,
+      "final_mm": [
+        -14.0146676461242,
+        7.412850638333682
+      ],
+      "tail_peak_radius_mm": 15.9065492585368,
+      "tail_peak_speed_mm_s": 2.1693867679121794,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.6267914299244585,
+      "tip_grade_deg": 0.0,
+      "active": true,
+      "seconds_until_stop": 2.0666666666666664,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 6.393852649123501,
+      "final_mm": [
+        -5.197989002377464,
+        -21.017312650776464
+      ],
+      "tail_peak_radius_mm": 21.650554744147446,
+      "tail_peak_speed_mm_s": 40.00607954917235,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.6267914299244585,
+      "tip_grade_deg": 0.25,
+      "active": false,
+      "seconds_until_stop": 2.8,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 14.000046197391818,
+      "final_mm": [
+        -13.99948435718201,
+        -14.96326498739543
+      ],
+      "tail_peak_radius_mm": 20.491092243948287,
+      "tail_peak_speed_mm_s": 10.815160382353527,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.6267914299244585,
+      "tip_grade_deg": 0.25,
+      "active": true,
+      "seconds_until_stop": 1.6,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 12.270955183767631,
+      "final_mm": [
+        -12.17451334851206,
+        -18.07146336305819
+      ],
+      "tail_peak_radius_mm": 21.789827061164406,
+      "tail_peak_speed_mm_s": 50.11903833264657,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.956358217693905,
+      "tip_grade_deg": -0.25,
+      "active": false,
+      "seconds_until_stop": 2.2666666666666666,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 15.649864526813976,
+      "final_mm": [
+        -14.000002062711326,
+        14.545039107286206
+      ],
+      "tail_peak_radius_mm": 20.18807123992796,
+      "tail_peak_speed_mm_s": 5.084620003496649,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.956358217693905,
+      "tip_grade_deg": -0.25,
+      "active": true,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 0.3036067108155687,
+      "final_mm": [
+        -0.7923120726065124,
+        -1.7029396838997908
+      ],
+      "tail_peak_radius_mm": 4.129278103242998,
+      "tail_peak_speed_mm_s": 12.766777151960515,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.956358217693905,
+      "tip_grade_deg": 0.0,
+      "active": false,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 15.426691431427143,
+      "final_mm": [
+        -13.986210566791629,
+        6.611884347289546
+      ],
+      "tail_peak_radius_mm": 15.567139398653165,
+      "tail_peak_speed_mm_s": 3.7295131844352967,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.956358217693905,
+      "tip_grade_deg": 0.0,
+      "active": true,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 6.170209410090177,
+      "final_mm": [
+        0.15844212400934343,
+        -6.170286915253574
+      ],
+      "tail_peak_radius_mm": 6.276364209984971,
+      "tail_peak_speed_mm_s": 5.813464975721491,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.956358217693905,
+      "tip_grade_deg": 0.25,
+      "active": false,
+      "seconds_until_stop": 5.8,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 14.000002010451656,
+      "final_mm": [
+        -13.999995927876196,
+        -14.621883660516465
+      ],
+      "tail_peak_radius_mm": 20.243501865098054,
+      "tail_peak_speed_mm_s": 5.712392303844886,
+      "passed": false
+    },
+    {
+      "resistance_deg": 0.956358217693905,
+      "tip_grade_deg": 0.25,
+      "active": true,
+      "seconds_until_stop": 1.9333333333333333,
+      "start_mm": [
+        -14.0,
+        7.0
+      ],
+      "closest_radius_mm": 9.778872761585303,
+      "final_mm": [
+        -9.568281840004726,
+        -19.158813594582035
+      ],
+      "tail_peak_radius_mm": 21.4152318624316,
+      "tail_peak_speed_mm_s": 36.21937978958965,
+      "passed": false
+    }
+  ]
+}
