@@ -1,0 +1,39 @@
+{
+  "initial_roll_encoder": 2080,
+  "initial_goal_register": 2082,
+  "actual_q_deg": [
+    1.010989010989011,
+    -36.967032967032964,
+    14.285714285714286,
+    25.846153846153847,
+    2.857142857142857
+  ],
+  "pitch_grade_error_from_reference_deg": -0.08791208791208582,
+  "screen_nominal_position_mm": [
+    11.5,
+    1.0
+  ],
+  "initial_rest_assumption_by_model": {
+    "uniform": {
+      "grade_norm_deg": 0.23666074303788223,
+      "static_threshold_deg": 0.956358217693905,
+      "static_from_zero_speed": true
+    },
+    "local": {
+      "grade_norm_deg": 0.16716464343508303,
+      "static_threshold_deg": 0.9993050357641909,
+      "static_from_zero_speed": true
+    }
+  },
+  "operator_report": "无法放稳",
+  "placement_accepted": false,
+  "active_commands": 0,
+  "reason": "Placement window was cancelled before the stationary baseline and control started. No release position, velocity or direction was saved.",
+  "park": "Six torque enables and status codes read back as zero at 2026-11-28 23:20:52 +0800.",
+  "candidate_at_preflight": [
+    8.0,
+    0.38,
+    0.6,
+    8.0
+  ]
+}
