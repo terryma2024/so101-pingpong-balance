@@ -1,0 +1,247 @@
+{
+  "marked": {
+    "residual_counts": [
+      7.0,
+      32.00000000000001
+    ],
+    "rows": [
+      {
+        "pos_mm": [
+          10,
+          0
+        ],
+        "grade_deg": [
+          0,
+          0
+        ],
+        "why": "ball centroid outside position limit",
+        "observed_s": 2.3333333333333335,
+        "command_count": 65,
+        "control_s": 2.166666666666667,
+        "peak_mm": 21.25533609084293,
+        "final_mm": 21.25533609084293,
+        "last2_max_mm": 21.25533609084293
+      },
+      {
+        "pos_mm": [
+          -10,
+          0
+        ],
+        "grade_deg": [
+          0,
+          0
+        ],
+        "why": "ball centroid outside position limit",
+        "observed_s": 2.3333333333333335,
+        "command_count": 65,
+        "control_s": 2.166666666666667,
+        "peak_mm": 21.271934357594716,
+        "final_mm": 21.271934357594716,
+        "last2_max_mm": 21.271934357594716
+      },
+      {
+        "pos_mm": [
+          0,
+          10
+        ],
+        "grade_deg": [
+          0,
+          0
+        ],
+        "why": "ball centroid outside position limit",
+        "observed_s": 2.8,
+        "command_count": 79,
+        "control_s": 2.6333333333333333,
+        "peak_mm": 21.420023967793785,
+        "final_mm": 21.420023967793785,
+        "last2_max_mm": 21.420023967793785
+      },
+      {
+        "pos_mm": [
+          0,
+          -10
+        ],
+        "grade_deg": [
+          0,
+          0
+        ],
+        "why": "ball centroid outside position limit",
+        "observed_s": 1.6666666666666667,
+        "command_count": 45,
+        "control_s": 1.5,
+        "peak_mm": 20.206654932668773,
+        "final_mm": 20.206654932668773,
+        "last2_max_mm": 20.206654932668773
+      },
+      {
+        "pos_mm": [
+          10,
+          0
+        ],
+        "grade_deg": [
+          0.12,
+          -0.18
+        ],
+        "why": "ball centroid outside position limit",
+        "observed_s": 3.033333333333333,
+        "command_count": 86,
+        "control_s": 2.8666666666666667,
+        "peak_mm": 22.45095248870642,
+        "final_mm": 22.45095248870642,
+        "last2_max_mm": 22.45095248870642
+      },
+      {
+        "pos_mm": [
+          10,
+          0
+        ],
+        "grade_deg": [
+          -0.18,
+          0.12
+        ],
+        "why": "ball centroid outside position limit",
+        "observed_s": 1.3,
+        "command_count": 34,
+        "control_s": 1.1333333333333333,
+        "peak_mm": 19.654486167950882,
+        "final_mm": 19.654486167950882,
+        "last2_max_mm": 19.654486167950882
+      }
+    ]
+  },
+  "verified": {
+    "residual_counts": [
+      7.0,
+      13.000000000000034
+    ],
+    "rows": [
+      {
+        "pos_mm": [
+          10,
+          0
+        ],
+        "grade_deg": [
+          0,
+          0
+        ],
+        "why": "time",
+        "observed_s": 10.366666666666667,
+        "command_count": 307,
+        "control_s": 10.200000000000001,
+        "peak_mm": 9.999999999999986,
+        "final_mm": 1.3236215671002414,
+        "last2_max_mm": 2.02312339461172
+      },
+      {
+        "pos_mm": [
+          -10,
+          0
+        ],
+        "grade_deg": [
+          0,
+          0
+        ],
+        "why": "time",
+        "observed_s": 10.366666666666667,
+        "command_count": 307,
+        "control_s": 10.200000000000001,
+        "peak_mm": 10.000000000000009,
+        "final_mm": 1.8910237721091125,
+        "last2_max_mm": 5.537569969153032
+      },
+      {
+        "pos_mm": [
+          0,
+          10
+        ],
+        "grade_deg": [
+          0,
+          0
+        ],
+        "why": "time",
+        "observed_s": 10.366666666666667,
+        "command_count": 307,
+        "control_s": 10.200000000000001,
+        "peak_mm": 10.000000000000076,
+        "final_mm": 1.3034958721465457,
+        "last2_max_mm": 2.9844186415199268
+      },
+      {
+        "pos_mm": [
+          0,
+          -10
+        ],
+        "grade_deg": [
+          0,
+          0
+        ],
+        "why": "time",
+        "observed_s": 10.366666666666667,
+        "command_count": 307,
+        "control_s": 10.200000000000001,
+        "peak_mm": 10.00000000000009,
+        "final_mm": 2.3861831908154,
+        "last2_max_mm": 4.171096829714494
+      },
+      {
+        "pos_mm": [
+          10,
+          0
+        ],
+        "grade_deg": [
+          0.12,
+          -0.18
+        ],
+        "why": "time",
+        "observed_s": 10.366666666666667,
+        "command_count": 307,
+        "control_s": 10.200000000000001,
+        "peak_mm": 9.999999999999986,
+        "final_mm": 1.228554344653997,
+        "last2_max_mm": 2.6148274513949206
+      },
+      {
+        "pos_mm": [
+          10,
+          0
+        ],
+        "grade_deg": [
+          -0.18,
+          0.12
+        ],
+        "why": "time",
+        "observed_s": 10.366666666666667,
+        "command_count": 307,
+        "control_s": 10.200000000000001,
+        "peak_mm": 13.98600171735583,
+        "final_mm": 1.3065270790171928,
+        "last2_max_mm": 2.660920878522235
+      }
+    ]
+  },
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+  ],
+  "encoder_span_during_adjustment_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "num_camera_encoder_samples": 54,
+  "adjustment_s": 3.5384187870076858,
+  "pitch_goal_increment_counts": 19,
+  "marked_pitch_hold_deg": 21.714285714285715,
+  "verified_pitch_hold_deg": 23.384615384615383,
+  "center_delta_mm": [
+    -0.4688005384890115,
+    -0.7667893766405831
+  ],
+  "measurement_source": "pitch-hold-transfer.npz",
+  "model": "wrist_pair_mujoco.episode; measured angles, hold and center from respective log. Static release, original camera timing and default 1-tick latency."
+}
