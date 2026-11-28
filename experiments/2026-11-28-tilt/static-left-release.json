@@ -1,0 +1,72 @@
+{
+  "relative_to": "Enter",
+  "reference_run": "real_204000.npz",
+  "reference_t_s": 6.01,
+  "before_encoder_deg": [
+    0.8351648351648352,
+    -36.967032967032964,
+    15.604395604395604,
+    24.87912087912088,
+    2.32967032967033
+  ],
+  "target_encoder_deg": [
+    0.5714285714285714,
+    -36.967032967032964,
+    15.604395604395604,
+    24.87912087912088,
+    2.32967032967033
+  ],
+  "after_encoder_deg": [
+    0.5714285714285714,
+    -36.967032967032964,
+    15.692307692307692,
+    24.791208791208792,
+    2.32967032967033
+  ],
+  "held_goal_deg": [
+    0.9230769230769231,
+    -37.05494505494506,
+    15.340659340659341,
+    24.263736263736263,
+    2.769230769230769
+  ],
+  "release_target_mm": [
+    -16.4,
+    -5.9
+  ],
+  "stationary_median_mm": [
+    -16.765485043598538,
+    -7.936612900657771
+  ],
+  "conservative_start_s": -2.35,
+  "wrist_frames": 173,
+  "wrist_span_s": 10.400535904977005,
+  "max_distance_from_median_mm": 0.6503789023337457,
+  "max_absolute_radius_mm": 19.109373232251404,
+  "side_frames": 107,
+  "side_span_s": 10.376558871997986,
+  "side_max_distance_from_median_px": 0.6736621155532807,
+  "source": "static-left-release.npz",
+  "release_image": "static-left-release.jpg",
+  "prediction": {
+    "initial_mm": [
+      -16.765485,
+      -7.936613
+    ],
+    "vel_mm_s": [
+      0.0,
+      0.0
+    ],
+    "grade_deg": [
+      -0.5428381481507597,
+      -0.17617183178119294
+    ],
+    "predicted_displacement_1s_mm": [
+      27.930297710526755,
+      9.064575854214137
+    ],
+    "first_3mm_s": 0.3333333333333333,
+    "predicted_edge_s": 1.90625
+  },
+  "joints_written_during_static_capture": []
+}

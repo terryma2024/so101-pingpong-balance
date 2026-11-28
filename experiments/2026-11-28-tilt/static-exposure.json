@@ -1,0 +1,171 @@
+{
+  "time_origin": "first camera receipt, seconds",
+  "condition": "stationary hold, freshly opened cameras",
+  "dry_source": "real_210129_dry.npz",
+  "data": "static-exposure.npz",
+  "wrist_mm": {
+    "first": [
+      -16.783701871028804,
+      -8.24691712886851
+    ],
+    "median_of_last_10": [
+      -18.843980209109464,
+      -11.078921922112254
+    ],
+    "shift_norm": 3.502141913075475,
+    "first_and_last_10_mean_bgr_intensity": [
+      140.61774956597222,
+      117.06272569444445
+    ]
+  },
+  "side_px": {
+    "first": [
+      360.4705946894887,
+      110.40443274083827
+    ],
+    "median_of_last_10": [
+      360.45131810656625,
+      110.64336704012463
+    ],
+    "shift_norm": 0.2397106297697858,
+    "first_and_last_10_mean_bgr_intensity": [
+      145.01745334201388,
+      144.51469618055557
+    ]
+  },
+  "different_detectors_offline": {
+    "stock_homography": {
+      "fit": {
+        "n": 9,
+        "rms_mm": 3.363682808605472,
+        "worst_mm": 5.351634558166285
+      },
+      "diagonal": {
+        "n": 5,
+        "rms_mm": 11.454968110214173,
+        "worst_mm": 17.75402247353624
+      },
+      "left": {
+        "n": 5,
+        "rms_mm": 4.338799870925133,
+        "worst_mm": 6.491177377156564
+      },
+      "warm_shift_mm": [
+        -2.1628849906227856,
+        -2.870533640976838
+      ],
+      "probe_count": 3
+    },
+    "stock_size": {
+      "fit": {
+        "n": 9,
+        "rms_mm": 2.561857253313589,
+        "worst_mm": 3.7747032536279312
+      },
+      "diagonal": {
+        "n": 5,
+        "rms_mm": 9.14359382083774,
+        "worst_mm": 15.461799347827952
+      },
+      "left": {
+        "n": 5,
+        "rms_mm": 1.9688348155781972,
+        "worst_mm": 3.3484481463388676
+      },
+      "warm_shift_mm": [
+        -1.2161057834254372,
+        0.1736104192373915
+      ],
+      "probe_count": 3
+    },
+    "circle_homography": {
+      "fit": {
+        "n": 9,
+        "rms_mm": 4.833780984375284,
+        "worst_mm": 9.413080712242767
+      },
+      "diagonal": {
+        "n": 5,
+        "rms_mm": 10.014765584930736,
+        "worst_mm": 17.821518914032755
+      },
+      "left": {
+        "n": 5,
+        "rms_mm": 4.694813221262915,
+        "worst_mm": 6.625047737981609
+      },
+      "warm_shift_mm": [
+        0.03828317956305671,
+        0.07045629055871849
+      ],
+      "probe_count": 3
+    },
+    "circle_size": {
+      "fit": {
+        "n": 9,
+        "rms_mm": 1.6212384191505038,
+        "worst_mm": 2.8350669682895044
+      },
+      "diagonal": {
+        "n": 5,
+        "rms_mm": 8.292830145746056,
+        "worst_mm": 14.807683247964786
+      },
+      "left": {
+        "n": 5,
+        "rms_mm": 1.8406356137495323,
+        "worst_mm": 2.776639441417737
+      },
+      "warm_shift_mm": [
+        0.2013785482373791,
+        0.4847382912302862
+      ],
+      "probe_count": 3
+    },
+    "hull_homography": {
+      "fit": {
+        "n": 9,
+        "rms_mm": 1.9987056513746924,
+        "worst_mm": 3.2630208829863894
+      },
+      "diagonal": {
+        "n": 5,
+        "rms_mm": 8.943148891444443,
+        "worst_mm": 13.28318302506613
+      },
+      "left": {
+        "n": 5,
+        "rms_mm": 3.499113506011346,
+        "worst_mm": 4.848261216271696
+      },
+      "warm_shift_mm": [
+        0.15396309348773674,
+        0.4145599659439805
+      ],
+      "probe_count": 3
+    },
+    "hull_size": {
+      "fit": {
+        "n": 9,
+        "rms_mm": 2.3223262747125073,
+        "worst_mm": 3.369189847130486
+      },
+      "diagonal": {
+        "n": 5,
+        "rms_mm": 8.012980369901673,
+        "worst_mm": 13.353602680237108
+      },
+      "left": {
+        "n": 5,
+        "rms_mm": 1.7651755529209108,
+        "worst_mm": 2.679056156523446
+      },
+      "warm_shift_mm": [
+        0.18494872093252113,
+        0.556930109516415
+      ],
+      "probe_count": 3
+    }
+  },
+  "offline_method": "Fit nine Nov 26 axial placement medians. Score five separately placed diagonals/center and five left-line placements. stock=128x96 colour component, circle=minimum enclosing circle, hull=convex hull centroid. For high-resolution methods gate on stock visibility, crop at 1.7 original radii and select the largest external HSV component (H 0..26, S>=95, V>=65). size=least-squares linear map from ((cx-320)/radius,(cy-240)/radius,1/radius,1). Timing probe metrics use three saved JPEGs, stock holdout uses the same nine-point refit, not deployment calibration. All alternatives offline."
+}
