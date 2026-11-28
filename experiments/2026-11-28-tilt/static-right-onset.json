@@ -1,0 +1,100 @@
+{
+  "time_origin": "operator Enter, host camera receipt times without phase correction",
+  "last_clear_contact_s": -0.04528159095207229,
+  "separation_ambiguous_s": 0.054676818021107465,
+  "first_hand_clear_s": 0.15467668999917805,
+  "first_clear_wrist_s": 0.20874814200215042,
+  "first_clear_xy_mm": [
+    9.459810694838094,
+    3.591012960159463
+  ],
+  "first_three_mm_after_clear_wrist_bracket_s": [
+    0.34072321600979194,
+    0.38478704303270206
+  ],
+  "lateral_zero_crossing_s": [
+    0.5647713460493833,
+    0.6528114780085161
+  ],
+  "at_lateral_zero_tip_mm": 10.719956630047157,
+  "closest_s": 0.5167971400078386,
+  "closest_xy_mm": [
+    3.70669739104566,
+    9.25807388271361
+  ],
+  "closest_radius_mm": 9.972539173478767,
+  "last_frame_at_edge_s": 1.3588265480357222,
+  "first_frame_beyond_edge_s": 1.4587784520117566,
+  "scored_frames": 17,
+  "early_velocity_fit_from_s": 0.20874814200215042,
+  "early_velocity_fit_to_s": 0.34072321600979194,
+  "early_linear_velocity_mm_s": [
+    -8.540210116913652,
+    16.174048553790655
+  ],
+  "last_scored_xy_mm": [
+    -32.46654720772711,
+    44.502722799416105
+  ],
+  "last_scored_s": 1.3167868230375461,
+  "fit_free_prediction": {
+    "uniform": {
+      "rest": {
+        "rmse_mm": 18.011679848408935,
+        "final_prediction_mm": [
+          -27.867798911615065,
+          12.401945564093626
+        ]
+      },
+      "measured_early_velocity": {
+        "rmse_mm": 11.537305399987845,
+        "final_prediction_mm": [
+          -39.45756137502195,
+          20.591797717472158
+        ]
+      }
+    },
+    "local": {
+      "rest": {
+        "rmse_mm": 17.782454055815162,
+        "final_prediction_mm": [
+          -27.187302182934374,
+          12.758524990343707
+        ]
+      },
+      "measured_early_velocity": {
+        "rmse_mm": 11.476628448849743,
+        "final_prediction_mm": [
+          -37.45250925097897,
+          20.501502646037274
+        ]
+      }
+    }
+  },
+  "pose_deg": [
+    0.5714285714285714,
+    -37.142857142857146,
+    15.780219780219781,
+    24.967032967032967,
+    4.351648351648351
+  ],
+  "target_pose_deg": [
+    0.5714285714285714,
+    -36.879120879120876,
+    15.780219780219781,
+    24.703296703296704,
+    4.351648351648351
+  ],
+  "park_readback": [
+    "2026-11-28 21:42:37 +0800  my_follower",
+    "\u5173\u8282             \u5f53\u524d \u00b0C   \u4e0a\u9650 \u00b0C   \u529b\u77e9    \u72b6\u6001\u7801",
+    "shoulder_pan         54        70   \u5378\u529b    0",
+    "shoulder_lift        51        70   \u5378\u529b    0",
+    "elbow_flex           54        70   \u5378\u529b    0",
+    "wrist_flex           55        70   \u5378\u529b    0",
+    "wrist_roll           54        70   \u5378\u529b    0",
+    "gripper              58        70   \u5378\u529b    0"
+  ],
+  "operator_report": "ball rolled off",
+  "limitation": "Wrist view was occluded near release; first clear wrist position differs from nominal [14,0.5] mm. Do not treat the nominal 3 mm timing as an exact timing measurement from a known zero-speed release."
+}

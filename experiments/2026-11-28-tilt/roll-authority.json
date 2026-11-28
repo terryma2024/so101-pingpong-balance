@@ -1,0 +1,56 @@
+{
+  "measured_encoder_span_deg": 1.8461538461538463,
+  "scanned_register_range_counts": [
+    -18,
+    18
+  ],
+  "measured_absolute_roll_deg": [
+    1.978,
+    3.8242
+  ],
+  "bounds": [
+    {
+      "model": "uniform",
+      "x_mm": -14,
+      "positive_roll_needed_deg": 3.9449084040172773,
+      "negative_roll_needed_deg": 2.043740403653665,
+      "minimum_two_way_encoder_span_deg": 1.9011680003636124
+    },
+    {
+      "model": "uniform",
+      "x_mm": 0,
+      "positive_roll_needed_deg": 3.9449084040172773,
+      "negative_roll_needed_deg": 2.043740403653665,
+      "minimum_two_way_encoder_span_deg": 1.9011680003636124
+    },
+    {
+      "model": "uniform",
+      "x_mm": 14,
+      "positive_roll_needed_deg": 3.9449084040172773,
+      "negative_roll_needed_deg": 2.043740403653665,
+      "minimum_two_way_encoder_span_deg": 1.9011680003636124
+    },
+    {
+      "model": "local",
+      "x_mm": -14,
+      "positive_roll_needed_deg": 4.091525617000332,
+      "negative_roll_needed_deg": 2.0988619847184284,
+      "minimum_two_way_encoder_span_deg": 1.9926636322819031
+    },
+    {
+      "model": "local",
+      "x_mm": 0,
+      "positive_roll_needed_deg": 3.972344943067379,
+      "negative_roll_needed_deg": 1.9796813107854754,
+      "minimum_two_way_encoder_span_deg": 1.9926636322819036
+    },
+    {
+      "model": "local",
+      "x_mm": 14,
+      "positive_roll_needed_deg": 3.8531642691344263,
+      "negative_roll_needed_deg": 1.8605006368525228,
+      "minimum_two_way_encoder_span_deg": 1.9926636322819036
+    }
+  ],
+  "hypothesis": "Quasi-static release at zero initial speed on lateral midline, based on the frozen shared-reference fits. Directional motion onset requires strictly exceeding static grade. Does not include dynamic kicks or changes to pitch."
+}
