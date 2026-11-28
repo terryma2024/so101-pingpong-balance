@@ -1,0 +1,161 @@
+{
+  "baseline_mm": [
+    12.148546807035297,
+    0.6437048902903819
+  ],
+  "baseline_seconds": 11.399985686002765,
+  "active_stop_s": 1.001043602998834,
+  "stop_reason": "physical position stop",
+  "closest_mm": 3.8527254750784756,
+  "closest_s": 0.6336899879970588,
+  "closest_xy": [
+    2.7437137721924554,
+    2.7047233356852067
+  ],
+  "lateral_cross_bracket": [
+    0.6336899879970588,
+    0.7215129780233838
+  ],
+  "cross_local_velocity_mm_s": [
+    -54.41968051764729,
+    23.335256406465298
+  ],
+  "observed_3mm_receipt_s": 0.5455885670380667,
+  "last_active_frame_mm": [
+    -16.77473090467484,
+    12.06082440831824
+  ],
+  "last_active_frame_s": 0.9855716050369665,
+  "replay": {
+    "uniform": {
+      "last_predicted_mm": [
+        4.018157455658922,
+        -0.2989068392639356
+      ],
+      "rmse_mm": 11.581135128946148,
+      "predicted_distance_3mm_s": 0.6416666666666666
+    },
+    "local": {
+      "last_predicted_mm": [
+        2.667245082688831,
+        -0.08632637798548425
+      ],
+      "rmse_mm": 10.969194278434557,
+      "predicted_distance_3mm_s": 0.6166666666666667
+    }
+  },
+  "bench_model_endpoint_check": [
+    {
+      "reversal_threshold": 15,
+      "positive_gap": 6,
+      "negative_gap": 10,
+      "phases": {
+        "reference": {
+          "measured_end": 2082,
+          "predicted_end": 2082.0,
+          "rmse_counts": 0.0
+        },
+        "negative": {
+          "measured_end": 2072,
+          "predicted_end": 2072.0,
+          "rmse_counts": 1.78
+        },
+        "positive": {
+          "measured_end": 2095,
+          "predicted_end": 2093.0,
+          "rmse_counts": 2.06
+        },
+        "repeat_negative": {
+          "measured_end": 2074,
+          "predicted_end": 2072.0,
+          "rmse_counts": 2.27
+        },
+        "repeat_positive": {
+          "measured_end": 2096,
+          "predicted_end": 2093.0,
+          "rmse_counts": 2.57
+        },
+        "restore": {
+          "measured_end": 2088,
+          "predicted_end": 2093.0,
+          "rmse_counts": 3.23
+        }
+      }
+    },
+    {
+      "reversal_threshold": 14,
+      "positive_gap": 7,
+      "negative_gap": 8,
+      "phases": {
+        "reference": {
+          "measured_end": 2082,
+          "predicted_end": 2082.0,
+          "rmse_counts": 0.0
+        },
+        "negative": {
+          "measured_end": 2072,
+          "predicted_end": 2070.0,
+          "rmse_counts": 1.9
+        },
+        "positive": {
+          "measured_end": 2095,
+          "predicted_end": 2095.0,
+          "rmse_counts": 1.89
+        },
+        "repeat_negative": {
+          "measured_end": 2074,
+          "predicted_end": 2071.0,
+          "rmse_counts": 1.33
+        },
+        "repeat_positive": {
+          "measured_end": 2096,
+          "predicted_end": 2093.0,
+          "rmse_counts": 2.92
+        },
+        "restore": {
+          "measured_end": 2088,
+          "predicted_end": 2093.0,
+          "rmse_counts": 3.23
+        }
+      }
+    },
+    {
+      "reversal_threshold": 16,
+      "positive_gap": 6,
+      "negative_gap": 9,
+      "phases": {
+        "reference": {
+          "measured_end": 2082,
+          "predicted_end": 2082.0,
+          "rmse_counts": 0.0
+        },
+        "negative": {
+          "measured_end": 2072,
+          "predicted_end": 2071.0,
+          "rmse_counts": 1.06
+        },
+        "positive": {
+          "measured_end": 2095,
+          "predicted_end": 2093.0,
+          "rmse_counts": 2.35
+        },
+        "repeat_negative": {
+          "measured_end": 2074,
+          "predicted_end": 2071.0,
+          "rmse_counts": 2.52
+        },
+        "repeat_positive": {
+          "measured_end": 2096,
+          "predicted_end": 2093.0,
+          "rmse_counts": 3.07
+        },
+        "restore": {
+          "measured_end": 2088,
+          "predicted_end": 2093.0,
+          "rmse_counts": 3.23
+        }
+      }
+    }
+  ],
+  "method": "Independent right-side release. Motor/vision times relative to first active iteration; first 20-mm stop ends scoring. Radius uses calibrated wrist view. Frozen contact parameters and measured roll with constant pretrial pitch; no camera positions after the stop used to score control."
+}
