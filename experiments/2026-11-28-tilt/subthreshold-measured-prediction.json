@@ -1,0 +1,59 @@
+{
+  "actual_q_deg": [
+    0.6593406593406593,
+    -37.142857142857146,
+    13.67032967032967,
+    26.63736263736264,
+    3.8241758241758244
+  ],
+  "grade_deg": [
+    0.08791208791208804,
+    0.3516483516483593
+  ],
+  "release_xy_mm": [
+    12.4,
+    -2.4
+  ],
+  "initial_velocity_mm_s": [
+    0,
+    0
+  ],
+  "cases": {
+    "uniform": {
+      "static_deg": 0.956358217693905,
+      "initial_grade_norm_deg": 0.851964148531597,
+      "first_3mm_s": null,
+      "first_radius20_s": null,
+      "last_xy_mm": [
+        12.4,
+        -2.4
+      ]
+    },
+    "local": {
+      "static_deg": 0.9993050357641909,
+      "initial_grade_norm_deg": 0.9675135740338158,
+      "first_3mm_s": null,
+      "first_radius20_s": null,
+      "last_xy_mm": [
+        12.4,
+        -2.4
+      ]
+    }
+  },
+  "hold_goal_deg": [
+    0.9230769230769231,
+    -37.05494505494506,
+    8.571428571428571,
+    25.846153846153847,
+    4.351648351648351
+  ],
+  "settled_range_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "physical_mount": "operator reports no adjustment",
+  "design_note": "Both models use a zero-speed release. Pitch grade from the staged encoders is 0.352 degrees versus the nominal 0.264. Positive roll approach ended with register 2097 and encoder 2091."
+}
