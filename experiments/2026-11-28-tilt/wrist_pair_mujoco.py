@@ -34,6 +34,7 @@ def episode(
     latency=1,
     play_delta=(0, 0),
     response=0.065,
+    marked_hold=None,
 ):
     angles, register = held
     basis, pos, quat = tray_at_pose(env, angles)
@@ -59,9 +60,9 @@ def episode(
         offset,
         origin,
         SimpleNamespace(max_ball=2.0, max_dev=2.0),
-        np.zeros(5),
-        (angles[4], register[4]),
-        (angles[3], register[3]),
+        np.zeros(5) if marked_hold is None else np.radians(marked_hold - register),
+        (level[0], register[4]),
+        (level[1], register[3]),
     )
     d.qpos[:3] = center + basis[:, :2] @ (release + np.array(uv) / 1000) + height * basis[:, 2]
     d.qvel[:3] = basis[:, :2] @ np.array(speed) / 1000
@@ -129,19 +130,50 @@ def episode(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
+        "--recorded-start",
+        type=Path,
+        help="use a wrist-pair trial's measured start, marked pose and frame timing",
+    )
+    group.add_argument(
         "--holdout",
         action="store_true",
         help="new placements, grades, exposure delays and motor responses",
     )
+    parser.add_argument(
+        "--launch-from",
+        type=Path,
+        help="with --recorded-start, substitute only measured launch angles and goals",
+    )
     args = parser.parse_args()
-    trace = HERE / "real_193453.npz"
+    if args.launch_from and not args.recorded_start:
+        parser.error("--launch-from requires --recorded-start")
+    trace = args.recorded_start or HERE / "real_193453.npz"
     with np.load(trace) as z:
         held = z["home_deg"], z["hold_goal_deg"]
         release = z["physical_zero_cm"] / 100
         camera = z["centroid_homography"], float(z["centroid_w_offset_cm"])
-    with np.load(HERE / "real_191859.npz") as z:
+        level = held[0][AXES]
+        marked_hold = None
+        if args.recorded_start:
+            if str(z["control_input"]) != "centroid_wrist_pair":
+                parser.error("--recorded-start requires a paired wrist log")
+            level = z["marked_home_deg"][AXES]
+            marked_hold = z["marked_hold_deg"]
+            fresh = np.r_[True, np.diff(z["frame_s"]) > 0]
+            first = (z["t"] < z["t"][0] + 0.25) & fresh & (z["det"][:, 3] > 0)
+            if not first.any():
+                parser.error("no visible launch frames")
+            origin_mm = (10 * np.median(z["physical_zero_uw_cm"][first], axis=0)).tolist()
+    with np.load(args.recorded_start or HERE / "real_191859.npz") as z:
         frames = np.resize(np.r_[True, np.diff(z["frame_s"]) > 0], 312)
+    if args.launch_from:
+        with np.load(args.launch_from) as z:
+            with np.load(trace) as reference:
+                if z["joint_names"].tolist() != reference["joint_names"].tolist():
+                    parser.error("launch and trial joint orders differ")
+            held = z["home_deg"], z["hold_goal_deg"]
     env = BalanceEnv(
         tray="fan",
         wrist_model="my_follower",
@@ -161,6 +193,8 @@ def main():
             ([-7, -5], [6, -5], [-0.18, 0.12]),
         ]
         rng = np.random.default_rng(52381)
+        if args.recorded_start:
+            cases = [(origin_mm, [0, 0], [0, 0])]
         if args.holdout:
             cases = []
             for angle in np.linspace(0, 2 * np.pi, 12, endpoint=False):
@@ -181,7 +215,7 @@ def main():
                     env,
                     held,
                     release,
-                    held[0][AXES],
+                    level,
                     uv,
                     speed,
                     np.array(grade),
@@ -191,6 +225,7 @@ def main():
                     latency,
                     play_delta,
                     response,
+                    marked_hold,
                 )
                 rows.append(
                     dict(
@@ -211,6 +246,16 @@ def main():
         json.dumps(
             {
                 "model": "Rigid quasi-static fan, rotating gravity and measured actuator play; 640x480 rendered camera, delayed pose and real receipt pattern. No translational acceleration or real surface irregularities.",
+                **(
+                    {
+                        "recorded_start": trace.name,
+                        "launch_from": (args.launch_from or trace).name,
+                        "initial_effective_grade_deg": ((held[0][AXES] - level) * [1, -1]).tolist(),
+                        "grade_reference": "zero gravity slope at the marked pose; the launch wrist offsets add to the specified grade",
+                    }
+                    if args.recorded_start
+                    else {}
+                ),
                 "rows": rows,
             },
             indent=2,
