@@ -1,0 +1,171 @@
+{
+  "duration_s": 0.9365253039868549,
+  "reason": "球心丢失或达到 20 mm 停止线",
+  "first_positive_encoder_after_brake_s": 0.5667223370401189,
+  "measured_roll_counts": [
+    2074,
+    2089
+  ],
+  "start_mm": [
+    -5.531991686631699,
+    -0.8894835633758476
+  ],
+  "max_right_travel_in_control_mm": 24.119348513529502,
+  "camera_gap_in_control_s": 0.08815926895476878,
+  "final_mm": [
+    18.587356826897803,
+    1.6692684802727626
+  ],
+  "tail_max_radius_mm": 18.66216201488071,
+  "tail_max_windowed_speed_mm_s": 55.80110036496257,
+  "last2_valid_for_settling": false,
+  "settled": false,
+  "measured_encoder_replay": {
+    "None": {
+      "horizon_s": 0.8750179449934512,
+      "simulated_delta_mm": [
+        10.095754205868957,
+        0.10129509280322513
+      ],
+      "measured_delta_mm": [
+        24.119348513529502,
+        2.55875204364861
+      ],
+      "edge_time_s": null,
+      "rmse_mm": 5.229031716977538
+    },
+    "0.6268": {
+      "horizon_s": 0.8750179449934512,
+      "simulated_delta_mm": [
+        4.564483273163793,
+        -0.0018815641335108158
+      ],
+      "measured_delta_mm": [
+        24.119348513529502,
+        2.55875204364861
+      ],
+      "edge_time_s": null,
+      "rmse_mm": 7.287910523839115
+    },
+    "0.9564": {
+      "horizon_s": 0.8750179449934512,
+      "simulated_delta_mm": [
+        2.1356913592900724,
+        0.047363656088829864
+      ],
+      "measured_delta_mm": [
+        24.119348513529502,
+        2.55875204364861
+      ],
+      "edge_time_s": null,
+      "rmse_mm": 8.316815029578184
+    }
+  },
+  "static_release": {
+    "frames": 86,
+    "span_s": 5.048277540015988,
+    "median_mm": [
+      -5.51748903494186,
+      -0.8430943150205508
+    ],
+    "max_from_median_mm": 0.5427587801119107
+  },
+  "live_stop_s": 0.9333905149833299,
+  "live_stop": "wrist outline missing",
+  "goal_at_stop": 2091,
+  "actual_at_stop": 2089,
+  "probe": "Fixed 0.20 s drive, 0.70 s reverse and return to hold with live wrist limits. The run stopped before the return completed.",
+  "park": "2026-11-29T00:40:03+08:00, six axes torque disabled and status 0",
+  "tray_after_stop": "Empty in all three fresh side-view frames.",
+  "side_comparison_before_drive": {
+    "fields": [
+      "features",
+      "roll_equiv_deg",
+      "pitch_equiv_deg",
+      "median_flow_px",
+      "median_residual_px"
+    ],
+    "old": [
+      [
+        43,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        43,
+        -0.002010886332088433,
+        0.006352302113651105,
+        0.03833018243312836,
+        0.023414364099134645
+      ],
+      [
+        43,
+        -0.003032141664695808,
+        0.004949176906830694,
+        0.031178845092654228,
+        0.022344926580129237
+      ]
+    ],
+    "new": [
+      [
+        42,
+        0.030890690748649887,
+        -0.04434644260755809,
+        0.27007031440734863,
+        0.15518346260504606
+      ],
+      [
+        43,
+        0.03349298805776611,
+        -0.046556937737259003,
+        0.2942441403865814,
+        0.15773996068183244
+      ],
+      [
+        42,
+        0.03086960895950937,
+        -0.04668884173105493,
+        0.27231043577194214,
+        0.1477156327377832
+      ],
+      [
+        42,
+        0.014307423854139403,
+        -0.043977041204934564,
+        0.28133702278137207,
+        0.14816902193010567
+      ]
+    ]
+  },
+  "next_stationary_release": {
+    "launch_roll_raw": 2074,
+    "reference_roll_raw": 2080,
+    "initial_mm": [
+      -5.53,
+      -0.89
+    ],
+    "assumptions": "Ball placed at rest with wrist held fixed. Reference roll 2080 is treated as locally level. The six-count decrease changes lateral grade by -0.5275 deg. Physical release time must be read from side video, independently of the Enter key.",
+    "predictions": {
+      "None": {
+        "first_3mm_s": 0.3333333333333333,
+        "right_travel_at_05s_mm": 6.802932276551758,
+        "right_travel_at_10s_mm": 27.17107091884447,
+        "edge_s": 1.9729166666666667
+      },
+      "0.6268": {
+        "first_3mm_s": 0.3958333333333333,
+        "right_travel_at_05s_mm": 4.405263362949824,
+        "right_travel_at_10s_mm": 12.400214857630797,
+        "edge_s": null
+      },
+      "0.9564": {
+        "first_3mm_s": 0.5291666666666667,
+        "right_travel_at_05s_mm": 2.782199819779214,
+        "right_travel_at_10s_mm": 6.662585650831944,
+        "edge_s": null
+      }
+    }
+  }
+}
