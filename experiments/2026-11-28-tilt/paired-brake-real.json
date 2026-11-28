@@ -1,0 +1,168 @@
+{
+  "reason": "physical position stop",
+  "active": true,
+  "active_end_s": 1.7682391740381718,
+  "phase": {
+    "baseline": {
+      "start": -62.48732819897123,
+      "end": -0.06542806897778064,
+      "encoder_range": [
+        2078,
+        2078
+      ],
+      "goal_range": [
+        2082,
+        2082
+      ]
+    },
+    "raise": {
+      "start": 0.00011599302524700761,
+      "end": 0.30018484499305487,
+      "encoder_range": [
+        2078,
+        2092
+      ],
+      "goal_range": [
+        2082,
+        2100
+      ]
+    },
+    "brake": {
+      "start": 0.33351149898953736,
+      "end": 1.2001774919917807,
+      "encoder_range": [
+        2070,
+        2093
+      ],
+      "goal_range": [
+        2062,
+        2098
+      ]
+    },
+    "level": {
+      "start": 1.2335100240306929,
+      "end": 1.7668421670095995,
+      "encoder_range": [
+        2070,
+        2078
+      ],
+      "goal_range": [
+        2064,
+        2082
+      ]
+    },
+    "observe": {
+      "start": 1.7682391740381718,
+      "end": 6.748395313043147,
+      "encoder_range": [
+        2078,
+        2078
+      ],
+      "goal_range": [
+        2082,
+        2082
+      ]
+    }
+  },
+  "wrist": {
+    "baseline": {
+      "visible_near_tray": 33,
+      "frames": 33,
+      "median_xy": [
+        12.407905258964293,
+        -2.4236804881125087
+      ],
+      "closest_radius": 12.463166833920013,
+      "closest_s": -1.1751478029764257,
+      "closest_xy": [
+        12.124765367901176,
+        -2.884543690684546
+      ],
+      "max_radius": 12.871713159137617,
+      "last_xy": [
+        12.709546251118022,
+        -2.036770419514263
+      ]
+    },
+    "control": {
+      "visible_near_tray": 28,
+      "frames": 28,
+      "median_xy": [
+        4.479561698471474,
+        -3.7524146898833193
+      ],
+      "closest_radius": 0.5716777752765969,
+      "closest_s": 1.3931338000111282,
+      "closest_xy": [
+        0.2969675951203854,
+        0.4884933225680921
+      ],
+      "max_radius": 23.71846767900308,
+      "last_xy": [
+        15.04323491823268,
+        18.337578690622674
+      ]
+    },
+    "last2": {
+      "visible_near_tray": 28,
+      "frames": 28,
+      "median_xy": [
+        4.479561698471474,
+        -3.7524146898833193
+      ],
+      "closest_radius": 0.5716777752765969,
+      "closest_s": 1.3931338000111282,
+      "closest_xy": [
+        0.2969675951203854,
+        0.4884933225680921
+      ],
+      "max_radius": 23.71846767900308,
+      "last_xy": [
+        15.04323491823268,
+        18.337578690622674
+      ]
+    },
+    "observation": {
+      "visible_near_tray": 5,
+      "frames": 85,
+      "median_xy": [
+        20.20211404306785,
+        26.04622437482145
+      ],
+      "closest_radius": 26.43154213671803,
+      "closest_s": 1.7891277529997751,
+      "closest_xy": [
+        16.63450061421247,
+        20.540686674034674
+      ],
+      "max_radius": 37.22233139352506,
+      "last_xy": [
+        22.994933399168236,
+        29.270035741987375
+      ]
+    }
+  },
+  "pitch_goal_decreasing_s": 1.1668429620331153,
+  "pitch_encoder_retreat_s": 1.7668421670095995,
+  "command_to_encoder_reversal_s": 0.5999992049764842,
+  "pitch_peak_delta_deg": 0.5274725274725275,
+  "velocity_near_closest_mm_s": [
+    43.01464159711559,
+    55.3805391310037
+  ],
+  "fit_velocity_sample_s": [
+    1.3011309099965729,
+    1.345094666001387,
+    1.3931338000111282,
+    1.4811639050021768
+  ],
+  "side_ball_off_by_s": 2.74,
+  "after_trial_mount_report": "Operator touched the clamp after the experiment and made no adjustment.",
+  "park": {
+    "wrist_position_correction_needed": true,
+    "verified_flex_deg": 26.2,
+    "all_six_torque_off": true,
+    "all_status_zero": true,
+    "time": "2026-11-28T22:26:22+08:00"
+  }
+}

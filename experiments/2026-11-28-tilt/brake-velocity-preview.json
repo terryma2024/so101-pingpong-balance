@@ -1,0 +1,111 @@
+{
+  "fit": [
+    "right-active-braking",
+    "early-brake-real"
+  ],
+  "holdout": "paired-brake-real",
+  "parameters": {
+    "preview_s": 0.3,
+    "accel_weight_s2": 0.0,
+    "counts_per_mm": 1.4,
+    "max_desired_counts": 8.0,
+    "preload_fraction": 1.0
+  },
+  "sensitivity_scenarios": [
+    {
+      "acceleration_scale": 1.0,
+      "camera_lag": 1,
+      "differential_linear_drag": 0.0
+    },
+    {
+      "acceleration_scale": 0.7,
+      "camera_lag": 2,
+      "differential_linear_drag": 0.6
+    },
+    {
+      "acceleration_scale": 1.25,
+      "camera_lag": 1,
+      "differential_linear_drag": 1.2
+    }
+  ],
+  "scores": {
+    "right-active-braking": [
+      {
+        "horizon": 0.9666666666666667,
+        "peak": 19.202656050872086,
+        "terminal_peak": 19.202656050872086,
+        "terminal_speed": 62.118102787752434,
+        "observed_terminal_peak": 19.651931121115656,
+        "observed_terminal_speed": 63.473642951186264
+      },
+      {
+        "horizon": 0.9666666666666667,
+        "peak": 19.34389519908774,
+        "terminal_peak": 19.34389519908774,
+        "terminal_speed": 62.523493312833395,
+        "observed_terminal_peak": 19.651931121115656,
+        "observed_terminal_speed": 63.473642951186264
+      },
+      {
+        "horizon": 0.9666666666666667,
+        "peak": 19.12286720184155,
+        "terminal_peak": 19.12286720184155,
+        "terminal_speed": 61.905000270841605,
+        "observed_terminal_peak": 19.651931121115656,
+        "observed_terminal_speed": 63.473642951186264
+      }
+    ],
+    "early-brake-real": [
+      {
+        "horizon": 1.8333333333333333,
+        "peak": 17.176659442813293,
+        "terminal_peak": 17.176659442813293,
+        "terminal_speed": 42.00291213213664,
+        "observed_terminal_peak": 20.771374911249936,
+        "observed_terminal_speed": 47.35242809274928
+      },
+      {
+        "horizon": 1.8333333333333333,
+        "peak": 18.41479265613736,
+        "terminal_peak": 18.41479265613736,
+        "terminal_speed": 43.41558839966256,
+        "observed_terminal_peak": 20.771374911249936,
+        "observed_terminal_speed": 47.35242809274928
+      },
+      {
+        "horizon": 1.8333333333333333,
+        "peak": 16.87786874623685,
+        "terminal_peak": 16.87786874623685,
+        "terminal_speed": 41.64250379157513,
+        "observed_terminal_peak": 20.771374911249936,
+        "observed_terminal_speed": 47.35242809274928
+      }
+    ],
+    "paired-brake-real": [
+      {
+        "horizon": 1.7333333333333334,
+        "peak": 23.916331412214127,
+        "terminal_peak": 23.916331412214127,
+        "terminal_speed": 61.03528265174525,
+        "observed_terminal_peak": 22.8974240440794,
+        "observed_terminal_speed": 61.583258125645365
+      },
+      {
+        "horizon": 1.7333333333333334,
+        "peak": 23.363749525298974,
+        "terminal_peak": 23.363749525298974,
+        "terminal_speed": 60.82247111098958,
+        "observed_terminal_peak": 22.8974240440794,
+        "observed_terminal_speed": 61.583258125645365
+      },
+      {
+        "horizon": 1.7333333333333334,
+        "peak": 23.457068881391333,
+        "terminal_peak": 23.457068881391333,
+        "terminal_speed": 59.896457743730174,
+        "observed_terminal_peak": 22.8974240440794,
+        "observed_terminal_speed": 61.583258125645365
+      }
+    ]
+  }
+}
