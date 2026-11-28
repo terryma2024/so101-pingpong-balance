@@ -1,0 +1,142 @@
+{
+  "dry": {
+    "actual_pitch_range_deg": 0.0,
+    "actual_roll_range_deg": 0.0,
+    "tail2_radius_max_mm": 10.498401405648353,
+    "valid_post_frames": 17,
+    "unique_post_frames": 17,
+    "source": "real_202327_dry.npz",
+    "why": "time",
+    "active_or_preview_s": 2.8664179099723697,
+    "unique_active_frames": 48,
+    "first_uw_mm": [
+      9.69126019010514,
+      -3.122227042932106
+    ],
+    "last_uw_mm": [
+      9.458978928479162,
+      -3.333598850876098
+    ],
+    "min_radius_mm": 9.915421935427801,
+    "max_radius_mm": 10.498401405648353,
+    "initial_roll_deg": 2.857142857142857,
+    "actual_roll_extrema_deg": [
+      2.857142857142857,
+      2.857142857142857
+    ],
+    "final_roll_deg": 2.857142857142857,
+    "peak_goal_offset_deg": [
+      0.0,
+      0.0,
+      0.0,
+      1.5824175824175826,
+      1.758241758241758
+    ],
+    "last_send_s": null,
+    "post_last_mm": [
+      9.521676270787026,
+      -3.2650767126914015
+    ],
+    "post_max_mm": 10.29788021186339
+  },
+  "live": {
+    "actual_pitch_range_deg": 0.08791208791209115,
+    "actual_roll_range_deg": 0.6153846153846154,
+    "tail2_radius_max_mm": 10.384540560463611,
+    "valid_post_frames": 49,
+    "unique_post_frames": 49,
+    "source": "real_202343.npz",
+    "why": "time",
+    "active_or_preview_s": 10.466427527950145,
+    "unique_active_frames": 175,
+    "first_uw_mm": [
+      9.889588023768034,
+      -2.8258180336877645
+    ],
+    "last_uw_mm": [
+      9.512751008893886,
+      -3.1659283599295267
+    ],
+    "min_radius_mm": 9.644880781950238,
+    "max_radius_mm": 10.533539071297183,
+    "initial_roll_deg": 2.857142857142857,
+    "actual_roll_extrema_deg": [
+      2.857142857142857,
+      3.4725274725274726
+    ],
+    "final_roll_deg": 3.3846153846153846,
+    "peak_goal_offset_deg": [
+      0.0,
+      0.0,
+      0.0,
+      1.5824175824175826,
+      1.758241758241758
+    ],
+    "last_send_s": 10.588436050980818,
+    "post_last_mm": [
+      9.795681517538087,
+      -2.7104892807066636
+    ],
+    "post_max_mm": 10.405871572731737
+  },
+  "model": {
+    "release_mm": [
+      9.905751032575926,
+      -2.761253201630964
+    ],
+    "assumed_initial_grade_deg": [
+      0,
+      0
+    ],
+    "simulation": {
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 307,
+      "control_s": 10.200000000000001,
+      "peak_mm": 10.634019969616546,
+      "final_mm": 2.524797503371636,
+      "last2_max_mm": 2.55044678500344
+    }
+  },
+  "kinematic": [
+    {
+      "static": true,
+      "n": 177,
+      "control_rmse_mm": 0.5905956744208606,
+      "final_at_s": 10.51846975000808,
+      "final_pred_mm": [
+        9.906375345777917,
+        -2.9674841496341893
+      ],
+      "measured_mm": [
+        9.948542128255454,
+        -2.5248161231597344
+      ],
+      "forecast_edge_s": null
+    },
+    {
+      "static": false,
+      "n": 55,
+      "control_rmse_mm": 46.03481526857349,
+      "final_at_s": 3.2056505429791287,
+      "final_pred_mm": [
+        -102.19802160010244,
+        23.782474877560027
+      ],
+      "measured_mm": [
+        9.450194324850623,
+        -3.2341965789483442
+      ],
+      "forecast_edge_s": 3.2395833333333335
+    }
+  ],
+  "side-check": {
+    "frames": 111,
+    "span_s": 10.528535893012304,
+    "minimum_fan_inliers": 68,
+    "relative_centroid_motion_px_median": 0.20026792295933052,
+    "relative_centroid_motion_px_p95": 3.195731965231113,
+    "relative_centroid_motion_px_max": 3.4608301262911874,
+    "note": "Side-view ball centroid minus position transported by fan print features. Pixel displacements only."
+  }
+}
