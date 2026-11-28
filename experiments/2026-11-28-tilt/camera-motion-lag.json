@@ -1,0 +1,46 @@
+{
+  "early-brake-real/wrist": {
+    "frames": 47,
+    "features": 88,
+    "apparent_lag_s": 0.035,
+    "median_component_rmse_px": 0.4316324216395372,
+    "zero_lag_rmse_px": 0.5745139676947324,
+    "within_10pct_loss_span_s": [
+      0.03,
+      0.045
+    ]
+  },
+  "early-brake-real/side": {
+    "frames": 30,
+    "features": 59,
+    "apparent_lag_s": 0.02,
+    "median_component_rmse_px": 0.07800655264866437,
+    "zero_lag_rmse_px": 0.13774680600149644,
+    "within_10pct_loss_span_s": [
+      0.015,
+      0.025
+    ]
+  },
+  "paired-brake-real/wrist": {
+    "frames": 48,
+    "features": 89,
+    "apparent_lag_s": 0.045,
+    "median_component_rmse_px": 0.4334943949364675,
+    "zero_lag_rmse_px": 0.6140376489268852,
+    "within_10pct_loss_span_s": [
+      0.035,
+      0.055
+    ]
+  },
+  "paired-brake-real/side": {
+    "frames": 29,
+    "features": 54,
+    "apparent_lag_s": 0.025,
+    "median_component_rmse_px": 0.2357182020090142,
+    "zero_lag_rmse_px": 0.2641978860335443,
+    "within_10pct_loss_span_s": [
+      0.015,
+      0.035
+    ]
+  }
+}
