@@ -1,0 +1,66 @@
+{
+  "marker": "operator Enter; times below in seconds relative to Enter",
+  "wrist_span_s": [
+    -46.27080453699455,
+    8.092400062014349
+  ],
+  "ready_frames": 19,
+  "ready_span_s": [
+    -1.9121972889988683,
+    -0.764113093027845
+  ],
+  "ready_median_xy_mm": [
+    12.941919527871566,
+    -3.5676947054252572
+  ],
+  "last_definite_contact_s": -0.7791045950143598,
+  "first_definitely_clear_s": -0.5791253370116465,
+  "first_3mm_bracket_s": [
+    -0.5840949229896069,
+    -0.4961057709879242
+  ],
+  "elapsed_from_release_to_3mm_bounds_s": [
+    0,
+    0.2829988240264356
+  ],
+  "lateral_cross_s": [
+    -0.18811083200853318,
+    -0.14412834402173758
+  ],
+  "radius20_s": [
+    0.16796062199864537,
+    0.25594127498334274
+  ],
+  "clearly_off_by_s": 1.0249720889842138,
+  "closest_radius_mm": 1.7536205066310238,
+  "joint_samples": 34,
+  "q_deg": [
+    0.8351648351648352,
+    -36.879120879120876,
+    13.758241758241759,
+    26.63736263736264,
+    3.912087912087912
+  ],
+  "joint_span_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "at_observed_pose_and_held_start": {
+    "uniform": {
+      "static_deg": 0.956358217693905,
+      "grade_norm_deg": 0.9314011404662663,
+      "from_rest_moves": false
+    },
+    "local": {
+      "static_deg": 0.9993050357641909,
+      "grade_norm_deg": 1.0633474787562396,
+      "from_rest_moves": true
+    }
+  },
+  "read_only_replay_auto_marker_s": -0.4961057709879242,
+  "note": "The held centroid is observed with fingers on the ball. Free initial velocity and spin at the instant of separation are not directly observed. This was a passive release; the radius20 metric was computed offline.",
+  "park_verified": "2026-11-28T22:43:22+08:00 six torque disabled, zero statuses"
+}

@@ -23,12 +23,16 @@ class Placement:
         self.previous_stamp = None
         self.last_ready = None
         self.ready = False
+        self.origin = None
+        self.outside_stamp = None
 
     def observe(self, stamp, xy):
         if stamp == self.previous_stamp:
             return
         if self.previous_stamp is not None and stamp - self.previous_stamp > .22:
             self.points.clear()
+            self.outside_stamp = None
+            self.origin = None
         self.previous_stamp = stamp
         if np.isfinite(xy).all() and np.linalg.norm(xy - self.target) <= 2:
             self.points.append((stamp, xy.copy()))
@@ -40,6 +44,16 @@ class Placement:
                       and np.linalg.norm(np.ptp([p for _, p in self.points], axis=0)) <= 2)
         if self.ready:
             self.last_ready = stamp
+            self.origin = np.median([p for _, p in self.points], axis=0)
+        # Two consecutive fresh detections distinguish departure from centroid jitter.
+        # This timestamps visible displacement; the side video timestamps hand separation.
+        if (self.origin is not None and stamp-self.last_ready <= 3
+                and np.isfinite(xy).all() and np.linalg.norm(xy-self.origin) > 3):
+            if self.outside_stamp is not None:
+                return self.outside_stamp
+            self.outside_stamp = stamp
+        else:
+            self.outside_stamp = None
 
 
 def run(reference, prediction, out):
@@ -59,7 +73,7 @@ def run(reference, prediction, out):
     encoders, viewed = [], []
     window = tk.Tk()
     window.title('SO101 3.91° · 定点松手（只读）')
-    instruction = tk.Label(window, text='扶住球，将白点移进绿圈。看到「可以松手」后抬手，手离开后按 Enter。',
+    instruction = tk.Label(window, text='扶住球，将白点移进绿圈。看到「可以松手」后抬手。球滚动会自动标记；球停住可按 Enter。',
                            font=('Sans', 16))
     instruction.pack()
     picture = tk.Label(window)
@@ -68,6 +82,7 @@ def run(reference, prediction, out):
     status.pack()
     clocks = [0., 0.]
     ready_at_enter = []
+    marker_source = 'enter'
     errors = []
 
     def mark(_):
@@ -77,6 +92,7 @@ def run(reference, prediction, out):
                 ready_at_enter.append(placement.last_ready)
 
     def tick():
+        nonlocal marker_source
         now = time.monotonic()
         try:
             if now >= clocks[0]:
@@ -96,7 +112,9 @@ def run(reference, prediction, out):
                 stamp, image, detection = streams['wrist'].latest
                 xy = 10*(centroid_position(detection,h)+[0,offset]-center)
                 fresh = placement.previous_stamp != stamp
-                placement.observe(stamp, xy)
+                departure = placement.observe(stamp, xy)
+                if departure is not None and trial.mark(departure):
+                    marker_source = 'wrist_displacement'
                 if fresh:
                     viewed.append([stamp,*xy,int(placement.ready)])
                 height, width = image.shape[:2]
@@ -117,7 +135,7 @@ def run(reference, prediction, out):
                         message = (f'向{"右" if dist[0]>=0 else "左"} {abs(dist[0]):.1f} mm，'
                                    f'向{"尖" if dist[1]>=0 else "柄"} {abs(dist[1]):.1f} mm')
                 if trial.marked is not None:
-                    message = '已标记，正在录制松手后 8 秒'
+                    message = '已标记，继续录像 8 秒'
                 status.configure(text=message, fg='#08763b' if placement.ready else 'black')
                 # Enlarge the actual target region, including the finger and detected centre.
                 u,v = target
@@ -160,7 +178,7 @@ def run(reference, prediction, out):
         raise RuntimeError(errors[0])
     if trial.marked is not None and all(s.latest[0]>=trial.marked+8 for s in streams.values()):
         trial.changed=max(trial.changed,trial.marked-45)
-        save_capture(out,streams,trial,reference)
+        save_capture(out,streams,trial,reference,marker_source=marker_source)
 
 
 if __name__=='__main__':

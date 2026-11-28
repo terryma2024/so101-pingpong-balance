@@ -103,7 +103,7 @@ class Stream:
             return [r for r in self.rows if r[0] >= since]
 
 
-def save_capture(out, streams, trial, reference):
+def save_capture(out, streams, trial, reference, *, marker_source="enter"):
     data = {}
     for name, stream in streams.items():
         rows = stream.snapshot(trial.changed - 1.3)
@@ -124,7 +124,10 @@ def save_capture(out, streams, trial, reference):
                 writer.write(cv2.imdecode(jpg, cv2.IMREAD_COLOR))
         finally:
             writer.release()
-    np.savez(out / "capture.npz", reference=str(reference.resolve()), manual_done_host_s=trial.marked,
+    if marker_source == "enter":
+        data["manual_done_host_s"] = trial.marked
+    np.savez(out / "capture.npz", reference=str(reference.resolve()), marker_host_s=trial.marked,
+             marker_source=marker_source,
              trial_mode="stationary" if trial.stationary else "push", **data)
     print("已保存双相机录像。", out, flush=True)
 
