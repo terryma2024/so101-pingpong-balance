@@ -1,0 +1,44 @@
+{
+  "grade_deg": [
+    0.08791208791208804,
+    0.26373626373626635
+  ],
+  "release_xy_mm": [
+    12.4,
+    -2.4
+  ],
+  "initial_velocity_mm_s": [
+    0,
+    0
+  ],
+  "cases": {
+    "uniform": {
+      "static_deg": 0.956358217693905,
+      "initial_grade_norm_deg": 0.8364594903460184,
+      "first_3mm_s": null,
+      "first_radius20_s": null,
+      "last_xy_mm": [
+        12.4,
+        -2.4
+      ]
+    },
+    "local": {
+      "static_deg": 0.9993050357641909,
+      "initial_grade_norm_deg": 0.9566563582980736,
+      "first_3mm_s": null,
+      "first_radius20_s": null,
+      "last_xy_mm": [
+        12.4,
+        -2.4
+      ]
+    }
+  },
+  "planned_q_deg": [
+    0.7472527472527473,
+    -36.967032967032964,
+    13.142857142857142,
+    27.076923076923077,
+    3.8241758241758244
+  ],
+  "purpose": "Nominal prediction before staging or placing the ball; verify encoders and actual start in the independent release."
+}

@@ -72,7 +72,7 @@ def run(reference, prediction, out):
     trial = Trial(changed=time.monotonic(), stationary=True)
     encoders, viewed = [], []
     window = tk.Tk()
-    window.title('SO101 3.91° · 定点松手（只读）')
+    window.title(f"SO101 {request['actual_q_deg'][4]:.2f}° · 定点松手（只读）")
     instruction = tk.Label(window, text='扶住球，将白点移进绿圈。看到「可以松手」后抬手。球滚动会自动标记；球停住可按 Enter。',
                            font=('Sans', 16))
     instruction.pack()
