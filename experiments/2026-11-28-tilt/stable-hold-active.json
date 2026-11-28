@@ -1,0 +1,204 @@
+{
+  "reason": "time",
+  "control_to_observation_s": 10.40061433298979,
+  "control_frames": 172,
+  "baseline_mm": [
+    11.809384725669629,
+    -2.895888024478625
+  ],
+  "last2_median_xy_mm": [
+    11.809384725669629,
+    -2.895888024478625
+  ],
+  "last2_max_radius_mm": 12.479334567264118,
+  "closest_radius_mm": 12.083581267319373,
+  "closest_s": 0.26160004700068384,
+  "last_xy_mm": [
+    11.809384725669629,
+    -2.895888024478625
+  ],
+  "encoder_minmax": [
+    2090.0,
+    2095.0
+  ],
+  "command_minmax": [
+    2080.0,
+    2102.0
+  ],
+  "pitch_encoder_span": 0.0,
+  "nominal_roll_launch_deg": 3.8241758241758244,
+  "same_placement_as_first": false,
+  "encoder_model_holdout": {
+    "model": "encoder-ball-response.json",
+    "first_second": {
+      "rmse_mm": 3.25513654904511,
+      "measured_end_change_mm": [
+        0.0,
+        0.0
+      ],
+      "predicted_end_change_mm": [
+        -6.288201875876817,
+        0.9196337333323917
+      ]
+    },
+    "entire_control": {
+      "rmse_mm": 22.399449660849648,
+      "measured_end_change_mm": [
+        0.0,
+        0.0
+      ],
+      "predicted_end_change_mm": [
+        45.79559285056613,
+        -6.697490451905035
+      ]
+    }
+  },
+  "phases": {
+    "raise": {
+      "start_s": 0.0005561240250244737,
+      "last_sample_s": 1.0006158290198073,
+      "roll_raw_values": [
+        2092,
+        2094,
+        2095
+      ]
+    },
+    "brake": {
+      "start_s": 1.0339483889983967,
+      "last_sample_s": 1.3672765439841896,
+      "roll_raw_values": [
+        2092,
+        2095
+      ]
+    },
+    "feedback": {
+      "start_s": 1.400630572985392,
+      "last_sample_s": 10.367277153010946,
+      "roll_raw_values": [
+        2090
+      ]
+    }
+  },
+  "loaded_launch_raw": 2092,
+  "feedback_parameters": {
+    "counts_per_mm": 0.24,
+    "preview_s": 0.35,
+    "deadband_counts": 1,
+    "max_desired_counts": 3,
+    "raise_goal_raw": 2102,
+    "max_hold_above_raw_2094_s": 0.85,
+    "raise_timeout_s": 1.4
+  },
+  "feature_motion": {
+    "wrist": {
+      "baseline": {
+        "frames": 12,
+        "median_feature_shift_px": 0.0,
+        "median_frame_feature_distance_px": 0.3897353708744049
+      },
+      "raised": {
+        "frames": 10,
+        "median_feature_shift_px": 1.680449366569519,
+        "median_frame_feature_distance_px": 1.7153429985046387
+      },
+      "reversed": {
+        "frames": 9,
+        "median_feature_shift_px": 0.8232302069664001,
+        "median_frame_feature_distance_px": 0.8930333852767944
+      },
+      "tracked_features": 90
+    },
+    "side": {
+      "baseline": {
+        "frames": 7,
+        "median_feature_shift_px": 0.0,
+        "median_frame_feature_distance_px": 0.013729286380112171
+      },
+      "raised": {
+        "frames": 5,
+        "median_feature_shift_px": 0.32519519329071045,
+        "median_frame_feature_distance_px": 0.3305647373199463
+      },
+      "reversed": {
+        "frames": 5,
+        "median_feature_shift_px": 0.18042874336242676,
+        "median_frame_feature_distance_px": 0.18327054381370544
+      },
+      "tracked_features": 50
+    }
+  },
+  "park_ramp_s": 8.4855,
+  "parked_six_torque_off_zero_status": "2026-11-28T23:31:01+08:00",
+  "maximum_park_readback_temperature_C": 62,
+  "encoder_excursion_until_first_sustained_3mm_or_end": {
+    "right-active-braking": {
+      "loaded_start_counts": 2078,
+      "low_change_counts": 0,
+      "high_change_counts": 17,
+      "first_sustained_3mm_frame_s": 0.5455885670380667,
+      "first_change_mm": [
+        -5.308566157927495,
+        1.3315334945489359
+      ]
+    },
+    "early-brake-real": {
+      "loaded_start_counts": 2078,
+      "low_change_counts": 0,
+      "high_change_counts": 15,
+      "first_sustained_3mm_frame_s": 0.47650182095821947,
+      "first_change_mm": [
+        -3.675808618802897,
+        -0.7598669936690872
+      ]
+    },
+    "paired-brake-real": {
+      "loaded_start_counts": 2078,
+      "low_change_counts": 0,
+      "high_change_counts": 15,
+      "first_sustained_3mm_frame_s": 0.5051569840288721,
+      "first_change_mm": [
+        -3.6706639268402608,
+        -1.7421233695150553
+      ]
+    },
+    "near-threshold-active": {
+      "loaded_start_counts": 2092,
+      "low_change_counts": -8,
+      "high_change_counts": 3,
+      "first_sustained_3mm_frame_s": 0.834190629015211,
+      "first_change_mm": [
+        3.4830115362291902,
+        -1.2641161272941093
+      ]
+    },
+    "launch-feedback-first": {
+      "loaded_start_counts": 2089,
+      "low_change_counts": 0,
+      "high_change_counts": 0,
+      "first_sustained_3mm_frame_s": null,
+      "first_change_mm": null
+    },
+    "launch-feedback-stall": {
+      "loaded_start_counts": 2090,
+      "low_change_counts": 0,
+      "high_change_counts": 5,
+      "first_sustained_3mm_frame_s": null,
+      "first_change_mm": null
+    },
+    "launch-feedback-dwell": {
+      "loaded_start_counts": 2092,
+      "low_change_counts": 0,
+      "high_change_counts": 0,
+      "first_sustained_3mm_frame_s": null,
+      "first_change_mm": null
+    },
+    "stable-hold-active": {
+      "loaded_start_counts": 2092,
+      "low_change_counts": -2,
+      "high_change_counts": 3,
+      "first_sustained_3mm_frame_s": null,
+      "first_change_mm": null
+    }
+  },
+  "comparison_note": "Motor extrema are cut off 40 ms before the first of two consecutive wrist frames beyond 3 mm from baseline. Without movement the whole control interval is used. Launch angles, placements and histories vary. This comparison does not identify a universal breakaway threshold."
+}
