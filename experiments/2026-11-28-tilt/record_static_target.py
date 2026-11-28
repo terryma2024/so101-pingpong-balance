@@ -174,6 +174,8 @@ def run(reference, prediction, out):
         np.savez_compressed(out/'encoders.npz',host_s=a[:,0],q_deg=a[:,1:],joint_names=JOINTS)
         np.savez_compressed(out/'placement.npz',samples=np.array(viewed).reshape(-1,4),
                             last_ready_at_enter=np.nan if not ready_at_enter or ready_at_enter[0] is None else ready_at_enter[0])
+    if trial.marked is None:
+        save_capture(out,streams,trial,reference,marker_source='unmarked')
     if errors:
         raise RuntimeError(errors[0])
     if trial.marked is not None and all(s.latest[0]>=trial.marked+8 for s in streams.values()):

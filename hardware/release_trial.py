@@ -105,16 +105,21 @@ class Stream:
 
 def save_capture(out, streams, trial, reference, *, marker_source="enter"):
     data = {}
-    for name, stream in streams.items():
-        rows = stream.snapshot(trial.changed - 1.3)
+    placement_only = marker_source == "unmarked"
+    if placement_only != (trial.marked is None):
+        raise ValueError("录像标记与试验状态不符。")
+    snapshots = {name: stream.snapshot(trial.changed - 1.3) for name, stream in streams.items()}
+    if placement_only and any(len(rows) < 2 for rows in snapshots.values()):
+        return
+    for name, rows in snapshots.items():
         ts = np.array([r[0] for r in rows])
-        if len(ts) < 2 or ts[0] > trial.marked or ts[-1] < trial.marked + 2:
+        if len(ts) < 2 or (not placement_only and (ts[0] > trial.marked or ts[-1] < trial.marked + 2)):
             raise RuntimeError(f"{name} 录像缺少松手标记前后的画面。")
         data[name + "_host_s"] = ts
         if name == "wrist":
             data["det"] = np.stack([r[2] for r in rows])
         fps = (len(ts) - 1) / (ts[-1] - ts[0])
-        _, frame, _ = stream.latest
+        _, frame, _ = streams[name].latest
         writer = cv2.VideoWriter(str(out / (name + ".mp4")), cv2.VideoWriter_fourcc(*"mp4v"),
                                  fps, (frame.shape[1], frame.shape[0]))
         if not writer.isOpened():
@@ -126,9 +131,11 @@ def save_capture(out, streams, trial, reference, *, marker_source="enter"):
             writer.release()
     if marker_source == "enter":
         data["manual_done_host_s"] = trial.marked
-    np.savez(out / "capture.npz", reference=str(reference.resolve()), marker_host_s=trial.marked,
-             marker_source=marker_source,
-             trial_mode="stationary" if trial.stationary else "push", **data)
+    if not placement_only:
+        data["marker_host_s"] = trial.marked
+    mode = "placement" if placement_only else ("stationary" if trial.stationary else "push")
+    np.savez(out / "capture.npz", reference=str(reference.resolve()), marker_source=marker_source,
+             trial_mode=mode, **data)
     print("已保存双相机录像。", out, flush=True)
 
 

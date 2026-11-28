@@ -1,4 +1,6 @@
 import importlib.util
+from pathlib import Path
+import tempfile
 import unittest
 import numpy as np
 
@@ -8,6 +10,41 @@ if importlib.util.find_spec("lerobot"):
 
 @unittest.skipUnless(importlib.util.find_spec("lerobot"), "requires the hardware extra")
 class ReleaseTrialTest(unittest.TestCase):
+    def test_unmarked_placement_keeps_both_videos_without_release_time(self):
+        import cv2
+
+        frame = np.zeros((32, 32, 3), dtype=np.uint8)
+        ok, jpg = cv2.imencode(".jpg", frame)
+        self.assertTrue(ok)
+        times = [10., 10.1, 10.2]
+        streams = {}
+        for name in ("side", "wrist"):
+            stream = release_trial.Stream(name, "")
+            det = np.array([0., 0., 1., 1.]) if name == "wrist" else None
+            stream.rows.extend((t, jpg, det) for t in times)
+            stream.latest = (times[-1], frame, det)
+            streams[name] = stream
+
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            release_trial.save_capture(out, streams, release_trial.Trial(stationary=True),
+                                       out / "reference.npz", marker_source="unmarked")
+            with np.load(out / "capture.npz") as capture:
+                self.assertEqual(capture["trial_mode"].item(), "placement")
+                self.assertEqual(capture["marker_source"].item(), "unmarked")
+                self.assertNotIn("manual_done_host_s", capture)
+                self.assertNotIn("marker_host_s", capture)
+                self.assertEqual(capture["det"].shape, (3, 4))
+                for name in streams:
+                    np.testing.assert_array_equal(capture[name + "_host_s"], times)
+                    video = cv2.VideoCapture(str(out / (name + ".mp4")))
+                    try:
+                        for _ in times:
+                            self.assertTrue(video.read()[0])
+                        self.assertFalse(video.read()[0])
+                    finally:
+                        video.release()
+
     def test_stationary_release_accepts_first_marker_without_optical_center(self):
         trial = release_trial.Trial(stationary=True)
         self.assertTrue(trial.mark(10.))
