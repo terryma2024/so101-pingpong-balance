@@ -37,6 +37,8 @@ def episode(
     marked_hold=None,
     pitch_only=False,
     lateral_step_mm=0.,
+    roll_onset=False,
+    predictor=None,
 ):
     angles, register = held
     basis, pos, quat = tray_at_pose(env, angles)
@@ -68,6 +70,10 @@ def episode(
         pitch_only=pitch_only,
         lateral_step_mm=lateral_step_mm,
     )
+    if predictor is not None:
+        loop.pair = predictor(loop.roll_reference, loop.pitch_reference, np.degrees(loop.neutral),
+                              np.degrees(loop.max_angle))
+    roll_direction = 0
     d.qpos[:3] = center + basis[:, :2] @ (release + np.array(uv) / 1000) + height * basis[:, 2]
     d.qvel[:3] = basis[:, :2] @ np.array(speed) / 1000
     d.qvel[3:] = np.cross(basis[:, 2], d.qvel[:3]) / radius
@@ -103,6 +109,7 @@ def episode(
             new_goal = register[AXES] + units * COUNT
             changed = new_goal != commanded
             # Measured local envelope from empty-tray steps, q = goal + residual.
+            previous_roll_plateau = plateau[0]
             plateau = np.where(
                 changed,
                 np.clip(
@@ -112,6 +119,14 @@ def episode(
                 ),
                 plateau,
             )
+            if roll_onset:
+                gap = (new_goal[0] - previous_roll_plateau) / COUNT
+                sign = np.sign(gap)
+                if abs(gap) + 1e-7 >= (10 if sign == roll_direction else 15):
+                    plateau[0] = new_goal[0] - (6 if sign > 0 else -10) * COUNT
+                    roll_direction = sign
+                else:
+                    plateau[0] = previous_roll_plateau
             commanded = new_goal
         if np.linalg.norm(xy) > fan_tray.edge_radius(np.arctan2(xy[1], xy[0])):
             why = "edge"
