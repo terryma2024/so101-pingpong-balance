@@ -35,6 +35,7 @@ def episode(
     play_delta=(0, 0),
     response=0.065,
     marked_hold=None,
+    pitch_only=False,
 ):
     angles, register = held
     basis, pos, quat = tray_at_pose(env, angles)
@@ -63,6 +64,7 @@ def episode(
         np.zeros(5) if marked_hold is None else np.radians(marked_hold - register),
         (level[0], register[4]),
         (level[1], register[3]),
+        pitch_only=pitch_only,
     )
     d.qpos[:3] = center + basis[:, :2] @ (release + np.array(uv) / 1000) + height * basis[:, 2]
     d.qvel[:3] = basis[:, :2] @ np.array(speed) / 1000
@@ -146,6 +148,7 @@ def main():
         type=Path,
         help="with --recorded-start, substitute only measured launch angles and goals",
     )
+    parser.add_argument("--pitch-only", action="store_true", help="exercise only wrist pitch")
     args = parser.parse_args()
     if args.launch_from and not args.recorded_start:
         parser.error("--launch-from requires --recorded-start")
@@ -157,8 +160,10 @@ def main():
         level = held[0][AXES]
         marked_hold = None
         if args.recorded_start:
-            if str(z["control_input"]) != "centroid_wrist_pair":
-                parser.error("--recorded-start requires a paired wrist log")
+            if str(z["control_input"]) not in ("centroid_wrist_pair", "centroid_pitch_only"):
+                parser.error("--recorded-start requires a wrist-predictor log")
+            if str(z["control_input"]) == "centroid_pitch_only":
+                args.pitch_only = True
             level = z["marked_home_deg"][AXES]
             marked_hold = z["marked_hold_deg"]
             fresh = np.r_[True, np.diff(z["frame_s"]) > 0]
@@ -226,6 +231,7 @@ def main():
                     play_delta,
                     response,
                     marked_hold,
+                    pitch_only=args.pitch_only,
                 )
                 rows.append(
                     dict(
@@ -256,6 +262,7 @@ def main():
                     if args.recorded_start
                     else {}
                 ),
+                "pitch_only": args.pitch_only,
                 "rows": rows,
             },
             indent=2,

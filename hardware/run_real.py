@@ -152,7 +152,7 @@ class TiltFeedbackLoop:
     """Absolute roll/elbow offsets from fresh camera centroids at a marked origin."""
 
     def __init__(self, homography, tip_offset, zero, limits, neutral_offset=None, roll_reference_deg=None,
-                 pitch_reference_deg=None):
+                 pitch_reference_deg=None, *, pitch_only=False):
         self.homography = homography
         self.offset = np.array([0., tip_offset])
         self.zero = zero
@@ -167,6 +167,9 @@ class TiltFeedbackLoop:
             self.max_angle = min(self.max_angle, np.radians(20*360/4095))
             if self.pitch_reference is not None:
                 self.axes.append(JOINTS.index("wrist_flex"))
+        if pitch_only and pitch_reference_deg is None:
+            raise ValueError("pitch-only control requires a wrist pitch reference")
+        self.command_axes = [JOINTS.index("wrist_flex")] if pitch_only else self.axes
         self.neutral = (np.zeros(len(self.axes)) if neutral_offset is None else
                         np.asarray(neutral_offset)[self.axes])
         self.roll_wanted = 0.
@@ -233,9 +236,11 @@ class TiltFeedbackLoop:
                     self.roll_wanted = np.radians(goal-hold_deg)
                 wanted = np.clip([self.roll_wanted], np.maximum(0., self.neutral)-self.max_angle,
                                  np.minimum(0., self.neutral)+self.max_angle)
-            delta = np.clip(wanted - self.target[self.axes], -np.radians(.18), np.radians(.18))
-            self.target[self.axes] += delta
-            action[self.axes] = delta / ACTION_SCALE
+            if len(self.command_axes) < len(self.axes):
+                wanted = wanted[1:]  # The pair predictor orders its axes as roll, pitch.
+            delta = np.clip(wanted - self.target[self.command_axes], -np.radians(.18), np.radians(.18))
+            self.target[self.command_axes] += delta
+            action[self.command_axes] = delta / ACTION_SCALE
             return BalanceStep(raw_cm/8, state, action, True, None)
         if reason:
             self.armed = True
@@ -306,6 +311,8 @@ def main():
                     help="with --tilt-feedback, test only the lateral axis using the wrist encoder")
     wrist_mode.add_argument("--wrist-pair", action="store_true",
                             help="with --tilt-feedback, control both wrist axes using measured play")
+    wrist_mode.add_argument("--pitch-only", action="store_true",
+                            help="with --tilt-feedback, use the wrist-pair predictor to command wrist pitch alone")
     origin = ap.add_mutually_exclusive_group()
     origin.add_argument("--from-current", action="store_true", help="use the currently held, manually leveled tray as this run's home; preserve live hold goals")
     origin.add_argument("--home", default=str(ROOT / "hardware/home.json"), help="your level-paddle home pose (made by hardware.pose_guide)")
@@ -335,7 +342,8 @@ def main():
                     "to logs/real_<time>.mp4; 0 = off")
     a = ap.parse_args()
 
-    wrist_feedback = a.roll_breakaway or a.wrist_pair
+    predict_pitch = a.wrist_pair or a.pitch_only
+    wrist_feedback = a.roll_breakaway or predict_pitch
     if wrist_feedback and not a.tilt_feedback:
         ap.error("encoder-based wrist control requires --tilt-feedback")
     if not np.isfinite(a.observe_after) or a.observe_after < 0:
@@ -453,9 +461,9 @@ def main():
                 roll = JOINTS.index("wrist_roll")
                 pitch = JOINTS.index("wrist_flex")
                 roll_reference = (marked_home_deg[roll], (home+bias)[roll]) if wrist_feedback else None
-                pitch_reference = (marked_home_deg[pitch], (home+bias)[pitch]) if a.wrist_pair else None
+                pitch_reference = (marked_home_deg[pitch], (home+bias)[pitch]) if predict_pitch else None
                 primary = TiltFeedbackLoop(homography, centroid_w_offset, physical_zero, a, neutral,
-                                           roll_reference, pitch_reference)
+                                           roll_reference, pitch_reference, pitch_only=a.pitch_only)
         except BaseException:
             stop[0] = True
             time.sleep(0.1)
@@ -619,7 +627,7 @@ def main():
             if step.send and not a.dry and (not a.observe_after or time.perf_counter() - t_start < a.seconds):
                 last_command_s = time.perf_counter() - t_start
                 goals = home + bias + np.degrees(tgt)
-                axes = primary.axes if a.tilt_feedback else range(len(JOINTS))
+                axes = primary.command_axes if a.tilt_feedback else range(len(JOINTS))
                 robot.send_action({f"{JOINTS[i]}.pos": float(goals[i]) for i in axes})
             if step.stop_reason:
                 episodes.append((time.perf_counter() - t0, step.stop_reason))
@@ -724,6 +732,8 @@ def main():
     if wrist_feedback:
         metadata.update(control_input="centroid_wrist_pair" if a.wrist_pair else "centroid_roll_breakaway", marked_home_deg=marked_home_deg,
                         start_host_s=t_start)
+        if a.pitch_only:
+            metadata["control_input"] = "centroid_pitch_only"
     if comparison or a.compare_centroid:
         metadata["marker_times_s"] = np.array(markers, dtype=float)
     if comparison:

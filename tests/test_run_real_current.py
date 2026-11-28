@@ -61,8 +61,11 @@ class CurrentPoseStartTest(unittest.TestCase):
     def test_wrist_pair_writes_only_wrist_roll_and_pitch(self):
         self.check_first_live_command(physical_zero=True, observe=True, tilt=True, wrist_pair=True)
 
+    def test_pitch_trial_writes_only_wrist_flex(self):
+        self.check_first_live_command(physical_zero=True, observe=True, tilt=True, pitch_only=True)
+
     def check_first_live_command(self, physical_zero=False, observe=False, lose_ball=False,
-                                 tilt=False, dry=False, roll_only=False, wrist_pair=False):
+                                 tilt=False, dry=False, roll_only=False, wrist_pair=False, pitch_only=False):
         import json
         run = self.run
         robot = MagicMock(bus=self.bus)
@@ -106,6 +109,8 @@ class CurrentPoseStartTest(unittest.TestCase):
                 args += ["--roll-breakaway"]
             if wrist_pair:
                 args += ["--wrist-pair"]
+            if pitch_only:
+                args += ["--pitch-only"]
             if dry:
                 args += ["--dry"]
             stack.enter_context(patch("sys.argv", args))
@@ -130,16 +135,21 @@ class CurrentPoseStartTest(unittest.TestCase):
                 with np.load(next((Path(temp) / "logs").glob("*.npz"))) as log:
                     if tilt:
                         mode = "centroid_roll_breakaway" if roll_only else "centroid_tilt_feedback"
+                        if pitch_only:
+                            mode = "centroid_pitch_only"
                         self.assertEqual(str(log["control_input"]), "centroid_wrist_pair" if wrist_pair else mode)
                         np.testing.assert_allclose(log["physical_zero_uw_cm"][-1], [.5, .6])
-                        self.assertGreater(log["tgt"][-1, 4], 0.)
-                        if wrist_pair:
+                        if pitch_only:
+                            np.testing.assert_equal(log["tgt"][:, 4], 0.)
+                        else:
+                            self.assertGreater(log["tgt"][-1, 4], 0.)
+                        if wrist_pair or pitch_only:
                             self.assertLess(log["tgt"][-1, 3], 0.)
-                        if roll_only or wrist_pair:
+                        if roll_only or wrist_pair or pitch_only:
                             np.testing.assert_equal(log["tgt"][:, 2], 0.)
                         else:
                             self.assertLess(log["tgt"][-1, 2], 0.)
-                        np.testing.assert_equal(log["tgt"][:, [0, 1] if wrist_pair else [0, 1, 3]], 0.)
+                        np.testing.assert_equal(log["tgt"][:, [0, 1] if wrist_pair or pitch_only else [0, 1, 3]], 0.)
                         self.assertLessEqual(np.max(np.abs(np.diff(log["tgt"],axis=0))), .1800001)
                         policy.assert_not_called()
                         if dry:
@@ -149,6 +159,9 @@ class CurrentPoseStartTest(unittest.TestCase):
                             self.assertGreater(robot.send_action.call_count, 0)
                             sent = robot.send_action.call_args.args[0]
                             axes = [4] if roll_only else [4, 3 if wrist_pair else 2]
+                            if pitch_only:
+                                axes = [3]
+                                self.assertTrue(all(set(call.args[0]) == {"wrist_flex.pos"} for call in robot.send_action.call_args_list))
                             keys = [f"{run.JOINTS[i]}.pos" for i in axes]
                             self.assertEqual(set(sent), set(keys))
                             np.testing.assert_allclose([sent[key] for key in keys], (self.hold + log["tgt"][-1])[axes])
