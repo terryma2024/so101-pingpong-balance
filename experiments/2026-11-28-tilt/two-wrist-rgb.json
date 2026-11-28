@@ -1,0 +1,341 @@
+{
+  "model": "Rigid quasi-static fan, rotating gravity and measured actuator play; 640x480 rendered camera, delayed pose and real receipt pattern. No translational acceleration or real surface irregularities.",
+  "rows": [
+    {
+      "uv_mm": [
+        12,
+        0
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": false,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 0,
+      "control_s": 0.0,
+      "peak_mm": 12.000000000009015,
+      "final_mm": 12.000000000009015,
+      "last2_max_mm": 12.000000000009015
+    },
+    {
+      "uv_mm": [
+        12,
+        0
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": true,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 307,
+      "control_s": 10.200000000000001,
+      "peak_mm": 11.999999999999998,
+      "final_mm": 1.3427395499475059,
+      "last2_max_mm": 2.4460303208341587
+    },
+    {
+      "uv_mm": [
+        -12,
+        0
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": false,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 0,
+      "control_s": 0.0,
+      "peak_mm": 12.000000000003993,
+      "final_mm": 12.000000000003993,
+      "last2_max_mm": 12.000000000003993
+    },
+    {
+      "uv_mm": [
+        -12,
+        0
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": true,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 307,
+      "control_s": 10.200000000000001,
+      "peak_mm": 12.0,
+      "final_mm": 0.9028012270100242,
+      "last2_max_mm": 2.3429718968907873
+    },
+    {
+      "uv_mm": [
+        0,
+        10
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": false,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 0,
+      "control_s": 0.0,
+      "peak_mm": 10.000000000183935,
+      "final_mm": 10.000000000183935,
+      "last2_max_mm": 10.000000000183935
+    },
+    {
+      "uv_mm": [
+        0,
+        10
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": true,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 307,
+      "control_s": 10.200000000000001,
+      "peak_mm": 10.000000000000064,
+      "final_mm": 0.9430157511213378,
+      "last2_max_mm": 1.966972125786166
+    },
+    {
+      "uv_mm": [
+        0,
+        -10
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": false,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 0,
+      "control_s": 0.0,
+      "peak_mm": 10.000000000030607,
+      "final_mm": 10.000000000030607,
+      "last2_max_mm": 10.000000000030607
+    },
+    {
+      "uv_mm": [
+        0,
+        -10
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": true,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 307,
+      "control_s": 10.200000000000001,
+      "peak_mm": 10.000000000000366,
+      "final_mm": 1.7560560316052902,
+      "last2_max_mm": 4.107626034004972
+    },
+    {
+      "uv_mm": [
+        6,
+        5
+      ],
+      "speed_mm_s": [
+        -5,
+        5
+      ],
+      "initial_grade_deg": [
+        0.12,
+        -0.18
+      ],
+      "active": false,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "edge",
+      "observed_s": 2.7333333333333334,
+      "command_count": 0,
+      "control_s": 0.0,
+      "peak_mm": 99.95197174202937,
+      "final_mm": 99.95197174202937,
+      "last2_max_mm": 99.95197174202937
+    },
+    {
+      "uv_mm": [
+        6,
+        5
+      ],
+      "speed_mm_s": [
+        -5,
+        5
+      ],
+      "initial_grade_deg": [
+        0.12,
+        -0.18
+      ],
+      "active": true,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 307,
+      "control_s": 10.200000000000001,
+      "peak_mm": 15.634425641705556,
+      "final_mm": 1.7600511809711457,
+      "last2_max_mm": 2.872845493058122
+    },
+    {
+      "uv_mm": [
+        -7,
+        -5
+      ],
+      "speed_mm_s": [
+        6,
+        -5
+      ],
+      "initial_grade_deg": [
+        -0.18,
+        0.12
+      ],
+      "active": false,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "edge",
+      "observed_s": 2.5,
+      "command_count": 0,
+      "control_s": 0.0,
+      "peak_mm": 86.49722172228485,
+      "final_mm": 86.49722172228485,
+      "last2_max_mm": 86.49722172228485
+    },
+    {
+      "uv_mm": [
+        -7,
+        -5
+      ],
+      "speed_mm_s": [
+        6,
+        -5
+      ],
+      "initial_grade_deg": [
+        -0.18,
+        0.12
+      ],
+      "active": true,
+      "latency_frames": 1,
+      "play_delta_counts": [
+        0,
+        0
+      ],
+      "response": 0.065,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 307,
+      "control_s": 10.200000000000001,
+      "peak_mm": 12.55542070284918,
+      "final_mm": 1.662578627964395,
+      "last2_max_mm": 1.662578627964395
+    }
+  ]
+}

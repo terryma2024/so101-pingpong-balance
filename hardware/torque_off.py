@@ -1,4 +1,4 @@
-"""Park the local follower before unloading it. Support the arm while releasing torque."""
+"""Park the local follower and verify its pose before automatic torque release."""
 import argparse
 import json
 import math
@@ -30,7 +30,7 @@ def park(bus, target):
             raise ValueError(f"{joint} 卸力位超出校准行程。")
     limits = bus.sync_read("Max_Temperature_Limit", num_retry=2)
     check_arm(bus, limits)
-    print("五轴正在缓慢回到卸力位，请让出回位空间并准备承托。", flush=True)
+    print("五轴正在缓慢回到卸力位。", flush=True)
     try:
         ramp(bus, target, 10.0, temperature_limits=limits)
         # Allow settling, then require three consecutive readbacks within tolerance.
@@ -81,11 +81,11 @@ def main():
         if target is not None:
             park(bus, target)
         if not args.immediate:
-            print("请托稳，2 秒后卸力。", flush=True)
+            print("2 秒后自动卸力。" if target is not None else "请托稳，2 秒后卸力。", flush=True)
             time.sleep(2)
         bus.disable_torque(motors)
         if any(bus.sync_read("Torque_Enable", motors, num_retry=2).values()):
-            raise RuntimeError("读回仍有舵机上力，请继续承托。")
+            raise RuntimeError("读回仍有舵机上力，请检查力矩状态。")
         print("已确认卸力。")
     finally:
         bus.disconnect(disable_torque=False)

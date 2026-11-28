@@ -1,0 +1,688 @@
+{
+  "fit_seed": 161,
+  "holdout_seed": 9127,
+  "fit": [
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.25,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 52,
+      "last2_within_6": 40,
+      "median_clipped_radius_mm": 6.747591728624943
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.4,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 52,
+      "last2_within_6": 35,
+      "median_clipped_radius_mm": 5.649101208760316
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.4,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 56,
+      "last2_within_6": 33,
+      "median_clipped_radius_mm": 7.240579164852905
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.25,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 46,
+      "last2_within_6": 33,
+      "median_clipped_radius_mm": 7.082024568644959
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.25,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 55,
+      "last2_within_6": 32,
+      "median_clipped_radius_mm": 7.6501100724554085
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.25,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 51,
+      "last2_within_6": 32,
+      "median_clipped_radius_mm": 6.314433222298925
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.4,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 47,
+      "last2_within_6": 32,
+      "median_clipped_radius_mm": 5.912961652754191
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.4,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 56,
+      "last2_within_6": 31,
+      "median_clipped_radius_mm": 6.297149598482008
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.4,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 51,
+      "last2_within_6": 30,
+      "median_clipped_radius_mm": 7.002301162598411
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.25,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 38,
+      "last2_within_6": 29,
+      "median_clipped_radius_mm": 7.402370434826288
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.25,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 52,
+      "last2_within_6": 28,
+      "median_clipped_radius_mm": 7.348820450455329
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.4,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 39,
+      "last2_within_6": 27,
+      "median_clipped_radius_mm": 7.1677826399878555
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.55,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 54,
+      "last2_within_6": 25,
+      "median_clipped_radius_mm": 6.705721477929216
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.4,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 44,
+      "last2_within_6": 25,
+      "median_clipped_radius_mm": 7.387659111271904
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.55,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 47,
+      "last2_within_6": 24,
+      "median_clipped_radius_mm": 6.165361920801962
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.4,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 52,
+      "last2_within_6": 23,
+      "median_clipped_radius_mm": 6.782257193279687
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.55,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 43,
+      "last2_within_6": 23,
+      "median_clipped_radius_mm": 7.44214048840995
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.55,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 50,
+      "last2_within_6": 22,
+      "median_clipped_radius_mm": 7.349465112044827
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.25,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 40,
+      "last2_within_6": 22,
+      "median_clipped_radius_mm": 8.406609575112423
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.4,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 35,
+      "last2_within_6": 22,
+      "median_clipped_radius_mm": 9.95980335705437
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.55,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 50,
+      "last2_within_6": 21,
+      "median_clipped_radius_mm": 6.419787930449941
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.55,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 42,
+      "last2_within_6": 20,
+      "median_clipped_radius_mm": 7.641637030184728
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.55,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 34,
+      "last2_within_6": 20,
+      "median_clipped_radius_mm": 8.715419740479337
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.25,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 29,
+      "last2_within_6": 20,
+      "median_clipped_radius_mm": 13.236493295891627
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.4,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 30,
+      "last2_within_6": 19,
+      "median_clipped_radius_mm": 13.832266183984334
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.25,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 29,
+      "last2_within_6": 19,
+      "median_clipped_radius_mm": 12.94977498841368
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.55,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 50,
+      "last2_within_6": 18,
+      "median_clipped_radius_mm": 7.797333930757792
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.55,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 45,
+      "last2_within_6": 18,
+      "median_clipped_radius_mm": 6.816737287674806
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.75,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 33,
+      "last2_within_6": 18,
+      "median_clipped_radius_mm": 10.098486624112494
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.25,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 29,
+      "last2_within_6": 18,
+      "median_clipped_radius_mm": 16.344133452162737
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.75,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 41,
+      "last2_within_6": 17,
+      "median_clipped_radius_mm": 8.096050966429974
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.4,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 31,
+      "last2_within_6": 17,
+      "median_clipped_radius_mm": 10.94712808146358
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.55,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 26,
+      "last2_within_6": 16,
+      "median_clipped_radius_mm": 14.512439877363011
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.25,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 46,
+      "last2_within_6": 15,
+      "median_clipped_radius_mm": 9.201775903849757
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.4,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 45,
+      "last2_within_6": 15,
+      "median_clipped_radius_mm": 9.229880874489616
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.75,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 33,
+      "last2_within_6": 15,
+      "median_clipped_radius_mm": 9.029102446105755
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.75,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 30,
+      "last2_within_6": 15,
+      "median_clipped_radius_mm": 12.23232967126145
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.4,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 27,
+      "last2_within_6": 15,
+      "median_clipped_radius_mm": 18.389214919828543
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.55,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 26,
+      "last2_within_6": 15,
+      "median_clipped_radius_mm": 16.975594419795613
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.25,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 31,
+      "last2_within_6": 14,
+      "median_clipped_radius_mm": 13.283889859227322
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.75,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 39,
+      "last2_within_6": 13,
+      "median_clipped_radius_mm": 9.53606111385806
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.4,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 31,
+      "last2_within_6": 13,
+      "median_clipped_radius_mm": 11.238828727354107
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.55,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 30,
+      "last2_within_6": 13,
+      "median_clipped_radius_mm": 14.69836987166305
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.25,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 55,
+      "last2_within_6": 12,
+      "median_clipped_radius_mm": 10.825492455359777
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.75,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 36,
+      "last2_within_6": 12,
+      "median_clipped_radius_mm": 9.407930125284105
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.75,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 29,
+      "last2_within_6": 12,
+      "median_clipped_radius_mm": 11.244622121295487
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.75,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 27,
+      "last2_within_6": 12,
+      "median_clipped_radius_mm": 12.059586922443348
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.55,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 43,
+      "last2_within_6": 10,
+      "median_clipped_radius_mm": 10.66320327208813
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.55,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 38,
+      "last2_within_6": 10,
+      "median_clipped_radius_mm": 9.5846178622429
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.25,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 35,
+      "last2_within_6": 10,
+      "median_clipped_radius_mm": 10.233234666938333
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.55,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 28,
+      "last2_within_6": 10,
+      "median_clipped_radius_mm": 12.580210188643848
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.4,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 48,
+      "last2_within_6": 9,
+      "median_clipped_radius_mm": 9.887781532865423
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.75,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 21,
+      "last2_within_6": 9,
+      "median_clipped_radius_mm": 18.368143517945875
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.25,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 17,
+      "last2_within_6": 9,
+      "median_clipped_radius_mm": 23.822164967160894
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.75,
+      "ki": 0.25,
+      "n": 64,
+      "inside_20": 23,
+      "last2_within_6": 8,
+      "median_clipped_radius_mm": 19.881295639760552
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.25,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 52,
+      "last2_within_6": 7,
+      "median_clipped_radius_mm": 11.898396353938477
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.75,
+      "ki": 0.1,
+      "n": 64,
+      "inside_20": 37,
+      "last2_within_6": 7,
+      "median_clipped_radius_mm": 10.517935797365169
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.75,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 29,
+      "last2_within_6": 7,
+      "median_clipped_radius_mm": 13.74418666274403
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.7,
+      "kd": 0.75,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 27,
+      "last2_within_6": 7,
+      "median_clipped_radius_mm": 12.54939444448318
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.75,
+      "ki": 0.5,
+      "n": 64,
+      "inside_20": 21,
+      "last2_within_6": 7,
+      "median_clipped_radius_mm": 24.102789656596762
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.4,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 48,
+      "last2_within_6": 6,
+      "median_clipped_radius_mm": 11.504708011793793
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 1.0,
+      "kd": 0.75,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 21,
+      "last2_within_6": 5,
+      "median_clipped_radius_mm": 17.673870720261803
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.75,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 29,
+      "last2_within_6": 4,
+      "median_clipped_radius_mm": 14.374126024673265
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.35,
+      "kd": 0.55,
+      "ki": 0.0,
+      "n": 64,
+      "inside_20": 45,
+      "last2_within_6": 3,
+      "median_clipped_radius_mm": 11.139373843194962
+    }
+  ],
+  "holdout": [
+    {
+      "mode": "passive",
+      "kp": 0.5,
+      "kd": 0.25,
+      "ki": 0.0,
+      "n": 96,
+      "inside_20": 28,
+      "last2_within_6": 3,
+      "median_clipped_radius_mm": 39.54605700801832
+    },
+    {
+      "mode": "direct",
+      "kp": 0.5,
+      "kd": 0.25,
+      "ki": 0.0,
+      "n": 96,
+      "inside_20": 24,
+      "last2_within_6": 2,
+      "median_clipped_radius_mm": 30.867265996158025
+    },
+    {
+      "mode": "roll-only",
+      "kp": 0.5,
+      "kd": 0.25,
+      "ki": 0.0,
+      "n": 96,
+      "inside_20": 43,
+      "last2_within_6": 3,
+      "median_clipped_radius_mm": 18.270607850187666
+    },
+    {
+      "mode": "wrist-pair",
+      "kp": 0.5,
+      "kd": 0.25,
+      "ki": 0.1,
+      "n": 96,
+      "inside_20": 74,
+      "last2_within_6": 51,
+      "median_clipped_radius_mm": 7.423422780515438
+    }
+  ]
+}

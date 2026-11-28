@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT))
 from lerobot.robots.so_follower.config_so_follower import SOFollowerRobotConfig
 from lerobot.robots.so_follower.so_follower import SOFollower
 
+from hardware.wrist_pair import WristPairPredictor
 from hardware.camera import open_camera
 from hardware.grip import squeeze
 from hardware.init_tray import check_arm
@@ -150,21 +151,27 @@ class BalanceLoop:
 class TiltFeedbackLoop:
     """Absolute roll/elbow offsets from fresh camera centroids at a marked origin."""
 
-    def __init__(self, homography, tip_offset, zero, limits, neutral_offset=None, roll_reference_deg=None):
+    def __init__(self, homography, tip_offset, zero, limits, neutral_offset=None, roll_reference_deg=None,
+                 pitch_reference_deg=None):
         self.homography = homography
         self.offset = np.array([0., tip_offset])
         self.zero = zero
         self.max_ball_cm = min(2., limits.max_ball)
         self.max_angle = np.radians(min(1.8, limits.max_dev))
         self.roll_reference = roll_reference_deg  # (encoder at marked level, hold register at launch)
+        self.pitch_reference = pitch_reference_deg
         self.axes = [JOINTS.index("wrist_roll")]
         if self.roll_reference is None:
             self.axes.append(JOINTS.index("elbow_flex"))
         else:
             self.max_angle = min(self.max_angle, np.radians(20*360/4095))
+            if self.pitch_reference is not None:
+                self.axes.append(JOINTS.index("wrist_flex"))
         self.neutral = (np.zeros(len(self.axes)) if neutral_offset is None else
                         np.asarray(neutral_offset)[self.axes])
         self.roll_wanted = 0.
+        self.pair = (None if pitch_reference_deg is None else WristPairPredictor(
+            roll_reference_deg, pitch_reference_deg, np.degrees(self.neutral), np.degrees(self.max_angle)))
         if not np.isfinite(self.neutral).all() or np.any(np.abs(self.neutral) > self.max_angle):
             raise ValueError("当前两轴目标与本轮标记的水平持位目标相差过大，请重新调平并记录中心")
         # d(right, tip elevation) / d(roll, elbow), at the measured working pose.
@@ -175,11 +182,17 @@ class TiltFeedbackLoop:
         self.armed = True
         self.seen_run = 0
 
-    def step(self, det, frame_time, tick, roll_deg=None):
+    def step(self, det, frame_time, tick, roll_deg=None, pitch_deg=None):
         raw_cm = centroid_position(det, self.homography) + self.offset
         pos_m = (raw_cm - self.zero) / 100
         valid = np.isfinite(pos_m).all()
-        if valid and self.last_frame != frame_time:
+        fresh = self.last_frame != frame_time
+        if self.pair is not None and valid:
+            encoder = np.array([roll_deg, pitch_deg], dtype=float)
+            if not np.isfinite(encoder).all():
+                raise ValueError("双腕试验需要有效编码器读数")
+            self.pair.observe(pos_m * 1000, fresh, tick, encoder)
+        if valid and fresh:
             if self.previous is not None:
                 dt = tick - self.last_tick
                 if dt <= 0:
@@ -201,7 +214,9 @@ class TiltFeedbackLoop:
             reason = "ball centroid outside position limit"
         else:
             tilt = .7*pos_m + .5*self.velocity
-            if self.roll_reference is None:
+            if self.pair is not None:
+                wanted = np.radians(self.pair.target_deg(encoder, np.degrees(self.target[self.axes])))
+            elif self.roll_reference is None:
                 wanted = np.clip(self.inverse @ tilt, -self.max_angle, self.max_angle)
                 wanted = np.clip(self.neutral + wanted, -self.max_angle, self.max_angle)
             else:
@@ -216,7 +231,7 @@ class TiltFeedbackLoop:
                     onset, residual = (10, 6) if error > 0 else (11, 8)
                     goal = roll_deg + np.sign(error)*max(onset*unit, abs(error)+residual*unit)
                     self.roll_wanted = np.radians(goal-hold_deg)
-                wanted = np.clip(self.roll_wanted, np.maximum(0., self.neutral)-self.max_angle,
+                wanted = np.clip([self.roll_wanted], np.maximum(0., self.neutral)-self.max_angle,
                                  np.minimum(0., self.neutral)+self.max_angle)
             delta = np.clip(wanted - self.target[self.axes], -np.radians(.18), np.radians(.18))
             self.target[self.axes] += delta
@@ -286,8 +301,11 @@ def main():
     ap.add_argument("--controller", default=str(ROOT / "weights/controller.pt"))
     ap.add_argument("--tilt-feedback", action="store_true",
                     help="use bounded centroid feedback on wrist roll and elbow on my_follower")
-    ap.add_argument("--roll-breakaway", action="store_true",
+    wrist_mode = ap.add_mutually_exclusive_group()
+    wrist_mode.add_argument("--roll-breakaway", action="store_true",
                     help="with --tilt-feedback, test only the lateral axis using the wrist encoder")
+    wrist_mode.add_argument("--wrist-pair", action="store_true",
+                            help="with --tilt-feedback, control both wrist axes using measured play")
     origin = ap.add_mutually_exclusive_group()
     origin.add_argument("--from-current", action="store_true", help="use the currently held, manually leveled tray as this run's home; preserve live hold goals")
     origin.add_argument("--home", default=str(ROOT / "hardware/home.json"), help="your level-paddle home pose (made by hardware.pose_guide)")
@@ -317,8 +335,9 @@ def main():
                     "to logs/real_<time>.mp4; 0 = off")
     a = ap.parse_args()
 
-    if a.roll_breakaway and not a.tilt_feedback:
-        ap.error("--roll-breakaway requires --tilt-feedback")
+    wrist_feedback = a.roll_breakaway or a.wrist_pair
+    if wrist_feedback and not a.tilt_feedback:
+        ap.error("encoder-based wrist control requires --tilt-feedback")
     if not np.isfinite(a.observe_after) or a.observe_after < 0:
         ap.error("--observe-after must be finite and nonnegative")
     if a.observe_after and not (a.from_current and np.isfinite(a.seconds) and a.seconds > 0):
@@ -372,7 +391,7 @@ def main():
                     marked_hold_deg = marked["hold_goal_deg"]
                     if marked_hold_deg.shape != (5,) or not np.isfinite(marked_hold_deg).all():
                         raise ValueError("中心记录缺少有效持位目标")
-                    if a.roll_breakaway:
+                    if wrist_feedback:
                         marked_home_deg = marked["home_deg"]
                         if marked_home_deg.shape != (5,) or not np.isfinite(marked_home_deg).all():
                             raise ValueError("中心记录缺少有效实测角")
@@ -432,8 +451,11 @@ def main():
             if a.tilt_feedback:
                 neutral = np.radians(marked_hold_deg - (home + bias))
                 roll = JOINTS.index("wrist_roll")
-                roll_reference = (marked_home_deg[roll], (home+bias)[roll]) if a.roll_breakaway else None
-                primary = TiltFeedbackLoop(homography, centroid_w_offset, physical_zero, a, neutral, roll_reference)
+                pitch = JOINTS.index("wrist_flex")
+                roll_reference = (marked_home_deg[roll], (home+bias)[roll]) if wrist_feedback else None
+                pitch_reference = (marked_home_deg[pitch], (home+bias)[pitch]) if a.wrist_pair else None
+                primary = TiltFeedbackLoop(homography, centroid_w_offset, physical_zero, a, neutral,
+                                           roll_reference, pitch_reference)
         except BaseException:
             stop[0] = True
             time.sleep(0.1)
@@ -581,7 +603,7 @@ def main():
             joint_state, joint_velocity = np.radians(q - home) / 0.2, qd * 0.1
             was_armed = primary.armed
             if a.tilt_feedback:
-                step = primary.step(det, frame_time, tick, q[roll])
+                step = primary.step(det, frame_time, tick, q[roll], q[pitch])
             else:
                 step = primary.step(det, joint_state, joint_velocity)
             raw, b, act = step.raw, step.state, step.action
@@ -699,8 +721,8 @@ def main():
     if a.tilt_feedback:
         metadata.update(centroid_homography=homography, centroid_w_offset_cm=centroid_w_offset,
                         marked_hold_deg=marked_hold_deg)
-    if a.roll_breakaway:
-        metadata.update(control_input="centroid_roll_breakaway", marked_home_deg=marked_home_deg,
+    if wrist_feedback:
+        metadata.update(control_input="centroid_wrist_pair" if a.wrist_pair else "centroid_roll_breakaway", marked_home_deg=marked_home_deg,
                         start_host_s=t_start)
     if comparison or a.compare_centroid:
         metadata["marker_times_s"] = np.array(markers, dtype=float)

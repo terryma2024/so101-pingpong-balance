@@ -1,0 +1,245 @@
+{
+  "model": "Rigid quasi-static fan, rotating gravity and measured actuator play; 640x480 rendered camera, previous tick's pose and real receipt pattern. No translational acceleration or real surface irregularities.",
+  "rows": [
+    {
+      "uv_mm": [
+        12,
+        0
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": false,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "peak_mm": 12.000000000009015,
+      "final_mm": 12.000000000009015,
+      "last2_max_mm": 12.000000000009015
+    },
+    {
+      "uv_mm": [
+        12,
+        0
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": true,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "peak_mm": 14.063604651567351,
+      "final_mm": 5.905739027700582,
+      "last2_max_mm": 11.14311150970302
+    },
+    {
+      "uv_mm": [
+        -12,
+        0
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": false,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "peak_mm": 12.000000000003993,
+      "final_mm": 12.000000000003993,
+      "last2_max_mm": 12.000000000003993
+    },
+    {
+      "uv_mm": [
+        -12,
+        0
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": true,
+      "why": "ball centroid outside position limit",
+      "observed_s": 6.966666666666667,
+      "peak_mm": 20.590564233054078,
+      "final_mm": 20.590564233054078,
+      "last2_max_mm": 20.590564233054078
+    },
+    {
+      "uv_mm": [
+        0,
+        10
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": false,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "peak_mm": 10.000000000183935,
+      "final_mm": 10.000000000183935,
+      "last2_max_mm": 10.000000000183935
+    },
+    {
+      "uv_mm": [
+        0,
+        10
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": true,
+      "why": "ball centroid outside position limit",
+      "observed_s": 3.466666666666667,
+      "peak_mm": 24.632704835961107,
+      "final_mm": 24.632704835961107,
+      "last2_max_mm": 24.632704835961107
+    },
+    {
+      "uv_mm": [
+        0,
+        -10
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": false,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "peak_mm": 10.000000000030607,
+      "final_mm": 10.000000000030607,
+      "last2_max_mm": 10.000000000030607
+    },
+    {
+      "uv_mm": [
+        0,
+        -10
+      ],
+      "speed_mm_s": [
+        0,
+        0
+      ],
+      "initial_grade_deg": [
+        0,
+        0
+      ],
+      "active": true,
+      "why": "ball centroid outside position limit",
+      "observed_s": 3.8,
+      "peak_mm": 19.636175964540907,
+      "final_mm": 19.636175964540907,
+      "last2_max_mm": 19.636175964540907
+    },
+    {
+      "uv_mm": [
+        6,
+        5
+      ],
+      "speed_mm_s": [
+        -5,
+        5
+      ],
+      "initial_grade_deg": [
+        0.12,
+        -0.18
+      ],
+      "active": false,
+      "why": "edge",
+      "observed_s": 2.7333333333333334,
+      "peak_mm": 99.95197174202937,
+      "final_mm": 99.95197174202937,
+      "last2_max_mm": 99.95197174202937
+    },
+    {
+      "uv_mm": [
+        6,
+        5
+      ],
+      "speed_mm_s": [
+        -5,
+        5
+      ],
+      "initial_grade_deg": [
+        0.12,
+        -0.18
+      ],
+      "active": true,
+      "why": "ball centroid outside position limit",
+      "observed_s": 8.366666666666667,
+      "peak_mm": 23.412458282750087,
+      "final_mm": 23.412458282750087,
+      "last2_max_mm": 23.412458282750087
+    },
+    {
+      "uv_mm": [
+        -7,
+        -5
+      ],
+      "speed_mm_s": [
+        6,
+        -5
+      ],
+      "initial_grade_deg": [
+        -0.18,
+        0.12
+      ],
+      "active": false,
+      "why": "edge",
+      "observed_s": 2.5,
+      "peak_mm": 86.49722172228485,
+      "final_mm": 86.49722172228485,
+      "last2_max_mm": 86.49722172228485
+    },
+    {
+      "uv_mm": [
+        -7,
+        -5
+      ],
+      "speed_mm_s": [
+        6,
+        -5
+      ],
+      "initial_grade_deg": [
+        -0.18,
+        0.12
+      ],
+      "active": true,
+      "why": "ball centroid outside position limit",
+      "observed_s": 1.2333333333333334,
+      "peak_mm": 19.352222401875803,
+      "final_mm": 19.352222401875803,
+      "last2_max_mm": 19.352222401875803
+    }
+  ]
+}

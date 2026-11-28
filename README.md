@@ -122,7 +122,7 @@ Things that mattered on the real arm:
 
 ### 本机卸力前回位
 
-取下球，给扇托留出回位空间，并准备承托机械臂。在仓库根目录运行：
+通过侧相机核对扇托和回位空间，确认空托盘、路径清空后，在仓库根目录运行：
 
 ```bash
 HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/python \
@@ -130,7 +130,7 @@ HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/pyt
   --port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00
 ```
 
-这台从臂的五轴会以最高 10°/s 回到[实测卸力位](hardware/my_follower_park.json)。回位期间夹爪保持原有夹持。五轴连续三次读回均在目标 ±2° 内后，程序提示承托，2 秒后给六个舵机卸力并读回确认。若五轴已经全部卸力，程序直接完成卸力确认。回位遇到温度保护或跟踪超差时，程序停止回位。此时如需立即卸力，先实际托稳机械臂和扇托，再在同一条命令后加 `--immediate`。
+这台从臂的五轴会以最高 10°/s 回到[实测卸力位](hardware/my_follower_park.json)。回位期间夹爪保持原有夹持。五轴连续三次读回均在目标 ±2° 内后，程序再持位 2 秒，自动给六个舵机卸力并读回确认。本机正常回位卸力可以自主执行。若五轴已经全部卸力，程序直接完成卸力确认。回位遇到温度保护或跟踪超差时，程序停止回位。此时如需立即卸力，先实际托稳机械臂和扇托，再在同一条命令后加 `--immediate`。
 
 ### 本机扇托盘初始化
 
