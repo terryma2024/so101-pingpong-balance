@@ -246,6 +246,27 @@ class CurrentPoseStartTest(unittest.TestCase):
         self.assertIsNotNone(step.stop_reason)
         np.testing.assert_allclose(loop.target, neutral)
 
+    def test_lateral_setpoint_returns_to_center_and_uses_physical_guard(self):
+        from types import SimpleNamespace
+        det = np.array([.2, 0., 1., 1.])
+        loop = self.run.TiltFeedbackLoop(
+            np.eye(3), 0., [.2, 0.], SimpleNamespace(max_ball=2., max_dev=2.),
+            roll_reference_deg=(0., 0.), pitch_reference_deg=(0., 0.), lateral_step_mm=8.,
+        )
+        for i in range(6):
+            first = loop.step(det, i/30, i/30, 0., 0.)
+        self.assertTrue(first.send)
+        self.assertEqual(loop.setpoint_right_mm, 8.)
+        self.assertLess(first.action[4], 0.)
+        self.assertTrue(loop.step(det, 3.18, 3.18, 0., 0.).send)
+        self.assertEqual(loop.setpoint_right_mm, 0.)
+        # 21 mm from physical center would be only 13 mm from the right setpoint.
+        loop.armed = False
+        loop.step_start = 4.
+        far = loop.step(np.array([2.3, 0., 1., 1.]), 4.1, 4.1, 0., 0.)
+        self.assertFalse(far.send)
+        self.assertEqual(far.stop_reason, "ball centroid outside position limit")
+
     def test_physical_zero_option_rejected_before_live_hardware_access(self):
         with patch('sys.argv', ['run_real', '--compare-physical-zero', 'source.npz']), \
              patch.object(self.run, 'open_camera') as cam, \

@@ -42,13 +42,13 @@ class WristPairPredictor:
         self.tick = tick
         self.acceleration = acceleration
 
-    def target_deg(self, encoder_deg, command_deg):
+    def target_deg(self, encoder_deg, command_deg, setpoint_right_mm=0.):
         """Score 21×21 two-block register trajectories independently for each axis."""
         goal = command_deg / COUNT_DEG
         encoder = (encoder_deg - self.hold) / COUNT_DEG
         level = (self.level - self.hold) / COUNT_DEG
         position, velocity, residual = self.state
-        position = position + 0.07 * velocity
+        position = position + 0.07 * velocity - np.array([setpoint_right_mm, 0.])
         grade = np.clip(-residual / ACCEL_PER_DEG, -0.6, 0.6)
         cost = np.zeros((len(FIRST), 2))
         dt = 2 / 30

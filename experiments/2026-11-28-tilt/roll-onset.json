@@ -1,0 +1,122 @@
+{
+  "threshold_and_residual_counts": {
+    "reversal": 15,
+    "same_direction": 10,
+    "positive_residual": 6,
+    "negative_residual": 10
+  },
+  "fit": {
+    "plateaus": 134,
+    "nominal_rmse_counts": 3.571236668618251,
+    "onset_model_rmse_counts": 1.190760449360489
+  },
+  "heldout": {
+    "plateaus": 116,
+    "nominal_rmse_counts": 2.7527415801154587,
+    "onset_model_rmse_counts": 2.2379947921421026
+  },
+  "method": "Median/late settled encoder approximated by last sample at each commanded register. First implied encoder equals first reading. Compare nominal static play with directional start thresholds and fixed sliding residual. Same thresholds are applied unchanged to the second scan.",
+  "level_after_midpoint": {
+    "verified": true,
+    "q": [
+      0.5714285714285714,
+      -36.967032967032964,
+      15.692307692307692,
+      24.52747252747253,
+      2.857142857142857
+    ],
+    "hold": [
+      0.9230769230769231,
+      -37.05494505494506,
+      15.340659340659341,
+      23.824175824175825,
+      2.857142857142857
+    ],
+    "rows": [
+      [
+        4,
+        0,
+        2081,
+        2072
+      ],
+      [
+        4,
+        1,
+        2082,
+        2072
+      ],
+      [
+        4,
+        2,
+        2083,
+        2072
+      ],
+      [
+        4,
+        3,
+        2084,
+        2072
+      ],
+      [
+        4,
+        4,
+        2085,
+        2072
+      ]
+    ]
+  },
+  "relevel-roll-ramp": {
+    "reference": {
+      "start": 2080,
+      "end": 2080,
+      "first_motion_goal_minus_start_counts": null
+    },
+    "negative": {
+      "start": 2080,
+      "end": 2080,
+      "first_motion_goal_minus_start_counts": null
+    },
+    "positive": {
+      "start": 2080,
+      "end": 2101,
+      "first_motion_goal_minus_start_counts": 15
+    },
+    "repeat_negative": {
+      "start": 2101,
+      "end": 2080,
+      "first_motion_goal_minus_start_counts": -15
+    },
+    "restore": {
+      "start": 2080,
+      "end": 2080,
+      "first_motion_goal_minus_start_counts": null
+    }
+  },
+  "midpoint-roll-ramp": {
+    "reference": {
+      "start": 2080,
+      "end": 2080,
+      "first_motion_goal_minus_start_counts": null
+    },
+    "negative": {
+      "start": 2080,
+      "end": 2070,
+      "first_motion_goal_minus_start_counts": -14
+    },
+    "positive": {
+      "start": 2070,
+      "end": 2091,
+      "first_motion_goal_minus_start_counts": 11
+    },
+    "repeat_negative": {
+      "start": 2091,
+      "end": 2072,
+      "first_motion_goal_minus_start_counts": -15
+    },
+    "restore": {
+      "start": 2072,
+      "end": 2072,
+      "first_motion_goal_minus_start_counts": null
+    }
+  }
+}

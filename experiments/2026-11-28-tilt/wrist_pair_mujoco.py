@@ -36,6 +36,7 @@ def episode(
     response=0.065,
     marked_hold=None,
     pitch_only=False,
+    lateral_step_mm=0.,
 ):
     angles, register = held
     basis, pos, quat = tray_at_pose(env, angles)
@@ -65,6 +66,7 @@ def episode(
         (level[0], register[4]),
         (level[1], register[3]),
         pitch_only=pitch_only,
+        lateral_step_mm=lateral_step_mm,
     )
     d.qpos[:3] = center + basis[:, :2] @ (release + np.array(uv) / 1000) + height * basis[:, 2]
     d.qvel[:3] = basis[:, :2] @ np.array(speed) / 1000
@@ -74,6 +76,7 @@ def episode(
     plateau = arm[AXES].copy()
     previous = None
     trajectory = []
+    lateral_during_step = []
     detection_stamp = -1.0
     history = deque([(release + np.array(uv) / 1000, angles.copy())] * latency, maxlen=latency)
     why = "time"
@@ -94,6 +97,8 @@ def episode(
             if first_command is None:
                 first_command = i / 30
             commands += 1
+            if loop.setpoint_right_mm:
+                lateral_during_step.append((xy[0] - release[0]) * 1000)
             units = np.floor(loop.target[AXES] * 180 / np.pi / COUNT + 1e-9)
             new_goal = register[AXES] + units * COUNT
             changed = new_goal != commanded
@@ -122,6 +127,8 @@ def episode(
         "why": why,
         "observed_s": i / 30,
         "command_count": commands,
+        **({"step_median_right_mm_last_half_second": float(np.median(lateral_during_step[-15:]))}
+           if lateral_during_step else {}),
         "control_s": 0.0 if first_command is None else i / 30 - first_command,
         "peak_mm": max(trajectory),
         "final_mm": trajectory[-1],
@@ -149,6 +156,8 @@ def main():
         help="with --recorded-start, substitute only measured launch angles and goals",
     )
     parser.add_argument("--pitch-only", action="store_true", help="exercise only wrist pitch")
+    parser.add_argument("--lateral-step-mm", type=float, default=None,
+                        help="track a lateral offset for 3 s from a centered release")
     args = parser.parse_args()
     if args.launch_from and not args.recorded_start:
         parser.error("--launch-from requires --recorded-start")
@@ -164,6 +173,8 @@ def main():
                 parser.error("--recorded-start requires a wrist-predictor log")
             if str(z["control_input"]) == "centroid_pitch_only":
                 args.pitch_only = True
+            if args.lateral_step_mm is None:
+                args.lateral_step_mm = float(z.get("lateral_step_mm", 0.))
             level = z["marked_home_deg"][AXES]
             marked_hold = z["marked_hold_deg"]
             fresh = np.r_[True, np.diff(z["frame_s"]) > 0]
@@ -198,6 +209,8 @@ def main():
             ([-7, -5], [6, -5], [-0.18, 0.12]),
         ]
         rng = np.random.default_rng(52381)
+        if args.lateral_step_mm:
+            cases = [([0., 0.], [0., 0.], [0., 0.])]
         if args.recorded_start:
             cases = [(origin_mm, [0, 0], [0, 0])]
         if args.holdout:
@@ -232,6 +245,7 @@ def main():
                     response,
                     marked_hold,
                     pitch_only=args.pitch_only,
+                    lateral_step_mm=args.lateral_step_mm or 0.,
                 )
                 rows.append(
                     dict(
@@ -263,6 +277,7 @@ def main():
                     else {}
                 ),
                 "pitch_only": args.pitch_only,
+                "lateral_step_mm": args.lateral_step_mm or 0.,
                 "rows": rows,
             },
             indent=2,

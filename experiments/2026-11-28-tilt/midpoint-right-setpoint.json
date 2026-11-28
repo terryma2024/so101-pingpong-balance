@@ -1,0 +1,148 @@
+{
+  "center_release": {
+    "start_relative_to_key_s": 0,
+    "observed_span_s": 8.056061893003061,
+    "frames": 134,
+    "all_seen": true,
+    "median_xy_old_mark_mm": [
+      -1.720987275827166,
+      0.9727546566179157
+    ],
+    "max_radius_old_mark_mm": 2.0243868417609963
+  },
+  "dry": {
+    "source": "real_211731_dry.npz",
+    "no_commands": true,
+    "post_median_xy_mm": [
+      -2.0972419932930375,
+      -0.2757500253820444
+    ],
+    "post_max_radius_mm": 2.1152924277579097
+  },
+  "live": {
+    "source": "real_211746.npz",
+    "reason": "time",
+    "active_observed_span_s": 10.421895175997633,
+    "outbound_end_s": 3.138781175017357,
+    "launch": {
+      "fresh_frames": 5,
+      "median_xy_mm": [
+        -2.097241993293037,
+        -0.2757500253820266
+      ],
+      "max_radius_mm": 3.11020275349505
+    },
+    "outbound_last_half_second": {
+      "fresh_frames": 9,
+      "median_xy_mm": [
+        -2.097241993293037,
+        -0.2757500253820266
+      ],
+      "max_radius_mm": 2.115292427757907
+    },
+    "final_two_seconds": {
+      "fresh_frames": 33,
+      "median_xy_mm": [
+        -2.097241993293037,
+        -0.2757500253820266
+      ],
+      "max_radius_mm": 2.115292427757907
+    },
+    "encoder_range_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "target_offsets_min_deg": [
+      0.0,
+      0.0,
+      0.0,
+      -1.5824175824175826,
+      -0.8791208791208792
+    ],
+    "target_offsets_max_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.7074725274725274,
+      0.0
+    ],
+    "tail_all_seen": true
+  },
+  "side": {
+    "units": "side camera pixels, relative to a frame near -1s; affine projection of printed-mark flow evaluated at the ball silhouette centre; this is not a metric position on the fan surface",
+    "baseline": {
+      "frames": 10,
+      "median_ball_displacement_px": [
+        -0.10564868326804344,
+        0.435943026938169
+      ],
+      "median_print_compensated_px": [
+        -0.1197987440856243,
+        0.4252808866442132
+      ],
+      "min_tracked_marks": 50
+    },
+    "outbound": {
+      "frames": 4,
+      "median_ball_displacement_px": [
+        0.005188810928530074,
+        0.042456907693967594
+      ],
+      "median_print_compensated_px": [
+        -0.015080948217050437,
+        0.04092754994214866
+      ],
+      "min_tracked_marks": 50
+    },
+    "last_two_seconds": {
+      "frames": 21,
+      "median_ball_displacement_px": [
+        -0.01212365416671446,
+        0.1789528557940372
+      ],
+      "median_print_compensated_px": [
+        -0.044913708973758695,
+        0.1803282777223063
+      ],
+      "min_tracked_marks": 50
+    },
+    "post": {
+      "frames": 28,
+      "median_ball_displacement_px": [
+        0.0023754196203071842,
+        0.29019099012918304
+      ],
+      "median_print_compensated_px": [
+        -0.006762701497886517,
+        0.29358032263870026
+      ],
+      "min_tracked_marks": 50
+    }
+  },
+  "center_start_sim": [
+    {
+      "active": true,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 307,
+      "step_median_right_mm_last_half_second": -1.0026701691145945e-12,
+      "control_s": 10.200000000000001,
+      "peak_mm": 5.690033663458441e-11,
+      "final_mm": 5.690033663458441e-11,
+      "last2_max_mm": 5.690033663458441e-11
+    },
+    {
+      "active": false,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 0,
+      "control_s": 0.0,
+      "peak_mm": 5.690033663458441e-11,
+      "final_mm": 5.690033663458441e-11,
+      "last2_max_mm": 5.690033663458441e-11
+    }
+  ]
+}

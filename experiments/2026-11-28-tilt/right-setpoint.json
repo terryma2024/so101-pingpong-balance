@@ -1,0 +1,219 @@
+{
+  "center_release": {
+    "clearance_relative_to_key_s": -7.36,
+    "observed_span_s": 15.492802213993855,
+    "frames": 258,
+    "all_seen": true,
+    "median_xy_old_mark_mm": [
+      0.14760008213591247,
+      0.6523988166381289
+    ],
+    "max_radius_old_mark_mm": 2.171359978699091
+  },
+  "dry": {
+    "source": "real_211251_dry.npz",
+    "no_commands": true,
+    "post_median_xy_mm": [
+      -1.204582309867549,
+      -2.7873181453063074
+    ],
+    "post_max_radius_mm": 3.2878782837393965
+  },
+  "live": {
+    "source": "real_211306.npz",
+    "reason": "time",
+    "active_observed_span_s": 10.42136646102881,
+    "outbound_end_s": 3.1388151299906895,
+    "launch": {
+      "fresh_frames": 5,
+      "median_xy_mm": [
+        -2.0318940191578676,
+        -4.348682457968446
+      ],
+      "max_radius_mm": 4.942774496255556
+    },
+    "outbound_last_half_second": {
+      "fresh_frames": 9,
+      "median_xy_mm": [
+        -1.0530065111076692,
+        -2.3214722713431004
+      ],
+      "max_radius_mm": 2.8970950698658813
+    },
+    "final_two_seconds": {
+      "fresh_frames": 34,
+      "median_xy_mm": [
+        -1.0530065111076692,
+        -2.3214722713431004
+      ],
+      "max_radius_mm": 3.036471798716338
+    },
+    "encoder_range_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "target_offsets_min_deg": [
+      0.0,
+      0.0,
+      0.0,
+      -1.5824175824175826,
+      -1.5824175824175826
+    ],
+    "target_offsets_max_deg": [
+      0.0,
+      0.0,
+      0.0,
+      1.054945054945055,
+      0.0
+    ],
+    "tail_all_seen": true
+  },
+  "side": {
+    "units": "side camera pixels, relative to a frame near -1s; affine projection of printed-mark flow evaluated at the ball silhouette centre; this is not a metric position on the fan surface",
+    "baseline": {
+      "frames": 10,
+      "median_ball_displacement_px": [
+        -0.0366752758104667,
+        -0.10064801494733189
+      ],
+      "median_print_compensated_px": [
+        -0.02071574753499223,
+        -0.09260431965185142
+      ],
+      "min_tracked_marks": 53
+    },
+    "outbound": {
+      "frames": 5,
+      "median_ball_displacement_px": [
+        -0.07916228345561649,
+        -0.36906928415417894
+      ],
+      "median_print_compensated_px": [
+        -0.06522952435989018,
+        -0.4175502284165909
+      ],
+      "min_tracked_marks": 53
+    },
+    "last_two_seconds": {
+      "frames": 19,
+      "median_ball_displacement_px": [
+        -0.14465031509888604,
+        -0.35542081544579673
+      ],
+      "median_print_compensated_px": [
+        -0.12649167528136793,
+        -0.39962432668214676
+      ],
+      "min_tracked_marks": 53
+    },
+    "post": {
+      "frames": 29,
+      "median_ball_displacement_px": [
+        -0.023040480738870883,
+        -0.35714349251298927
+      ],
+      "median_print_compensated_px": [
+        -0.025354335196460853,
+        -0.3740951048023827
+      ],
+      "min_tracked_marks": 53
+    }
+  },
+  "center_start_sim": [
+    {
+      "active": true,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 307,
+      "step_median_right_mm_last_half_second": 8.53610180618911,
+      "control_s": 10.200000000000001,
+      "peak_mm": 9.09312784231789,
+      "final_mm": 4.951041342177822,
+      "last2_max_mm": 5.832124746933687
+    },
+    {
+      "active": false,
+      "why": "time",
+      "observed_s": 10.366666666666667,
+      "command_count": 0,
+      "control_s": 0.0,
+      "peak_mm": 5.690033663458441e-11,
+      "final_mm": 5.690033663458441e-11,
+      "last2_max_mm": 5.690033663458441e-11
+    }
+  ],
+  "recorded_start_sim": {
+    "model": "Rigid quasi-static fan, rotating gravity and measured actuator play; 640x480 rendered camera, delayed pose and real receipt pattern. No translational acceleration or real surface irregularities.",
+    "recorded_start": "real_211306.npz",
+    "launch_from": "real_211306.npz",
+    "initial_effective_grade_deg": [
+      0.0,
+      -0.0
+    ],
+    "grade_reference": "zero gravity slope at the marked pose; the launch wrist offsets add to the specified grade",
+    "pitch_only": false,
+    "lateral_step_mm": 8.0,
+    "rows": [
+      {
+        "uv_mm": [
+          -2.0318940191578676,
+          -4.348682457968446
+        ],
+        "speed_mm_s": [
+          0,
+          0
+        ],
+        "initial_grade_deg": [
+          0,
+          0
+        ],
+        "active": false,
+        "latency_frames": 1,
+        "play_delta_counts": [
+          0,
+          0
+        ],
+        "response": 0.065,
+        "why": "time",
+        "observed_s": 10.366666666666667,
+        "command_count": 0,
+        "control_s": 0.0,
+        "peak_mm": 4.799961710897587,
+        "final_mm": 4.799961710897587,
+        "last2_max_mm": 4.799961710897587
+      },
+      {
+        "uv_mm": [
+          -2.0318940191578676,
+          -4.348682457968446
+        ],
+        "speed_mm_s": [
+          0,
+          0
+        ],
+        "initial_grade_deg": [
+          0,
+          0
+        ],
+        "active": true,
+        "latency_frames": 1,
+        "play_delta_counts": [
+          0,
+          0
+        ],
+        "response": 0.065,
+        "why": "time",
+        "observed_s": 10.366666666666667,
+        "command_count": 307,
+        "step_median_right_mm_last_half_second": 8.625476002163992,
+        "control_s": 10.200000000000001,
+        "peak_mm": 9.990355355720915,
+        "final_mm": 1.414465269823735,
+        "last2_max_mm": 2.5516152941712513
+      }
+    ]
+  }
+}
