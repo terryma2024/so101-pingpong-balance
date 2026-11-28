@@ -1,0 +1,57 @@
+{
+  "operator": "Reported a stable placement, hand clear and Enter accepted; removed the ball after the read-only checks.",
+  "checks": {
+    "left-active": {
+      "reason": "center baseline not stable",
+      "duration_s": 2.9868414440425113,
+      "roll_goal_range": [
+        2097.0
+      ],
+      "roll_encoder_range": [
+        2092.0
+      ],
+      "pitch_goal_range": [
+        2353
+      ],
+      "pitch_encoder_range": [
+        2373
+      ]
+    },
+    "left-recheck": {
+      "reason": "physical position stop",
+      "duration_s": 0.0,
+      "roll_goal_range": [
+        2097.0
+      ],
+      "roll_encoder_range": [
+        2092.0
+      ],
+      "pitch_goal_range": [
+        2353
+      ],
+      "pitch_encoder_range": [
+        2373
+      ]
+    },
+    "left-settled": {
+      "reason": "no continuous three-second stable baseline",
+      "duration_s": 39.99594697204884,
+      "roll_goal_range": [
+        2097.0
+      ],
+      "roll_encoder_range": [
+        2092.0
+      ],
+      "pitch_goal_range": [
+        2353
+      ],
+      "pitch_encoder_range": [
+        2373
+      ]
+    }
+  },
+  "side_baseline_frames": 32,
+  "side_peak_centroid_deviation_px": 0.208,
+  "park": "2026-11-28T23:51:35+08:00; six torque enables off and status registers zero",
+  "park_ramp_s": 8.4909
+}

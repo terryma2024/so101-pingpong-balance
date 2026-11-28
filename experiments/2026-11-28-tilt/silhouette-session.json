@@ -1,0 +1,202 @@
+{
+  "zero": {
+    "ordinary": {
+      "baseline_mm": [
+        0.0,
+        0.0
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.39202343559827735,
+      "valid": 15,
+      "frames": 15,
+      "last_valid_s": 0.0,
+      "delta_at_last_frame_mm": [
+        -0.0492526245135938,
+        -0.022246714691090963
+      ]
+    },
+    "sphere": {
+      "baseline_mm": [
+        0.0,
+        0.0
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.3631603500484036,
+      "valid": 15,
+      "frames": 15,
+      "last_valid_s": 0.0,
+      "delta_at_last_frame_mm": [
+        -0.023104748542436937,
+        -0.10686459523003577
+      ]
+    },
+    "mean_background_intensity": 146.83834533702677,
+    "processing_ms_p95": 0.6287776108365501
+  },
+  "independent_center": {
+    "ordinary": {
+      "baseline_mm": [
+        -1.8932136702198754,
+        0.3203558399797868
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.5454304612155271,
+      "valid": 131,
+      "frames": 131,
+      "last_valid_s": 7.959552782995161,
+      "delta_at_last_frame_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    "sphere": {
+      "baseline_mm": [
+        -0.7893210716722479,
+        2.2528059430756002
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.6315608523964769,
+      "valid": 131,
+      "frames": 131,
+      "last_valid_s": 7.959552782995161,
+      "delta_at_last_frame_mm": [
+        0.14037858938030467,
+        0.2787021370226057
+      ]
+    },
+    "mean_background_intensity": 138.74118331183524,
+    "processing_ms_p95": 0.8313265279866755
+  },
+  "bright": {
+    "ordinary": {
+      "baseline_mm": [
+        -16.844291931315073,
+        5.800810300707933
+      ],
+      "in_baseline_max_radius_from_median_mm": 2.7634613785417255,
+      "valid": 50,
+      "frames": 50,
+      "last_valid_s": 2.998502286034636,
+      "delta_at_last_frame_mm": [
+        -0.14200163211114614,
+        -0.35933621646407854
+      ]
+    },
+    "sphere": {
+      "baseline_mm": [
+        -13.237657586161788,
+        11.17832496480679
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.39749778342745784,
+      "valid": 50,
+      "frames": 50,
+      "last_valid_s": 2.998502286034636,
+      "delta_at_last_frame_mm": [
+        -0.06065301426315273,
+        -0.10379538985552017
+      ]
+    },
+    "mean_background_intensity": 150.07342603878115,
+    "processing_ms_p95": 0.8114761032629758
+  },
+  "dark": {
+    "ordinary": {
+      "baseline_mm": [
+        -21.00608292452076,
+        -2.101259960015711
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.4751476115527975,
+      "valid": 661,
+      "frames": 661,
+      "last_valid_s": 39.9941827460425,
+      "delta_at_last_frame_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    "sphere": {
+      "baseline_mm": [
+        -13.25352220126888,
+        11.04191144046547
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.6282631488010378,
+      "valid": 661,
+      "frames": 661,
+      "last_valid_s": 39.9941827460425,
+      "delta_at_last_frame_mm": [
+        0.08889423440376731,
+        0.20890926106983443
+      ]
+    },
+    "mean_background_intensity": 104.35718901521659,
+    "processing_ms_p95": 0.4094730247743428
+  },
+  "moving": {
+    "ordinary": {
+      "baseline_mm": [
+        -15.749618439971291,
+        5.12569276564583
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.47276881726859193,
+      "valid": 60,
+      "frames": 60,
+      "last_valid_s": 1.5504224090254866,
+      "delta_at_last_frame_mm": [
+        5.404478218398308,
+        12.137661021821526
+      ]
+    },
+    "sphere": {
+      "baseline_mm": [
+        -14.02016672496967,
+        6.783880465415336
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.29516443290192884,
+      "valid": 60,
+      "frames": 60,
+      "last_valid_s": 1.5504224090254866,
+      "delta_at_last_frame_mm": [
+        5.0648955158148965,
+        11.028676543096026
+      ]
+    },
+    "mean_background_intensity": 140.4731646660511,
+    "processing_ms_p95": 0.41209732298739243
+  },
+  "stationary": {
+    "ordinary": {
+      "baseline_mm": [
+        11.809384725669629,
+        -2.895888024478625
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.6301289795371416,
+      "valid": 206,
+      "frames": 206,
+      "last_valid_s": 10.354580537008587,
+      "delta_at_last_frame_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    "sphere": {
+      "baseline_mm": [
+        10.4478706375576,
+        -1.9345335961970136
+      ],
+      "in_baseline_max_radius_from_median_mm": 0.6720517897018504,
+      "valid": 206,
+      "frames": 206,
+      "last_valid_s": 10.354580537008587,
+      "delta_at_last_frame_mm": [
+        -0.07795078778113407,
+        -0.2321593517199858
+      ]
+    },
+    "mean_background_intensity": 135.7239902643681,
+    "processing_ms_p95": 0.5157940031494945
+  },
+  "same_placement_bright_dark_shift_mm": {
+    "ordinary": 8.931025622880108,
+    "sphere": 0.13733293718448056
+  },
+  "session_zero_model_mm": [
+    9.897731726661107,
+    4.108349206423554
+  ]
+}
