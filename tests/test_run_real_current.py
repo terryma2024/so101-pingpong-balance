@@ -55,8 +55,11 @@ class CurrentPoseStartTest(unittest.TestCase):
     def test_tilt_feedback_dry_writes_no_commands(self):
         self.check_first_live_command(physical_zero=True, observe=True, tilt=True, dry=True)
 
+    def test_breakaway_trial_writes_only_wrist_roll(self):
+        self.check_first_live_command(physical_zero=True, observe=True, tilt=True, roll_only=True)
+
     def check_first_live_command(self, physical_zero=False, observe=False, lose_ball=False,
-                                 tilt=False, dry=False):
+                                 tilt=False, dry=False, roll_only=False):
         import json
         run = self.run
         robot = MagicMock(bus=self.bus)
@@ -87,7 +90,7 @@ class CurrentPoseStartTest(unittest.TestCase):
                     tip = cfg["centroid_w_offset_cm"]
                     absolute = run.centroid_position([.2, 0, 0, 1], h) + [0, tip]
                     fields.update(centroid_homography=h, centroid_w_offset_cm=tip,
-                                  joint_names=run.JOINTS, hold_goal_deg=self.hold,
+                                  joint_names=run.JOINTS, hold_goal_deg=self.hold, home_deg=self.home,
                                   centered_centroid_uw_cm=np.tile(absolute - [.5, .6], (10, 1)))
                 np.savez(source, t=np.arange(10)/10, marker_times_s=[.9], vision_matrix=matrix,
                          corrected_uw_cm=np.tile(offset, (10, 1)), **fields)
@@ -96,6 +99,8 @@ class CurrentPoseStartTest(unittest.TestCase):
                 args += ["--seconds", ".48", "--observe-after", ".2", "--lost", "1", "--max-dev", "20"]
             if tilt:
                 args += ["--tilt-feedback"]
+            if roll_only:
+                args += ["--roll-breakaway"]
             if dry:
                 args += ["--dry"]
             stack.enter_context(patch("sys.argv", args))
@@ -119,10 +124,13 @@ class CurrentPoseStartTest(unittest.TestCase):
             if observe:
                 with np.load(next((Path(temp) / "logs").glob("*.npz"))) as log:
                     if tilt:
-                        self.assertEqual(str(log["control_input"]), "centroid_tilt_feedback")
+                        self.assertEqual(str(log["control_input"]), "centroid_roll_breakaway" if roll_only else "centroid_tilt_feedback")
                         np.testing.assert_allclose(log["physical_zero_uw_cm"][-1], [.5, .6])
                         self.assertGreater(log["tgt"][-1, 4], 0.)
-                        self.assertLess(log["tgt"][-1, 2], 0.)
+                        if roll_only:
+                            np.testing.assert_equal(log["tgt"][:, 2], 0.)
+                        else:
+                            self.assertLess(log["tgt"][-1, 2], 0.)
                         np.testing.assert_equal(log["tgt"][:, [0, 1, 3]], 0.)
                         self.assertLessEqual(np.max(np.abs(np.diff(log["tgt"],axis=0))), .1800001)
                         policy.assert_not_called()
@@ -132,9 +140,10 @@ class CurrentPoseStartTest(unittest.TestCase):
                         else:
                             self.assertGreater(robot.send_action.call_count, 0)
                             sent = robot.send_action.call_args.args[0]
-                            self.assertEqual(set(sent), {"wrist_roll.pos", "elbow_flex.pos"})
-                            np.testing.assert_allclose([sent["wrist_roll.pos"], sent["elbow_flex.pos"]],
-                                                       (self.hold + log["tgt"][-1])[[4, 2]])
+                            axes = [4] if roll_only else [4, 2]
+                            keys = [f"{run.JOINTS[i]}.pos" for i in axes]
+                            self.assertEqual(set(sent), set(keys))
+                            np.testing.assert_allclose([sent[key] for key in keys], (self.hold + log["tgt"][-1])[axes])
                         return
                     self.assertGreater(robot.send_action.call_count, 0)
                     self.assertEqual(robot.send_action.call_count, policy.call_count)

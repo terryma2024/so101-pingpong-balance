@@ -1,0 +1,74 @@
+{
+  "source": "real_193453.npz",
+  "assumptions": "Resting ball, zero spin, initially level tray. MuJoCo fan contact with gravity rotated using five-axis kinematics. No translation, angular acceleration or flex of the physical assembly. Ball observations scored at control polling time, on distinct visible frames only.",
+  "cases": [
+    {
+      "measured_tilt": false,
+      "projected_edge_s": null,
+      "errors": {
+        "control": {
+          "frames": 35,
+          "end_s": 2.1036619619699195,
+          "rmse_mm": 18.14166493675127,
+          "last_sim_mm": [
+            13.979155116244735,
+            0.4143233228185673
+          ],
+          "last_real_mm": [
+            -11.20110111011331,
+            5.5652745592740995
+          ]
+        },
+        "tail": {
+          "frames": 29,
+          "end_s": 3.773238017980475,
+          "rmse_mm": 45.347942601753935,
+          "last_sim_mm": [
+            13.979155116246739,
+            0.41432332282122253
+          ],
+          "last_real_mm": [
+            -44.24081350891733,
+            44.59980398573687
+          ]
+        }
+      },
+      "first_lateral_zero_crossing_sim_s": null,
+      "first_lateral_zero_crossing_real_s": 1.2688773919944651
+    },
+    {
+      "measured_tilt": true,
+      "projected_edge_s": 2.8048959089792334,
+      "errors": {
+        "control": {
+          "frames": 35,
+          "end_s": 2.1036619619699195,
+          "rmse_mm": 12.101834877642014,
+          "last_sim_mm": [
+            25.169883419434207,
+            0.41432332280563017
+          ],
+          "last_real_mm": [
+            -11.20110111011331,
+            5.5652745592740995
+          ]
+        },
+        "tail": {
+          "frames": 11,
+          "end_s": 2.7715023640193976,
+          "rmse_mm": 67.17775077512523,
+          "last_sim_mm": [
+            87.24502492258591,
+            0.41432332279521467
+          ],
+          "last_real_mm": [
+            -11.056676407949707,
+            13.427370534285785
+          ]
+        }
+      },
+      "first_lateral_zero_crossing_sim_s": 1.2688773919944651,
+      "first_lateral_zero_crossing_real_s": 1.2688773919944651
+    }
+  ]
+}

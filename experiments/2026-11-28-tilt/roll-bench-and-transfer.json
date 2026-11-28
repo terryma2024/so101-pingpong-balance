@@ -1,0 +1,384 @@
+{
+  "empty_tray_calibration": {
+    "degrees_per_tick": 0.08791208791208792,
+    "calibration": [
+      {
+        "trial": "right-edge-up-01",
+        "error": -5,
+        "moved": 0,
+        "residual": -5
+      },
+      {
+        "trial": "right-edge-up-01",
+        "error": -2,
+        "moved": 0,
+        "residual": -2
+      },
+      {
+        "trial": "right-edge-up-01",
+        "error": 1,
+        "moved": 0,
+        "residual": 1
+      },
+      {
+        "trial": "right-edge-up-01",
+        "error": 4,
+        "moved": 0,
+        "residual": 4
+      },
+      {
+        "trial": "right-edge-up-01",
+        "error": 7,
+        "moved": 0,
+        "residual": 7
+      },
+      {
+        "trial": "right-edge-up-01",
+        "error": 10,
+        "moved": 2,
+        "residual": 8
+      },
+      {
+        "trial": "right-edge-up-01",
+        "error": 10,
+        "moved": 4,
+        "residual": 6
+      },
+      {
+        "trial": "right-edge-up-02",
+        "error": 9,
+        "moved": 0,
+        "residual": 9
+      },
+      {
+        "trial": "right-edge-up-02",
+        "error": 12,
+        "moved": 6,
+        "residual": 6
+      },
+      {
+        "trial": "roll-reference-compare-01",
+        "error": 2,
+        "moved": 0,
+        "residual": 2
+      },
+      {
+        "trial": "roll-reference-compare-01",
+        "error": -2,
+        "moved": 0,
+        "residual": -2
+      },
+      {
+        "trial": "roll-reference-compare-01",
+        "error": -6,
+        "moved": 0,
+        "residual": -6
+      },
+      {
+        "trial": "roll-reference-compare-01",
+        "error": -10,
+        "moved": 0,
+        "residual": -10
+      },
+      {
+        "trial": "roll-reference-compare-01",
+        "error": -14,
+        "moved": -6,
+        "residual": -8
+      },
+      {
+        "trial": "roll-reference-compare-01",
+        "error": -12,
+        "moved": -4,
+        "residual": -8
+      },
+      {
+        "trial": "roll-reference-compare-01",
+        "error": -11,
+        "moved": -4,
+        "residual": -7
+      }
+    ],
+    "bounds": {
+      "-1": {
+        "last_static": 10,
+        "first_motion": 11,
+        "sliding_residual": 8
+      },
+      "1": {
+        "last_static": 9,
+        "first_motion": 10,
+        "sliding_residual": 6
+      }
+    },
+    "open_loop_holdouts": [
+      {
+        "trial": "plus",
+        "step_error_deg": 0.08791208791208792,
+        "return_error_deg": 0.17582417582417584
+      },
+      {
+        "trial": "minus",
+        "step_error_deg": 0.17582417582417584,
+        "return_error_deg": -0.08791208791208792
+      },
+      {
+        "trial": "minus-repeat",
+        "step_error_deg": 0.17582417582417584,
+        "return_error_deg": -0.08791208791208792
+      },
+      {
+        "trial": "plus-repeat",
+        "step_error_deg": 0.08791208791208792,
+        "return_error_deg": 0.08791208791208792
+      }
+    ],
+    "feedback_holdouts": [
+      {
+        "trial": "real_191825",
+        "start_deg": 3.7362637362637363,
+        "hold_deg": 3.2967032967032965,
+        "first_motion_goal_relative_to_hold_deg": {
+          "-1": -0.5274725274725275,
+          "1": 1.3186813186813189
+        },
+        "applied_goal_minus_start_range_ticks": [
+          -9,
+          -5
+        ],
+        "observed_range_deg": 0.0,
+        "predicted_range_deg": 0.0,
+        "rmse_deg": 0.0
+      },
+      {
+        "trial": "real_191859",
+        "start_deg": 3.7362637362637363,
+        "hold_deg": 3.120879120879121,
+        "first_motion_goal_relative_to_hold_deg": {
+          "-1": -0.3516483516483517,
+          "1": 1.4945054945054945
+        },
+        "applied_goal_minus_start_range_ticks": [
+          -11,
+          -7
+        ],
+        "observed_range_deg": 0.3516483516483517,
+        "predicted_range_deg": 0.26373626373626374,
+        "rmse_deg": 0.08791208791208792
+      },
+      {
+        "trial": "real_192216",
+        "start_deg": 3.3846153846153846,
+        "hold_deg": 2.9450549450549453,
+        "first_motion_goal_relative_to_hold_deg": {
+          "-1": -0.5274725274725275,
+          "1": 1.3186813186813189
+        },
+        "applied_goal_minus_start_range_ticks": [
+          -5,
+          6
+        ],
+        "observed_range_deg": 0.0,
+        "predicted_range_deg": 0.0,
+        "rmse_deg": 0.0
+      }
+    ]
+  },
+  "independent_empty_tray_steps": [
+    {
+      "trial": "plus",
+      "before_deg": 3.912087912087912,
+      "holding_goal_deg": 3.2967032967032965,
+      "step_command_deg": 1.4065934065934067,
+      "predicted_change_deg": 0.0,
+      "measured_change_deg": 0.35164835164835173,
+      "return_error_deg": -0.17582417582417564,
+      "encoder_onset_ms": [
+        24.389453988987952,
+        27.80491899466142
+      ],
+      "wrist_motion_px": 2.040250778198242,
+      "side_motion_px": 0.5161531567573547
+    },
+    {
+      "trial": "minus",
+      "before_deg": 3.7362637362637363,
+      "holding_goal_deg": 3.2967032967032965,
+      "step_command_deg": -1.4065934065934067,
+      "predicted_change_deg": -1.1428571428571432,
+      "measured_change_deg": -1.2307692307692308,
+      "return_error_deg": -0.8791208791208791,
+      "encoder_onset_ms": [
+        21.337598038371652,
+        24.722629052121192
+      ],
+      "wrist_motion_px": 6.381335258483887,
+      "side_motion_px": 1.5088845491409302
+    },
+    {
+      "trial": "plus-repeat",
+      "before_deg": 2.857142857142857,
+      "holding_goal_deg": 3.2967032967032965,
+      "step_command_deg": 1.4065934065934067,
+      "predicted_change_deg": 1.3186813186813189,
+      "measured_change_deg": 1.4065934065934065,
+      "return_error_deg": 0.8791208791208791,
+      "encoder_onset_ms": [
+        21.11744601279497,
+        24.464160029310733
+      ],
+      "wrist_motion_px": 7.436872482299805,
+      "side_motion_px": 1.6085214614868164
+    }
+  ],
+  "ball_trial": {
+    "dry": {
+      "source": "real_193447_dry.npz",
+      "why": "time",
+      "active_or_preview_s": 2.8664180770283565,
+      "unique_active_frames": 48,
+      "first_uw_mm": [
+        14.056853082535458,
+        0.2715660344054216
+      ],
+      "last_uw_mm": [
+        14.311921078813,
+        0.7627140029059437
+      ],
+      "min_radius_mm": 13.81466482998949,
+      "max_radius_mm": 14.372791453703723,
+      "initial_roll_deg": 3.7362637362637363,
+      "actual_roll_extrema_deg": [
+        3.7362637362637363,
+        3.7362637362637363
+      ],
+      "final_roll_deg": 3.7362637362637363,
+      "peak_goal_offset_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.6101359569734914
+      ],
+      "last_send_s": null,
+      "post_last_mm": [
+        14.311921078813,
+        0.782888160627126
+      ],
+      "post_max_mm": 14.415410216603055
+    },
+    "live": {
+      "source": "real_193453.npz",
+      "why": "time",
+      "active_or_preview_s": 2.0664315310423262,
+      "unique_active_frames": 33,
+      "first_uw_mm": [
+        13.971955774035244,
+        0.3993193893803698
+      ],
+      "last_uw_mm": [
+        -13.749229477126137,
+        4.70185858910182
+      ],
+      "min_radius_mm": 2.5426985853643025,
+      "max_radius_mm": 18.378071699195225,
+      "initial_roll_deg": 3.7362637362637363,
+      "actual_roll_extrema_deg": [
+        2.1538461538461537,
+        4.351648351648351
+      ],
+      "final_roll_deg": 3.5604395604395602,
+      "peak_goal_offset_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.7582417582417582
+      ],
+      "last_send_s": 2.1730018029920757,
+      "post_last_mm": [
+        -43.749439767670786,
+        36.93682653115665
+      ],
+      "post_max_mm": 62.8203159455359
+    }
+  },
+  "outcome": {
+    "operator": "ball rolled off",
+    "side_camera_departure_bracket_s": [
+      3.605,
+      4.009
+    ],
+    "time_origin": "start of real_193453.npz",
+    "control_deadline_s": 2.2,
+    "park_local": "2026-11-28 19:35:51 +0800",
+    "torque_enabled_after_park": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "temperature_after_park_C": [
+      55,
+      52,
+      60,
+      56,
+      54,
+      57
+    ]
+  },
+  "lateral-probe": {
+    "model": "One lateral axis only. Quasi-static rotation, no tray acceleration or flex. Ideal tip axis. Observed physical camera receipt cadence with assumed exposure lag, real dry-camera residuals, unvalidated effective rolling resistance. Encoder-referenced motor model with scenario-specific onset lag and slew rate. Screening only.",
+    "results": {
+      "direct": {
+        "cases": 24,
+        "near_center_final": 1,
+        "within_6_mm_last_2_s": 0
+      },
+      "early_braking": {
+        "cases": 24,
+        "near_center_final": 16,
+        "within_6_mm_last_2_s": 13
+      },
+      "encoder_compensated": {
+        "cases": 24,
+        "near_center_final": 21,
+        "within_6_mm_last_2_s": 15
+      },
+      "passive": {
+        "cases": 24,
+        "near_center_final": 0,
+        "within_6_mm_last_2_s": 0
+      }
+    },
+    "reproduction": "lateral_screen.py --out FILE"
+  },
+  "lateral-sensitivity": {
+    "model": "One lateral axis only. Quasi-static rotation, no tray acceleration or flex. Ideal tip axis. Observed physical camera receipt cadence with assumed exposure lag, real dry-camera residuals, unvalidated effective rolling resistance. Encoder-referenced motor model with scenario-specific onset lag and slew rate. Screening only.",
+    "results": {
+      "direct": {
+        "cases": 16,
+        "near_center_final": 0,
+        "within_6_mm_last_2_s": 0
+      },
+      "early_braking": {
+        "cases": 16,
+        "near_center_final": 14,
+        "within_6_mm_last_2_s": 7
+      },
+      "encoder_compensated": {
+        "cases": 16,
+        "near_center_final": 16,
+        "within_6_mm_last_2_s": 16
+      },
+      "passive": {
+        "cases": 16,
+        "near_center_final": 0,
+        "within_6_mm_last_2_s": 0
+      }
+    },
+    "reproduction": "lateral_screen.py --out FILE --sensitivity"
+  }
+}

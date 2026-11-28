@@ -1,4 +1,4 @@
-"""Measure one small wrist step and its return, starting from a held SO-101 tray."""
+"""Measure a small wrist or elbow step and its return, starting from a held SO-101 tray."""
 import argparse
 import json
 import threading
@@ -62,7 +62,7 @@ def image_response(samples, command, returned, folder, name):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('joint', choices=['wrist_flex', 'wrist_roll'])
+    ap.add_argument('joint', choices=['wrist_flex', 'wrist_roll', 'elbow_flex'])
     ap.add_argument('--delta', required=True, type=float, help='signed goal step in degrees, up to 2')
     ap.add_argument('--port', default='/dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00')
     ap.add_argument('--id', default='my_follower')
@@ -106,8 +106,10 @@ def main():
         original = bus.read('Goal_Position', j, normalize=False, num_retry=2)
         target = original + round(a.delta*ticks_per_turn/360)
         initial = float(np.median([v for _, v in joint_trace]))
-        if not cal.range_min <= target <= cal.range_max or abs(bus.read('Goal_Position', j)-initial) > 8:
-            raise RuntimeError('wrist target or tracking outside operating range')
+        goal_deg = bus.read('Goal_Position', j)
+        step_deg = goal_deg + (target-original)*360/ticks_per_turn
+        if not cal.range_min <= target <= cal.range_max or max(abs(goal_deg-initial), abs(step_deg-initial)) > 8:
+            raise RuntimeError(f'{j} target or tracking outside operating range')
         check_arm(bus, limits)
         command = clock()
         try:
