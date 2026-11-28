@@ -1,0 +1,76 @@
+{
+  "nominal_prediction": "static-split-prediction.json",
+  "operator": "released, pressed Enter, ball rolled",
+  "first_hand_clear_side_s": -0.04113724804483354,
+  "last_clear_contact_side_s": -0.24515257199527696,
+  "first_wrist_s": -0.022243202023673803,
+  "first_wrist_xy_mm": [
+    6.21922484428908,
+    0.6573895221548742
+  ],
+  "actual_grade_deg": [
+    0.17582417582417564,
+    0.17582417582417698
+  ],
+  "actual_q_deg": [
+    0.8351648351648352,
+    -36.967032967032964,
+    13.67032967032967,
+    26.63736263736264,
+    3.912087912087912
+  ],
+  "encoder_samples": 77,
+  "encoder_range_during_release_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "first_3mm_from_visible_start_s": [
+    0.24579742597416043,
+    0.3338406009715982
+  ],
+  "lateral_cross_bracket_s": [
+    0.42181201197672635,
+    0.5098107689991593
+  ],
+  "closest_s": 0.42181201197672635,
+  "closest_xy_mm": [
+    0.541955943868575,
+    1.417208526519616
+  ],
+  "closest_radius_mm": 1.5172989991212604,
+  "radius20_s": [
+    0.9098430989542976,
+    0.9978586279903539
+  ],
+  "last_visible_at_edge_side_s": 1.8630145959905349,
+  "clearly_beyond_side_s": 2.0630081449635327,
+  "velocity_fit_mm_s": [
+    -7.442513770085867,
+    7.052348194401319
+  ],
+  "velocity_fit_frame_s": [
+    -0.022243202023673803,
+    0.02173436200246215,
+    0.06573990895412862,
+    0.10975682700518519
+  ],
+  "fits": {
+    "uniform": {
+      "grade_at_first_clear_deg": 0.9179213447990663,
+      "threshold_deg": 0.956358217693905,
+      "zero_velocity_stays": true,
+      "early_velocity_replay_rmse_mm": 3.969576583694707
+    },
+    "local": {
+      "grade_at_first_clear_deg": 0.9890719813499771,
+      "threshold_deg": 0.9993050357641909,
+      "zero_velocity_stays": true,
+      "early_velocity_replay_rmse_mm": 4.331842957416113
+    }
+  },
+  "park_all_torque_off_at": "2026-11-28T22:34:33+08:00",
+  "interpretation": "Start time and zero release speed are occluded. First unobstructed position differs from the target. Nominal prediction comparison is inconclusive. Positive observed speed is compatible with motion below a static breakaway threshold."
+}
