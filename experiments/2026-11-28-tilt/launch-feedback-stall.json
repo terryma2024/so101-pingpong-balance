@@ -1,0 +1,59 @@
+{
+  "reason": "time",
+  "control_to_observation_s": 10.400512684020214,
+  "control_frames": 174,
+  "baseline_mm": [
+    12.270333049206233,
+    2.466780571974137
+  ],
+  "last2_median_xy_mm": [
+    12.398612166858333,
+    2.679150904183925
+  ],
+  "last2_max_radius_mm": 12.975256379106444,
+  "closest_radius_mm": 11.773926837917188,
+  "closest_s": 8.261781672015786,
+  "last_xy_mm": [
+    12.270333049206233,
+    2.466780571974137
+  ],
+  "encoder_minmax": [
+    2090.0,
+    2095.0
+  ],
+  "command_minmax": [
+    2083.0,
+    2101.0
+  ],
+  "pitch_encoder_span": 0.0,
+  "nominal_roll_launch_deg": 3.7362637362637363,
+  "same_placement_as_first": true,
+  "side_frames": 121,
+  "side_baseline_ball_px": [
+    341.0841755527788,
+    116.7565987192753
+  ],
+  "side_max_distance_from_baseline_px": 0.8889803562555315,
+  "side_note": "Fixed-camera image centroid of the orange ball. Includes tray motion; pixels are not calibrated to millimeters.",
+  "phase_summary": {
+    "control": {
+      "time_s": [
+        0.00044887501280754805,
+        10.367180775036104
+      ],
+      "raw_positions": [
+        2090.0,
+        2091.0,
+        2092.0,
+        2093.0,
+        2094.0,
+        2095.0
+      ],
+      "goal_minmax": [
+        2083.0,
+        2101.0
+      ]
+    }
+  },
+  "preflight_note": "Readback found one count of passive drift after the preceding recording. Refreshed the reference to encoder 2090 and verified position and register before activation."
+}

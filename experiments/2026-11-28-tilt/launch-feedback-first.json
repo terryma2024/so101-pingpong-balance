@@ -1,0 +1,53 @@
+{
+  "reason": "time",
+  "control_to_observation_s": 10.400516150984913,
+  "control_frames": 173,
+  "baseline_mm": [
+    12.667708955578794,
+    3.212416345272731
+  ],
+  "last2_median_xy_mm": [
+    12.591433413239493,
+    3.108036625365073
+  ],
+  "last2_max_radius_mm": 13.35265249329726,
+  "closest_radius_mm": 12.66498591200075,
+  "closest_s": 1.3665528260171413,
+  "last_xy_mm": [
+    12.677019083729554,
+    3.3221931122675046
+  ],
+  "encoder_minmax": [
+    2089.0,
+    2089.0
+  ],
+  "command_minmax": [
+    2097.0,
+    2099.0
+  ],
+  "pitch_encoder_span": 0.0,
+  "nominal_roll_launch_deg": 3.6483516483516483,
+  "same_placement_as_first": false,
+  "side_frames": 123,
+  "side_baseline_ball_px": [
+    341.3430471599915,
+    116.81879138201998
+  ],
+  "side_max_distance_from_baseline_px": 0.7881261524652204,
+  "side_note": "Fixed-camera image centroid of the orange ball. Includes tray motion; pixels are not calibrated to millimeters.",
+  "phase_summary": {
+    "control": {
+      "time_s": [
+        0.0004572420148178935,
+        10.367181918001734
+      ],
+      "raw_positions": [
+        2089.0
+      ],
+      "goal_minmax": [
+        2097.0,
+        2099.0
+      ]
+    }
+  }
+}

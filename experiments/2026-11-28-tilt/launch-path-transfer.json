@@ -1,0 +1,94 @@
+{
+  "empty": {
+    "direct": {
+      "first_encoder": 2092,
+      "last_encoder": 2092,
+      "last_goal": 2102,
+      "encoder_span_degrees": 0.0,
+      "duration_s": 1.5315473359660245,
+      "first_changed_goal": null
+    },
+    "low": {
+      "first_encoder": 2092,
+      "last_encoder": 2080,
+      "last_goal": 2072,
+      "encoder_span_degrees": 1.054945054945055,
+      "duration_s": 1.2118092270102352,
+      "first_changed_goal": 2076
+    },
+    "continuous": {
+      "first_encoder": 2080,
+      "last_encoder": 2097,
+      "last_goal": 2102,
+      "encoder_span_degrees": 1.4945054945054945,
+      "duration_s": 1.9058385420357808,
+      "first_changed_goal": 2096
+    },
+    "recover": {
+      "first_encoder": 2097,
+      "last_encoder": 2097,
+      "last_goal": 2092,
+      "encoder_span_degrees": 0.0,
+      "duration_s": 0.621013760974165,
+      "first_changed_goal": null
+    }
+  },
+  "loaded": {
+    "right-active-braking": {
+      "initial_encoder": 2078,
+      "peak_encoder": 2095,
+      "first_sustained_3mm_s": 0.5455885670380667,
+      "first_change_mm": [
+        -5.308566157927495,
+        1.3315334945489359
+      ]
+    },
+    "early-brake-real": {
+      "initial_encoder": 2078,
+      "peak_encoder": 2093,
+      "first_sustained_3mm_s": 0.47650182095821947,
+      "first_change_mm": [
+        -3.675808618802897,
+        -0.7598669936690872
+      ]
+    },
+    "paired-brake-real": {
+      "initial_encoder": 2078,
+      "peak_encoder": 2093,
+      "first_sustained_3mm_s": 0.5051569840288721,
+      "first_change_mm": [
+        -3.6706639268402608,
+        -1.7421233695150553
+      ]
+    },
+    "near-threshold-active": {
+      "initial_encoder": 2092,
+      "peak_encoder": 2095,
+      "first_sustained_3mm_s": 0.834190629015211,
+      "first_change_mm": [
+        3.4830115362291902,
+        -1.2641161272941093
+      ]
+    },
+    "launch-feedback-first": {
+      "initial_encoder": 2089,
+      "peak_encoder": 2089,
+      "first_sustained_3mm_s": null,
+      "first_change_mm": null
+    },
+    "launch-feedback-stall": {
+      "initial_encoder": 2090,
+      "peak_encoder": 2095,
+      "first_sustained_3mm_s": null,
+      "first_change_mm": null
+    },
+    "launch-feedback-dwell": {
+      "initial_encoder": 2092,
+      "peak_encoder": 2092,
+      "first_sustained_3mm_s": null,
+      "first_change_mm": null
+    }
+  },
+  "release_condition": "Trials differ in clamping, position, pitch and command history. The low-start trials establish observed direction, not a universal static threshold.",
+  "next_empty_setup": "Reach encoder near 2080 on the empty fan, then bring the roll holding register to 2082 and verify that the measured angle stays put. This retains command headroom to 2102 without an initial downward motion under the ball."
+}
