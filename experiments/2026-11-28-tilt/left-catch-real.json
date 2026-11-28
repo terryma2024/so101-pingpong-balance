@@ -1,0 +1,98 @@
+{
+  "reason": "physical position stop",
+  "control_to_observation_s": 1.568702745018527,
+  "control_frames": 27,
+  "baseline_mm": [
+    -15.749618439971291,
+    5.12569276564583
+  ],
+  "last2_median_xy_mm": [
+    -15.647855566501331,
+    5.12569276564583
+  ],
+  "last2_max_radius_mm": 20.125737506865942,
+  "closest_radius_mm": 14.497577798932205,
+  "closest_s": 1.330400915001519,
+  "last_xy_mm": [
+    -10.345140221572983,
+    17.263353787467356
+  ],
+  "encoder_minmax": [
+    2084.0,
+    2095.0
+  ],
+  "command_minmax": [
+    2077.0,
+    2102.0
+  ],
+  "pitch_encoder_span": 0.0,
+  "nominal_roll_launch_deg": 3.8241758241758244,
+  "independent_placement": true,
+  "frozen_encoder_response": {
+    "rmse_mm": 6.520373388170694,
+    "measured_end_change_mm": [
+      5.404478218398308,
+      12.137661021821526
+    ],
+    "predicted_end_change_mm": [
+      14.775479095611152,
+      -2.1608767133572506
+    ]
+  },
+  "initial_to_stop_mm": [
+    5.404478218398308,
+    12.137661021821526
+  ],
+  "stop_velocity_fit_350ms_mm_s": [
+    7.227594764825839,
+    30.88910233427267
+  ],
+  "actual_pitch_raw": 2373,
+  "initial_pitch_goal_raw": 2373,
+  "phases": {
+    "preload": {
+      "ts": [
+        0.00041723897447809577,
+        0.1338120480068028
+      ],
+      "encoder_range": [
+        2092,
+        2092
+      ]
+    },
+    "lower": {
+      "ts": [
+        0.1671432289876975,
+        0.867138426983729
+      ],
+      "encoder_range": [
+        2084,
+        2092
+      ]
+    },
+    "brake": {
+      "ts": [
+        0.9004726579878479,
+        1.3004756619920954
+      ],
+      "encoder_range": [
+        2084,
+        2095
+      ]
+    },
+    "feedback": {
+      "ts": [
+        1.333806661015842,
+        1.567143046995625
+      ],
+      "encoder_range": [
+        2095,
+        2095
+      ]
+    }
+  },
+  "terminal_window_s": 1.568702745018527,
+  "park_verified": "2026-11-28T23:41:29+08:00, six torque enables off, zero status",
+  "side_evidence": "Ball outside the fan by +3.52 s.",
+  "park_ramp_s": 8.4869
+}

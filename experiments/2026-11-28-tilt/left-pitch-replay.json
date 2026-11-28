@@ -1,0 +1,77 @@
+{
+  "measured_encoder_replay": {
+    "bench_sequences": 2,
+    "final_tip_mm": [
+      -4.930503506469279,
+      10.980697143731186
+    ],
+    "final_tip_speed_mm_s": [
+      -26.6301182630666,
+      11.55555098200289
+    ]
+  },
+  "source": "left-catch-real",
+  "horizon_s": 1.5333333333333332,
+  "cases": 12,
+  "observed_tip_mm": 16.10058621382534,
+  "observed_tip_speed_mm_s": 26.527838090434958,
+  "selected": {
+    "depth_counts": 40,
+    "lower_command_s": 0.65,
+    "return_command_s": 1.15,
+    "worst_radius_mm": 16.617814752597457,
+    "final_tip_mm": [
+      -4.732358632244004,
+      11.453543785941122
+    ],
+    "final_tip_speed_mm_s": [
+      -24.56230110355206,
+      12.93176693129511
+    ]
+  },
+  "best_per_depth": [
+    {
+      "depth_counts": 32,
+      "lower_command_s": 0.15,
+      "return_command_s": 1.15,
+      "worst_radius_mm": 19.202342127012095,
+      "final_tip_mm": [
+        16.10058621382534,
+        16.10058621382534
+      ],
+      "final_tip_speed_mm_s": [
+        26.527838090434958,
+        26.527838090434958
+      ]
+    },
+    {
+      "depth_counts": 36,
+      "lower_command_s": 0.15,
+      "return_command_s": 1.15,
+      "worst_radius_mm": 17.452409674928266,
+      "final_tip_mm": [
+        -2.676519086483392,
+        13.967302414121669
+      ],
+      "final_tip_speed_mm_s": [
+        -10.639990826052184,
+        20.289394346829553
+      ]
+    },
+    {
+      "depth_counts": 40,
+      "lower_command_s": 0.65,
+      "return_command_s": 1.15,
+      "worst_radius_mm": 16.617814752597457,
+      "final_tip_mm": [
+        -4.732358632244004,
+        11.453543785941122
+      ],
+      "final_tip_speed_mm_s": [
+        -24.56230110355206,
+        12.93176693129511
+      ]
+    }
+  ],
+  "limits": "Local counterfactual truncated at the recorded stop. The lateral path, contact onset and original tip disturbances are held fixed. Preload, pitch response and a change in breakaway require real measurements."
+}
