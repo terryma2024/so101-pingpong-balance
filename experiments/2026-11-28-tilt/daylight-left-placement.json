@@ -1,0 +1,121 @@
+{
+  "capture": "daylight-catch-EV1vbC",
+  "marker": "unmarked",
+  "operator": "放不稳，已按 Esc",
+  "control_activated": false,
+  "frame_time_origin": "first saved side frame",
+  "pose_deg": [
+    0.8351648351648352,
+    -36.967032967032964,
+    15.252747252747254,
+    25.142857142857142,
+    2.857142857142857
+  ],
+  "roll_readback": 2080,
+  "roll_hold": 2073,
+  "accepted_x_mm": [
+    -12,
+    -7
+  ],
+  "accepted_y_mm": [
+    -4,
+    4
+  ],
+  "hand_clear_static_interval_s": [
+    12.0,
+    16.0
+  ],
+  "frames": 66,
+  "baseline_xy_mm": [
+    -20.986610117442154,
+    4.764461907752434
+  ],
+  "max_deviation_mm": 0.5676487048749694,
+  "observation": "One hand-clear release stayed at rest outside the start window. A later release traveled toward the tip and right. Measurements use the previous session zero.",
+  "screen": {
+    "target_xy_mm": [
+      -9.5,
+      0.0
+    ],
+    "parameters": [
+      "gain",
+      "terminal_velocity_weight",
+      "horizon_s"
+    ],
+    "train": [
+      {
+        "settings": [
+          8.0,
+          0.15,
+          0.85
+        ],
+        "passed": 0,
+        "full": 6,
+        "total": 6
+      },
+      {
+        "settings": [
+          8.0,
+          0.4,
+          0.85
+        ],
+        "passed": 1,
+        "full": 6,
+        "total": 6
+      },
+      {
+        "settings": [
+          8.0,
+          0.4,
+          1.1
+        ],
+        "passed": 1,
+        "full": 5,
+        "total": 6
+      },
+      {
+        "settings": [
+          8.0,
+          1.0,
+          0.85
+        ],
+        "passed": 2,
+        "full": 6,
+        "total": 6
+      },
+      {
+        "settings": [
+          8.0,
+          1.0,
+          1.1
+        ],
+        "passed": 0,
+        "full": 5,
+        "total": 6
+      }
+    ],
+    "holdout": [
+      {
+        "settings": [
+          8.0,
+          0.15,
+          0.85
+        ],
+        "passed": 4,
+        "full": 23,
+        "total": 24
+      },
+      {
+        "settings": [
+          8.0,
+          1.0,
+          0.85
+        ],
+        "passed": 3,
+        "full": 24,
+        "total": 24
+      }
+    ]
+  },
+  "park": "2026-11-29T10:26:43+08:00, all six torque off and status codes zero"
+}
