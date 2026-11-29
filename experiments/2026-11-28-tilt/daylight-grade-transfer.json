@@ -1,0 +1,85 @@
+{
+  "fit": "daylight-roundtrip-real",
+  "held_out": "daylight-paired-real",
+  "parameter_order": [
+    "effective_rolling_deg",
+    "lateral_grade_deg",
+    "tip_grade_deg"
+  ],
+  "sign_reference": "contact_pose_transfer.grade",
+  "n_grid": 117,
+  "n_static_and_full": 2,
+  "chosen": {
+    "params": [
+      0.9564,
+      0.0,
+      -0.0
+    ],
+    "static_peak_mm": 0.42808959865036067,
+    "edge_s": null,
+    "rmse_mm": 7.901765676534956,
+    "axis_rmse_mm": [
+      2.109755308035163,
+      7.614908623685735
+    ],
+    "final_prediction_mm": [
+      10.331567832196308,
+      0.5597570147492344
+    ],
+    "final_observed_mm": [
+      9.343321203953678,
+      20.754102508029973
+    ]
+  },
+  "validation": {
+    "static_peak_mm": 11.155651651459138,
+    "edge_s": null,
+    "rmse_mm": 10.981366704043024,
+    "axis_rmse_mm": [
+      2.2579190477253555,
+      10.746730491762776
+    ],
+    "final_prediction_mm": [
+      4.795613435532473,
+      17.398736884128247
+    ],
+    "final_observed_mm": [
+      12.371207336121643,
+      18.488308639046977
+    ]
+  },
+  "zero_grade_fit": {
+    "static_peak_mm": 0.42808959865036067,
+    "edge_s": null,
+    "rmse_mm": 7.901765676534956,
+    "axis_rmse_mm": [
+      2.109755308035163,
+      7.614908623685735
+    ],
+    "final_prediction_mm": [
+      10.331567832196308,
+      0.5597570147492344
+    ],
+    "final_observed_mm": [
+      9.343321203953678,
+      20.754102508029973
+    ]
+  },
+  "zero_grade_validation": {
+    "static_peak_mm": 11.155651651459138,
+    "edge_s": null,
+    "rmse_mm": 10.981366704043024,
+    "axis_rmse_mm": [
+      2.2579190477253555,
+      10.746730491762776
+    ],
+    "final_prediction_mm": [
+      4.795613435532473,
+      17.398736884128247
+    ],
+    "final_observed_mm": [
+      12.371207336121643,
+      18.488308639046977
+    ]
+  }
+}

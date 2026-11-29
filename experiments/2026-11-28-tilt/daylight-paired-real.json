@@ -1,0 +1,61 @@
+{
+  "reason": "球心丢失或达到 20 mm 停止线",
+  "active_duration_s": 1.335260353051126,
+  "full_observation": false,
+  "initial_xy_mm": [
+    -2.313156968942792,
+    1.999823587042556
+  ],
+  "final_xy_mm": [
+    12.371207336121643,
+    18.488308639046977
+  ],
+  "frames": 22,
+  "right_target_mm": 6.0,
+  "target_switch_s": 2.0,
+  "peak_outbound_dx_mm": 14.684364305064435,
+  "min_outbound_dx_mm": -0.12939190611245976,
+  "outbound_continuous_s": 0.13209627900505438,
+  "peak_excursion_xy_mm": [
+    14.684364305064435,
+    16.48848505200442
+  ],
+  "last2_peak_relative_radius_mm": 22.07941788983631,
+  "last2_peak_mark_radius_mm": 22.245546234830222,
+  "last2_peak_speed_mm_s": 46.60049541940486,
+  "roll_encoder_range_counts": [
+    2074,
+    2085
+  ],
+  "roll_goal_range_counts": [
+    2063,
+    2090
+  ],
+  "passed": false,
+  "pitch_goal_first_changed_readback_s": 0.8000584680121392,
+  "pitch_goal_first_changed_displacement_mm": [
+    1.1881204935111214,
+    1.1626605465364719
+  ],
+  "pitch_goal_range": [
+    2314,
+    2334
+  ],
+  "pitch_present_first_changed_readback_s": 1.0667289930279367,
+  "pitch_present_first_changed_displacement_mm": [
+    6.787646235286161,
+    6.856741232157674
+  ],
+  "pitch_present_range": [
+    2344,
+    2354
+  ],
+  "guard_time_s": 1.333392997039482,
+  "guard_readback_xy_mm": [
+    12.12494104627234,
+    17.918876435606535
+  ],
+  "park": "2026-11-29T10:43:23+08:00, all six torque enables off and status codes zero.",
+  "post_action": "Side images at 10:42:38–40 show the ball retained at the rim after the position guard. Operator then removed the ball.",
+  "pitch_sum_change_deg_vs_roll_only": 0.26373626373627
+}
