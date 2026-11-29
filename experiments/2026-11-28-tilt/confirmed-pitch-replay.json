@@ -1,0 +1,269 @@
+{
+  "threshold_mm": 0.9847573980310755,
+  "trials": {
+    "center-step-real": {
+      "trigger_s": 0.500059361977037,
+      "last_observed_exposure_s": 0.9306194020109251,
+      "actual_last_xy_mm": [
+        17.25098623097938,
+        -0.6531541087588266
+      ],
+      "measured_peak_radius_mm": 17.26334661157067,
+      "differential_replays": [
+        {
+          "resistance_deg": 0.0,
+          "pulse": 2,
+          "last_xy_mm": [
+            17.389927021401924,
+            -4.212963557876815
+          ],
+          "peak_radius_mm": 17.892976939282153
+        },
+        {
+          "resistance_deg": 0.0,
+          "pulse": 4,
+          "last_xy_mm": [
+            17.461587798984368,
+            -4.0409043436411896
+          ],
+          "peak_radius_mm": 17.923056557855805
+        },
+        {
+          "resistance_deg": 0.6268,
+          "pulse": 2,
+          "last_xy_mm": [
+            17.372288020217283,
+            -3.3035226711664296
+          ],
+          "peak_radius_mm": 17.68359842046566
+        },
+        {
+          "resistance_deg": 0.6268,
+          "pulse": 4,
+          "last_xy_mm": [
+            17.4774840732059,
+            -3.260096205321132
+          ],
+          "peak_radius_mm": 17.778939135874083
+        },
+        {
+          "resistance_deg": 0.9564,
+          "pulse": 2,
+          "last_xy_mm": [
+            17.200579202597122,
+            -2.4623779909571923
+          ],
+          "peak_radius_mm": 17.375938255966698
+        },
+        {
+          "resistance_deg": 0.9564,
+          "pulse": 4,
+          "last_xy_mm": [
+            17.178320639917143,
+            -2.4724811617891667
+          ],
+          "peak_radius_mm": 17.3553410540734
+        }
+      ]
+    },
+    "center-early-real": {
+      "trigger_s": 0.500056361022871,
+      "last_observed_exposure_s": 0.8750179449934512,
+      "actual_last_xy_mm": [
+        18.587356826897803,
+        1.6692684802727626
+      ],
+      "measured_peak_radius_mm": 18.66216201488071,
+      "differential_replays": [
+        {
+          "resistance_deg": 0.0,
+          "pulse": 2,
+          "last_xy_mm": [
+            18.625542525678878,
+            -0.39596595006646595
+          ],
+          "peak_radius_mm": 18.62975102918674
+        },
+        {
+          "resistance_deg": 0.0,
+          "pulse": 4,
+          "last_xy_mm": [
+            18.60762841370888,
+            -0.46440974103220445
+          ],
+          "peak_radius_mm": 18.613422887535535
+        },
+        {
+          "resistance_deg": 0.6268,
+          "pulse": 2,
+          "last_xy_mm": [
+            18.59335096050508,
+            -0.08139031663949647
+          ],
+          "peak_radius_mm": 18.59352909816095
+        },
+        {
+          "resistance_deg": 0.6268,
+          "pulse": 4,
+          "last_xy_mm": [
+            18.70026013686206,
+            -0.13795770770229
+          ],
+          "peak_radius_mm": 18.7007690086645
+        },
+        {
+          "resistance_deg": 0.9564,
+          "pulse": 2,
+          "last_xy_mm": [
+            18.61222459975041,
+            0.29305795323400463
+          ],
+          "peak_radius_mm": 18.61453162224363
+        },
+        {
+          "resistance_deg": 0.9564,
+          "pulse": 4,
+          "last_xy_mm": [
+            18.721817807459534,
+            0.25359652013387224
+          ],
+          "peak_radius_mm": 18.72353527544232
+        }
+      ]
+    },
+    "daylight-roundtrip-real": {
+      "trigger_s": 1.233390216017142,
+      "last_observed_exposure_s": 2.2000128170265816,
+      "actual_last_xy_mm": [
+        9.343321203953678,
+        20.754102508029973
+      ],
+      "measured_peak_radius_mm": 22.760281677388495,
+      "differential_replays": [
+        {
+          "resistance_deg": 0.0,
+          "pulse": 2,
+          "original_edge_s": null,
+          "alternative_edge_s": 2.1729166666666666
+        },
+        {
+          "resistance_deg": 0.0,
+          "pulse": 4,
+          "original_edge_s": null,
+          "alternative_edge_s": 2.1729166666666666
+        },
+        {
+          "resistance_deg": 0.6268,
+          "pulse": 2,
+          "last_xy_mm": [
+            9.55817304018996,
+            6.088510687910136
+          ],
+          "peak_radius_mm": 11.332635803863553
+        },
+        {
+          "resistance_deg": 0.6268,
+          "pulse": 4,
+          "last_xy_mm": [
+            9.643179925731925,
+            5.924861683668763
+          ],
+          "peak_radius_mm": 11.31790197212564
+        },
+        {
+          "resistance_deg": 0.9564,
+          "pulse": 2,
+          "last_xy_mm": [
+            9.585063086004439,
+            12.706318761154503
+          ],
+          "peak_radius_mm": 15.916154398055827
+        },
+        {
+          "resistance_deg": 0.9564,
+          "pulse": 4,
+          "last_xy_mm": [
+            9.51730540829594,
+            12.60426449771903
+          ],
+          "peak_radius_mm": 15.793878110307153
+        }
+      ]
+    },
+    "daylight-paired-real": {
+      "trigger_s": 0.6667351110372692,
+      "last_observed_exposure_s": 1.2690929590398445,
+      "actual_last_xy_mm": [
+        12.371207336121643,
+        18.488308639046977
+      ],
+      "measured_peak_radius_mm": 22.245546234830222,
+      "differential_replays": [
+        {
+          "resistance_deg": 0.0,
+          "pulse": 2,
+          "last_xy_mm": [
+            12.30095210052933,
+            10.844007956006811
+          ],
+          "peak_radius_mm": 16.39835147597026
+        },
+        {
+          "resistance_deg": 0.0,
+          "pulse": 4,
+          "last_xy_mm": [
+            12.518697340221074,
+            10.738492217603063
+          ],
+          "peak_radius_mm": 16.493422877122253
+        },
+        {
+          "resistance_deg": 0.6268,
+          "pulse": 2,
+          "last_xy_mm": [
+            12.62810320484361,
+            13.187594757010084
+          ],
+          "peak_radius_mm": 18.258741633182208
+        },
+        {
+          "resistance_deg": 0.6268,
+          "pulse": 4,
+          "last_xy_mm": [
+            12.599954248970063,
+            13.101796340019638
+          ],
+          "peak_radius_mm": 18.177346187259865
+        },
+        {
+          "resistance_deg": 0.9564,
+          "pulse": 2,
+          "last_xy_mm": [
+            12.383929322390964,
+            15.005683657727895
+          ],
+          "peak_radius_mm": 19.455905208901918
+        },
+        {
+          "resistance_deg": 0.9564,
+          "pulse": 4,
+          "last_xy_mm": [
+            12.219402418895696,
+            14.970112217980224
+          ],
+          "peak_radius_mm": 19.32402792623305
+        }
+      ]
+    },
+    "advanced-preload-real": {
+      "trigger_s": null,
+      "last_observed_exposure_s": 10.337405839972199,
+      "actual_last_xy_mm": [
+        -3.311382485008153,
+        -2.132356651306054
+      ],
+      "measured_peak_radius_mm": 4.174057879170057
+    }
+  },
+  "assumptions": "Recorded roll trajectory unchanged, either measured 2322-preload pulse replaces original pitch; counterfactual = observed + simulated difference. No extrapolation beyond comparable camera frames. Gate uses only control-loop samples; tip must also exceed its pre-action baseline maximum."
+}

@@ -1,0 +1,322 @@
+{
+  "encoder_cutoff_s": 0.35,
+  "forecast_target": ">=3 mm radial excursion within first second",
+  "group_by_trial": {
+    "center-step-real": "center-pulses",
+    "center-early-real": "center-pulses",
+    "single-roll-reversal": "short-pulse",
+    "right-release-correction": "correction",
+    "launch-feedback-first": "launch-feedback",
+    "launch-feedback-stall": "launch-feedback",
+    "launch-feedback-dwell": "launch-feedback",
+    "near-threshold-active": "near-threshold",
+    "stable-hold-active": "stable-hold",
+    "early-brake-real": "brake",
+    "paired-brake-real": "brake",
+    "right-active-braking": "right-brake",
+    "left-catch-real": "left-catch",
+    "daylight-roundtrip-real": "center-roundtrip"
+  },
+  "held_out": [
+    "daylight-paired-real",
+    "advanced-preload-real"
+  ],
+  "trials": {
+    "center-step-real": [
+      {
+        "0.0": 0.5274725274725127,
+        "0.12": 0.7053027371573285,
+        "0.18": 0.6417455156157095,
+        "0.24": 0.6015436978482851
+      },
+      {
+        "peak_mm": 19.141912352399654,
+        "first_3mm_s": 0.5746533949649892
+      }
+    ],
+    "center-early-real": [
+      {
+        "0.0": 0.5274725274725127,
+        "0.12": 0.7053584608482405,
+        "0.18": 0.6482302963057732,
+        "0.24": 0.6037110257723715
+      },
+      {
+        "peak_mm": 28.564216890642562,
+        "first_3mm_s": 0.4748878860054538
+      }
+    ],
+    "single-roll-reversal": [
+      {
+        "0.0": 0.26373626373626685,
+        "0.12": 0.1383838161189517,
+        "0.18": 0.1718959744377034,
+        "0.24": 0.2184401321224027
+      },
+      {
+        "peak_mm": 0.9186637399222878,
+        "first_3mm_s": null
+      }
+    ],
+    "right-release-correction": [
+      {
+        "0.0": 0.2637362637362619,
+        "0.12": 0.2637362637362619,
+        "0.18": 0.3167412850814872,
+        "0.24": 0.24609075747851844
+      },
+      {
+        "peak_mm": 0.6993988507394127,
+        "first_3mm_s": null
+      }
+    ],
+    "launch-feedback-first": [
+      {
+        "0.0": 4.084491083455793e-15,
+        "0.12": 4.084491083455793e-15,
+        "0.18": 4.084491083455793e-15,
+        "0.24": 4.084491083455793e-15
+      },
+      {
+        "peak_mm": 0.5122597470434415,
+        "first_3mm_s": null
+      }
+    ],
+    "launch-feedback-stall": [
+      {
+        "0.0": 0.08791208791209967,
+        "0.12": 0.0008961238080381544,
+        "0.18": 0.05618197940656407,
+        "0.24": 0.07310207753848466
+      },
+      {
+        "peak_mm": 0.8697499592279914,
+        "first_3mm_s": null
+      }
+    ],
+    "launch-feedback-dwell": [
+      {
+        "0.0": 2.712939296112076e-15,
+        "0.12": 2.712939296112076e-15,
+        "0.18": 2.712939296112076e-15,
+        "0.24": 2.712939296112076e-15
+      },
+      {
+        "peak_mm": 0.6407484332633362,
+        "first_3mm_s": null
+      }
+    ],
+    "near-threshold-active": [
+      {
+        "0.0": 0.26373626373626063,
+        "0.12": 0.352826065801105,
+        "0.18": 0.32096272741732557,
+        "0.24": 0.3061040039424292
+      },
+      {
+        "peak_mm": 6.983881530776084,
+        "first_3mm_s": 0.794190629015211
+      }
+    ],
+    "stable-hold-active": [
+      {
+        "0.0": 0.26373626373625797,
+        "0.12": 0.4418463131656988,
+        "0.18": 0.3527473336538177,
+        "0.24": 0.31034826561380635
+      },
+      {
+        "peak_mm": 0.6301289795371416,
+        "first_3mm_s": null
+      }
+    ],
+    "early-brake-real": [
+      {
+        "0.0": 1.318681318681315,
+        "0.12": 1.4978530227445674,
+        "0.18": 1.381655335867733,
+        "0.24": 1.2860513320633602
+      },
+      {
+        "peak_mm": 23.32738703680708,
+        "first_3mm_s": 0.4365018209582195
+      }
+    ],
+    "paired-brake-real": [
+      {
+        "0.0": 1.3186813186813184,
+        "0.12": 1.4977196818131293,
+        "0.18": 1.381668472209859,
+        "0.24": 1.286106963097736
+      },
+      {
+        "peak_mm": 19.622455579603653,
+        "first_3mm_s": 0.4651569840288721
+      }
+    ],
+    "right-active-braking": [
+      {
+        "0.0": 1.406593406593401,
+        "0.12": 1.40586061329374,
+        "0.18": 1.4693770469743066,
+        "0.24": 1.3803150635232229
+      },
+      {
+        "peak_mm": 33.36256701030797,
+        "first_3mm_s": 0.5055885670380666
+      }
+    ],
+    "left-catch-real": [
+      {
+        "0.0": 6.659983078627891e-15,
+        "0.12": 6.659983078627891e-15,
+        "0.18": 6.659983078627891e-15,
+        "0.24": 6.659983078627891e-15
+      },
+      {
+        "peak_mm": 1.9253261690556804,
+        "first_3mm_s": null
+      }
+    ],
+    "daylight-roundtrip-real": [
+      {
+        "0.0": 0.7032967032966939,
+        "0.12": 0.4367856372136876,
+        "0.18": 0.5319847180976374,
+        "0.24": 0.6377396107629596
+      },
+      {
+        "peak_mm": 4.919711074869229,
+        "first_3mm_s": 0.8719685689802281
+      }
+    ],
+    "daylight-paired-real": [
+      {
+        "0.0": 0.5274725274725317,
+        "0.12": 0.7942110299134253,
+        "0.18": 0.5020584430635634,
+        "0.24": 0.4935992721206169
+      },
+      {
+        "peak_mm": 7.388975892877423,
+        "first_3mm_s": 0.7813738680351525
+      }
+    ],
+    "advanced-preload-real": [
+      {
+        "0.0": 0.7032967032967151,
+        "0.12": 0.8812916587109408,
+        "0.18": 0.8176678757797043,
+        "0.24": 0.787994346122594
+      },
+      {
+        "peak_mm": 0.3762646623147504,
+        "first_3mm_s": null
+      }
+    ]
+  },
+  "scores": {
+    "0.0": {
+      "group_cv_balanced_accuracy": 0.9,
+      "group_cv_correct": 13,
+      "group_cv_predictions": {
+        "early-brake-real": true,
+        "paired-brake-real": true,
+        "center-step-real": true,
+        "center-early-real": true,
+        "daylight-roundtrip-real": true,
+        "right-release-correction": false,
+        "launch-feedback-first": false,
+        "launch-feedback-stall": false,
+        "launch-feedback-dwell": false,
+        "left-catch-real": false,
+        "near-threshold-active": false,
+        "right-active-braking": true,
+        "single-roll-reversal": false,
+        "stable-hold-active": false
+      },
+      "threshold_deg": 0.39560439560438976,
+      "held_out_predictions": {
+        "daylight-paired-real": true,
+        "advanced-preload-real": true
+      }
+    },
+    "0.12": {
+      "group_cv_balanced_accuracy": 0.8,
+      "group_cv_correct": 12,
+      "group_cv_predictions": {
+        "early-brake-real": true,
+        "paired-brake-real": true,
+        "center-step-real": true,
+        "center-early-real": true,
+        "daylight-roundtrip-real": true,
+        "right-release-correction": true,
+        "launch-feedback-first": false,
+        "launch-feedback-stall": false,
+        "launch-feedback-dwell": false,
+        "left-catch-real": false,
+        "near-threshold-active": true,
+        "right-active-braking": true,
+        "single-roll-reversal": false,
+        "stable-hold-active": true
+      },
+      "threshold_deg": 0.30828116476868345,
+      "held_out_predictions": {
+        "daylight-paired-real": true,
+        "advanced-preload-real": true
+      }
+    },
+    "0.18": {
+      "group_cv_balanced_accuracy": 0.8,
+      "group_cv_correct": 12,
+      "group_cv_predictions": {
+        "early-brake-real": true,
+        "paired-brake-real": true,
+        "center-step-real": true,
+        "center-early-real": true,
+        "daylight-roundtrip-real": true,
+        "right-release-correction": false,
+        "launch-feedback-first": false,
+        "launch-feedback-stall": false,
+        "launch-feedback-dwell": false,
+        "left-catch-real": false,
+        "near-threshold-active": false,
+        "right-active-braking": true,
+        "single-roll-reversal": false,
+        "stable-hold-active": true
+      },
+      "threshold_deg": 0.44236602587572754,
+      "held_out_predictions": {
+        "daylight-paired-real": true,
+        "advanced-preload-real": true
+      }
+    },
+    "0.24": {
+      "group_cv_balanced_accuracy": 0.8,
+      "group_cv_correct": 12,
+      "group_cv_predictions": {
+        "early-brake-real": true,
+        "paired-brake-real": true,
+        "center-step-real": true,
+        "center-early-real": true,
+        "daylight-roundtrip-real": true,
+        "right-release-correction": false,
+        "launch-feedback-first": false,
+        "launch-feedback-stall": false,
+        "launch-feedback-dwell": false,
+        "left-catch-real": false,
+        "near-threshold-active": false,
+        "right-active-braking": true,
+        "single-roll-reversal": false,
+        "stable-hold-active": true
+      },
+      "threshold_deg": 0.4559459817310457,
+      "held_out_predictions": {
+        "daylight-paired-real": true,
+        "advanced-preload-real": true
+      }
+    }
+  },
+  "chosen_window_s": 0.0,
+  "assumptions": "40 ms exposure offset; initially level at each baseline. FK for a ball fixed to the fan, estimated tangential drive from gravity and apparent acceleration. Zero window uses gravity alone. Positive outcome can include passive motion after the drive ends. Manual pushes excluded."
+}

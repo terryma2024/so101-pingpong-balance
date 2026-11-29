@@ -1,0 +1,68 @@
+{
+  "fit_groups": {
+    "center-step-real": "center-pulses",
+    "center-early-real": "center-pulses",
+    "single-roll-reversal": "short-pulse",
+    "right-release-correction": "correction",
+    "launch-feedback-first": "launch-feedback",
+    "launch-feedback-stall": "launch-feedback",
+    "launch-feedback-dwell": "launch-feedback",
+    "near-threshold-active": "near-threshold",
+    "stable-hold-active": "stable-hold",
+    "early-brake-real": "brake",
+    "paired-brake-real": "brake",
+    "right-active-braking": "right-brake",
+    "left-catch-real": "left-catch",
+    "daylight-roundtrip-real": "center-roundtrip"
+  },
+  "target": "predict 3 mm of travel within 1 s of activation",
+  "deadlines_s": {
+    "0.35": {
+      "accuracy": 0.6833333333333333,
+      "correct": 9,
+      "threshold_mm": 0.025430067662881
+    },
+    "0.5": {
+      "accuracy": 0.8,
+      "correct": 12,
+      "threshold_mm": 0.3768504241417751
+    },
+    "0.65": {
+      "accuracy": 0.9,
+      "correct": 13,
+      "threshold_mm": 0.3768504241417751
+    },
+    "0.8": {
+      "accuracy": 1.0,
+      "correct": 14,
+      "threshold_mm": 0.9847573980310755
+    }
+  },
+  "selected_deadline_s": 0.8,
+  "threshold_mm": 0.9847573980310755,
+  "held_out": {
+    "daylight-paired-real": {
+      "observed_peak_mm": 7.388975892877423,
+      "confirmed_at_deadline": true,
+      "first_support_host_s": 0.6667351110372692,
+      "two_frame_support_at_deadlines_mm": {
+        "0.35": 0.2684524090687317,
+        "0.5": 0.35712688674363363,
+        "0.65": 0.7625187894968227,
+        "0.8": 1.1585243515703365
+      }
+    },
+    "advanced-preload-real": {
+      "observed_peak_mm": 0.3762646623147504,
+      "confirmed_at_deadline": false,
+      "first_support_host_s": null,
+      "two_frame_support_at_deadlines_mm": {
+        "0.35": 0.054932659304485744,
+        "0.5": 0.07720820249187409,
+        "0.65": 0.07720820249187409,
+        "0.8": 0.07720820249187409
+      }
+    }
+  },
+  "interpretation": "Clock is the actual control-loop read time. Delayed cameras and repeated motor samples never backdate a confirmation. Two-frame displacement confirms incipient motion; this is not a pre-motion forecast."
+}
