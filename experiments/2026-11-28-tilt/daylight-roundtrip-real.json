@@ -1,0 +1,43 @@
+{
+  "reason": "球心丢失或达到 20 mm 停止线",
+  "active_duration_s": 2.2686382179963402,
+  "full_observation": false,
+  "initial_xy_mm": [
+    0.4790880020225359,
+    0.6501804197002912
+  ],
+  "final_xy_mm": [
+    9.343321203953678,
+    20.754102508029973
+  ],
+  "frames": 37,
+  "right_target_mm": 6.0,
+  "target_switch_s": 2.0,
+  "peak_outbound_dx_mm": 7.4280373876277395,
+  "min_outbound_dx_mm": -0.1740834518851102,
+  "outbound_continuous_s": 0.9717030109604821,
+  "peak_excursion_xy_mm": [
+    8.864233201931143,
+    20.103922088329682
+  ],
+  "last2_peak_relative_radius_mm": 21.97139762490881,
+  "last2_peak_mark_radius_mm": 22.760281677388495,
+  "last2_peak_speed_mm_s": 23.769224115750585,
+  "roll_encoder_range_counts": [
+    2070,
+    2086
+  ],
+  "roll_goal_range_counts": [
+    2062,
+    2095
+  ],
+  "passed": false,
+  "guard_time_s": 2.2667255679843947,
+  "guard_xy_mm": [
+    8.96690886815162,
+    19.829811270823484
+  ],
+  "guard_radius_mm": 21.762970148539335,
+  "post_action": "The ball left the fan in the follow-up side video; two wrists stopped receiving commands at the radius guard.",
+  "park": "2026-11-29T10:36:18+08:00 all six torque registers off, all status codes zero."
+}
