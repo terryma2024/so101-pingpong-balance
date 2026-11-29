@@ -1,0 +1,143 @@
+{
+  "daylight-paired-real": {
+    "initial_right_tip_mm": [
+      -2.313156968942792,
+      1.999823587042556
+    ],
+    "initial_side_ball_px": [
+      387.39358463026866,
+      117.97455527231926
+    ],
+    "median_encoder_change_counts": [
+      -6.0,
+      0.0
+    ],
+    "first_2mm_within_1p25s": 0.8213738680351526,
+    "baseline_max_abs_equivalent_counts": [
+      0.1838314621216623,
+      0.03307920479062836
+    ],
+    "plateau_minus_baseline": [
+      -5.621282380544046,
+      0.06538733970457714,
+      0.07744312761747477,
+      19
+    ]
+  },
+  "advanced-preload-real": {
+    "initial_right_tip_mm": [
+      -3.2899917889454855,
+      -1.9581772796631185
+    ],
+    "initial_side_ball_px": [
+      384.67386776639876,
+      115.38294861077571
+    ],
+    "median_encoder_change_counts": [
+      -8.0,
+      0.0
+    ],
+    "first_2mm_within_1p25s": null,
+    "baseline_max_abs_equivalent_counts": [
+      0.07458360362660292,
+      0.058760227915569396
+    ],
+    "plateau_minus_baseline": [
+      -7.995042745944198,
+      -0.056337924647680414,
+      0.0993674792310345,
+      19
+    ]
+  },
+  "baseline_stationary_minus_moving": {
+    "all": [
+      -0.26397502572428466,
+      0.4666821887021429,
+      0.24165115409580448,
+      19
+    ],
+    "omit_every_fourth_feature": [
+      [
+        -0.17438550597555663,
+        0.48163258480664434,
+        0.2383387448237585,
+        14
+      ],
+      [
+        -0.29580471289039406,
+        0.4597291917061685,
+        0.24677375693817444,
+        14
+      ],
+      [
+        -0.2501283884753425,
+        0.47104067076780726,
+        0.23519030885321543,
+        13
+      ],
+      [
+        -0.4116852168957218,
+        0.4367927625493692,
+        0.24505286728418724,
+        16
+      ]
+    ]
+  },
+  "plateau_stationary_minus_moving": {
+    "all": [
+      -2.637735391124438,
+      0.34495692434988545,
+      0.2643416757531917,
+      19
+    ],
+    "omit_every_fourth_feature": [
+      [
+        -2.5652433568842876,
+        0.3762232800187815,
+        0.25850615673422284,
+        14
+      ],
+      [
+        -2.755875803985889,
+        0.31214562937598545,
+        0.26557805615587937,
+        14
+      ],
+      [
+        -2.583030704010001,
+        0.34707076348772814,
+        0.263255818094298,
+        13
+      ],
+      [
+        -2.775879862061986,
+        0.31653520322453577,
+        0.2689182877532574,
+        16
+      ]
+    ]
+  },
+  "columns": [
+    "equivalent_roll_counts",
+    "equivalent_pitch_counts",
+    "residual_rmse_px",
+    "features"
+  ],
+  "calibration": {
+    "roll_counts": [
+      -10.0,
+      -10.0
+    ],
+    "pitch_counts": [
+      10.0,
+      9.0,
+      9.0,
+      9.0
+    ],
+    "plateau_side_receipt_s": [
+      0.4,
+      0.75
+    ]
+  },
+  "interpretation": "Equivalent counts project printed fan features on independent roll and pitch motion fields. They validate relative fan movement, not absolute local grade under the ball. Encoder values and the observer both show greater drive travel in the no-launch case. Placement and pitch holding command differ between trials."
+}

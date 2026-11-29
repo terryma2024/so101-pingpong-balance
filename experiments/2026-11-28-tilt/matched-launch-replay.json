@@ -1,0 +1,106 @@
+{
+  "end_s": 1.0,
+  "real_peak_mm": {
+    "daylight-paired-real": 7.353734799588837,
+    "advanced-preload-real": 0.3261410237240921
+  },
+  "crossed_cases": [
+    {
+      "arm": "daylight-paired-real",
+      "release": "daylight-paired-real",
+      "resistance_deg": 0.0,
+      "static_drift_mm": 0.3072978074815213,
+      "active_peak_mm": 17.023408096733256,
+      "edge_s": null
+    },
+    {
+      "arm": "daylight-paired-real",
+      "release": "daylight-paired-real",
+      "resistance_deg": 0.6268,
+      "static_drift_mm": 0.7158474645767754,
+      "active_peak_mm": 8.955111499394157,
+      "edge_s": null
+    },
+    {
+      "arm": "daylight-paired-real",
+      "release": "daylight-paired-real",
+      "resistance_deg": 0.9564,
+      "static_drift_mm": 0.745722091401044,
+      "active_peak_mm": 5.037714222806992,
+      "edge_s": null
+    },
+    {
+      "arm": "daylight-paired-real",
+      "release": "advanced-preload-real",
+      "resistance_deg": 0.0,
+      "static_drift_mm": 0.3230494296411959,
+      "active_peak_mm": 17.15837497199618,
+      "edge_s": null
+    },
+    {
+      "arm": "daylight-paired-real",
+      "release": "advanced-preload-real",
+      "resistance_deg": 0.6268,
+      "static_drift_mm": 0.4906970815150994,
+      "active_peak_mm": 8.744037738710658,
+      "edge_s": null
+    },
+    {
+      "arm": "daylight-paired-real",
+      "release": "advanced-preload-real",
+      "resistance_deg": 0.9564,
+      "static_drift_mm": 0.3119733832019368,
+      "active_peak_mm": 5.187149165618309,
+      "edge_s": null
+    },
+    {
+      "arm": "advanced-preload-real",
+      "release": "daylight-paired-real",
+      "resistance_deg": 0.0,
+      "static_drift_mm": 0.3072978074815213,
+      "active_peak_mm": 27.787876774926495,
+      "edge_s": null
+    },
+    {
+      "arm": "advanced-preload-real",
+      "release": "daylight-paired-real",
+      "resistance_deg": 0.6268,
+      "static_drift_mm": 0.7158474645767754,
+      "active_peak_mm": 14.2101652507649,
+      "edge_s": null
+    },
+    {
+      "arm": "advanced-preload-real",
+      "release": "daylight-paired-real",
+      "resistance_deg": 0.9564,
+      "static_drift_mm": 0.745722091401044,
+      "active_peak_mm": 8.158470130822844,
+      "edge_s": null
+    },
+    {
+      "arm": "advanced-preload-real",
+      "release": "advanced-preload-real",
+      "resistance_deg": 0.0,
+      "static_drift_mm": 0.3230494296411959,
+      "active_peak_mm": 28.013765843323302,
+      "edge_s": null
+    },
+    {
+      "arm": "advanced-preload-real",
+      "release": "advanced-preload-real",
+      "resistance_deg": 0.6268,
+      "static_drift_mm": 0.4906970815150994,
+      "active_peak_mm": 13.968931438636208,
+      "edge_s": null
+    },
+    {
+      "arm": "advanced-preload-real",
+      "release": "advanced-preload-real",
+      "resistance_deg": 0.9564,
+      "static_drift_mm": 0.3119733832019368,
+      "active_peak_mm": 7.800998216225106,
+      "edge_s": null
+    }
+  ],
+  "assumptions": "Horizontal launch in both cases; initially stationary ball and 3 s fixed arm before prescribed motion. Uniform rolling friction. The swapped trials are simulations."
+}
