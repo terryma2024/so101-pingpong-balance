@@ -111,3 +111,20 @@ class CenterRoundTrip(CenterPredictiveCatch):
         self.target_offset = offset
         error_xy = [float(xy[0]) - self.release_x - offset, xy[1]]
         return super().targets(elapsed, error_xy, stamp, enc)
+
+
+class TipDriftRoundTrip(CenterRoundTrip):
+    """Add the measured half-second pitch pulse on the first tipward excursion."""
+
+    def __init__(self, initial, frame_time, launch_roll, hold_pitch):
+        super().__init__(initial, frame_time, launch_roll, hold_pitch)
+        self.release_y = float(initial[1])
+        self.lift_at = None
+
+    def targets(self, elapsed, xy, stamp, enc):
+        goals = super().targets(elapsed, xy, stamp, enc)
+        if self.lift_at is None and xy[1] - self.release_y >= 1.:
+            self.lift_at = elapsed
+        if self.lift_at is not None:
+            goals[1] = self.pitch - 20 if elapsed - self.lift_at < .5 else self.pitch + 20
+        return goals

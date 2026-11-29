@@ -19,6 +19,21 @@ with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
 
 
 class RecordedWristSteps(unittest.TestCase):
+    def test_roundtrip_tip_pulse_replays_empty_pitch_response_once(self):
+        from center_predictive_control import TipDriftRoundTrip
+
+        with np.load(EXPERIMENT / "daylight-pitch-empty.npz") as data:
+            idx = np.flatnonzero((data["sequence"] == 1) & np.isin(data["phase"], ["hold", "lift", "return"]))
+            t = data["t"][idx] - data["t"][idx[0]]
+            onset = t[data["phase"][idx] == "lift"][0]
+            policy = TipDriftRoundTrip([2., -1.], 0., 2080, 2334)
+            goals = np.array([2073, 2334])
+            for tick, i in zip(t, idx):
+                y = .5 if tick >= onset else -1.
+                goals = limited_goals(policy, tick, [2., y], tick, [2080, data["present"][i]], goals)
+                self.assertEqual(goals[1], data["goal"][i])
+            self.assertEqual(policy.targets(6., [2., 4.], 6., [2080, 2353])[1], 2354)
+
     def test_roundtrip_replays_each_hardware_goal_from_an_offset_center(self):
         from center_predictive_control import CenterRoundTrip
 

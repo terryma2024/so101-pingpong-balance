@@ -11,7 +11,7 @@ from typing import NamedTuple
 
 import cv2
 import numpy as np
-from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip
+from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
@@ -146,8 +146,10 @@ def read_pair(bus, register):
     return np.array([bus.read(register, axis, normalize=False, num_retry=2) for axis in AXES])
 
 
-def write_step(bus, sample, goals, launch_pitch, health, center_step=False):
-    if center_step:
+def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False):
+    if tip_pulse:
+        in_range = 2062 <= goals[0] <= 2096 and 2314 <= goals[1] <= 2354
+    elif center_step:
         in_range = 2062 <= goals[0] <= 2096 and goals[1] == sample.goal[1]
     else:
         in_range = 2077 <= goals[0] <= 2102 and launch_pitch - 40 <= goals[1] <= launch_pitch
@@ -164,7 +166,8 @@ def write_step(bus, sample, goals, launch_pitch, health, center_step=False):
                 raise RuntimeError(f"{axis} 写入后读回不符")
 
 
-def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False):
+def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False, tip_pulse=False):
+    roundtrip = roundtrip or tip_pulse
     center_step = center_step or early_brake_probe or predictive or roundtrip
     with np.load(ref) as archive:
         level = archive["home_deg"]
@@ -178,6 +181,9 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     if center_step:
         preload_ok = abs(preload[0] - 2073) <= 1
         low, high = (2062, min(preload[1], origin[1]) - 1), (2096, max(preload[1], origin[1]) + 1)
+        if tip_pulse:
+            preload_ok = np.array_equal(preload, [2073, 2334]) and 2352 <= origin[1] <= 2355
+            low, high = (2062, 2314), (2096, 2354)
         launch_window = (2079, 2081)
     else:
         preload_ok = np.array_equal(preload, [2097, origin[1] - 20])
@@ -207,6 +213,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             return row
         if not np.isfinite(xy).all() or np.linalg.norm(xy) >= 20:
             raise RuntimeError("球心丢失或达到 20 mm 停止线")
+        if tip_pulse and abs(encoder[1] - 2354) > 15:
+            raise RuntimeError("俯仰超出空扇面试验行程")
         if np.any(abs(encoder - [enc[0], origin[1]]) > 20) or np.any(abs(encoder - goal) > [32, 42]):
             raise RuntimeError("双腕编码器超限")
         return row
@@ -242,7 +250,11 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         if predictive or early_brake_probe or roundtrip:
             if launch[0] != 2080 or preload[0] != 2073:
                 raise RuntimeError("起始编码器或预加载目标与空载制动试验不同")
-            if early_brake_probe:
+            if tip_pulse:
+                if not 2352 <= launch[1] <= 2355:
+                    raise RuntimeError("带球俯仰起点与空载测量不符")
+                policy = TipDriftRoundTrip(initial, rows[-1].frame_s, launch[0], preload[1])
+            elif early_brake_probe:
                 policy = CenterBrakeProbe(*preload)
             else:
                 policy_type = CenterRoundTrip if roundtrip else CenterPredictiveCatch
@@ -263,7 +275,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             if elapsed >= 10.4:
                 break
             goals = limited_goals(policy, elapsed, row.xy, row.frame_s, row.encoder, row.goal)
-            write_step(bus, row, goals, origin[1], health, center_step)
+            write_step(bus, row, goals, origin[1], health, center_step, tip_pulse)
             previous_goals = goals
             deadline = max(deadline + 1 / 30, time.monotonic() + 0.015)
             time.sleep(max(0, deadline - time.monotonic()))
@@ -318,6 +330,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path, help="本轮空载预加载后保存的 preloaded.npz")
     profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--tip-pulse-roundtrip", action="store_true", help="中心右移再返回，向尖漂移 1 mm 后执行一次实测抬尖脉冲")
     profiles.add_argument("--predictive-roundtrip", action="store_true", help="复用已松手的中心球，向右跟踪 6 mm 再回中")
     profiles.add_argument("--predictive-catch", action="store_true", help="从中心左侧静止释放，按视觉和编码器反馈预测滚转制动")
     profiles.add_argument(
@@ -355,6 +368,7 @@ def main():
             early_brake_probe=args.early_brake_probe,
             predictive=args.predictive_catch,
             roundtrip=args.predictive_roundtrip,
+            tip_pulse=args.tip_pulse_roundtrip,
         )
     finally:
         bus.disconnect(disable_torque=False)

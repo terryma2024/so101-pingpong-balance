@@ -1,0 +1,347 @@
+{
+  "camera_delay_assumed_s": 0.04,
+  "real_final_xy_mm": [
+    9.343321203953678,
+    20.754102508029973
+  ],
+  "real_first_tip_above_baseline_s": {
+    "1": 1.2639368560048752,
+    "3": 1.4879730070242658,
+    "6": 1.6639823390287347,
+    "10": 1.795908235013485
+  },
+  "unchanged": [
+    {
+      "rolling_deg": null,
+      "final_xy_mm": [
+        98.16914882303021,
+        0.553756420754416
+      ],
+      "rmse_mm": 44.14107872276476
+    },
+    {
+      "rolling_deg": 0.6268,
+      "final_xy_mm": [
+        23.026773353684707,
+        0.8943286545691228
+      ],
+      "rmse_mm": 12.503369744691213
+    },
+    {
+      "rolling_deg": 0.9564,
+      "final_xy_mm": [
+        10.15616627194754,
+        0.5460030938205082
+      ],
+      "rmse_mm": 7.930589293062318
+    }
+  ],
+  "counterfactual": [
+    {
+      "rolling_deg": null,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 0.9,
+      "model_edge_s": 2.13125
+    },
+    {
+      "rolling_deg": null,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 0.9,
+      "model_edge_s": 2.1354166666666665
+    },
+    {
+      "rolling_deg": null,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 1.1,
+      "model_edge_s": 2.189583333333333
+    },
+    {
+      "rolling_deg": null,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 1.1,
+      "model_edge_s": 2.189583333333333
+    },
+    {
+      "rolling_deg": null,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 1.26,
+      "incremental_at_last_mm": [
+        -0.15023963392562223,
+        -13.97780032110641
+      ],
+      "anchored_final_mm": [
+        9.193081570028056,
+        6.776302186923564
+      ],
+      "anchored_peak_radius_mm": 13.18825157540165
+    },
+    {
+      "rolling_deg": null,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 1.26,
+      "incremental_at_last_mm": [
+        -0.2711656670312408,
+        -14.264897480336481
+      ],
+      "anchored_final_mm": [
+        9.072155536922438,
+        6.489205027693492
+      ],
+      "anchored_peak_radius_mm": 12.675019198456667
+    },
+    {
+      "rolling_deg": null,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 1.49,
+      "incremental_at_last_mm": [
+        -0.08997175213123398,
+        -4.7701883765263915
+      ],
+      "anchored_final_mm": [
+        9.253349451822444,
+        15.983914131503582
+      ],
+      "anchored_peak_radius_mm": 18.469163138616288
+    },
+    {
+      "rolling_deg": null,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 1.49,
+      "incremental_at_last_mm": [
+        -0.2871196835778278,
+        -5.234308840304792
+      ],
+      "anchored_final_mm": [
+        9.05620152037585,
+        15.519793667725182
+      ],
+      "anchored_peak_radius_mm": 17.968828049330888
+    },
+    {
+      "rolling_deg": 0.6268,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 0.9,
+      "incremental_at_last_mm": [
+        0.4706732685836279,
+        -19.077305096430404
+      ],
+      "anchored_final_mm": [
+        9.813994472537306,
+        1.6767974115995692
+      ],
+      "anchored_peak_radius_mm": 9.956210979410784
+    },
+    {
+      "rolling_deg": 0.6268,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 0.9,
+      "incremental_at_last_mm": [
+        0.12637472643509895,
+        -17.738390359206132
+      ],
+      "anchored_final_mm": [
+        9.469695930388777,
+        3.015712148823841
+      ],
+      "anchored_peak_radius_mm": 9.938292649071343
+    },
+    {
+      "rolling_deg": 0.6268,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 1.1,
+      "incremental_at_last_mm": [
+        0.3799027796177228,
+        -13.302822832837037
+      ],
+      "anchored_final_mm": [
+        9.723223983571401,
+        7.451279675192936
+      ],
+      "anchored_peak_radius_mm": 12.250006262555194
+    },
+    {
+      "rolling_deg": 0.6268,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 1.1,
+      "incremental_at_last_mm": [
+        0.12402882808787297,
+        -12.804111181710933
+      ],
+      "anchored_final_mm": [
+        9.467350032041551,
+        7.94999132631904
+      ],
+      "anchored_peak_radius_mm": 12.362567642595334
+    },
+    {
+      "rolling_deg": 0.6268,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 1.26,
+      "incremental_at_last_mm": [
+        0.057163309189323996,
+        -8.817193121905454
+      ],
+      "anchored_final_mm": [
+        9.400484513143002,
+        11.936909386124519
+      ],
+      "anchored_peak_radius_mm": 15.194042081499875
+    },
+    {
+      "rolling_deg": 0.6268,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 1.26,
+      "incremental_at_last_mm": [
+        0.08245777843440649,
+        -8.95354371314852
+      ],
+      "anchored_final_mm": [
+        9.425778982388085,
+        11.800558794881454
+      ],
+      "anchored_peak_radius_mm": 15.102930089763476
+    },
+    {
+      "rolling_deg": 0.6268,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 1.49,
+      "incremental_at_last_mm": [
+        0.09060716001753022,
+        -3.4941167991308455
+      ],
+      "anchored_final_mm": [
+        9.433928363971209,
+        17.259985708899126
+      ],
+      "anchored_peak_radius_mm": 19.669929106327317
+    },
+    {
+      "rolling_deg": 0.6268,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 1.49,
+      "incremental_at_last_mm": [
+        0.10283054314351148,
+        -4.089132874731863
+      ],
+      "anchored_final_mm": [
+        9.44615174709719,
+        16.66496963329811
+      ],
+      "anchored_peak_radius_mm": 19.155965016358103
+    },
+    {
+      "rolling_deg": 0.9564,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 0.9,
+      "incremental_at_last_mm": [
+        -0.05866692244304872,
+        -9.372728045438347
+      ],
+      "anchored_final_mm": [
+        9.28465428151063,
+        11.381374462591626
+      ],
+      "anchored_peak_radius_mm": 14.688107086514126
+    },
+    {
+      "rolling_deg": 0.9564,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 0.9,
+      "incremental_at_last_mm": [
+        -0.018369588181387897,
+        -8.635426357988685
+      ],
+      "anchored_final_mm": [
+        9.32495161577229,
+        12.118676150041289
+      ],
+      "anchored_peak_radius_mm": 15.291076949190785
+    },
+    {
+      "rolling_deg": 0.9564,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 1.1,
+      "incremental_at_last_mm": [
+        0.06850579598980566,
+        -7.4900950007774005
+      ],
+      "anchored_final_mm": [
+        9.411826999943484,
+        13.264007507252572
+      ],
+      "anchored_peak_radius_mm": 16.263959623330283
+    },
+    {
+      "rolling_deg": 0.9564,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 1.1,
+      "incremental_at_last_mm": [
+        -0.12370538812145959,
+        -7.343010765432843
+      ],
+      "anchored_final_mm": [
+        9.219615815832219,
+        13.41109174259713
+      ],
+      "anchored_peak_radius_mm": 16.274479946219493
+    },
+    {
+      "rolling_deg": 0.9564,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 1.26,
+      "incremental_at_last_mm": [
+        0.06803776935416828,
+        -5.365016963200661
+      ],
+      "anchored_final_mm": [
+        9.411358973307847,
+        15.389085544829312
+      ],
+      "anchored_peak_radius_mm": 18.038781323319395
+    },
+    {
+      "rolling_deg": 0.9564,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 1.26,
+      "incremental_at_last_mm": [
+        -0.2425769080732696,
+        -5.298168087502671
+      ],
+      "anchored_final_mm": [
+        9.100744295880409,
+        15.455934420527303
+      ],
+      "anchored_peak_radius_mm": 17.936260913318595
+    },
+    {
+      "rolling_deg": 0.9564,
+      "pitch_sequence": 1,
+      "lift_command_at_s": 1.49,
+      "incremental_at_last_mm": [
+        0.3282795308985804,
+        -2.5034833710174054
+      ],
+      "anchored_final_mm": [
+        9.671600734852259,
+        18.250619137012567
+      ],
+      "anchored_peak_radius_mm": 20.65490158917936
+    },
+    {
+      "rolling_deg": 0.9564,
+      "pitch_sequence": 2,
+      "lift_command_at_s": 1.49,
+      "incremental_at_last_mm": [
+        0.13027558771605285,
+        -2.720142554503402
+      ],
+      "anchored_final_mm": [
+        9.473596791669731,
+        18.033959953526573
+      ],
+      "anchored_peak_radius_mm": 20.370879896964077
+    }
+  ],
+  "pitch_source": "daylight-pitch-empty.npz",
+  "assumptions": "Incremental model effect added to measured daylight-roundtrip-real track, otherwise same measured roll. At lift time 1.26 s, the archived trial first exceeded 1 mm tipward displacement relative to baseline. No correction for longitudinal feedback beyond this first pulse. The results stop at the original stop time. The pitch bench starts at the same pitch encoder, with a +0.26 degree difference in summed shoulder/elbow/pitch angles."
+}
