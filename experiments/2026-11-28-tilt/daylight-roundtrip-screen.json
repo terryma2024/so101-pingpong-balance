@@ -1,0 +1,2713 @@
+{
+  "train": [
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 9.745686118747985,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.053312047951564544,
+        0.008044090275508009
+      ],
+      "tail_peak_radius_mm": 1.303125822056119,
+      "tail_peak_speed_mm_s": 5.780177677000928,
+      "passed": false,
+      "outbound_max_x_mm": 9.692577095342353,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.697838642763959,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.7347774696571628,
+        -0.017552839202754487
+      ],
+      "tail_peak_radius_mm": 0.9139381217950584,
+      "tail_peak_speed_mm_s": 1.7752491289319376,
+      "passed": true,
+      "outbound_max_x_mm": 5.9576490214670725,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.195279359806551,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.4068988909071116,
+        -0.07851014142022986
+      ],
+      "tail_peak_radius_mm": 0.5549791685749249,
+      "tail_peak_speed_mm_s": 5.930018377612591,
+      "passed": false,
+      "outbound_max_x_mm": 5.221443034436847,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 23.068616899129776,
+      "seconds_until_stop": 1.0,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        23.068616899129776,
+        0.030026402564841757
+      ],
+      "tail_peak_radius_mm": 23.06863644049355,
+      "tail_peak_speed_mm_s": 47.93430668371548,
+      "passed": false,
+      "outbound_max_x_mm": 18.977166469145303,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 11.246554890623907,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        4.822537562732782,
+        -0.042079235848498486
+      ],
+      "tail_peak_radius_mm": 4.822721141229112,
+      "tail_peak_speed_mm_s": 4.965246066366524,
+      "passed": false,
+      "outbound_max_x_mm": 10.404257846192746,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.016348914634633,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        1.0677058278394587,
+        -0.14034985596908847
+      ],
+      "tail_peak_radius_mm": 2.6481662241633344,
+      "tail_peak_speed_mm_s": 12.455454762371616,
+      "passed": false,
+      "outbound_max_x_mm": 5.809118225488094,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 9.745686118747985,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.5435652797273562,
+        0.007697533557643899
+      ],
+      "tail_peak_radius_mm": 1.0312532432709478,
+      "tail_peak_speed_mm_s": 5.931092769593364,
+      "passed": false,
+      "outbound_max_x_mm": 9.692577095342353,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.4826658831955095,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.09091695897990823,
+        -0.017559470906158576
+      ],
+      "tail_peak_radius_mm": 0.15056623246149625,
+      "tail_peak_speed_mm_s": 2.2580463897348713,
+      "passed": true,
+      "outbound_max_x_mm": 7.3206220981357655,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.4355259841001615,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.6814406140343385,
+        -0.07851329245096872
+      ],
+      "tail_peak_radius_mm": 0.7575699105560086,
+      "tail_peak_speed_mm_s": 2.070081314299969,
+      "passed": true,
+      "outbound_max_x_mm": 6.32680475747017,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 23.068616899129776,
+      "seconds_until_stop": 1.0,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        23.068616899129776,
+        0.030026402564841757
+      ],
+      "tail_peak_radius_mm": 23.06863644049355,
+      "tail_peak_speed_mm_s": 47.93430668371548,
+      "passed": false,
+      "outbound_max_x_mm": 18.977166469145303,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 11.246554890623907,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        3.719452856928363,
+        -0.0435415689561216
+      ],
+      "tail_peak_radius_mm": 4.701606844262966,
+      "tail_peak_speed_mm_s": 16.779844200703362,
+      "passed": false,
+      "outbound_max_x_mm": 11.245334767069721,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.016348914634633,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        1.340977259260211,
+        -0.14788886500954435
+      ],
+      "tail_peak_radius_mm": 2.5525605437398475,
+      "tail_peak_speed_mm_s": 9.617010139731427,
+      "passed": false,
+      "outbound_max_x_mm": 7.005989977604205,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 9.745686118747985,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.4697807578477595,
+        0.006019212478856678
+      ],
+      "tail_peak_radius_mm": 1.1399657615911434,
+      "tail_peak_speed_mm_s": 8.83299709374673,
+      "passed": false,
+      "outbound_max_x_mm": 9.692577095342353,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.3773835992527435,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.07475900888369394,
+        -0.01755426200560203
+      ],
+      "tail_peak_radius_mm": 0.2053736595130313,
+      "tail_peak_speed_mm_s": 1.83398837183242,
+      "passed": true,
+      "outbound_max_x_mm": 7.363303697409379,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.539726180233925,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.35192927965813126,
+        -0.07851186204063122
+      ],
+      "tail_peak_radius_mm": 0.8264851314434651,
+      "tail_peak_speed_mm_s": 6.34734378208894,
+      "passed": false,
+      "outbound_max_x_mm": 6.524494276825115,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 23.068616899129776,
+      "seconds_until_stop": 1.0,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        23.068616899129776,
+        0.030026402564841757
+      ],
+      "tail_peak_radius_mm": 23.06863644049355,
+      "tail_peak_speed_mm_s": 47.93430668371548,
+      "passed": false,
+      "outbound_max_x_mm": 18.977166469145303,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 11.246554890623907,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -1.1436012930673987,
+        -0.04353850423491129
+      ],
+      "tail_peak_radius_mm": 4.938647549118982,
+      "tail_peak_speed_mm_s": 16.778414286586166,
+      "passed": false,
+      "outbound_max_x_mm": 11.245334767069721,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.15,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 8.319295755998922,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.8788112170938741,
+        -0.14788571477589812
+      ],
+      "tail_peak_radius_mm": 2.6143416000096167,
+      "tail_peak_speed_mm_s": 13.70117155924319,
+      "passed": false,
+      "outbound_max_x_mm": 7.005989977604205,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 9.745686118747985,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.07966242964844485,
+        0.007111275435543263
+      ],
+      "tail_peak_radius_mm": 0.7884960137285522,
+      "tail_peak_speed_mm_s": 5.621467035763979,
+      "passed": false,
+      "outbound_max_x_mm": 9.692577095342353,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.697838642763959,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.7347774696571628,
+        -0.017552839202754487
+      ],
+      "tail_peak_radius_mm": 0.9139381217950584,
+      "tail_peak_speed_mm_s": 1.7752491289319376,
+      "passed": true,
+      "outbound_max_x_mm": 5.9576490214670725,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.195279359806551,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.1949813474985194,
+        -0.07851830273280938
+      ],
+      "tail_peak_radius_mm": 0.5470567444386873,
+      "tail_peak_speed_mm_s": 1.896404015111561,
+      "passed": true,
+      "outbound_max_x_mm": 5.221443034436847,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 23.954686688166948,
+      "seconds_until_stop": 1.0,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        23.954686688166948,
+        0.030026192998634273
+      ],
+      "tail_peak_radius_mm": 23.95470550644505,
+      "tail_peak_speed_mm_s": 52.21243485304772,
+      "passed": false,
+      "outbound_max_x_mm": 19.412429431533432,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 12.167392323044993,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.4808864942180714,
+        -0.04614544871933842
+      ],
+      "tail_peak_radius_mm": 8.05321311934456,
+      "tail_peak_speed_mm_s": 18.298547826235012,
+      "passed": false,
+      "outbound_max_x_mm": 10.63082359351759,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.28540046074607,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        1.230710360300171,
+        -0.10500874157457493
+      ],
+      "tail_peak_radius_mm": 2.0400605615376404,
+      "tail_peak_speed_mm_s": 12.806752047826768,
+      "passed": false,
+      "outbound_max_x_mm": 5.705412553788941,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 9.745686118747985,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        1.4104413031380207,
+        0.007358050021001291
+      ],
+      "tail_peak_radius_mm": 3.372514053348974,
+      "tail_peak_speed_mm_s": 8.632200495312647,
+      "passed": false,
+      "outbound_max_x_mm": 9.692577095342353,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.4826658831955095,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -1.1538480968489815,
+        -0.017552375918655466
+      ],
+      "tail_peak_radius_mm": 1.4498327558395598,
+      "tail_peak_speed_mm_s": 1.8816203265310987,
+      "passed": true,
+      "outbound_max_x_mm": 7.3206220981357655,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.4355259841001615,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.6814406140343385,
+        -0.07851329245096872
+      ],
+      "tail_peak_radius_mm": 0.7575699105560086,
+      "tail_peak_speed_mm_s": 2.070081314299969,
+      "passed": true,
+      "outbound_max_x_mm": 6.32680475747017,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 23.954686688166948,
+      "seconds_until_stop": 1.0,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        23.954686688166948,
+        0.030026192998634273
+      ],
+      "tail_peak_radius_mm": 23.95470550644505,
+      "tail_peak_speed_mm_s": 52.21243485304772,
+      "passed": false,
+      "outbound_max_x_mm": 19.412429431533432,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 12.167392323044993,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        5.759089814494954,
+        -0.04613938542304759
+      ],
+      "tail_peak_radius_mm": 5.759274636124477,
+      "tail_peak_speed_mm_s": 4.9658997084484335,
+      "passed": false,
+      "outbound_max_x_mm": 12.153260752173756,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.28540046074607,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.6836246008929447,
+        -0.15809557465749868
+      ],
+      "tail_peak_radius_mm": 3.2828718529667524,
+      "tail_peak_speed_mm_s": 11.615485338545172,
+      "passed": false,
+      "outbound_max_x_mm": 6.2813259292084265,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 9.745686118747985,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.7890514004588737,
+        0.008279289552568262
+      ],
+      "tail_peak_radius_mm": 0.9060704328869412,
+      "tail_peak_speed_mm_s": 7.435533627329081,
+      "passed": false,
+      "outbound_max_x_mm": 9.692577095342353,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.3773835992527435,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.07475900888369394,
+        -0.01755426200560203
+      ],
+      "tail_peak_radius_mm": 0.2053736595130313,
+      "tail_peak_speed_mm_s": 1.83398837183242,
+      "passed": true,
+      "outbound_max_x_mm": 7.363303697409379,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.539726180233925,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.04009543484174989,
+        -0.07850915307470421
+      ],
+      "tail_peak_radius_mm": 0.7437141208764936,
+      "tail_peak_speed_mm_s": 4.575077382966506,
+      "passed": false,
+      "outbound_max_x_mm": 6.524494276825115,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 23.954686688166948,
+      "seconds_until_stop": 1.0,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        23.954686688166948,
+        0.030026192998634273
+      ],
+      "tail_peak_radius_mm": 23.95470550644505,
+      "tail_peak_speed_mm_s": 52.21243485304772,
+      "passed": false,
+      "outbound_max_x_mm": 19.412429431533432,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 12.167392323044993,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        5.759089814494954,
+        -0.04613938542304759
+      ],
+      "tail_peak_radius_mm": 5.759274636124477,
+      "tail_peak_speed_mm_s": 4.9658997084484335,
+      "passed": false,
+      "outbound_max_x_mm": 12.153260752173756,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.28540046074607,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.5435858145461346,
+        -0.15809395801349252
+      ],
+      "tail_peak_radius_mm": 3.207514088222194,
+      "tail_peak_speed_mm_s": 12.767582502975074,
+      "passed": false,
+      "outbound_max_x_mm": 6.2813259292084265,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 9.745686118747985,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.8448488717543746,
+        0.007871978300121691
+      ],
+      "tail_peak_radius_mm": 1.5565978465571046,
+      "tail_peak_speed_mm_s": 8.68897315356416,
+      "passed": false,
+      "outbound_max_x_mm": 9.692577095342353,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.697838642763959,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.6389286623423135,
+        -0.01766781357797763
+      ],
+      "tail_peak_radius_mm": 0.8805956652532138,
+      "tail_peak_speed_mm_s": 5.593791801823435,
+      "passed": false,
+      "outbound_max_x_mm": 5.9576490214670725,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.195279359806551,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.1949813474985194,
+        -0.07851830273280938
+      ],
+      "tail_peak_radius_mm": 0.5470567444386873,
+      "tail_peak_speed_mm_s": 1.896404015111561,
+      "passed": true,
+      "outbound_max_x_mm": 5.221443034436847,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 23.954686688166948,
+      "seconds_until_stop": 1.0,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        23.954686688166948,
+        0.030026192998634273
+      ],
+      "tail_peak_radius_mm": 23.95470550644505,
+      "tail_peak_speed_mm_s": 52.21243485304772,
+      "passed": false,
+      "outbound_max_x_mm": 19.412429431533432,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 12.167392323044993,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -2.4823707359710325,
+        -0.046156740785759015
+      ],
+      "tail_peak_radius_mm": 2.687088201005452,
+      "tail_peak_speed_mm_s": 1.9573341000866364,
+      "passed": true,
+      "outbound_max_x_mm": 10.63082359351759,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        1.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.793891027124101,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.30406118132431326,
+        -0.03129570083809023
+      ],
+      "tail_peak_radius_mm": 6.793963110898615,
+      "tail_peak_speed_mm_s": 17.557607153058008,
+      "passed": false,
+      "outbound_max_x_mm": 5.694770072196687,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 9.745686118747985,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        1.4908643361876555,
+        -0.0021881136262097596
+      ],
+      "tail_peak_radius_mm": 1.628758134080154,
+      "tail_peak_speed_mm_s": 7.180363793646838,
+      "passed": false,
+      "outbound_max_x_mm": 9.692577095342353,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.4826658831955095,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.931762046368047,
+        -0.017557652285230027
+      ],
+      "tail_peak_radius_mm": 2.96039367755341,
+      "tail_peak_speed_mm_s": 11.495919814228486,
+      "passed": false,
+      "outbound_max_x_mm": 7.3206220981357655,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.4355259841001615,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.6814406140343385,
+        -0.07851329245096872
+      ],
+      "tail_peak_radius_mm": 0.7575699105560086,
+      "tail_peak_speed_mm_s": 2.070081314299969,
+      "passed": true,
+      "outbound_max_x_mm": 6.32680475747017,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 23.954686688166948,
+      "seconds_until_stop": 1.0,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        23.954686688166948,
+        0.030026192998634273
+      ],
+      "tail_peak_radius_mm": 23.95470550644505,
+      "tail_peak_speed_mm_s": 52.21243485304772,
+      "passed": false,
+      "outbound_max_x_mm": 19.412429431533432,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 12.167392323044993,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        9.406546309045746,
+        -0.046092957431576695
+      ],
+      "tail_peak_radius_mm": 9.406659238270882,
+      "tail_peak_speed_mm_s": 9.27341652831782,
+      "passed": false,
+      "outbound_max_x_mm": 12.153260752173756,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.581155967852016,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.34773977270952194,
+        -0.18499460017282937
+      ],
+      "tail_peak_radius_mm": 6.583755614055803,
+      "tail_peak_speed_mm_s": 17.211316188676197,
+      "passed": false,
+      "outbound_max_x_mm": 6.01547568312816,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 9.745686118747985,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.3934171319519623,
+        0.007994935337212947
+      ],
+      "tail_peak_radius_mm": 1.4422030552133185,
+      "tail_peak_speed_mm_s": 7.8976111705694,
+      "passed": false,
+      "outbound_max_x_mm": 9.692577095342353,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.3773835992527435,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -2.7823126710633708,
+        -0.017549617456523794
+      ],
+      "tail_peak_radius_mm": 2.796111844471912,
+      "tail_peak_speed_mm_s": 10.367101777818378,
+      "passed": false,
+      "outbound_max_x_mm": 7.363303697409379,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 6.539726180233925,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.700753776110185,
+        -0.07851264643575669
+      ],
+      "tail_peak_radius_mm": 0.7811661626150107,
+      "tail_peak_speed_mm_s": 1.8518516213314724,
+      "passed": true,
+      "outbound_max_x_mm": 6.524494276825115,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 23.954686688166948,
+      "seconds_until_stop": 1.0,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        23.954686688166948,
+        0.030026192998634273
+      ],
+      "tail_peak_radius_mm": 23.95470550644505,
+      "tail_peak_speed_mm_s": 52.21243485304772,
+      "passed": false,
+      "outbound_max_x_mm": 19.412429431533432,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 20.264405718351288,
+      "seconds_until_stop": 7.933333333333334,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        20.259597544544576,
+        -0.0460993844404586
+      ],
+      "tail_peak_radius_mm": 20.26445815409085,
+      "tail_peak_speed_mm_s": 8.158940192975363,
+      "passed": false,
+      "outbound_max_x_mm": 12.153260752173756,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        1.0,
+        0.85,
+        6.0,
+        3.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.0,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.37504981843128,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        1.22947994886614,
+        -0.18709232129655537
+      ],
+      "tail_peak_radius_mm": 6.692864262670994,
+      "tail_peak_speed_mm_s": 19.996972666421104,
+      "passed": false,
+      "outbound_max_x_mm": 6.57006049103402,
+      "reached": true,
+      "roundtrip": false
+    }
+  ],
+  "chosen": [
+    8.0,
+    0.4,
+    0.85,
+    6.0,
+    2.0
+  ],
+  "held": [
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 16.500241067957383,
+      "seconds_until_stop": 2.1333333333333333,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        9.041516025195218,
+        18.644508312633572
+      ],
+      "tail_peak_radius_mm": 20.721165562142595,
+      "tail_peak_speed_mm_s": 32.49683785702984,
+      "passed": false,
+      "outbound_max_x_mm": 16.48968482236694,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 11.46521783720289,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.187367168792577,
+        1.5439201540498604e-06
+      ],
+      "tail_peak_radius_mm": 0.7755580014565212,
+      "tail_peak_speed_mm_s": 6.2138433182577,
+      "passed": false,
+      "outbound_max_x_mm": 11.458203862186812,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 16.50360395525151,
+      "seconds_until_stop": 2.1333333333333333,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        8.888133238505713,
+        -18.71972723309349
+      ],
+      "tail_peak_radius_mm": 20.72262290702729,
+      "tail_peak_speed_mm_s": 33.643429482227376,
+      "passed": false,
+      "outbound_max_x_mm": 16.494967752169316,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 21.122189532921066,
+      "seconds_until_stop": 1.0666666666666667,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        21.122189532921066,
+        4.691091679199264
+      ],
+      "tail_peak_radius_mm": 21.636848934336367,
+      "tail_peak_speed_mm_s": 39.9975474672052,
+      "passed": false,
+      "outbound_max_x_mm": 18.877519516543103,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 21.05632292691998,
+      "seconds_until_stop": 1.0666666666666667,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        21.05632292691998,
+        -2.2707470271948402e-05
+      ],
+      "tail_peak_radius_mm": 21.05632292693222,
+      "tail_peak_speed_mm_s": 41.17026072523519,
+      "passed": false,
+      "outbound_max_x_mm": 18.764239393683063,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": null,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 21.34968185547086,
+      "seconds_until_stop": 1.0666666666666667,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        21.34968185547086,
+        -4.6963048873737705
+      ],
+      "tail_peak_radius_mm": 21.860105098672154,
+      "tail_peak_speed_mm_s": 40.77514314573457,
+      "passed": false,
+      "outbound_max_x_mm": 19.026547658783155,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 8.620782146581295,
+      "seconds_until_stop": 7.6,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.19513492600447913,
+        20.092231856428054
+      ],
+      "tail_peak_radius_mm": 20.09317940525613,
+      "tail_peak_speed_mm_s": 6.894240888387855,
+      "passed": false,
+      "outbound_max_x_mm": 8.605110065484826,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 8.303808025072927,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.14258786506401402,
+        4.1567290002837015e-05
+      ],
+      "tail_peak_radius_mm": 0.7402007522363346,
+      "tail_peak_speed_mm_s": 6.458351275098912,
+      "passed": false,
+      "outbound_max_x_mm": 8.167322172179158,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 7.980689085162179,
+      "seconds_until_stop": 7.666666666666667,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.08171287220603587,
+        -20.245825982009993
+      ],
+      "tail_peak_radius_mm": 20.245990879364612,
+      "tail_peak_speed_mm_s": 6.441074350688484,
+      "passed": false,
+      "outbound_max_x_mm": 7.915242302690878,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 9.523932183131292,
+      "seconds_until_stop": 7.533333333333333,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.02764549044875524,
+        20.151471665303035
+      ],
+      "tail_peak_radius_mm": 20.151490628503222,
+      "tail_peak_speed_mm_s": 7.474369233591836,
+      "passed": false,
+      "outbound_max_x_mm": 9.498619938061616,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 9.518807503505705,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.29313341433614565,
+        7.120876163897727e-06
+      ],
+      "tail_peak_radius_mm": 0.9001506240563304,
+      "tail_peak_speed_mm_s": 6.622706554538871,
+      "passed": false,
+      "outbound_max_x_mm": 9.450307450916954,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 9.673669556981244,
+      "seconds_until_stop": 7.533333333333333,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.07113711335912176,
+        -20.16155483834371
+      ],
+      "tail_peak_radius_mm": 20.161680336431232,
+      "tail_peak_speed_mm_s": 6.465811090994608,
+      "passed": false,
+      "outbound_max_x_mm": 9.663578637376895,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 8.27830610399045,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -0.439388383229414,
+        12.199490490971238
+      ],
+      "tail_peak_radius_mm": 12.207400640210619,
+      "tail_peak_speed_mm_s": 5.703039557661913,
+      "passed": false,
+      "outbound_max_x_mm": 7.253166677596934,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.296662763844858,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.4512510439889754,
+        1.9598749815543867e-05
+      ],
+      "tail_peak_radius_mm": 0.57494575874008,
+      "tail_peak_speed_mm_s": 5.228897847734738,
+      "passed": false,
+      "outbound_max_x_mm": 7.281502256871738,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 7.5198265302880145,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.4850138935262752,
+        -12.34321319932061
+      ],
+      "tail_peak_radius_mm": 12.352738585463388,
+      "tail_peak_speed_mm_s": 5.471264998125143,
+      "passed": false,
+      "outbound_max_x_mm": 6.940045240032396,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 5.682111131637225,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -2.0879652785570424,
+        12.146422269690499
+      ],
+      "tail_peak_radius_mm": 12.32457597477873,
+      "tail_peak_speed_mm_s": 3.6207757396541242,
+      "passed": false,
+      "outbound_max_x_mm": 5.681062746217446,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 5.561170417376508,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -2.5524173992548476,
+        -1.4070915639466733e-05
+      ],
+      "tail_peak_radius_mm": 2.5524173992936325,
+      "tail_peak_speed_mm_s": 3.192036418357109,
+      "passed": false,
+      "outbound_max_x_mm": 5.536640083581317,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "original",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 5.46573933806755,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        -2.3877300671320776,
+        -12.387345200845234
+      ],
+      "tail_peak_radius_mm": 12.61537062469391,
+      "tail_peak_speed_mm_s": 3.553796591521196,
+      "passed": false,
+      "outbound_max_x_mm": 5.45741968734951,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 21.138065630077826,
+      "seconds_until_stop": 1.0666666666666667,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        21.138065630077826,
+        4.767756959932947
+      ],
+      "tail_peak_radius_mm": 21.6690868522526,
+      "tail_peak_speed_mm_s": 37.93536867663999,
+      "passed": false,
+      "outbound_max_x_mm": 19.1933454159838,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 10.956865531533365,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        1.7229252096456729,
+        2.7857727317222997e-05
+      ],
+      "tail_peak_radius_mm": 5.43692620542555,
+      "tail_peak_speed_mm_s": 23.716563723041375,
+      "passed": false,
+      "outbound_max_x_mm": 10.930386941098492,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 21.381441849660337,
+      "seconds_until_stop": 1.0666666666666667,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        21.381441849660337,
+        -4.705884148260375
+      ],
+      "tail_peak_radius_mm": 21.893181614083748,
+      "tail_peak_speed_mm_s": 39.115538382376606,
+      "passed": false,
+      "outbound_max_x_mm": 19.47639217682991,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 21.698897950610863,
+      "seconds_until_stop": 1.1333333333333333,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        21.698897950610863,
+        5.217792055165081
+      ],
+      "tail_peak_radius_mm": 22.317426513869563,
+      "tail_peak_speed_mm_s": 42.62137421573965,
+      "passed": false,
+      "outbound_max_x_mm": 18.681489258567844,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 22.857518616576534,
+      "seconds_until_stop": 1.1333333333333333,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        22.857518616576534,
+        5.374277238252151e-05
+      ],
+      "tail_peak_radius_mm": 22.857518616639716,
+      "tail_peak_speed_mm_s": 43.78183169496565,
+      "passed": false,
+      "outbound_max_x_mm": 19.316352481601363,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": null,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 22.652958884848307,
+      "seconds_until_stop": 1.1333333333333333,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        22.652958884848307,
+        -5.299288631321907
+      ],
+      "tail_peak_radius_mm": 23.264543972248532,
+      "tail_peak_speed_mm_s": 46.15302821688861,
+      "passed": false,
+      "outbound_max_x_mm": 19.197484939370764,
+      "reached": false,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 14.248185245898531,
+      "seconds_until_stop": 5.533333333333333,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        14.248185245898531,
+        14.47237260189923
+      ],
+      "tail_peak_radius_mm": 20.309119910268,
+      "tail_peak_speed_mm_s": 5.096074346735694,
+      "passed": false,
+      "outbound_max_x_mm": 8.5433020709921,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 20.167758065262387,
+      "seconds_until_stop": 9.533333333333333,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        20.167758065262387,
+        -7.349771340365088e-06
+      ],
+      "tail_peak_radius_mm": 20.167758065263726,
+      "tail_peak_speed_mm_s": 5.244764272474449,
+      "passed": false,
+      "outbound_max_x_mm": 8.91000505317328,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 13.562573195704726,
+      "seconds_until_stop": 5.6,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        13.562573195704726,
+        -14.958408450357584
+      ],
+      "tail_peak_radius_mm": 20.19151740351818,
+      "tail_peak_speed_mm_s": 4.894538761156335,
+      "passed": false,
+      "outbound_max_x_mm": 8.611693281540687,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 9.71299855411828,
+      "seconds_until_stop": 6.866666666666666,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        8.216549897792637,
+        18.474911357924846
+      ],
+      "tail_peak_radius_mm": 20.219644950050352,
+      "tail_peak_speed_mm_s": 4.737406453062968,
+      "passed": false,
+      "outbound_max_x_mm": 9.703396860030887,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 11.653013022675301,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        11.653013022675301,
+        2.4032305438650287e-05
+      ],
+      "tail_peak_radius_mm": 11.653013022700083,
+      "tail_peak_speed_mm_s": 2.832414067475987,
+      "passed": false,
+      "outbound_max_x_mm": 9.963769361561107,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.6268,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 9.58582452117527,
+      "seconds_until_stop": 7.0,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        8.478514502356079,
+        -18.317995977508556
+      ],
+      "tail_peak_radius_mm": 20.184999004178373,
+      "tail_peak_speed_mm_s": 4.887205060363665,
+      "passed": false,
+      "outbound_max_x_mm": 9.575525984292549,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 9.398342833548941,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        6.486532184771976,
+        12.294669373822634
+      ],
+      "tail_peak_radius_mm": 13.900863095351127,
+      "tail_peak_speed_mm_s": 3.5825396589999303,
+      "passed": false,
+      "outbound_max_x_mm": 7.315510199320839,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 7.913101986269037,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        7.315729656107318,
+        -0.0005671808675769205
+      ],
+      "tail_peak_radius_mm": 7.335754521172012,
+      "tail_peak_speed_mm_s": 5.306227846819029,
+      "passed": false,
+      "outbound_max_x_mm": 7.538511146363883,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": -0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 9.213979059508759,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        6.912677717499467,
+        -12.319635978381287
+      ],
+      "tail_peak_radius_mm": 14.126519170193353,
+      "tail_peak_speed_mm_s": 3.880242119655871,
+      "passed": false,
+      "outbound_max_x_mm": 7.269738167555429,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": -0.08,
+      "max_right_displacement_mm": 4.819874148734893,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.628662989777751,
+        12.646876295852199
+      ],
+      "tail_peak_radius_mm": 12.662491745201832,
+      "tail_peak_speed_mm_s": 3.2299119068576534,
+      "passed": false,
+      "outbound_max_x_mm": 4.819473489199551,
+      "reached": true,
+      "roundtrip": false
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.0,
+      "max_right_displacement_mm": 5.18198462708841,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.2941070526985891,
+        8.073709424757589e-06
+      ],
+      "tail_peak_radius_mm": 0.46006481788618925,
+      "tail_peak_speed_mm_s": 2.340866384213252,
+      "passed": true,
+      "outbound_max_x_mm": 5.174846731815944,
+      "reached": true,
+      "roundtrip": true
+    },
+    {
+      "settings": [
+        8.0,
+        0.4,
+        0.85,
+        6.0,
+        2.0
+      ],
+      "servo": "fitted_on_center_step",
+      "contact_deg": 0.9564,
+      "roll_grade_deg": 0.15,
+      "tip_grade_deg": 0.08,
+      "max_right_displacement_mm": 5.177537772299142,
+      "seconds_until_stop": 10.4,
+      "start_mm": [
+        0,
+        0
+      ],
+      "closest_radius_mm": 1.6327255225768612e-14,
+      "final_mm": [
+        0.49772629111536215,
+        -12.367735960547549
+      ],
+      "tail_peak_radius_mm": 12.37774713955203,
+      "tail_peak_speed_mm_s": 3.3538705718865267,
+      "passed": false,
+      "outbound_max_x_mm": 5.164574118848325,
+      "reached": true,
+      "roundtrip": false
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from typing import NamedTuple
 
 import cv2
 import numpy as np
-from center_predictive_control import CenterPredictiveCatch
+from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
@@ -164,8 +164,8 @@ def write_step(bus, sample, goals, launch_pitch, health, center_step=False):
                 raise RuntimeError(f"{axis} 写入后读回不符")
 
 
-def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False):
-    center_step = center_step or early_brake_probe or predictive
+def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False):
+    center_step = center_step or early_brake_probe or predictive or roundtrip
     with np.load(ref) as archive:
         level = archive["home_deg"]
         hold = archive["hold_goal_deg"]
@@ -239,11 +239,14 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             or abs(launch[0] - enc[0]) > 2
         ):
             raise RuntimeError("带球起始姿态变化")
-        if predictive or early_brake_probe:
+        if predictive or early_brake_probe or roundtrip:
             if launch[0] != 2080 or preload[0] != 2073:
                 raise RuntimeError("起始编码器或预加载目标与空载制动试验不同")
-            policy = (CenterPredictiveCatch(initial, rows[-1].frame_s, launch[0], preload[1])
-                      if predictive else CenterBrakeProbe(*preload))
+            if early_brake_probe:
+                policy = CenterBrakeProbe(*preload)
+            else:
+                policy_type = CenterRoundTrip if roundtrip else CenterPredictiveCatch
+                policy = policy_type(initial, rows[-1].frame_s, launch[0], preload[1])
         elif center_step:
             policy = CenterStep(initial, rows[-1].frame_s, launch[0], preload[1])
         else:
@@ -315,6 +318,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path, help="本轮空载预加载后保存的 preloaded.npz")
     profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--predictive-roundtrip", action="store_true", help="复用已松手的中心球，向右跟踪 6 mm 再回中")
     profiles.add_argument("--predictive-catch", action="store_true", help="从中心左侧静止释放，按视觉和编码器反馈预测滚转制动")
     profiles.add_argument(
         "--early-brake-probe", action="store_true", help="中心静止松手后复测空载验证的 0.20 秒制动时机"
@@ -350,6 +354,7 @@ def main():
             center_step=args.center_step,
             early_brake_probe=args.early_brake_probe,
             predictive=args.predictive_catch,
+            roundtrip=args.predictive_roundtrip,
         )
     finally:
         bus.disconnect(disable_torque=False)

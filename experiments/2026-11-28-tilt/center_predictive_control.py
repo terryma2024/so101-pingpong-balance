@@ -93,3 +93,21 @@ class CenterPredictiveCatch:
         best = self.first[np.argmin(cost)]
         self.command += int(np.clip(best-self.command, -2, 2))
         return np.array([self.command, self.pitch])
+
+
+class CenterRoundTrip(CenterPredictiveCatch):
+    """Track 6 mm right of this release for two seconds, then return to the release point."""
+
+    def __init__(self, initial, frame_time, launch_roll, hold_pitch):
+        self.release_x = float(initial[0])
+        self.target_offset = 6.
+        super().__init__([-self.target_offset, initial[1]], frame_time, launch_roll, hold_pitch,
+                         velocity_weight=.4)
+
+    def targets(self, elapsed, xy, stamp, enc):
+        offset = 6. if elapsed < 2. else 0.
+        # Re-express the position estimates in the new target frame, preserving velocity.
+        self.position += self.target_offset - offset
+        self.target_offset = offset
+        error_xy = [float(xy[0]) - self.release_x - offset, xy[1]]
+        return super().targets(elapsed, error_xy, stamp, enc)

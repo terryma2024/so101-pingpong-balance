@@ -1,0 +1,35 @@
+{
+  "virtual_ball": true,
+  "measured_wrist": true,
+  "duration_s": 10.366727957036346,
+  "samples": 312,
+  "min_encoder": 2074,
+  "max_encoder": 2089,
+  "right_goal_mm": 6.0,
+  "switch_s": 2.0,
+  "outbound_max_right_mm": 6.707873423326374,
+  "longest_outbound_span_within_2mm_s": 1.3666723289643414,
+  "max_positive_x_mm": 8.82368040430045,
+  "last2_peak_radius_mm": 3.364418691360334,
+  "last2_peak_speed_mm_s": 2.0161562599226115,
+  "final_xy_mm": [
+    -3.327211789723324,
+    0.16412200321143572
+  ],
+  "release_mm": [
+    0,
+    0
+  ],
+  "grade_deg": [
+    0,
+    0
+  ],
+  "resistance_deg": 0.6268,
+  "physical_pose_deg": [
+    0.7472527472527473,
+    -37.142857142857146,
+    15.252747252747254,
+    25.054945054945055,
+    2.857142857142857
+  ]
+}

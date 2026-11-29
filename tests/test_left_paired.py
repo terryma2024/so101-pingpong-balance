@@ -19,6 +19,21 @@ with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
 
 
 class RecordedWristSteps(unittest.TestCase):
+    def test_roundtrip_replays_each_hardware_goal_from_an_offset_center(self):
+        from center_predictive_control import CenterRoundTrip
+
+        with np.load(EXPERIMENT / "daylight-roundtrip-hil.npz") as trace:
+            rows = trace["rows"]
+        self.assertEqual(len(rows), 312)
+        center = 2.02
+        policy = CenterRoundTrip([center, -1.12], -.04, 2080, 2355)
+        frame = -.04
+        for index, (t, encoder, previous, written, _, _, x, y, _) in enumerate(rows):
+            if index % 2 == 0:
+                frame = t
+            goals = limited_goals(policy, t, [x+center, y-1.12], frame, [encoder, 2354], np.array([previous, 2355]))
+            np.testing.assert_array_equal(goals, [written, 2355])
+
     def test_predictive_catch_replays_empty_fan_with_virtual_ball(self):
         with np.load(EXPERIMENT / "center-predictive-hil.npz") as trace:
             rows = trace["rows"]
