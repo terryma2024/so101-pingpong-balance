@@ -34,6 +34,22 @@ class RecordedWristSteps(unittest.TestCase):
                 self.assertEqual(goals[1], data["goal"][i])
             self.assertEqual(policy.targets(6., [2., 4.], 6., [2080, 2353])[1], 2354)
 
+    def test_deeper_preload_reproduces_both_shorter_empty_pulses(self):
+        from center_predictive_control import TipDriftRoundTrip
+
+        with np.load(EXPERIMENT / "advanced-pitch-preload.npz") as data:
+            for sequence in (2, 4):
+                use = (data["sequence"] == sequence) & np.isin(data["phase"], ["hold", "lift", "return"])
+                ticks = data["t"][use]
+                phases = data["phase"][use]
+                start = ticks[0]
+                policy = TipDriftRoundTrip([0., 0.], -.04, 2080, 2322)
+                goals = np.array([2073, 2322])
+                for t, phase, goal, enc in zip(ticks, phases, data["goal"][use], data["present"][use]):
+                    tip = 0. if phase == "hold" else 1.2
+                    goals = limited_goals(policy, t-start, [0., tip], t-start, [2080, enc], goals)
+                    self.assertEqual(goals[1], goal)
+
     def test_roundtrip_replays_each_hardware_goal_from_an_offset_center(self):
         from center_predictive_control import CenterRoundTrip
 

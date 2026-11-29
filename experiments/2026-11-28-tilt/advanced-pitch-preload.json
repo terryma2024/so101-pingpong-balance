@@ -1,0 +1,42 @@
+{
+  "bench": [
+    {
+      "sequence": 1,
+      "preload": 2334,
+      "lift_onset_s": 0.3000350809888914,
+      "hold_min": 2354,
+      "hold_max": 2354,
+      "min_encoder": 2344,
+      "return_encoder": 2353
+    },
+    {
+      "sequence": 2,
+      "preload": 2322,
+      "lift_onset_s": 0.09997597202891484,
+      "hold_min": 2353,
+      "hold_max": 2353,
+      "min_encoder": 2344,
+      "return_encoder": 2353
+    },
+    {
+      "sequence": 3,
+      "preload": 2334,
+      "lift_onset_s": 0.3012244589626789,
+      "hold_min": 2353,
+      "hold_max": 2353,
+      "min_encoder": 2344,
+      "return_encoder": 2353
+    },
+    {
+      "sequence": 4,
+      "preload": 2322,
+      "lift_onset_s": 0.10000505798961967,
+      "hold_min": 2353,
+      "hold_max": 2353,
+      "min_encoder": 2344,
+      "return_encoder": 2353
+    }
+  ],
+  "readback_time_definition": "first encoder value 2 or more counts below end of hold, relative to first changed goal written",
+  "preregistered_real_expectation": "From preload 2322, trigger at +1 mm tipward displacement. Expect a two-count physical response in 0.07 to 0.15 s from the trigger write, with pitch target 2314 and return target 2354. Score full round trip as before; compare longitudinal drift separately. Ball contact and placement are independent between trials."
+}

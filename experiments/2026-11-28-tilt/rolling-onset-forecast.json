@@ -1,0 +1,54 @@
+{
+  "training": [
+    "center-step-real",
+    "center-early-real",
+    "daylight-roundtrip-real"
+  ],
+  "held_out": "daylight-paired-real",
+  "horizon_s": 0.3,
+  "window_s": 0.22,
+  "leave_one_release_out_mean_rmse_mm": {
+    "0.16": 2.3296597827741157,
+    "0.22": 2.2423115090049355,
+    "0.3": 2.605482664560748,
+    "0.4": 3.765559445739326
+  },
+  "coefficients": [
+    0.9951371680355224,
+    0.024782954833392414,
+    -0.046373886265737525
+  ],
+  "held_out_observed_tip_crossings_s": {
+    "1": 0.8213738680351526,
+    "3": 0.865353009023238,
+    "6": 1.0410221630008891
+  },
+  "learned": {
+    "active_samples": 17,
+    "rmse_mm": 2.3731907944005046,
+    "worst_underestimate_mm": 5.038380725192512,
+    "static_false_alarm_frames": 0,
+    "static_frames": 21,
+    "first_3mm_forecast_s": 0.8213738680351526,
+    "observed_at_forecast_horizon_mm": 8.948989894903509
+  },
+  "constant_velocity": {
+    "active_samples": 17,
+    "rmse_mm": 2.649288493894029,
+    "worst_underestimate_mm": 5.690688410709338,
+    "static_false_alarm_frames": 0,
+    "static_frames": 21,
+    "first_3mm_forecast_s": 0.8213738680351526,
+    "observed_at_forecast_horizon_mm": 8.948989894903509
+  },
+  "persistence": {
+    "active_samples": 17,
+    "rmse_mm": 4.986364399275269,
+    "worst_underestimate_mm": 10.830075320273947,
+    "static_false_alarm_frames": 0,
+    "static_frames": 21,
+    "first_3mm_forecast_s": 0.865353009023238,
+    "observed_at_forecast_horizon_mm": 10.398448905399961
+  },
+  "interpretation": "Receipt-to-receipt displacement forecast. The held-out trajectory contains its recorded actuator response. This is an observer check, not a counterfactual control trial."
+}

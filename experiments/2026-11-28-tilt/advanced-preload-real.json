@@ -1,0 +1,51 @@
+{
+  "reason": "time",
+  "active_duration_s": 10.400062310975045,
+  "full_observation": true,
+  "initial_xy_mm": [
+    -3.2899917889454855,
+    -1.9581772796631185
+  ],
+  "final_xy_mm": [
+    -3.311382485008153,
+    -2.132356651306054
+  ],
+  "frames": 171,
+  "right_target_mm": 6.0,
+  "target_switch_s": 2.0,
+  "peak_outbound_dx_mm": 0.2268305603789713,
+  "min_outbound_dx_mm": -0.11600474185036092,
+  "outbound_continuous_s": 0.0,
+  "peak_excursion_xy_mm": [
+    0.31963428295676977,
+    0.41881981055041706
+  ],
+  "last2_peak_relative_radius_mm": 0.32019033523693213,
+  "last2_peak_mark_radius_mm": 4.075264584161818,
+  "last2_peak_speed_mm_s": 1.4801846586538911,
+  "roll_encoder_range_counts": [
+    2072,
+    2080
+  ],
+  "roll_goal_range_counts": [
+    2063,
+    2088
+  ],
+  "passed": false,
+  "pitch_goal_values": [
+    2322
+  ],
+  "pitch_encoder_values": [
+    2354
+  ],
+  "frozen_forecast": {
+    "active_samples": 167,
+    "rmse_mm": 0.48795845577462793,
+    "worst_underestimate_mm": 1.2214753271667484,
+    "static_false_alarm_frames": 0,
+    "static_frames": 22,
+    "first_3mm_forecast_s": null,
+    "observed_at_forecast_horizon_mm": null
+  },
+  "interpretation": "No active ball translation toward commanded offset. Longitudinal trigger stayed inactive, so loaded pitch latency was untested."
+}

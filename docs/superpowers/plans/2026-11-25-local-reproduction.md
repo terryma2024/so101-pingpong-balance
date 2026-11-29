@@ -333,6 +333,8 @@ PYTHONPATH=. python experiments/2026-11-28-tilt/run_left_paired.py "$trial_dir/p
 
 将 3 秒持位基线并入回放，联合拟合滚动阻力及横纵固定坡度，117 组中仅 2 组同时满足单滚转试验的基线位移不超过 2 mm 且能回放完整动作。最佳组合在独立双腕试验上却预测静止期间已移动 11.16 mm，而实机静止对照最大偏离为 0.91 mm。后续优先分开辨识起滚条件和滚动后的纵向加速度，用跨放球预测和 0.27–0.33 秒实测俯仰启动延迟筛选制动时机，再决定是否重做带球试验。[复算脚本](../../../experiments/2026-11-28-tilt/daylight_grade_transfer.py) · [拟合及独立检验](../../../experiments/2026-11-28-tilt/daylight-grade-transfer.json)
 
+10:48–10:54 空扇面交替测得提前给俯仰舵机施加持位指令后，起动从 0.30 秒降至 0.10 秒。独立中心放球后，真球闭环运行 10.40 秒，右移阶段最大位移 0.23 mm，俯仰未触发。保持末端姿态，把同一颗球向右轻推后，最后一次手离球的 0.44 秒内，球向右移动 26.97 mm、向尖移动 7.01 mm，随后滚出。用前三帧估计初态，旧驱动角加速度模型对后四帧的二维 RMSE 为 2.24 mm，匀速外推为 0.84 mm。10:54:29 六轴均已卸力，状态码均为零。下一步在同一实物中心重复独立释放，区分静球起滚与动球制动，按右移达标和回中停稳分别计分。[阶段报告](../../real2sim2real-experiment-report-2026-11-29.md) · [空扇面响应](../../../experiments/2026-11-28-tilt/advanced-pitch-preload.json) · [独立带球试验](../../../experiments/2026-11-28-tilt/advanced-preload-real.json) · [同姿态轻推](../../../experiments/2026-11-28-tilt/advanced-preload-push.json)
+
 
 
 

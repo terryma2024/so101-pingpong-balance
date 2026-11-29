@@ -114,10 +114,14 @@ class CenterRoundTrip(CenterPredictiveCatch):
 
 
 class TipDriftRoundTrip(CenterRoundTrip):
-    """Add the measured half-second pitch pulse on the first tipward excursion."""
+    """Use the pulse measured for the current preload on the first tipward excursion."""
 
     def __init__(self, initial, frame_time, launch_roll, hold_pitch):
         super().__init__(initial, frame_time, launch_roll, hold_pitch)
+        durations = {2334: .50, 2322: .30}
+        if hold_pitch not in durations:
+            raise ValueError("Unmeasured pitch preload")
+        self.lift_duration = durations[hold_pitch]
         self.release_y = float(initial[1])
         self.lift_at = None
 
@@ -126,5 +130,5 @@ class TipDriftRoundTrip(CenterRoundTrip):
         if self.lift_at is None and xy[1] - self.release_y >= 1.:
             self.lift_at = elapsed
         if self.lift_at is not None:
-            goals[1] = self.pitch - 20 if elapsed - self.lift_at < .5 else self.pitch + 20
+            goals[1] = 2314 if elapsed - self.lift_at < self.lift_duration else 2354
         return goals

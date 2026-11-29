@@ -182,7 +182,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         preload_ok = abs(preload[0] - 2073) <= 1
         low, high = (2062, min(preload[1], origin[1]) - 1), (2096, max(preload[1], origin[1]) + 1)
         if tip_pulse:
-            preload_ok = np.array_equal(preload, [2073, 2334]) and 2352 <= origin[1] <= 2355
+            preload_ok = preload[0] == 2073 and preload[1] in (2322, 2334) and 2352 <= origin[1] <= 2355
             low, high = (2062, 2314), (2096, 2354)
         launch_window = (2079, 2081)
     else:
