@@ -13,6 +13,7 @@ import cv2
 import numpy as np
 from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
+import matched_center_trial as matched
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
 
@@ -50,16 +51,20 @@ def fresh_wrist(streams):
     return streams["wrist"].latest
 
 
-def wait_for_placement(streams, observer, health, *, predictive=False):
+def wait_for_placement(streams, observer, health, target, in_target, title, *, radius_mm=None):
     window = tk.Tk()
-    window.title("SO101 左侧放球 · 预测回中" if predictive else "SO101 球心轮廓 · 双腕制动")
-    in_target = catch_placement if predictive else placed
+    window.title(title)
     tk.Label(window, text="在绿圈静止松手，手移开后按 Enter。放不稳按 Esc。", font=("Sans", 16)).pack()
     label = tk.Label(window)
     label.pack()
     status = tk.StringVar()
     tk.Label(window, textvariable=status, font=("Sans", 16)).pack()
-    center = tuple(np.rint(observer.pixel([-9.5, 0.] if predictive else [-14., 7.])).astype(int))
+    center = tuple(np.rint(observer.pixel(target)).astype(int))
+    outline = None
+    if radius_mm is not None:
+        angles = np.linspace(0., 2*np.pi, 48, endpoint=False)
+        offsets = radius_mm * np.column_stack((np.cos(angles), np.sin(angles)))
+        outline = np.rint([observer.pixel(target + offset) for offset in offsets]).astype(np.int32)
     accepted = False
     fault = None
     next_health = 0.0
@@ -78,7 +83,10 @@ def wait_for_placement(streams, observer, health, *, predictive=False):
                     window.quit()
                 return
             display = frame.copy()
-            cv2.circle(display, center, 8, (0, 255, 0), 2)
+            if outline is None:
+                cv2.circle(display, center, 8, (0, 255, 0), 2)
+            else:
+                cv2.polylines(display, [outline], True, (0, 255, 0), 1, cv2.LINE_AA)
             if circle is None:
                 status.set("等待球")
             else:
@@ -166,7 +174,8 @@ def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_
                 raise RuntimeError(f"{axis} 写入后读回不符")
 
 
-def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False, tip_pulse=False):
+def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False, tip_pulse=False, matched_repeat=False):
+    tip_pulse = tip_pulse or matched_repeat
     roundtrip = roundtrip or tip_pulse
     center_step = center_step or early_brake_probe or predictive or roundtrip
     with np.load(ref) as archive:
@@ -174,6 +183,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         hold = archive["hold_goal_deg"]
         origin = np.array([archive["launch_roll_raw"], archive["pitch_launch_raw"]], dtype=int)
         preload = np.array([archive["hold_roll_raw"], archive["pitch_hold_raw"]], dtype=int)
+    if matched_repeat and preload[1] != 2322:
+        raise ValueError("定点复测需要俯仰预加载目标 2322")
     q, bias, limits = held_reference(bus)
     health = partial(check_arm, bus, limits)
     if max(abs(q - level)) > 0.18 or max(abs(q + bias - hold)) > 0.10:
@@ -227,17 +238,24 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         for thread in threads:
             thread.start()
         time.sleep(2)
-        if predictive:
-            wait_for_placement(streams, observer, health, predictive=True)
+        if matched_repeat:
+            wait_for_placement(streams, observer, health, matched.TARGET_MM, matched.in_target,
+                               "SO101 中心起滚位置复测", radius_mm=matched.TOLERANCE_MM)
+            initial = baseline_and_review(sample, streams["side"], out, health, matched.in_target)
+            if not matched.in_target(rows[-1].xy):
+                raise RuntimeError("侧视核对后球已离开目标区域")
+        elif predictive:
+            wait_for_placement(streams, observer, health, [-9.5, 0.], catch_placement,
+                               "SO101 左侧放球 · 预测回中")
             initial = baseline_and_review(sample, streams["side"], out, health, catch_placement)
         elif center_step:
             initial = baseline_and_review(
                 sample, streams["side"], out, health, lambda xy: np.linalg.norm(xy) <= 6
             )
         else:
-            wait_for_placement(streams, observer, health)
+            wait_for_placement(streams, observer, health, [-14., 7.], placed, "SO101 球心轮廓 · 双腕制动")
             initial = baseline_and_review(sample, streams["side"], out, health)
-        pose, _, _ = held_reference(bus)
+        pose, hold_bias, _ = held_reference(bus)
         launch = read_pair(bus, "Present_Position")
         if (
             abs(sum(pose[1:4] - level[1:4])) > 0.3
@@ -324,12 +342,19 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 ref,
                 marker_source="activation" if trial.marked is not None else "unmarked",
             )
+            if matched_repeat and trial.marked is not None and rows:
+                with np.load(out / "motor.npz") as record:
+                    evidence = matched.assess(record, trial.marked)
+                evidence.update(launch_q_deg=pose.tolist(), hold_goal_deg=(pose + hold_bias).tolist(),
+                                launch_roll_pitch_counts=launch.tolist(), hold_roll_pitch_counts=preload.tolist())
+                (out / "launch-evidence.json").write_text(json.dumps(evidence, indent=2, allow_nan=False) + "\n")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path, help="本轮空载预加载后保存的 preloaded.npz")
     profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--matched-center-repeat", action="store_true", help="复现已记录的中心起滚位置，使用 2322 预加载和原双腕控制，保存只读起滚判定")
     profiles.add_argument("--tip-pulse-roundtrip", action="store_true", help="中心右移再返回，向尖漂移 1 mm 后执行一次实测抬尖脉冲")
     profiles.add_argument("--predictive-roundtrip", action="store_true", help="复用已松手的中心球，向右跟踪 6 mm 再回中")
     profiles.add_argument("--predictive-catch", action="store_true", help="从中心左侧静止释放，按视觉和编码器反馈预测滚转制动")
@@ -369,6 +394,7 @@ def main():
             predictive=args.predictive_catch,
             roundtrip=args.predictive_roundtrip,
             tip_pulse=args.tip_pulse_roundtrip,
+            matched_repeat=args.matched_center_repeat,
         )
     finally:
         bus.disconnect(disable_torque=False)

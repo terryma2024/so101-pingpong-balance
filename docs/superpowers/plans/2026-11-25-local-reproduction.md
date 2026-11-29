@@ -335,6 +335,14 @@ PYTHONPATH=. python experiments/2026-11-28-tilt/run_left_paired.py "$trial_dir/p
 
 10:48–10:54 空扇面交替测得提前给俯仰舵机施加持位指令后，起动从 0.30 秒降至 0.10 秒。独立中心放球后，真球闭环运行 10.40 秒，右移阶段最大位移 0.23 mm，俯仰未触发。保持末端姿态，把同一颗球向右轻推后，最后一次手离球的 0.44 秒内，球向右移动 26.97 mm、向尖移动 7.01 mm，随后滚出。用前三帧估计初态，旧驱动角加速度模型对后四帧的二维 RMSE 为 2.24 mm，匀速外推为 0.84 mm。10:54:29 六轴均已卸力，状态码均为零。下一步在同一实物中心重复独立释放，区分静球起滚与动球制动，按右移达标和回中停稳分别计分。[阶段报告](../../real2sim2real-experiment-report-2026-11-29.md) · [空扇面响应](../../../experiments/2026-11-28-tilt/advanced-pitch-preload.json) · [独立带球试验](../../../experiments/2026-11-28-tilt/advanced-preload-real.json) · [同姿态轻推](../../../experiments/2026-11-28-tilt/advanced-preload-push.json)
 
+下一次复现中心起滚位置时，空扇面按上轮实测姿态就位并完成俯仰预加载，使用同一次运行的 `center-verified.npz` 启动下列入口。窗口指引把球放在腕视左 2.31 mm、向尖 2.00 mm，接受半径 2 mm。Enter 后先采集三秒静止基线，侧视复核通过后才执行原双腕指令。此模式要求俯仰持位目标为 2322；普通中心试验仍可使用此前两组已测预加载。
+
+```bash
+PYTHONPATH=. python experiments/2026-11-28-tilt/run_left_paired.py "$trial_dir/center-verified.npz" --matched-center-repeat --out "$trial_dir/paired"
+```
+
+动作及双相机录像保存后，`launch-evidence.json` 给出起点误差、实测五轴姿态、双腕起始编码器、连续两帧确认起滚的时刻，以及满足向尖条件的时刻。信号取自实际控制循环收到的画面，停止后的画面不参与判定。可用 `python experiments/2026-11-28-tilt/matched_center_trial.py "$trial_dir/paired"` 从原始日志复算视觉判定。取消放球或基线未通过时保留放球录像，按未启动计。
+
 
 
 

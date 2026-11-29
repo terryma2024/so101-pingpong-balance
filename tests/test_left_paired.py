@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 import tempfile
 import unittest
@@ -13,9 +14,35 @@ with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
     from center_predictive_control import CenterPredictiveCatch
     from center_step_control import CenterBrakeProbe, CenterStep
     from left_paired_control import LeftPairedControl, limited_goals
+    import matched_center_trial as matched
 
     if importlib.util.find_spec("lerobot"):
         import run_left_paired as live
+
+
+class MatchedLaunchEvidence(unittest.TestCase):
+    def test_archived_moving_and_still_trials_match_predeclared_outcomes(self):
+        for name, placed, time in (("daylight-paired-real", True, .666735111),
+                                   ("advanced-preload-real", False, None)):
+            with self.subTest(name=name), np.load(EXPERIMENT / (name + ".npz")) as z:
+                result = matched.assess(z, float(z["action_start_host_s"]))
+                self.assertEqual(result["placement_matched"], placed)
+                if time is None:
+                    self.assertIsNone(result["shadow_tip_s"])
+                else:
+                    self.assertAlmostEqual(result["shadow_tip_s"], time)
+                self.assertTrue(matched.in_target(matched.TARGET_MM))
+                self.assertFalse(matched.in_target(matched.TARGET_MM + [0., 2.1]))
+
+    def test_post_action_frames_cannot_trigger_or_complete_an_unobserved_trial(self):
+        with np.load(EXPERIMENT / "advanced-preload-real.npz") as z:
+            start = float(z["action_start_host_s"])
+            take = (z["host_s"] < start + .02) | (z["phase"] == "observe")
+            data = {key: z[key][take] for key in ("host_s", "phase", "xy_mm", "frame_host_s")}
+        data["xy_mm"][data["phase"] == "observe"] += [8., 8.]
+        row = matched.assess(data, start)
+        self.assertFalse(row["shadow_evaluable"])
+        self.assertIsNone(row["shadow_tip_s"])
 
 
 class RecordedWristSteps(unittest.TestCase):
@@ -141,6 +168,52 @@ class RecordedWristSteps(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec("lerobot"), "requires the hardware extra")
 class LivePitchTrial(unittest.TestCase):
+    def test_matched_mode_records_shadow_without_changing_center_policy_goals(self):
+        q = np.zeros(5)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            ref = root / "ref.npz"
+            np.savez(ref, home_deg=q, hold_goal_deg=q, launch_roll_raw=2080, pitch_launch_raw=2354,
+                     hold_roll_raw=2073, pitch_hold_raw=2322)
+            commands = []
+            for repeat in (False, True):
+                out = root / str(repeat)
+                out.mkdir()
+                now = [100.]
+                clock = SimpleNamespace(monotonic=lambda: now[0],
+                                        sleep=lambda dt: now.__setitem__(0, now[0] + dt))
+                goals = dict(zip(live.AXES, [2073, 2322]))
+                encoder = dict(zip(live.AXES, [2080, 2354]))
+                bus = Mock(calibration=dict.fromkeys(live.AXES, SimpleNamespace(range_min=0, range_max=4095)))
+                bus.read.side_effect = lambda reg, axis, **kw: (goals if reg == "Goal_Position" else encoder)[axis]
+                bus.write.side_effect = lambda reg, axis, value, **kw: goals.update({axis: value})
+                streams = {name: Mock() for name in ("side", "wrist")}
+                observer = Mock(zero=np.zeros(2), weights=np.ones((3, 2)))
+                observer.observe.return_value = (matched.TARGET_MM.copy(), None)
+
+                def baseline(sample, side, path, health, in_target):
+                    for _ in range(40):
+                        clock.sleep(.05)
+                        row = sample("baseline")
+                    self.assertTrue(in_target(row.xy))
+                    return row.xy
+
+                with (patch.object(live, "time", clock),
+                      patch.object(live, "fresh_wrist", side_effect=lambda _: (now[0], None, None)),
+                      patch.object(live, "held_reference", return_value=(q, q, {})),
+                      patch.object(live, "check_arm"), patch.object(live, "save_capture"),
+                      patch.object(live, "wait_for_placement") as place,
+                      patch.object(live, "baseline_and_review", side_effect=baseline)):
+                    live.run(bus, streams, observer, ref, out, tip_pulse=not repeat, matched_repeat=repeat)
+                commands.append(bus.write.call_args_list)
+                if repeat:
+                    np.testing.assert_array_equal(place.call_args.args[3], matched.TARGET_MM)
+                    evidence = json.loads((out / "launch-evidence.json").read_text())
+                    self.assertTrue(evidence["placement_matched"] and evidence["shadow_evaluable"])
+                    self.assertIsNone(evidence["shadow_tip_s"])
+            self.assertTrue(commands[0])
+            self.assertEqual(commands[0], commands[1])
+
     def test_position_stop_persists_partial_run_and_issues_no_further_commands(self):
         now = [100.0]
         clock = SimpleNamespace(monotonic=lambda: now[0], sleep=lambda dt: now.__setitem__(0, now[0] + dt))

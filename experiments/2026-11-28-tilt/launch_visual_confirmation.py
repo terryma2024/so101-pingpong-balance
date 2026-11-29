@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 
+from launch_motion_score import support_rows
 from launch_inertia_transfer import GROUPS, HOLDOUT, ROOT, balanced_accuracy, fit_threshold, weights
 
 
@@ -13,19 +14,10 @@ def motion_score(name, cutoff):
         t = z["host_s"] - start
         frame = z["frame_host_s"] - start
         pos = z["xy_mm"]
-    fresh = np.r_[True, np.diff(frame) > 0]
-    baseline = fresh & np.isfinite(pos).all(axis=1) & (t >= -1.5) & (t < 0)
-    base = np.median(pos[baseline], axis=0)
-    active = fresh & (t >= 0) & (t <= cutoff)
-    t, frame, delta = t[active], frame[active], pos[active]-base
-    if len(t) < 2:
+    rows, support, _, _ = support_rows(t, frame, pos, cutoff)
+    if not len(rows):
         raise ValueError(f"Too few live frames from {name}")
-    # Both positions must support motion along the same axis. Discard stale pairs.
-    length = np.linalg.norm(delta, axis=1)
-    direction = delta[1:] / np.maximum(length[1:, None], 1e-9)
-    support = np.minimum(length[1:], np.sum(delta[:-1] * direction, axis=1))
-    support[(np.diff(frame) > .15) | (t[1:] - frame[1:] > .15) | ~np.isfinite(support)] = 0
-    return t[1:], np.maximum(support, 0)
+    return t[rows], support
 
 
 def compare(inertia):
