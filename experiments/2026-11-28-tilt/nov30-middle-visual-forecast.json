@@ -1,0 +1,99 @@
+{
+  "roll_trigger_receipt_s": 0.7667305219219998,
+  "pitch_trigger_receipt_s": 1.3667322839610279,
+  "end_exposure_s": 1.958755647917278,
+  "measured_end_radius_mm": 19.513437622906753,
+  "cases": [
+    {
+      "resistance_deg": 0.0,
+      "roll_sequence": 1,
+      "pitch_sequence": 1,
+      "end_xy_mm": [
+        5.371243647063817,
+        9.864117229052649
+      ],
+      "end_radius_mm": 11.231699204689232
+    },
+    {
+      "resistance_deg": 0.0,
+      "roll_sequence": 2,
+      "pitch_sequence": 2,
+      "end_xy_mm": [
+        -2.1190506112181353,
+        8.870992610380757
+      ],
+      "end_radius_mm": 9.12057483859071
+    },
+    {
+      "resistance_deg": 0.0,
+      "roll_sequence": 3,
+      "pitch_sequence": 3,
+      "end_xy_mm": [
+        -1.4546672048941716,
+        9.40374178957465
+      ],
+      "end_radius_mm": 9.515588070213383
+    },
+    {
+      "resistance_deg": 0.6268,
+      "roll_sequence": 1,
+      "pitch_sequence": 1,
+      "end_xy_mm": [
+        -7.043332782763407,
+        10.750779585732023
+      ],
+      "end_radius_mm": 12.852540542232967
+    },
+    {
+      "resistance_deg": 0.6268,
+      "roll_sequence": 2,
+      "pitch_sequence": 2,
+      "end_xy_mm": [
+        -9.704650154180117,
+        10.066408221220218
+      ],
+      "end_radius_mm": 13.982589498775903
+    },
+    {
+      "resistance_deg": 0.6268,
+      "roll_sequence": 3,
+      "pitch_sequence": 3,
+      "end_xy_mm": [
+        -9.671624199827775,
+        10.243392251345202
+      ],
+      "end_radius_mm": 14.087845806851139
+    },
+    {
+      "resistance_deg": 0.9564,
+      "roll_sequence": 1,
+      "pitch_sequence": 1,
+      "end_xy_mm": [
+        -10.825529490827446,
+        11.651564368216805
+      ],
+      "end_radius_mm": 15.904434632626028
+    },
+    {
+      "resistance_deg": 0.9564,
+      "roll_sequence": 2,
+      "pitch_sequence": 2,
+      "end_xy_mm": [
+        -12.370021053704493,
+        11.138142224231293
+      ],
+      "end_radius_mm": 16.645588997578198
+    },
+    {
+      "resistance_deg": 0.9564,
+      "roll_sequence": 3,
+      "pitch_sequence": 3,
+      "end_xy_mm": [
+        -12.520475847220602,
+        11.432232568586757
+      ],
+      "end_radius_mm": 16.954593977535712
+    }
+  ],
+  "assumptions": "Use paired axes from each complete joined empty-fan run. Keep the measured real ball state and wrist angle at the first visual trigger, then replace their subsequent wrist angle changes. Both visual triggers come from the original release, and later ball feedback is not simulated. Compare at last pre-guard exposure only."
+}

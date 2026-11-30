@@ -14,7 +14,7 @@ from rolling_horizon import forecasts
 from sim.env import BalanceEnv, follower_angles
 
 
-def brake_replay(name, trigger, tip_trigger, center):
+def brake_replay(name, trigger, tip_trigger, center, joined=None):
     """Pair each candidate with the unmodified loaded trace at identical initial velocity."""
     with np.load(ROOT / (name + ".npz")) as z:
         origin = z["action_start_host_s"]
@@ -41,22 +41,44 @@ def brake_replay(name, trigger, tip_trigger, center):
             np.interp(grid, received[active], z["present"][active])
             - z["present"][active][0]
         )
-    variants = {}
-    with np.load(ROOT / "nov30-short-boost-empty.npz") as bench:
-        for seq in np.unique(bench["sequence"]):
-            take = (bench["sequence"] == seq) & (bench["phase"] != "baseline")
-            t = bench["t"][take]
-            roll = bench["present"][take]
-            variants[int(seq)] = np.interp(grid - trigger, t - t[0], roll - roll[0])
-    pitch_options = {-1: np.zeros_like(grid)}
-    with np.load(ROOT / "nov30-countergrade-empty.npz") as bench:
-        for seq in np.unique(bench["sequence"]):
-            take = bench["sequence"] == seq
-            first = np.flatnonzero(take & (bench["phase"] == "countergrade"))[0]
-            take &= np.arange(len(take)) >= first
-            t = bench["t"][take] - bench["t"][first]
-            pitch = bench["pitch_present"][take] - bench["pitch_present"][first]
-            pitch_options[int(seq)] = np.interp(grid - tip_trigger, t, pitch, left=0)
+    profiles = [(0, -1, np.zeros_like(grid), np.zeros_like(grid))]
+    if joined is None:
+        variants = {}
+        with np.load(ROOT / "nov30-short-boost-empty.npz") as bench:
+            for seq in np.unique(bench["sequence"]):
+                take = (bench["sequence"] == seq) & (bench["phase"] != "baseline")
+                t = bench["t"][take]
+                roll = bench["present"][take]
+                variants[int(seq)] = np.interp(grid - trigger, t - t[0], roll - roll[0])
+        pitch_options = {-1: np.zeros_like(grid)}
+        with np.load(ROOT / "nov30-countergrade-empty.npz") as bench:
+            for seq in np.unique(bench["sequence"]):
+                take = bench["sequence"] == seq
+                first = np.flatnonzero(take & (bench["phase"] == "countergrade"))[0]
+                take &= np.arange(len(take)) >= first
+                t = bench["t"][take] - bench["t"][first]
+                pitch = bench["pitch_present"][take] - bench["pitch_present"][first]
+                pitch_options[int(seq)] = np.interp(
+                    grid - tip_trigger, t, pitch, left=0
+                )
+        profiles.extend(
+            (seq, pitch_seq, roll_delta, pitch_delta)
+            for seq, roll_delta in variants.items()
+            for pitch_seq, pitch_delta in pitch_options.items()
+        )
+    else:
+        with np.load(joined) as bench:
+            for i in np.unique(bench["sequence"]):
+                if not bench["passed"][i]:
+                    continue
+                take = bench["sequence"] == i
+                offsets = []
+                for field, axis in (("present", 4), ("pitch_present", 3)):
+                    actual = np.interp(grid, bench["t"][take], bench[field][take])
+                    offsets.append(
+                        actual - actual[0] - (pose[:, axis] - pose[0, axis]) / DEG
+                    )
+                profiles.append((int(i) + 1, int(i) + 1, *offsets))
     env = BalanceEnv(tray="fan", wrist_model="my_follower", measured_mount=True)
     results = []
     try:
@@ -64,12 +86,6 @@ def brake_replay(name, trigger, tip_trigger, center):
         env.m.geom_condim[ids] = 6
         for drag in (0.0, 0.6268, 0.9564):
             env.m.geom_friction[ids, 2] = env.ball_radius * np.tan(np.radians(drag))
-            profiles = [(0, -1, np.zeros_like(grid), np.zeros_like(grid))]
-            profiles.extend(
-                (seq, pitch_seq, roll_delta, pitch_delta)
-                for seq, roll_delta in variants.items()
-                for pitch_seq, pitch_delta in pitch_options.items()
-            )
             for seq, pitch_seq, extra, pitch_delta in profiles:
                 q = pose.copy()
                 q[:, 4] += DEG * extra
@@ -111,10 +127,14 @@ def brake_replay(name, trigger, tip_trigger, center):
         end_exposure_s=float(end),
         measured_end_radius_mm=float(np.linalg.norm(observed[-1] - center)),
         cases=results,
-        assumptions="Conditional difference replay. Keep observed disturbances and add the measured "
-        "relative excursion from each earlier short negative roll. Optionally add each measured pitch response aligned to countergrade command when two actual frames show 1 mm tip drift. Pitch sequence -1 holds pitch. The trigger comes from the original trace, so feedback after the first intervention is approximate. Velocity from trailing 0.30 s of "
-        "frames available at trigger. Assumes the bench response transfers to the new starting goal "
-        "and preload. No second physical command was sent. Scores end position, not settling.",
+        assumptions=(
+            "Use paired axes from each complete joined empty-fan run. Keep the measured real ball state and wrist angle at the first visual trigger, then replace their subsequent wrist angle changes. Both visual triggers come from the original release, and later ball feedback is not simulated. Compare at last pre-guard exposure only."
+            if joined is not None
+            else "Conditional difference replay. Keep observed disturbances and add the measured "
+            "relative excursion from each earlier short negative roll. Optionally add each measured pitch response aligned to countergrade command when two actual frames show 1 mm tip drift. Pitch sequence -1 holds pitch. The trigger comes from the original trace, so feedback after the first intervention is approximate. Velocity from trailing 0.30 s of "
+            "frames available at trigger. Assumes the bench response transfers to the new starting goal "
+            "and preload. No second physical command was sent. Scores end position, not settling."
+        ),
     )
 
 
@@ -201,4 +221,25 @@ def evaluate():
 
 
 if __name__ == "__main__":
-    print(json.dumps(evaluate(), indent=2, allow_nan=False))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--joined", help="archive of joined empty-tray roll and pitch responses"
+    )
+    args = parser.parse_args()
+    if args.joined:
+        previous = json.loads((ROOT / "nov30-middle-validation.json").read_text())[
+            "conditional_negative_roll"
+        ]
+        center = json.loads((ROOT / "nov30-middle-real.json").read_text())["center_mm"]
+        result = brake_replay(
+            "nov30-middle-real",
+            previous["roll_trigger_receipt_s"],
+            previous["pitch_trigger_receipt_s"],
+            center,
+            args.joined,
+        )
+    else:
+        result = evaluate()
+    print(json.dumps(result, indent=2, allow_nan=False))

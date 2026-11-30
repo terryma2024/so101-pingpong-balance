@@ -81,7 +81,7 @@ def screen_command(
     return t, np.array(positions)
 
 
-def evaluate():
+def parameter_grid():
     grid = np.array(
         list(
             itertools.product(
@@ -93,7 +93,11 @@ def evaluate():
             )
         )
     ).T
-    grid = grid[:, (grid[0] > grid[2]) & (grid[1] > grid[3])]
+    return grid[:, (grid[0] > grid[2]) & (grid[1] > grid[3])]
+
+
+def evaluate():
+    grid = parameter_grid()
     losses = []
     for name in TRAIN:
         for t, g, y in traces(name):

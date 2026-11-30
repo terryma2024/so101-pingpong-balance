@@ -1,0 +1,353 @@
+{
+  "receipt_checks": {
+    "nov30-direct-extended-real": {
+      "signal": null,
+      "frames": 14,
+      "rmse_mm": 2.184811123232217
+    },
+    "nov30-countergrade-real": {
+      "signal": null,
+      "frames": 8,
+      "rmse_mm": 6.1644940489123385
+    },
+    "nov30-middle-real": {
+      "signal": null,
+      "frames": 20,
+      "rmse_mm": 3.063442185707471
+    },
+    "nov30-middle-visual-real": {
+      "signal": {
+        "receipt_s": 0.8667267420096323,
+        "current_mm": [
+          4.944407009189888,
+          0.34753981845926774
+        ],
+        "predicted_mm": [
+          6.3127486937530515,
+          1.22274047333651
+        ],
+        "observed_future_mm": [
+          7.924130086379819,
+          2.1173696947591907
+        ]
+      },
+      "frames": 22,
+      "rmse_mm": 2.926551516044963
+    }
+  },
+  "end_exposure_s": 2.001954673011787,
+  "actual_end_mm": [
+    20.675046972630525,
+    -0.2810705560302722
+  ],
+  "empty_fit_parameters": [
+    10.0,
+    12.0,
+    4.0,
+    6.0,
+    0.35
+  ],
+  "empty_training_rmse_counts": 0.7980996485620242,
+  "original_motor_heldout_rmse_counts": 4.245994213392067,
+  "actuator_reference_rmse_counts": 1.2220425794094436,
+  "cases": [
+    {
+      "cap": 2100,
+      "duration_s": 0.25,
+      "drag_deg": 0.0,
+      "end_xy_mm": [
+        20.675046972630525,
+        -0.2810705560302722
+      ],
+      "end_radius_mm": 20.67695741587591,
+      "end_speed_mm_s": 26.5984519575094
+    },
+    {
+      "cap": 2100,
+      "duration_s": 0.4,
+      "drag_deg": 0.0,
+      "end_xy_mm": [
+        5.1338222300900265,
+        -0.31675331346740165
+      ],
+      "end_radius_mm": 5.143584679166769,
+      "end_speed_mm_s": 18.252801443339237
+    },
+    {
+      "cap": 2100,
+      "duration_s": 0.55,
+      "drag_deg": 0.0,
+      "end_xy_mm": [
+        5.1338222300900265,
+        -0.31675331346740165
+      ],
+      "end_radius_mm": 5.143584679166769,
+      "end_speed_mm_s": 18.252801443339237
+    },
+    {
+      "cap": 2103,
+      "duration_s": 0.25,
+      "drag_deg": 0.0,
+      "end_xy_mm": [
+        20.675046972630525,
+        -0.2810705560302722
+      ],
+      "end_radius_mm": 20.67695741587591,
+      "end_speed_mm_s": 26.5984519575094
+    },
+    {
+      "cap": 2103,
+      "duration_s": 0.4,
+      "drag_deg": 0.0,
+      "end_xy_mm": [
+        5.1338222300900265,
+        -0.31675331346740165
+      ],
+      "end_radius_mm": 5.143584679166769,
+      "end_speed_mm_s": 18.252801443339237
+    },
+    {
+      "cap": 2103,
+      "duration_s": 0.55,
+      "drag_deg": 0.0,
+      "end_xy_mm": [
+        5.1338222300900265,
+        -0.31675331346740165
+      ],
+      "end_radius_mm": 5.143584679166769,
+      "end_speed_mm_s": 18.252801443339237
+    },
+    {
+      "cap": 2106,
+      "duration_s": 0.25,
+      "drag_deg": 0.0,
+      "end_xy_mm": [
+        20.675046972630525,
+        -0.2810705560302722
+      ],
+      "end_radius_mm": 20.67695741587591,
+      "end_speed_mm_s": 26.5984519575094
+    },
+    {
+      "cap": 2106,
+      "duration_s": 0.4,
+      "drag_deg": 0.0,
+      "end_xy_mm": [
+        5.1338222300900265,
+        -0.31675331346740165
+      ],
+      "end_radius_mm": 5.143584679166769,
+      "end_speed_mm_s": 18.252801443339237
+    },
+    {
+      "cap": 2106,
+      "duration_s": 0.55,
+      "drag_deg": 0.0,
+      "end_xy_mm": [
+        -6.441570915689524,
+        -0.3159321702611315
+      ],
+      "end_radius_mm": 6.449313839321442,
+      "end_speed_mm_s": 44.46511315998829
+    },
+    {
+      "cap": 2100,
+      "duration_s": 0.25,
+      "drag_deg": 0.6268,
+      "end_xy_mm": [
+        20.675046972630525,
+        -0.2810705560302722
+      ],
+      "end_radius_mm": 20.67695741587591,
+      "end_speed_mm_s": 26.5984519575094
+    },
+    {
+      "cap": 2100,
+      "duration_s": 0.4,
+      "drag_deg": 0.6268,
+      "end_xy_mm": [
+        12.247539017804026,
+        -0.40796845717425256
+      ],
+      "end_radius_mm": 12.254331897524285,
+      "end_speed_mm_s": 15.242781474514961
+    },
+    {
+      "cap": 2100,
+      "duration_s": 0.55,
+      "drag_deg": 0.6268,
+      "end_xy_mm": [
+        12.247539017804026,
+        -0.40796845717425256
+      ],
+      "end_radius_mm": 12.254331897524285,
+      "end_speed_mm_s": 15.242781474514961
+    },
+    {
+      "cap": 2103,
+      "duration_s": 0.25,
+      "drag_deg": 0.6268,
+      "end_xy_mm": [
+        20.675046972630525,
+        -0.2810705560302722
+      ],
+      "end_radius_mm": 20.67695741587591,
+      "end_speed_mm_s": 26.5984519575094
+    },
+    {
+      "cap": 2103,
+      "duration_s": 0.4,
+      "drag_deg": 0.6268,
+      "end_xy_mm": [
+        12.247539017804026,
+        -0.40796845717425256
+      ],
+      "end_radius_mm": 12.254331897524285,
+      "end_speed_mm_s": 15.242781474514961
+    },
+    {
+      "cap": 2103,
+      "duration_s": 0.55,
+      "drag_deg": 0.6268,
+      "end_xy_mm": [
+        12.247539017804026,
+        -0.40796845717425256
+      ],
+      "end_radius_mm": 12.254331897524285,
+      "end_speed_mm_s": 15.242781474514961
+    },
+    {
+      "cap": 2106,
+      "duration_s": 0.25,
+      "drag_deg": 0.6268,
+      "end_xy_mm": [
+        20.675046972630525,
+        -0.2810705560302722
+      ],
+      "end_radius_mm": 20.67695741587591,
+      "end_speed_mm_s": 26.5984519575094
+    },
+    {
+      "cap": 2106,
+      "duration_s": 0.4,
+      "drag_deg": 0.6268,
+      "end_xy_mm": [
+        12.247539017804026,
+        -0.40796845717425256
+      ],
+      "end_radius_mm": 12.254331897524285,
+      "end_speed_mm_s": 15.242781474514961
+    },
+    {
+      "cap": 2106,
+      "duration_s": 0.55,
+      "drag_deg": 0.6268,
+      "end_xy_mm": [
+        4.287636949595286,
+        -0.20365288094383072
+      ],
+      "end_radius_mm": 4.292470746254597,
+      "end_speed_mm_s": 17.884349626319395
+    },
+    {
+      "cap": 2100,
+      "duration_s": 0.25,
+      "drag_deg": 0.9564,
+      "end_xy_mm": [
+        20.675046972630525,
+        -0.2810705560302722
+      ],
+      "end_radius_mm": 20.67695741587591,
+      "end_speed_mm_s": 26.598451957509408
+    },
+    {
+      "cap": 2100,
+      "duration_s": 0.4,
+      "drag_deg": 0.9564,
+      "end_xy_mm": [
+        15.800039629480915,
+        -0.3613677223667118
+      ],
+      "end_radius_mm": 15.80417156715074,
+      "end_speed_mm_s": 19.883419714077306
+    },
+    {
+      "cap": 2100,
+      "duration_s": 0.55,
+      "drag_deg": 0.9564,
+      "end_xy_mm": [
+        15.800039629480915,
+        -0.3613677223667118
+      ],
+      "end_radius_mm": 15.80417156715074,
+      "end_speed_mm_s": 19.883419714077306
+    },
+    {
+      "cap": 2103,
+      "duration_s": 0.25,
+      "drag_deg": 0.9564,
+      "end_xy_mm": [
+        20.675046972630525,
+        -0.2810705560302722
+      ],
+      "end_radius_mm": 20.67695741587591,
+      "end_speed_mm_s": 26.598451957509408
+    },
+    {
+      "cap": 2103,
+      "duration_s": 0.4,
+      "drag_deg": 0.9564,
+      "end_xy_mm": [
+        15.800039629480915,
+        -0.3613677223667118
+      ],
+      "end_radius_mm": 15.80417156715074,
+      "end_speed_mm_s": 19.883419714077306
+    },
+    {
+      "cap": 2103,
+      "duration_s": 0.55,
+      "drag_deg": 0.9564,
+      "end_xy_mm": [
+        15.800039629480915,
+        -0.3613677223667118
+      ],
+      "end_radius_mm": 15.80417156715074,
+      "end_speed_mm_s": 19.883419714077306
+    },
+    {
+      "cap": 2106,
+      "duration_s": 0.25,
+      "drag_deg": 0.9564,
+      "end_xy_mm": [
+        20.675046972630525,
+        -0.2810705560302722
+      ],
+      "end_radius_mm": 20.67695741587591,
+      "end_speed_mm_s": 26.598451957509408
+    },
+    {
+      "cap": 2106,
+      "duration_s": 0.4,
+      "drag_deg": 0.9564,
+      "end_xy_mm": [
+        15.800039629480915,
+        -0.3613677223667118
+      ],
+      "end_radius_mm": 15.80417156715074,
+      "end_speed_mm_s": 19.883419714077306
+    },
+    {
+      "cap": 2106,
+      "duration_s": 0.55,
+      "drag_deg": 0.9564,
+      "end_xy_mm": [
+        11.310469452864666,
+        -0.3708204272814726
+      ],
+      "end_radius_mm": 11.316546603689392,
+      "end_speed_mm_s": 14.28391131917156
+    }
+  ],
+  "assumptions": "Post-hoc diagnostic on four independent right releases. Frozen MuJoCo resistance and empty-tray templates. Two successive forecasts leaving the 6 mm disk to the right while still inside. On the rebound release, keep the measured ball path and pitch response, and add the simulated difference from a bounded one-time roll command. Matched initial velocity and 40 ms assumed camera latency. No feedback after this additional pulse. Scores end at the recorded guard, not 10.4 s."
+}

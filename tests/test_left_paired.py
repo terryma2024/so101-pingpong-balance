@@ -145,6 +145,52 @@ class RecordedWristSteps(unittest.TestCase):
                         self.assertEqual(result.tolist(), [z["written"][i], 2344])
                         self.assertEqual(policy.phase, z["phase"][i])
 
+    def test_visual_brake_uses_two_fresh_directional_frames_and_measured_trigger_times(self):
+        from rest_angle_pulse import MiddleVisualBrake
+
+        for name, expected in (("nov30-middle-real", (.76673, 1.36673)),
+                               ("nov30-direct-right-real", (None, None))):
+            with self.subTest(name=name), np.load(EXPERIMENT / (name + ".npz")) as z:
+                base = z["phase"] == "baseline"
+                fresh = np.r_[True, np.diff(z["frame_host_s"]) > 0]
+                origin = np.median(z["xy_mm"][base & fresh], axis=0)
+                ctl = MiddleVisualBrake(origin, 2344, 2319)
+                active = ~np.isin(z["phase"], ["baseline","observe"])
+                for i in np.flatnonzero(active):
+                    if np.linalg.norm(z["xy_mm"][i]) >= 20:
+                        break
+                    ctl.targets(z["host_s"][i]-z["action_start_host_s"], z["xy_mm"][i],
+                                z["frame_host_s"][i], [z["present"][i],z["pitch_present"][i]])
+                for result, target in zip((ctl.roll_trigger, ctl.pitch_trigger), expected, strict=True):
+                    if target is None:
+                        self.assertIsNone(result)
+                    else:
+                        self.assertAlmostEqual(result, target, places=4)
+
+        ctl = MiddleVisualBrake([0,0], 2344, 2319)
+        for elapsed, stamp in ((.34,.34), (.6,.60), (.7,.70), (.75,.70), (.8,.70), (1.0,1.0)):
+            xy = [-2,2] if elapsed >= .7 else [0,0]
+            ctl.targets(elapsed, xy, stamp, [2090,2344])
+            self.assertIsNone(ctl.roll_trigger)
+        ctl.targets(1.03, [-2,2], 1.03, [2090,2344])
+        self.assertEqual((ctl.roll_trigger,ctl.pitch_trigger), (1.03,1.03))
+
+    def test_visual_brake_replays_commands_from_independent_loaded_trial(self):
+        from rest_angle_pulse import MiddleVisualBrake
+
+        with np.load(EXPERIMENT / "nov30-middle-visual-real.npz") as z:
+            baseline = z["phase"] == "baseline"
+            origin = np.median(z["xy_mm"][baseline],axis=0)
+            active = np.flatnonzero(~np.isin(z["phase"], ["baseline", "observe"]))
+            policy = MiddleVisualBrake(origin, z["launch_roll_pitch_counts"][1], z["pitch_goal"][active[0]])
+            goals = np.c_[z["goal"],z["pitch_goal"]]
+            enc = np.c_[z["present"],z["pitch_present"]]
+            for i, following in zip(active[:-1],active[1:],strict=True):
+                self.assertEqual(z["phase"][i],policy.phase)
+                target = limited_goals(policy,z["host_s"][i]-z["action_start_host_s"],z["xy_mm"][i],
+                                       z["frame_host_s"][i],enc[i],goals[i])
+                np.testing.assert_array_equal(target,goals[following])
+
     def test_countergrade_replays_both_axes_and_stays_dormant_for_a_stationary_ball(self):
         from rest_angle_pulse import CountergradeReturn, DirectRightPulse
 

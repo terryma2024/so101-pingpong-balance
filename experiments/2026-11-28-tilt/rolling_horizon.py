@@ -46,6 +46,7 @@ def forecasts(name, env):
         "nov30-direct-extended-real": "nov30-direct-extended-empty",
         "nov30-countergrade-real": "nov30-countergrade-empty",
         "nov30-middle-real": "nov30-middle-measured",
+        "nov30-middle-visual-real": "nov30-middle-visual-empty",
     }[name]
     templates = []
     with np.load(ROOT / (bench + ".npz")) as z:

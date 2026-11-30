@@ -14,7 +14,7 @@ import numpy as np
 from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 import matched_center_trial as matched
-from rest_angle_pulse import CountergradeReturn, DirectRightPulse, MiddleRightPulse, RestAnglePulse, RightReturn, match_empty_start
+from rest_angle_pulse import CountergradeReturn, DirectRightPulse, MiddleRightPulse, MiddleVisualBrake, RestAnglePulse, RightReturn, match_empty_start
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
 
@@ -155,11 +155,14 @@ def read_pair(bus, register):
     return np.array([bus.read(register, axis, normalize=False, num_retry=2) for axis in AXES])
 
 
-def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None, countergrade=False, *, direct_roll_min=2082):
+def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None, countergrade=False, *, direct_roll_min=None):
     if countergrade:
-        in_range = 2076 <= goals[0] <= 2107 and launch_pitch-37 <= goals[1] <= launch_pitch+2
+        roll_min = 2076 if direct_roll_min is None else direct_roll_min
+        roll_max = 2107 if direct_roll_max is None else direct_roll_max
+        in_range = roll_min <= goals[0] <= roll_max and launch_pitch-37 <= goals[1] <= launch_pitch+2
     elif direct_roll_max is not None:
-        in_range = direct_roll_min <= goals[0] <= direct_roll_max and goals[1] == sample.goal[1]
+        roll_min = 2082 if direct_roll_min is None else direct_roll_min
+        in_range = roll_min <= goals[0] <= direct_roll_max and goals[1] == sample.goal[1]
     elif tip_pulse:
         in_range = 2062 <= goals[0] <= 2096 and 2314 <= goals[1] <= 2354
     elif center_step:
@@ -187,12 +190,13 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
     with np.load(ref) as archive:
         pulse_profile = str(archive.get("rest_pulse_profile", "original"))
+        visual = pulse_profile == "middle-visual-brake"
         middle = pulse_profile == "direct-middle"
         countergrade = pulse_profile == "direct-countergrade"
         extended = pulse_profile == "direct-extended" or countergrade
-        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade")):
+        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake")):
             raise ValueError("直接抬缘需要对应的空载实测配置")
-        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade"):
+        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake"):
             raise ValueError("未知的空扇面滚转配置")
         short_pulse = pulse_profile == "short"
         samples = None
@@ -223,6 +227,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             low, high = (MiddleRightPulse.brake_goal, low[1]), (MiddleRightPulse.raise_goal, high[1])
         if countergrade:
             low, high = (2076, origin[1]-37), (2107, origin[1]+2)
+        if visual:
+            low, high = (2075, origin[1]-37), (2106, origin[1]+2)
         launch_window = (origin[0], origin[0])
     elif center_step:
         preload_ok = abs(preload[0] - 2073) <= 1
@@ -335,7 +341,12 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         if rest_pulse:
             if not np.array_equal(rows[-1].goal, preload) or abs(launch[1] - origin[1]) > 1:
                 raise RuntimeError("放球后的持位状态与空扇面试验不符")
-            if countergrade:
+            if visual:
+                pitch_cal = bus.calibration[AXES[1]]
+                if not pitch_cal.range_min <= launch[1]-37 < launch[1]+2 <= pitch_cal.range_max:
+                    raise ValueError("实测俯仰起点超出校准范围")
+                policy = MiddleVisualBrake(initial, launch[1], preload[1])
+            elif countergrade:
                 policy = CountergradeReturn(initial, origin[1], preload[1])
             elif middle:
                 policy = MiddleRightPulse(preload[1], initial)
@@ -374,15 +385,15 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 break
             goals = limited_goals(policy, elapsed, row.xy, row.frame_s, row.encoder, row.goal)
             if direct_right:
-                lower = 2078 if countergrade else (2080 if middle else 2081)
-                if not lower <= row.encoder[0] <= (2104 if extended or middle else 2102):
+                lower = 2078 if (countergrade or visual) else (2080 if middle else 2081)
+                if not lower <= row.encoder[0] <= (2104 if extended or middle or visual else 2102):
                     raise RuntimeError("直接抬缘编码器超出试验行程")
-                if countergrade and abs(row.encoder[1]-origin[1]) > 12:
+                if (countergrade or visual) and abs(row.encoder[1]-origin[1]) > 12:
                     raise RuntimeError("反向制动俯仰超出试验行程")
                 if middle and abs(row.encoder[1]-launch[1]) > 1:
                     raise RuntimeError("固定俯仰超出中间行程空测范围")
-                write_step(bus, row, goals, origin[1], health, direct_roll_max=high[0],
-                           countergrade=countergrade, direct_roll_min=low[0])
+                write_step(bus, row, goals, launch[1] if visual else origin[1], health, direct_roll_max=high[0],
+                           countergrade=countergrade or visual, direct_roll_min=low[0])
             else:
                 write_step(bus, row, goals, origin[1], health, center_step, tip_pulse)
             previous_goals = goals

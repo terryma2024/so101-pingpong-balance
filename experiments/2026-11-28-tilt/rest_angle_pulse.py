@@ -112,6 +112,66 @@ class MiddleRightPulse(DirectRightPulse):
     raise_goal, peak, deadline, brake_goal = 2106, 2096, .27, 2082
 
 
+class TipLift:
+    """Lift the tip once and take up return slack before holding."""
+    def __init__(self, anchor, hold):
+        self.anchor, self.hold = int(anchor), int(hold)
+        self.lifting, self.home = True, False
+
+    def target(self, since, encoder):
+        if encoder <= self.anchor-4 or since >= .44:
+            self.lifting = False
+        if self.lifting:
+            pitch = self.anchor-37
+        else:
+            if encoder >= self.anchor-1 or since >= 1.65:
+                self.home = True
+            pitch = self.hold if self.home else self.anchor+2
+        return pitch
+
+
+class MiddleVisualBrake:
+    """One middle launch, then one independently triggered pulse on each axis."""
+    def __init__(self, origin, pitch_raw, pitch_hold):
+        self.origin = np.array(origin)
+        self.launch = MiddleRightPulse(pitch_hold, origin)
+        self.counter = RestAnglePulse(pitch_hold, np.zeros(2), short=True)
+        self.lift = TipLift(pitch_raw, pitch_hold)
+        self.last_stamp = -np.inf
+        self.left_frames = self.tip_frames = 0
+        self.roll_trigger = self.pitch_trigger = None
+        self.phase = "raise"
+
+    def targets(self, elapsed, xy, stamp, enc):
+        roll, pitch = self.launch.targets(elapsed, xy, stamp, enc)
+        if stamp > self.last_stamp:
+            if stamp - self.last_stamp > 0.15:
+                self.left_frames = self.tip_frames = 0
+            self.last_stamp = stamp
+            self.left_frames = self.left_frames + 1 if self.origin[0] - xy[0] >= 0.98 else 0
+            self.tip_frames = self.tip_frames + 1 if xy[1] - self.origin[1] >= 1.0 else 0
+        if (self.roll_trigger is None and self.launch.phase == "hold"
+                and self.left_frames >= 2 and elapsed <= 1.25):
+            self.roll_trigger = elapsed
+        if self.roll_trigger is None:
+            self.phase = self.launch.phase
+            return np.array([roll, pitch])
+
+        # Replay the measured short pulse. Its termination is encoder/time based
+        # because the ball is already moving when this pulse begins.
+        roll = self.counter.targets(elapsed-self.roll_trigger, self.counter.origin, stamp, enc)[0]
+        if self.pitch_trigger is None and self.tip_frames >= 2 and elapsed <= 1.80:
+            self.pitch_trigger = elapsed
+        if self.pitch_trigger is not None:
+            pitch = self.lift.target(elapsed-self.pitch_trigger, enc[1])
+        self.phase = "counter-" + self.counter.phase
+        if self.pitch_trigger is not None and not self.lift.home:
+            self.phase += "-tip"
+        elif self.counter.boost_done:
+            self.phase = "hold"
+        return np.array([roll, pitch])
+
+
 class CountergradeReturn:
     """Continue the wrist reversal past neutral when the ball starts moving left."""
     def __init__(self, origin, pitch_raw, pitch_hold):
@@ -122,8 +182,7 @@ class CountergradeReturn:
         self.trigger = None
         self.recovering = False
         self.roll_home = False
-        self.pitch_home = False
-        self.lifting = True
+        self.lift = TipLift(self.pitch_raw, self.pitch_hold)
         self.points = []
         self.phase = "raise"
 
@@ -153,14 +212,6 @@ class CountergradeReturn:
             else:
                 roll = 2076
 
-        since = elapsed - self.trigger
-        if enc[1] <= self.pitch_raw-4 or since >= .44:
-            self.lifting = False
-        if self.lifting:
-            pitch = self.pitch_raw-37
-        else:
-            if enc[1] >= self.pitch_raw-1 or since >= 1.65:
-                self.pitch_home = True
-            pitch = self.pitch_hold if self.pitch_home else self.pitch_raw+2
-        self.phase = "hold" if self.roll_home and self.pitch_home else "countergrade"
+        pitch = self.lift.target(elapsed - self.trigger, enc[1])
+        self.phase = "hold" if self.roll_home and self.lift.home else "countergrade"
         return np.array([roll, pitch])

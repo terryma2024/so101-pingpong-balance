@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from intermediate_roll import CUTOFF, ROOT, excursion
 from left_paired_control import limited_goals
-from rest_angle_pulse import MiddleRightPulse
+from rest_angle_pulse import MiddleRightPulse, MiddleVisualBrake
 from run_left_paired import Sample, read_pair, write_step
 
 from hardware.init_tray import check_arm
@@ -19,7 +19,9 @@ from hardware.temperature import SOFollower, SOFollowerRobotConfig
 from hardware.wrist_response import start_camera
 
 
-def measure_sequence(bus, camera, pose, limits, q_ref, pitch_ref, pitch_goal, rows):
+def measure_sequence(
+    bus, camera, pose, limits, q_ref, pitch_ref, pitch_goal, rows, replay=None
+):
     enc = read_pair(bus, "Present_Position")
     goals = read_pair(bus, "Goal_Position")
     if (
@@ -32,18 +34,25 @@ def measure_sequence(bus, camera, pose, limits, q_ref, pitch_ref, pitch_goal, ro
         raise RuntimeError(
             f"空载起点与参考不符，实测 {pose}，双腕读数 {enc}，目标 {goals}"
         )
+    anchor = int(enc[1])
     roll_cal = bus.calibration["wrist_roll"]
     pulse = MiddleRightPulse(pitch_goal, np.zeros(2))
-    if (
-        not roll_cal.range_min
-        <= pulse.brake_goal
-        < pulse.raise_goal
-        <= roll_cal.range_max
-    ):
+    roll_min, roll_max = pulse.brake_goal, pulse.raise_goal
+    if replay is not None:
+        roll_min = 2075
+        pitch_cal = bus.calibration["wrist_flex"]
+        if (
+            not pitch_cal.range_min
+            <= anchor - 37
+            < anchor + 2
+            <= pitch_cal.range_max
+        ):
+            raise ValueError("俯仰指令超出校准范围")
+        pulse = MiddleVisualBrake(replay["origin"], anchor, pitch_goal)
+    if not roll_cal.range_min <= roll_min < roll_max <= roll_cal.range_max:
         raise ValueError("滚转指令超出校准范围")
     started = time.monotonic()
     deadline = started
-    anchor = enc[1]
     while True:
         now = time.monotonic()
         elapsed = now - started
@@ -55,12 +64,16 @@ def measure_sequence(bus, camera, pose, limits, q_ref, pitch_ref, pitch_goal, ro
         current = read_pair(bus, "Goal_Position")
         if (
             not np.array_equal(current, goals)
-            or not 2080 <= enc[0] <= 2104
-            or abs(enc[1] - anchor) > 1
+            or not (2078 if replay is not None else 2080) <= enc[0] <= 2104
+            or abs(enc[1] - anchor) > (12 if replay is not None else 1)
         ):
             raise RuntimeError(f"双腕持位或回读异常 {enc}, {current}")
         xy = np.zeros(2)
-        goals = limited_goals(pulse, elapsed, xy, now, enc, current)
+        stamp = now
+        if replay is not None:
+            i = max(0, np.searchsorted(replay["receipt"], elapsed, side="right") - 1)
+            xy, stamp = replay["xy"][i], replay["frame"][i]
+        goals = limited_goals(pulse, elapsed, xy, stamp, enc, current)
         sample = Sample(now, pulse.phase, current, enc, camera[-1][0], xy)
         write_step(
             bus,
@@ -68,11 +81,12 @@ def measure_sequence(bus, camera, pose, limits, q_ref, pitch_ref, pitch_goal, ro
             goals,
             anchor,
             lambda: check_arm(bus, limits),
-            direct_roll_max=pulse.raise_goal,
-            direct_roll_min=pulse.brake_goal,
+            direct_roll_max=roll_max,
+            direct_roll_min=roll_min,
+            countergrade=replay is not None,
         )
-        rows.append((elapsed, now, pulse.phase, *enc, *current, *goals))
-        if elapsed >= 3.0:
+        rows.append((elapsed, now, pulse.phase, *enc, *current, *goals, stamp, *xy))
+        if elapsed >= (4.0 if replay is not None else 3.0):
             break
         # Keep the maximum write rate at 30 Hz even after a delayed read.
         deadline = now + 1 / 30
@@ -118,7 +132,25 @@ def summarize(t, phase, raw, bracket):
     }
 
 
-def run(bus, camera, out):
+def middle_camera_replay():
+    with np.load(ROOT / "nov30-middle-real.npz") as z:
+        start = z["action_start_host_s"]
+        active = ~np.isin(z["phase"], ["baseline", "observe"])
+        baseline = z["phase"] == "baseline"
+        fresh = np.r_[True, np.diff(z["frame_host_s"]) > 0] & np.isfinite(
+            z["xy_mm"]
+        ).all(axis=1)
+        take = active & fresh
+        origin = np.median(z["xy_mm"][baseline & fresh], axis=0)
+        return dict(
+            origin=origin,
+            receipt=np.r_[-1.0, z["host_s"][take] - start],
+            frame=np.r_[-1.0, z["frame_host_s"][take] - start],
+            xy=np.vstack([origin, z["xy_mm"][take]]),
+        )
+
+
+def run(bus, camera, out, replay=None):
     with np.load(ROOT / "nov30-countergrade-empty.npz") as ref:
         q_ref = ref["start_pose"][0]
         pitch = int(ref["pitch_anchor"])
@@ -137,14 +169,14 @@ def run(bus, camera, out):
         q, bias, limits = held_reference(bus)
         fault = None
         try:
-            measure_sequence(bus, camera, q, limits, q_ref, pitch, hold, rows)
+            measure_sequence(bus, camera, q, limits, q_ref, pitch, hold, rows, replay)
         except BaseException as exc:
             fault = str(exc) or type(exc).__name__
             raise
         finally:
             if rows:
-                t, clock, phase, raw, pitch_raw, goal, pg, written, pw = map(
-                    np.asarray, zip(*rows, strict=True)
+                t, clock, phase, raw, pitch_raw, goal, pg, written, pw, stamp, x, y = (
+                    map(np.asarray, zip(*rows, strict=True))
                 )
                 np.savez_compressed(
                     out / f"sequence-{i + 1}.npz",
@@ -157,10 +189,54 @@ def run(bus, camera, out):
                     pitch_goal=pg,
                     written=written,
                     pitch_written=pw,
+                    input_stamp=stamp,
+                    input_xy=np.c_[x, y],
                     start_pose=q,
                     start_hold=q + bias,
                 )
                 result = summarize(t, phase, raw, bracket)
+                if replay is not None:
+                    roll_start = np.flatnonzero(
+                        np.char.startswith(phase, "counter-drive")
+                    )
+                    tip_start = np.flatnonzero(np.char.endswith(phase, "-tip"))
+                    tail = t >= t[-1] - 0.35
+                    roll_moved = np.flatnonzero(raw <= raw[0] - 3)
+                    tip_moved = np.flatnonzero(pitch_raw <= pitch_raw[0] - 3)
+                    returned = (
+                        np.all(abs(pitch_raw[tail] - pitch) <= 1)
+                        and np.ptp(pitch_raw[tail]) == 0
+                        and np.all(written[tail] == 2093)
+                        and np.all(pw[tail] == hold)
+                    )
+                    for axis, trigger, moved in (
+                        ("roll", roll_start, roll_moved),
+                        ("pitch", tip_start, tip_moved),
+                    ):
+                        result[f"{axis}_trigger_s"] = (
+                            float(t[trigger[0]]) if len(trigger) else None
+                        )
+                        result[f"{axis}_response_s"] = (
+                            float(t[moved[0]]) if len(moved) else None
+                        )
+                        returned = (
+                            returned
+                            and len(trigger)
+                            and len(moved)
+                            and moved[0] >= trigger[0]
+                        )
+                    result.update(
+                        roll_min=int(raw.min()),
+                        pitch_min=int(pitch_raw.min()),
+                        pitch_final=int(pitch_raw[-1]),
+                        passed=bool(
+                            result["passed"]
+                            and returned
+                            and t[-1] >= 4
+                            and 2078 <= raw.min()
+                            and pitch - pitch_raw.min() <= 12
+                        ),
+                    )
             else:
                 result = {"passed": False, "complete": False}
             if fault is not None:
@@ -182,6 +258,11 @@ def run(bus, camera, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="新建空载采集目录")
+    parser.add_argument(
+        "--visual-brake",
+        action="store_true",
+        help="空扇面回放中间行程的实测球心，触发双腕制动",
+    )
     args = parser.parse_args()
     cfg = json.loads((ROOT.parents[1] / "hardware/my_follower_park.json").read_text())
     bus = SOFollower(
@@ -200,7 +281,12 @@ def main():
         camera = start_camera(stack, CAMERAS["side"])
         time.sleep(0.8)
         try:
-            run(bus, camera, args.output)
+            run(
+                bus,
+                camera,
+                args.output,
+                middle_camera_replay() if args.visual_brake else None,
+            )
         finally:
             frames = list(camera)
             if frames:
