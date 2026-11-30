@@ -57,6 +57,28 @@ def evaluate():
                 [held[:, 0] + offset, held[:, 1]]
             )
 
+    # The earlier empty returns passed through this branch's pitch angle.
+    # Hold that angle until the recorded response catches up rather than adding
+    # a fictitious step at t=0 or extrapolating beyond a measured angle.
+    with np.load(ROOT / "advanced-pitch-preload.npz") as bench:
+        for sequence in (1, 2, 3, 4):
+            take = (bench["sequence"] == sequence) & (bench["phase"] == "return")
+            clock = bench["t"][take]
+            clock = clock - clock[0]
+            if clock[-1] < elapsed[-1]:
+                raise ValueError("Pitch return ends before comparison frame")
+            pitch = np.maximum(
+                held[:, 1], np.interp(elapsed, clock, bench["present"][take])
+            )
+            for roll_name in (
+                "measured",
+                "nov30-middle-measured.npz:3",
+                "nov30-middle-measured.npz:4",
+            ):
+                profiles[f"{roll_name}/pitch-return-{sequence}"] = np.column_stack(
+                    [profiles[roll_name][:, 0], pitch]
+                )
+
     rows = []
     env = BalanceEnv(tray="fan", wrist_model="my_follower", measured_mount=True)
     try:
@@ -106,7 +128,7 @@ def evaluate():
         "cases": rows,
         "assumptions": "Same initial state and rolling velocity for all paths. Measured wrist angles are prescribed. "
         "Keep-pitch holds its measured value at restart. Empty roll excursions are translated to this wrist "
-        "starting angle. Paired endpoints retain the original model residual, which can change if sticking "
+        "starting angle. Historical pitch returns start at 2344 with a different preload history. The new curves hold 2346 until the measured pitch exceeds it. Independent wrist curves have not been executed together. Paired endpoints retain the original model residual, which can change if sticking "
         "or contact changes. These are short counterfactuals, not full closed-loop trials.",
     }
 

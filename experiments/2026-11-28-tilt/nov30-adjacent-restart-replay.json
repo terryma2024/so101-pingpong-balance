@@ -98,6 +98,162 @@
       "paired_radius_mm": 17.053719789511817
     },
     {
+      "drag_deg": 0.0,
+      "trajectory": "measured/pitch-return-1",
+      "simulated_final_mm": [
+        -35.04484638499065,
+        51.77331031659235
+      ],
+      "paired_final_mm": [
+        -5.412753237141743,
+        -5.115943408356088
+      ],
+      "paired_radius_mm": 7.447870471731536
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-1",
+      "simulated_final_mm": [
+        -28.587132391411846,
+        51.733370233869564
+      ],
+      "paired_final_mm": [
+        1.0449607564370638,
+        -5.155883491078875
+      ],
+      "paired_radius_mm": 5.260710746284499
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-1",
+      "simulated_final_mm": [
+        -26.870583608984944,
+        51.80756302376071
+      ],
+      "paired_final_mm": [
+        2.7615095388639617,
+        -5.081690701187732
+      ],
+      "paired_radius_mm": 5.783555594595293
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "measured/pitch-return-2",
+      "simulated_final_mm": [
+        -34.94792124242863,
+        51.95889440964837
+      ],
+      "paired_final_mm": [
+        -5.315828094579722,
+        -4.930359315300066
+      ],
+      "paired_radius_mm": 7.250273878212409
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-2",
+      "simulated_final_mm": [
+        -28.543474406807185,
+        51.812571297884624
+      ],
+      "paired_final_mm": [
+        1.0886187410417207,
+        -5.076682427063815
+      ],
+      "paired_radius_mm": 5.192089678405585
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-2",
+      "simulated_final_mm": [
+        -27.072840311107427,
+        51.65746801888079
+      ],
+      "paired_final_mm": [
+        2.5592528367414786,
+        -5.231785706067647
+      ],
+      "paired_radius_mm": 5.824204388290564
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "measured/pitch-return-3",
+      "simulated_final_mm": [
+        -34.99010535876123,
+        51.90529576559035
+      ],
+      "paired_final_mm": [
+        -5.358012210912321,
+        -4.9839579593580865
+      ],
+      "paired_radius_mm": 7.317658901105896
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-3",
+      "simulated_final_mm": [
+        -28.45307525030936,
+        51.70617709808535
+      ],
+      "paired_final_mm": [
+        1.179017897539545,
+        -5.183076626863091
+      ],
+      "paired_radius_mm": 5.315483658393942
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-3",
+      "simulated_final_mm": [
+        -26.892633699800292,
+        51.844906472501954
+      ],
+      "paired_final_mm": [
+        2.7394594480486134,
+        -5.044347252446485
+      ],
+      "paired_radius_mm": 5.7402157860804515
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "measured/pitch-return-4",
+      "simulated_final_mm": [
+        -35.02378124689641,
+        51.712925748158874
+      ],
+      "paired_final_mm": [
+        -5.3916880990475065,
+        -5.176327976789565
+      ],
+      "paired_radius_mm": 7.474267313971643
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-4",
+      "simulated_final_mm": [
+        -28.496241948651033,
+        51.79763391076192
+      ],
+      "paired_final_mm": [
+        1.135851199197873,
+        -5.091619814186522
+      ],
+      "paired_radius_mm": 5.216775850938589
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-4",
+      "simulated_final_mm": [
+        -26.923076606528426,
+        51.69840346673309
+      ],
+      "paired_final_mm": [
+        2.70901654132048,
+        -5.190850258215349
+      ],
+      "paired_radius_mm": 5.855228178676073
+    },
+    {
       "drag_deg": 0.6268,
       "trajectory": "measured",
       "simulated_final_mm": [
@@ -176,6 +332,162 @@
       "paired_radius_mm": 19.448155366905347
     },
     {
+      "drag_deg": 0.6268,
+      "trajectory": "measured/pitch-return-1",
+      "simulated_final_mm": [
+        -15.122628140250523,
+        27.853864700893997
+      ],
+      "paired_final_mm": [
+        -7.104823212798404,
+        -6.840739681585925
+      ],
+      "paired_radius_mm": 9.862770010313701
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-1",
+      "simulated_final_mm": [
+        -8.543583030736501,
+        26.408018625155407
+      ],
+      "paired_final_mm": [
+        -0.5257781032843827,
+        -8.286585757324515
+      ],
+      "paired_radius_mm": 8.30324913075519
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-1",
+      "simulated_final_mm": [
+        -7.503412849561844,
+        25.964809109668877
+      ],
+      "paired_final_mm": [
+        0.5143920778902746,
+        -8.729795272811044
+      ],
+      "paired_radius_mm": 8.744937090396382
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "measured/pitch-return-2",
+      "simulated_final_mm": [
+        -15.307194181008795,
+        27.32472894697064
+      ],
+      "paired_final_mm": [
+        -7.289389253556678,
+        -7.369875435509281
+      ],
+      "paired_radius_mm": 10.365821705238359
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-2",
+      "simulated_final_mm": [
+        -8.395678418948986,
+        25.88322963730716
+      ],
+      "paired_final_mm": [
+        -0.37787349149686733,
+        -8.811374745172762
+      ],
+      "paired_radius_mm": 8.819473525978996
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-2",
+      "simulated_final_mm": [
+        -7.648232362812268,
+        26.505595699177366
+      ],
+      "paired_final_mm": [
+        0.36957256463984933,
+        -8.189008683302555
+      ],
+      "paired_radius_mm": 8.197343904932811
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "measured/pitch-return-3",
+      "simulated_final_mm": [
+        -15.224806017643733,
+        27.723695868904056
+      ],
+      "paired_final_mm": [
+        -7.207001090191614,
+        -6.970908513575866
+      ],
+      "paired_radius_mm": 10.026685904059606
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-3",
+      "simulated_final_mm": [
+        -8.459762840183418,
+        26.15388229787521
+      ],
+      "paired_final_mm": [
+        -0.4419579127312989,
+        -8.540722084604711
+      ],
+      "paired_radius_mm": 8.552149468003963
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-3",
+      "simulated_final_mm": [
+        -7.269693345388915,
+        25.807987394278744
+      ],
+      "paired_final_mm": [
+        0.7481115820632027,
+        -8.886616988201178
+      ],
+      "paired_radius_mm": 8.918050932474141
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "measured/pitch-return-4",
+      "simulated_final_mm": [
+        -15.063769431461408,
+        27.584982370526337
+      ],
+      "paired_final_mm": [
+        -7.045964504009291,
+        -7.109622011953585
+      ],
+      "paired_radius_mm": 10.009612427292769
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-4",
+      "simulated_final_mm": [
+        -8.597874523668096,
+        26.3258315762709
+      ],
+      "paired_final_mm": [
+        -0.5800695962159779,
+        -8.368772806209021
+      ],
+      "paired_radius_mm": 8.38885206797675
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-4",
+      "simulated_final_mm": [
+        -7.407753632298761,
+        26.135863012249292
+      ],
+      "paired_final_mm": [
+        0.6100512951533581,
+        -8.55874137023063
+      ],
+      "paired_radius_mm": 8.580455490544518
+    },
+    {
       "drag_deg": 0.9564,
       "trajectory": "measured",
       "simulated_final_mm": [
@@ -252,7 +564,163 @@
         -20.33038782242892
       ],
       "paired_radius_mm": 20.354275491593445
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "measured/pitch-return-1",
+      "simulated_final_mm": [
+        -4.02271860795483,
+        15.598691402596394
+      ],
+      "paired_final_mm": [
+        -7.552042039684886,
+        -10.106034158814634
+      ],
+      "paired_radius_mm": 12.616071709858662
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-1",
+      "simulated_final_mm": [
+        1.1112797903214418,
+        12.482579299771116
+      ],
+      "paired_final_mm": [
+        -2.418043641408615,
+        -13.222146261639914
+      ],
+      "paired_radius_mm": 13.441431724930013
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-1",
+      "simulated_final_mm": [
+        1.9323911262359357,
+        12.347090405783028
+      ],
+      "paired_final_mm": [
+        -1.5969323054941214,
+        -13.357635155628
+      ],
+      "paired_radius_mm": 13.452754726791083
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "measured/pitch-return-2",
+      "simulated_final_mm": [
+        -4.209055833286736,
+        15.635269422570815
+      ],
+      "paired_final_mm": [
+        -7.7383792650167935,
+        -10.069456138840213
+      ],
+      "paired_radius_mm": 12.699466940831364
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-2",
+      "simulated_final_mm": [
+        1.2754338485997332,
+        12.259460459125108
+      ],
+      "paired_final_mm": [
+        -2.2538895831303236,
+        -13.44526510228592
+      ],
+      "paired_radius_mm": 13.63287100810724
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-2",
+      "simulated_final_mm": [
+        1.8474197854048446,
+        12.229093367215432
+      ],
+      "paired_final_mm": [
+        -1.6819036463252122,
+        -13.475632194195597
+      ],
+      "paired_radius_mm": 13.580186409205247
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "measured/pitch-return-3",
+      "simulated_final_mm": [
+        -4.133219975214063,
+        15.72801749396671
+      ],
+      "paired_final_mm": [
+        -7.66254340694412,
+        -9.976708067444317
+      ],
+      "paired_radius_mm": 12.579716822182895
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-3",
+      "simulated_final_mm": [
+        1.144411678141238,
+        12.631366810665378
+      ],
+      "paired_final_mm": [
+        -2.3849117535888187,
+        -13.073358750745651
+      ],
+      "paired_radius_mm": 13.289112577523904
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-3",
+      "simulated_final_mm": [
+        2.073431292808478,
+        12.399022137166854
+      ],
+      "paired_final_mm": [
+        -1.4558921389215786,
+        -13.305703424244175
+      ],
+      "paired_radius_mm": 13.385117314917968
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "measured/pitch-return-4",
+      "simulated_final_mm": [
+        -3.7077288369228727,
+        15.78648590449233
+      ],
+      "paired_final_mm": [
+        -7.237052268652929,
+        -9.918239656918697
+      ],
+      "paired_radius_mm": 12.277882693334758
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-middle-measured.npz:3/pitch-return-4",
+      "simulated_final_mm": [
+        1.2300230830027643,
+        12.04881894100603
+      ],
+      "paired_final_mm": [
+        -2.299300348727292,
+        -13.655906620404998
+      ],
+      "paired_radius_mm": 13.848125061497623
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-middle-measured.npz:4/pitch-return-4",
+      "simulated_final_mm": [
+        1.8424731711848485,
+        12.642899237890404
+      ],
+      "paired_final_mm": [
+        -1.6868502605452083,
+        -13.061826323520624
+      ],
+      "paired_radius_mm": 13.17029880858129
     }
   ],
-  "assumptions": "Same initial state and rolling velocity for all paths. Measured wrist angles are prescribed. Keep-pitch holds its measured value at restart. Empty roll excursions are translated to this wrist starting angle. Paired endpoints retain the original model residual, which can change if sticking or contact changes. These are short counterfactuals, not full closed-loop trials."
+  "assumptions": "Same initial state and rolling velocity for all paths. Measured wrist angles are prescribed. Keep-pitch holds its measured value at restart. Empty roll excursions are translated to this wrist starting angle. Historical pitch returns start at 2344 with a different preload history. The new curves hold 2346 until the measured pitch exceeds it. Independent wrist curves have not been executed together. Paired endpoints retain the original model residual, which can change if sticking or contact changes. These are short counterfactuals, not full closed-loop trials."
 }
