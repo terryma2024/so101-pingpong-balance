@@ -1,0 +1,92 @@
+{
+  "method": "Historical camera receipt times and each recording's center. First command only, using the candidate launch wrist encoder and goal. No feedback trajectory after a hypothetical command is inferred.",
+  "start_counts": [
+    2090,
+    2344
+  ],
+  "hold_counts": [
+    2093,
+    2319
+  ],
+  "recordings": {
+    "center-brake-release": {
+      "window_s": [
+        -3.78,
+        4.9
+      ],
+      "with_delay": {
+        "outcome": "hold_through_reviewed_window"
+      },
+      "without_delay": {
+        "outcome": "hold_through_reviewed_window"
+      }
+    },
+    "nov30-brake-release": {
+      "window_s": [
+        -16.7,
+        4.85
+      ],
+      "with_delay": {
+        "outcome": "hold_through_reviewed_window"
+      },
+      "without_delay": {
+        "outcome": "hold_through_reviewed_window"
+      }
+    },
+    "center-brake-push": {
+      "window_s": [
+        -0.48415531899081543,
+        0.1846155829844065
+      ],
+      "with_delay": {
+        "outcome": "first_command",
+        "from_enter_s": -0.3033659840002656,
+        "from_hand_clear_bound_s": 0.18078933499054983,
+        "xy_mm": [
+          24.007545597659373,
+          -0.12885116821007614
+        ],
+        "goal_change_roll_pitch_counts": [
+          2,
+          -2
+        ]
+      },
+      "without_delay": {
+        "outcome": "first_command",
+        "from_enter_s": -0.3033659840002656,
+        "from_hand_clear_bound_s": 0.18078933499054983,
+        "xy_mm": [
+          24.007545597659373,
+          -0.12885116821007614
+        ],
+        "goal_change_roll_pitch_counts": [
+          2,
+          -2
+        ]
+      }
+    },
+    "advanced-preload-push": {
+      "window_s": [
+        -0.15,
+        0.35
+      ],
+      "with_delay": {
+        "outcome": "position_guard",
+        "from_enter_s": 0.31999926100252196
+      },
+      "without_delay": {
+        "outcome": "first_command",
+        "from_enter_s": 0.056048133003059775,
+        "from_hand_clear_bound_s": 0.20604813300305977,
+        "xy_mm": [
+          23.357579487564692,
+          5.468642196625751
+        ],
+        "goal_change_roll_pitch_counts": [
+          2,
+          -2
+        ]
+      }
+    }
+  }
+}

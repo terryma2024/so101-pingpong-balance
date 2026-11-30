@@ -14,6 +14,26 @@ def read(name):
     return json.loads((ROOT / (name + ".json")).read_text())
 
 
+def brake_target(samples, start, enc, goal, started, startup_delay):
+    """Compute a braking target for one or more tracks with fresh velocity estimates."""
+    ts = np.array([s[0] for s in samples])
+    dt = ts - ts.mean()
+    speed = np.tensordot(dt, np.stack([s[1] for s in samples]), axes=(0, 0)) / (dt @ dt)
+    projected = samples[-1][1] + .40 * speed
+    # Use direction-dependent motor take-up only on sustained motion.
+    desired = start + np.clip((speed * .18 + projected * .075) * [1, -1], -9, 9)
+    error = desired - np.rint(enc)
+    up, down = [11, 3], [14, 32]
+    moving = (np.linalg.norm(speed, axis=-1) > 5.)[..., None]
+    attainable = np.linalg.norm(samples[-1][1] + startup_delay * speed, axis=-1) < BALL_STOP_RADIUS_MM
+    started = started | (moving[..., 0] & attainable)
+    moving &= started[..., None]
+    request = np.where(error >= 1.5, np.rint(enc) + up,
+                       np.where(error <= -1.5, np.rint(enc) - down, goal))
+    target = np.where(moving, np.clip(request, [2076, 2314], [2106, 2354]), goal)
+    return target, started
+
+
 def evaluate(horizon=60., *, startup_delay=.37):
     cfg, motors = settings()
     fits = {name: fit["contact"] for name, fit in cfg["fitted"].items()}
@@ -65,21 +85,7 @@ def evaluate(horizon=60., *, startup_delay=.37):
             first_guard[crossing & np.isnan(first_loss)] = now
         target = goal.copy()
         if len(samples) >= 3 and samples[-1][0] - samples[0][0] >= .12:
-            ts = np.array([s[0] for s in samples])
-            dt = ts - ts.mean()
-            speed = np.tensordot(dt, np.stack([s[1] for s in samples]), axes=(0, 0)) / (dt @ dt)
-            projected = samples[-1][1] + .40 * speed
-            # Use direction-dependent motor take-up only on sustained motion.
-            desired = start + np.clip((speed * .18 + projected * .075) * [1, -1], -9, 9)
-            error = desired - np.rint(enc)
-            up, down = [11, 3], [14, 32]
-            moving = (np.linalg.norm(speed, axis=1) > 5.)[:, None]
-            attainable = np.linalg.norm(samples[-1][1] + startup_delay * speed, axis=1) < BALL_STOP_RADIUS_MM
-            started |= moving[:, 0] & attainable
-            moving &= started[:, None]
-            request = np.where(error >= 1.5, np.rint(enc) + up,
-                               np.where(error <= -1.5, np.rint(enc) - down, goal))
-            target = np.where(moving, np.clip(request, [2076, 2314], [2106, 2354]), goal)
+            target, started = brake_target(samples, start, enc, goal, started, startup_delay)
         enabled = controlled & np.isnan(first_guard) & np.isnan(first_loss)
         target = np.where(enabled[:, None], target, goal)
         state = advance(state, target, start, grade, contact, motors)
