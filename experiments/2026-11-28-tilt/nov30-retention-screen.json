@@ -1,0 +1,492 @@
+{
+  "horizon_s": 60.0,
+  "startup_delay_s": 0.37,
+  "stop_radius_mm": 40.0,
+  "paired_comparison": {
+    "rest": {
+      "longer": 0,
+      "shorter": 0,
+      "tied": 6,
+      "median_capped_difference_s": 0.0
+    },
+    "observed_right": {
+      "longer": 2,
+      "shorter": 0,
+      "tied": 4,
+      "median_capped_difference_s": 0.0
+    },
+    "observed_diagonal": {
+      "longer": 1,
+      "shorter": 0,
+      "tied": 5,
+      "median_capped_difference_s": 0.0
+    },
+    "mirrored_right": {
+      "longer": 2,
+      "shorter": 0,
+      "tied": 4,
+      "median_capped_difference_s": 0.0
+    }
+  },
+  "assumptions": "Planar rolling approximation. Fall is modeled using the fan outline and the same 10 mm inset as BalanceEnv. At the first observed 40 mm crossing the last motor goals are held and the ball continues. A full window is right-censored. Both modes use identical delayed observations, disturbances, launch pose and contact parameters. Diagonal initial speed uses the mean of the observed free-roll interval. Mirrored release is a sensitivity test.",
+  "cases": [
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-direct-extended-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-direct-extended-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-countergrade-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-countergrade-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-middle-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-middle-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-middle-visual-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-middle-visual-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-finish-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-finish-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-paired-hold-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "rest",
+      "contact_fit": "nov30-paired-hold-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-direct-extended-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-direct-extended-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 54
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-countergrade-real",
+      "mode": "fixed",
+      "first_guard_s": 3.0,
+      "retained_s": 3.9,
+      "censored": false,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-countergrade-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 47
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-middle-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-middle-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 29
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-middle-visual-real",
+      "mode": "fixed",
+      "first_guard_s": 0.8333333333333334,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-middle-visual-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 27
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-finish-real",
+      "mode": "fixed",
+      "first_guard_s": 0.8333333333333334,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-finish-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 101
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-paired-hold-real",
+      "mode": "fixed",
+      "first_guard_s": 3.1,
+      "retained_s": 4.033333333333333,
+      "censored": false,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_right",
+      "contact_fit": "nov30-paired-hold-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 20
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-direct-extended-real",
+      "mode": "fixed",
+      "first_guard_s": 0.6333333333333333,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-direct-extended-real",
+      "mode": "velocity_brake",
+      "first_guard_s": 0.6333333333333333,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-countergrade-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-countergrade-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 9
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-middle-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-middle-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 26
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-middle-visual-real",
+      "mode": "fixed",
+      "first_guard_s": 0.5333333333333333,
+      "retained_s": 1.4333333333333333,
+      "censored": false,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-middle-visual-real",
+      "mode": "velocity_brake",
+      "first_guard_s": 0.5333333333333333,
+      "retained_s": 1.4333333333333333,
+      "censored": false,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-finish-real",
+      "mode": "fixed",
+      "first_guard_s": 0.5333333333333333,
+      "retained_s": 1.6666666666666667,
+      "censored": false,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-finish-real",
+      "mode": "velocity_brake",
+      "first_guard_s": 0.5333333333333333,
+      "retained_s": 1.6666666666666667,
+      "censored": false,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-paired-hold-real",
+      "mode": "fixed",
+      "first_guard_s": 3.1,
+      "retained_s": 4.0,
+      "censored": false,
+      "command_changes": 0
+    },
+    {
+      "launch": "observed_diagonal",
+      "contact_fit": "nov30-paired-hold-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 21
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-direct-extended-real",
+      "mode": "fixed",
+      "first_guard_s": 0.8666666666666667,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-direct-extended-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 25
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-countergrade-real",
+      "mode": "fixed",
+      "first_guard_s": 0.6333333333333333,
+      "retained_s": 1.5333333333333334,
+      "censored": false,
+      "command_changes": 0
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-countergrade-real",
+      "mode": "velocity_brake",
+      "first_guard_s": 0.6333333333333333,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 9
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-middle-real",
+      "mode": "fixed",
+      "first_guard_s": 0.8,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-middle-real",
+      "mode": "velocity_brake",
+      "first_guard_s": 0.8333333333333334,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 11
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-middle-visual-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-middle-visual-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 77
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-finish-real",
+      "mode": "fixed",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 0
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-finish-real",
+      "mode": "velocity_brake",
+      "first_guard_s": null,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 31
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-paired-hold-real",
+      "mode": "fixed",
+      "first_guard_s": 0.6333333333333333,
+      "retained_s": 1.5666666666666667,
+      "censored": false,
+      "command_changes": 0
+    },
+    {
+      "launch": "mirrored_right",
+      "contact_fit": "nov30-paired-hold-real",
+      "mode": "velocity_brake",
+      "first_guard_s": 0.6333333333333333,
+      "retained_s": 60.0,
+      "censored": true,
+      "command_changes": 9
+    }
+  ],
+  "without_startup_delay_check": {
+    "rest": {
+      "longer": 0,
+      "shorter": 0,
+      "tied": 6,
+      "median_capped_difference_s": 0.0
+    },
+    "observed_right": {
+      "longer": 2,
+      "shorter": 0,
+      "tied": 4,
+      "median_capped_difference_s": 0.0
+    },
+    "observed_diagonal": {
+      "longer": 3,
+      "shorter": 1,
+      "tied": 2,
+      "median_capped_difference_s": 1.2000000000000002
+    },
+    "mirrored_right": {
+      "longer": 2,
+      "shorter": 0,
+      "tied": 4,
+      "median_capped_difference_s": 0.0
+    }
+  }
+}
