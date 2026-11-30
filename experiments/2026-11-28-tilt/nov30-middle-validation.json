@@ -1,0 +1,640 @@
+{
+  "release": "nov30-middle-real",
+  "peak_inferred_grade_deg": 0.7950932359594558,
+  "breakaway_model_end_displacements_mm": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "breakaway_model_rmse_mm": [
+    10.481111247765377,
+    10.481111247765377,
+    10.481111247765377
+  ],
+  "conditional_negative_roll": {
+    "roll_trigger_receipt_s": 0.7667305219219998,
+    "pitch_trigger_receipt_s": 1.3667322839610279,
+    "end_exposure_s": 1.958755647917278,
+    "measured_end_radius_mm": 19.513437622906753,
+    "cases": [
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 1,
+        "pitch_sequence": -1,
+        "end_xy_mm": [
+          0.7252960817561478,
+          13.66606304717008
+        ],
+        "end_radius_mm": 13.685296256034738
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 1,
+        "pitch_sequence": 0,
+        "end_xy_mm": [
+          0.7308451632062534,
+          8.61033666566468
+        ],
+        "end_radius_mm": 8.641298059242692
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 1,
+        "pitch_sequence": 1,
+        "end_xy_mm": [
+          0.8317522601284155,
+          8.37673588971128
+        ],
+        "end_radius_mm": 8.417928247983928
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 1,
+        "pitch_sequence": 2,
+        "end_xy_mm": [
+          0.6670503154245067,
+          8.554702591767121
+        ],
+        "end_radius_mm": 8.58066970328628
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 2,
+        "pitch_sequence": -1,
+        "end_xy_mm": [
+          0.5974787272150675,
+          13.517945978298183
+        ],
+        "end_radius_mm": 13.53114349571619
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 2,
+        "pitch_sequence": 0,
+        "end_xy_mm": [
+          0.6059884722288142,
+          8.608966748246868
+        ],
+        "end_radius_mm": 8.630268275140377
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 2,
+        "pitch_sequence": 1,
+        "end_xy_mm": [
+          0.6729202996494328,
+          8.366723387522757
+        ],
+        "end_radius_mm": 8.393740642466895
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 2,
+        "pitch_sequence": 2,
+        "end_xy_mm": [
+          0.6292902318309608,
+          8.577082424714174
+        ],
+        "end_radius_mm": 8.60013657543987
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 3,
+        "pitch_sequence": -1,
+        "end_xy_mm": [
+          0.18889673936938323,
+          13.622211350072458
+        ],
+        "end_radius_mm": 13.623520985567104
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 3,
+        "pitch_sequence": 0,
+        "end_xy_mm": [
+          0.12402178010047127,
+          8.770036516160257
+        ],
+        "end_radius_mm": 8.770913401506347
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 3,
+        "pitch_sequence": 1,
+        "end_xy_mm": [
+          0.18415104923854209,
+          8.384612111409393
+        ],
+        "end_radius_mm": 8.386634120296934
+      },
+      {
+        "resistance_deg": 0.0,
+        "roll_sequence": 3,
+        "pitch_sequence": 2,
+        "end_xy_mm": [
+          0.012674378034416733,
+          8.607203484614825
+        ],
+        "end_radius_mm": 8.60721281632005
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 1,
+        "pitch_sequence": -1,
+        "end_xy_mm": [
+          -7.90280300998468,
+          13.21298623822052
+        ],
+        "end_radius_mm": 15.396015742588332
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 1,
+        "pitch_sequence": 0,
+        "end_xy_mm": [
+          -7.8575608842231865,
+          9.609618072112763
+        ],
+        "end_radius_mm": 12.413139109071102
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 1,
+        "pitch_sequence": 1,
+        "end_xy_mm": [
+          -8.018992284595125,
+          9.454118391038733
+        ],
+        "end_radius_mm": 12.39695897436839
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 1,
+        "pitch_sequence": 2,
+        "end_xy_mm": [
+          -7.897377168320467,
+          9.584286935687214
+        ],
+        "end_radius_mm": 12.418821288845976
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 2,
+        "pitch_sequence": -1,
+        "end_xy_mm": [
+          -7.448955638829707,
+          13.36566057527791
+        ],
+        "end_radius_mm": 15.301235986768884
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 2,
+        "pitch_sequence": 0,
+        "end_xy_mm": [
+          -7.346868954117021,
+          9.721124774200778
+        ],
+        "end_radius_mm": 12.185103623053383
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 2,
+        "pitch_sequence": 1,
+        "end_xy_mm": [
+          -7.41032154346728,
+          9.71847945346347
+        ],
+        "end_radius_mm": 12.221362782642816
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 2,
+        "pitch_sequence": 2,
+        "end_xy_mm": [
+          -7.379238406450902,
+          9.558459164918322
+        ],
+        "end_radius_mm": 12.075483471341887
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 3,
+        "pitch_sequence": -1,
+        "end_xy_mm": [
+          -8.095814504736474,
+          13.242002335212394
+        ],
+        "end_radius_mm": 15.5207228678587
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 3,
+        "pitch_sequence": 0,
+        "end_xy_mm": [
+          -8.026696133409414,
+          9.746353927882229
+        ],
+        "end_radius_mm": 12.626134234421674
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 3,
+        "pitch_sequence": 1,
+        "end_xy_mm": [
+          -7.809285767377441,
+          9.577268871002978
+        ],
+        "end_radius_mm": 12.357549240203193
+      },
+      {
+        "resistance_deg": 0.6268,
+        "roll_sequence": 3,
+        "pitch_sequence": 2,
+        "end_xy_mm": [
+          -8.04013512300491,
+          9.66530609429584
+        ],
+        "end_radius_mm": 12.572267682984224
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 1,
+        "pitch_sequence": -1,
+        "end_xy_mm": [
+          -11.123287379780058,
+          13.75292042974405
+        ],
+        "end_radius_mm": 17.6881412952307
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 1,
+        "pitch_sequence": 0,
+        "end_xy_mm": [
+          -10.895503482127896,
+          10.916483428449977
+        ],
+        "end_radius_mm": 15.423410990202008
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 1,
+        "pitch_sequence": 1,
+        "end_xy_mm": [
+          -11.213728075641868,
+          10.885610285194845
+        ],
+        "end_radius_mm": 15.62831432482654
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 1,
+        "pitch_sequence": 2,
+        "end_xy_mm": [
+          -11.156487593012308,
+          11.092715356516388
+        ],
+        "end_radius_mm": 15.732626906964141
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 2,
+        "pitch_sequence": -1,
+        "end_xy_mm": [
+          -11.08233933028827,
+          13.558588748476458
+        ],
+        "end_radius_mm": 17.51152688608183
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 2,
+        "pitch_sequence": 0,
+        "end_xy_mm": [
+          -11.009671856163669,
+          10.866814739381416
+        ],
+        "end_radius_mm": 15.469341839924526
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 2,
+        "pitch_sequence": 1,
+        "end_xy_mm": [
+          -10.98701223758238,
+          10.615239289248324
+        ],
+        "end_radius_mm": 15.277360474793618
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 2,
+        "pitch_sequence": 2,
+        "end_xy_mm": [
+          -11.04982916021439,
+          11.011895510425093
+        ],
+        "end_radius_mm": 15.600018179554938
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 3,
+        "pitch_sequence": -1,
+        "end_xy_mm": [
+          -11.251845091552724,
+          13.610856153195558
+        ],
+        "end_radius_mm": 17.659541986905566
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 3,
+        "pitch_sequence": 0,
+        "end_xy_mm": [
+          -11.337234258211595,
+          11.116902960604063
+        ],
+        "end_radius_mm": 15.878237057716893
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 3,
+        "pitch_sequence": 1,
+        "end_xy_mm": [
+          -11.274747847747559,
+          10.956523937152346
+        ],
+        "end_radius_mm": 15.72149343464801
+      },
+      {
+        "resistance_deg": 0.9564,
+        "roll_sequence": 3,
+        "pitch_sequence": 2,
+        "end_xy_mm": [
+          -11.308956670111826,
+          10.897275109949918
+        ],
+        "end_radius_mm": 15.704875223585852
+      }
+    ],
+    "assumptions": "Conditional difference replay. Keep observed disturbances and add the measured relative excursion from each earlier short negative roll. Optionally add each measured pitch response aligned to countergrade command when two actual frames show 1 mm tip drift. Pitch sequence -1 holds pitch. The trigger comes from the original trace, so feedback after the first intervention is approximate. Velocity from trailing 0.30 s of frames available at trigger. Assumes the bench response transfers to the new starting goal and preload. No second physical command was sent. Scores end position, not settling."
+  },
+  "events": {
+    "roll_start_peak_end": [
+      2090,
+      2097,
+      2090
+    ],
+    "pitch_span_counts": 0,
+    "roll_turnover_s": 0.5667230789549649,
+    "two_fresh_frames_left_by_0.98_mm_receipt_s": 0.7667305219219998,
+    "left_by_3mm_receipt_s": 0.8667295619379729,
+    "first_received_inside_6mm_s": 1.0000641429796815
+  },
+  "braking_windows": [
+    {
+      "host_s": 0.43339423299767077,
+      "position_mm": [
+        9.901047340922844,
+        1.1664228428562637
+      ],
+      "velocity_mm_s": [
+        -1.7119855060205005,
+        0.3821081556276031
+      ],
+      "distance_to_far_boundary_mm": 14.42332421289889,
+      "available_at_constant_velocity_s": 8.222589385878981,
+      "immediate_min_deceleration_mm_s2": 0.10666407306679349
+    },
+    {
+      "host_s": 0.46672597399447113,
+      "position_mm": [
+        9.981069806749758,
+        1.4755950167175342
+      ],
+      "velocity_mm_s": [
+        -1.619525416575554,
+        0.636626722946717
+      ],
+      "distance_to_far_boundary_mm": 12.02821633810857,
+      "available_at_constant_velocity_s": 6.912133172474929,
+      "immediate_min_deceleration_mm_s2": 0.125877190523673
+    },
+    {
+      "host_s": 0.5000612059375271,
+      "position_mm": [
+        9.758514022426823,
+        1.155309052711118
+      ],
+      "velocity_mm_s": [
+        -1.8440236763506241,
+        -0.29901374994618635
+      ],
+      "distance_to_far_boundary_mm": 15.80279067801992,
+      "available_at_constant_velocity_s": 8.459242860946569,
+      "immediate_min_deceleration_mm_s2": 0.11041823601614098
+    },
+    {
+      "host_s": 0.6000459300121292,
+      "position_mm": [
+        9.457235296769056,
+        1.2773081243440174
+      ],
+      "velocity_mm_s": [
+        -2.5820126730558326,
+        -0.2996805973185347
+      ],
+      "distance_to_far_boundary_mm": 15.538779727439284,
+      "available_at_constant_velocity_s": 5.977958189971608,
+      "immediate_min_deceleration_mm_s2": 0.21741082706446138
+    },
+    {
+      "host_s": 0.7000569809461012,
+      "position_mm": [
+        8.783395310231242,
+        1.4317448520229163
+      ],
+      "velocity_mm_s": [
+        -5.172693261099878,
+        0.17736055768692244
+      ],
+      "distance_to_far_boundary_mm": 14.473784963056811,
+      "available_at_constant_velocity_s": 2.7964705471778526,
+      "immediate_min_deceleration_mm_s2": 0.9254045299562588
+    },
+    {
+      "host_s": 0.9000628479989246,
+      "position_mm": [
+        6.662954022436168,
+        1.1538972457651653
+      ],
+      "velocity_mm_s": [
+        -9.449981983166651,
+        -1.3145380693080795
+      ],
+      "distance_to_far_boundary_mm": 12.754176191579269,
+      "available_at_constant_velocity_s": 1.3367793734644795,
+      "immediate_min_deceleration_mm_s2": 3.5686416923554685
+    },
+    {
+      "host_s": 0.9667327989591286,
+      "position_mm": [
+        6.0283389372869465,
+        0.9425320355035183
+      ],
+      "velocity_mm_s": [
+        -10.214888564510296,
+        -0.27814858706670936
+      ],
+      "distance_to_far_boundary_mm": 12.001094278663098,
+      "available_at_constant_velocity_s": 1.1744276526285065,
+      "immediate_min_deceleration_mm_s2": 4.350491405083887
+    },
+    {
+      "host_s": 1.0000641429796815,
+      "position_mm": [
+        5.602118678639329,
+        1.0280121833363864
+      ],
+      "velocity_mm_s": [
+        -10.508243316478097,
+        -0.2132485470745284
+      ],
+      "distance_to_far_boundary_mm": 11.551776940040742,
+      "available_at_constant_velocity_s": 1.0990799009576107,
+      "immediate_min_deceleration_mm_s2": 4.781457134885882
+    },
+    {
+      "host_s": 1.0333959530107677,
+      "position_mm": [
+        4.911734859220246,
+        0.7904702734624607
+      ],
+      "velocity_mm_s": [
+        -12.556421807684838,
+        -1.3375249181148319
+      ],
+      "distance_to_far_boundary_mm": 10.961943066593996,
+      "available_at_constant_velocity_s": 0.8681036881003102,
+      "immediate_min_deceleration_mm_s2": 7.2730126652913425
+    },
+    {
+      "host_s": 1.1000651629874483,
+      "position_mm": [
+        4.447179778299869,
+        0.9774870372272062
+      ],
+      "velocity_mm_s": [
+        -12.441879528501211,
+        -0.7959909565353511
+      ],
+      "distance_to_far_boundary_mm": 10.460527743989337,
+      "available_at_constant_velocity_s": 0.8390360650816306,
+      "immediate_min_deceleration_mm_s2": 7.429547132262835
+    },
+    {
+      "host_s": 1.1333951730048284,
+      "position_mm": [
+        4.171805056366452,
+        1.3790419893973649
+      ],
+      "velocity_mm_s": [
+        -11.616350731485356,
+        0.6446426361824472
+      ],
+      "distance_to_far_boundary_mm": 9.86947579747773,
+      "available_at_constant_velocity_s": 0.848314058955746,
+      "immediate_min_deceleration_mm_s2": 6.857262291471263
+    },
+    {
+      "host_s": 1.16672740096692,
+      "position_mm": [
+        3.8180641381319447,
+        1.73577962768411
+      ],
+      "velocity_mm_s": [
+        -10.116730173962994,
+        3.3625155310628396
+      ],
+      "distance_to_far_boundary_mm": 8.354848632069032,
+      "available_at_constant_velocity_s": 0.7836909099680092,
+      "immediate_min_deceleration_mm_s2": 6.801723473071835
+    },
+    {
+      "host_s": 1.2667359309270978,
+      "position_mm": [
+        3.2368165163263143,
+        2.4155921034671337
+      ],
+      "velocity_mm_s": [
+        -7.295917636589601,
+        7.4573992745416575
+      ],
+      "distance_to_far_boundary_mm": 5.006389181181317,
+      "available_at_constant_velocity_s": 0.47987035398220573,
+      "immediate_min_deceleration_mm_s2": 10.870431179118878
+    },
+    {
+      "host_s": 1.3667322839610279,
+      "position_mm": [
+        2.4620365354105616,
+        2.799505982821529
+      ],
+      "velocity_mm_s": [
+        -7.533631465820638,
+        6.4442371339856
+      ],
+      "distance_to_far_boundary_mm": 4.752644427205898,
+      "available_at_constant_velocity_s": 0.4793959536712902,
+      "immediate_min_deceleration_mm_s2": 10.339906215077743
+    },
+    {
+      "host_s": 1.566724436939694,
+      "position_mm": [
+        -1.2793572604157362,
+        4.292181917861626
+      ],
+      "velocity_mm_s": [
+        -16.938561279654344,
+        7.011654712318972
+      ],
+      "distance_to_far_boundary_mm": 2.0664527983540504,
+      "available_at_constant_velocity_s": 0.11272113269842583,
+      "immediate_min_deceleration_mm_s2": 81.31764739486907
+    },
+    {
+      "host_s": 1.6000548820011318,
+      "position_mm": [
+        -2.2539904034233587,
+        5.025610684516096
+      ],
+      "velocity_mm_s": [
+        -20.080516828684495,
+        9.40044516755907
+      ],
+      "distance_to_far_boundary_mm": 0.6309350010222783,
+      "available_at_constant_velocity_s": 0.028456446059606323,
+      "immediate_min_deceleration_mm_s2": 389.57699656767625
+    }
+  ],
+  "forecast_frames": 20,
+  "frozen_resistance_deg": 0.0,
+  "forecast_rmse_mm": {
+    "constant_velocity": 3.498313461890805,
+    "hold_0.0": 3.134681106070718,
+    "bench_0.0": 3.063442185707471,
+    "0.0": 3.031732153416015
+  },
+  "contact_observer_rmse_mm": 6.491946667715639,
+  "assumptions": "One independent release. Short forecasts score the same overlapping future frames. Contact and resistance parameters predate this trial. Only the plain numeric forecast key uses future encoders. Motor and visual events use controller receipt time. Braking windows extrapolate current velocity along a straight line to the far side of the 6 mm disk, excluding camera and motor delay."
+}

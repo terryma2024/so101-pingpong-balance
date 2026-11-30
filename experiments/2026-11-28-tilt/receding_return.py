@@ -263,7 +263,8 @@ def recorded_forecasts(source, nominal, fits, comparisons):
         enc = np.c_[z["present"][active], z["pitch_present"][active]]
         xy = z["xy_mm"][active]
         baseline = np.median(z["xy_mm"][z["phase"] == "baseline"], axis=0)
-        grade = tray_grade(z["matched_empty_q_deg"])
+        pose = z["launch_q_deg"] if "launch_q_deg" in z else z["matched_empty_q_deg"]
+        grade = tray_grade(pose)
     observer = ContactObserver(baseline, enc[0], grade, nominal, fits)
     rows = []
     schedule = {np.argmin(abs(t - r["receipt_s"])): r for r in comparisons}

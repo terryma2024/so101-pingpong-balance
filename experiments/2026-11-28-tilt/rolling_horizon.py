@@ -39,17 +39,20 @@ def forecasts(name, env):
         frames = z["frame_host_s"][fresh] - origin
         xy = z["xy_mm"][fresh]
         receipt = z["host_s"][fresh] - origin
-        pose = z["matched_empty_q_deg"]
+        pose = z["launch_q_deg"] if "launch_q_deg" in z else z["matched_empty_q_deg"]
         raw = np.c_[z["present"][active], z["pitch_present"][active]]
         goals = np.c_[z["goal"][active], z["pitch_goal"][active]]
-    bench = (
-        "nov30-countergrade-empty"
-        if name == "nov30-countergrade-real"
-        else "nov30-direct-extended-empty"
-    )
+    bench = {
+        "nov30-direct-extended-real": "nov30-direct-extended-empty",
+        "nov30-countergrade-real": "nov30-countergrade-empty",
+        "nov30-middle-real": "nov30-middle-measured",
+    }[name]
     templates = []
     with np.load(ROOT / (bench + ".npz")) as z:
-        for seq in np.unique(z["sequence"]):
+        sequences = np.unique(z["sequence"])
+        if "passed" in z:
+            sequences = sequences[z["passed"][sequences]]
+        for seq in sequences:
             m = z["sequence"] == seq
             pitch = (
                 z["pitch_present"][m]
@@ -146,7 +149,7 @@ def forecasts(name, env):
                 row[f"{kind}_{drag}"] = [
                     float(1000 * np.interp(horizon, clock, v)) for v in path.T
                 ]
-        row.update(template_sequence=int(seq), template_shift_s=lag)
+        row.update(template_sequence=int(sequences[seq]), template_shift_s=lag)
         rows.append(row)
     return rows
 
