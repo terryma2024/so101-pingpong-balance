@@ -1,0 +1,109 @@
+{
+  "time_basis": "One side camera's host receipt times. Interval bounds combine the release bracket and support-loss bracket. Both trials used fixed hold after a manual nudge. Forecasts transfer the later four-point grade calibration to each historical pose. Null means no modeled fall by 60 seconds.",
+  "trials": {
+    "right": {
+      "source": "release-stationary-20261129-005019-442431",
+      "release_frames": [
+        551,
+        553
+      ],
+      "fall_frames": [
+        580,
+        584
+      ],
+      "release_relative_enter_s": [
+        -0.6842121310182847,
+        -0.48415531899081543
+      ],
+      "fall_relative_enter_s": [
+        2.175876586989034,
+        2.575922299991362
+      ],
+      "retention_bounds_s": [
+        2.6600319059798494,
+        3.2601344310096465
+      ],
+      "fixed_hold_forecast": {
+        "start_s": -0.3033659840002656,
+        "prefix_frame_times_s": [
+          -0.4793808260001242,
+          -0.3913814679835923,
+          -0.3033659840002656
+        ],
+        "xy_mm": [
+          24.007545597659373,
+          -0.12885116821007614
+        ],
+        "velocity_mm_s": [
+          33.093083394863314,
+          9.897080530822699
+        ],
+        "estimated_grade_deg": [
+          0.0,
+          -1.2499941741967957
+        ],
+        "predicted_fall_from_enter_s": {
+          "nov30-direct-extended-real": 0.8299673493330677,
+          "nov30-countergrade-real": 2.4966340159997342,
+          "nov30-middle-real": 1.3966340159997344,
+          "nov30-middle-visual-real": 0.7299673493330678,
+          "nov30-finish-real": 0.8299673493330677,
+          "nov30-paired-hold-real": 1.6299673493330677
+        },
+        "n_predictions_in_observed_bracket": 1
+      }
+    },
+    "diagonal": {
+      "source": "release-stationary-20261129-105255-305365",
+      "release_frames": [
+        396,
+        399
+      ],
+      "fall_frames": [
+        407,
+        410
+      ],
+      "release_relative_enter_s": [
+        -0.4512069289921783,
+        -0.15119282301748171
+      ],
+      "fall_relative_enter_s": [
+        0.6008887290372513,
+        0.900897330022417
+      ],
+      "retention_bounds_s": [
+        0.752081552054733,
+        1.3521042590145953
+      ],
+      "fixed_hold_forecast": {
+        "start_s": 0.056048133003059775,
+        "prefix_frame_times_s": [
+          -0.12000765796983615,
+          -0.03203255700645968,
+          0.056048133003059775
+        ],
+        "xy_mm": [
+          23.357579487564692,
+          5.468642196625751
+        ],
+        "velocity_mm_s": [
+          59.51595838153936,
+          17.745081629308622
+        ],
+        "estimated_grade_deg": [
+          -1.3186813186813184,
+          -1.425818350020971
+        ],
+        "predicted_fall_from_enter_s": {
+          "nov30-direct-extended-real": 0.6893814663363931,
+          "nov30-countergrade-real": 1.3560481330030598,
+          "nov30-middle-real": 0.7560481330030597,
+          "nov30-middle-visual-real": 0.6560481330030598,
+          "nov30-finish-real": 0.6560481330030598,
+          "nov30-paired-hold-real": 1.0227147996697266
+        },
+        "n_predictions_in_observed_bracket": 4
+      }
+    }
+  }
+}
