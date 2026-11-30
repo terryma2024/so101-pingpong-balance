@@ -19,6 +19,7 @@ with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
 
     if importlib.util.find_spec("lerobot"):
         import run_left_paired as live
+        import bench_intermediate_roll as middle_bench
 
 
 class MatchedLaunchEvidence(unittest.TestCase):
@@ -292,6 +293,68 @@ class RecordedWristSteps(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec("lerobot"), "requires the hardware extra")
 class LivePitchTrial(unittest.TestCase):
+    def test_middle_bench_three_returns_and_interrupted_capture(self):
+        from servo_brake_transfer import step
+
+        with np.load(EXPERIMENT / "nov30-countergrade-empty.npz") as ref:
+            pose = ref["start_pose"][0]
+        for stale in (False, True):
+            with self.subTest(stale=stale), tempfile.TemporaryDirectory() as folder:
+                out = Path(folder)
+                now = 0.
+                camera = [(now, None)]
+                goals = {"wrist_roll": 2093, "wrist_flex": 2319}
+                enc = plateau = 2090.
+                bus = Mock(calibration={"wrist_roll": SimpleNamespace(range_min=0, range_max=4095)})
+
+                def sleep(dt):
+                    nonlocal now, enc, plateau
+                    enc, plateau = step(enc, plateau, goals["wrist_roll"], dt, (10, 11, 5, 6, .55))
+                    now += dt
+                    if not stale:
+                        camera[0] = (now, None)
+
+                def read(register, axis, **kwargs):
+                    if register == "Goal_Position":
+                        return goals[axis]
+                    self.assertEqual(register, "Present_Position")
+                    return round(float(enc)) if axis == "wrist_roll" else 2344
+
+                def write(register, axis, value, **kwargs):
+                    self.assertEqual((register, axis), ("Goal_Position", "wrist_roll"))
+                    self.assertLessEqual(abs(value-goals[axis]), 2)
+                    self.assertTrue(2080 <= value <= 2106)
+                    goals[axis] = value
+
+                bus.read.side_effect = read
+                bus.write.side_effect = write
+                clock = SimpleNamespace(monotonic=lambda: now, sleep=sleep)
+                with (
+                    patch.object(middle_bench, "held_reference", return_value=(pose, np.zeros(5), {})),
+                    patch.object(middle_bench, "time", clock),
+                    patch.object(middle_bench, "check_arm"),
+                ):
+                    if stale:
+                        with self.assertRaisesRegex(RuntimeError, "侧相机"):
+                            middle_bench.run(bus, camera, out)
+                    else:
+                        middle_bench.run(bus, camera, out)
+                results = json.loads((out / "result.json").read_text())["runs"]
+                self.assertEqual(len(results), 1 if stale else 3)
+                for i, result in enumerate(results):
+                    with np.load(out / f"sequence-{i+1}.npz") as logged:
+                        np.testing.assert_array_equal(logged["start_pose"],pose)
+                        self.assertTrue(np.all(logged["pitch_written"]==2319))
+                        if stale:
+                            self.assertFalse(result["passed"])
+                            self.assertIsNone(result["positive_count_s"])
+                        else:
+                            self.assertTrue(result["passed"])
+                            self.assertEqual(result["final"],2090)
+                            self.assertGreater(result["command_to_reversal_s"],0.)
+                            self.assertGreater(result["positive_count_s"],3.)
+                        self.assertTrue(bus.write.called)
+
     def test_already_placed_still_requires_baseline_and_side_review(self):
         q = np.zeros(5)
         goals = dict(zip(live.AXES, [2093, 2314]))
