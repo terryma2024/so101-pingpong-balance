@@ -14,7 +14,10 @@ import numpy as np
 from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 import matched_center_trial as matched
-from continuous_wrist_catch import ContinuousCatch, HandleRestartCatch, settings as continuous_settings, trial_settings
+from continuous_wrist_catch import (
+    ContinuousCatch, HandleRestartCatch, settings as continuous_settings,
+    trial_settings, verify_placed_release,
+)
 from rest_angle_pulse import CountergradeReturn, DirectRightPulse, MiddleRightPulse, MiddleVisualBrake, RestAnglePulse, RightReturn, match_empty_start
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
@@ -298,11 +301,13 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             with np.load(ROOT / "nov30-short-boost-real.npz") as z:
                 center = np.median(z["xy_mm"][z["phase"] == "baseline"], axis=0)
             target_right = 8.0 if continuous and not paired_restart else 9.0
-            target_tip = -3.0 if paired_restart else 0.0
+            target_tip = 0.0
 
             # Use the same bounds for Enter, the baseline, and the visible placement outline.
             if paired_restart:
-                half_widths = np.array([2., .5])
+                # Both recorded wrist trajectories replay throughout this placement box.
+                target_right, target_tip = 8.5, -2.625
+                half_widths = np.array([1.5, .875])
             elif continuous:
                 half_widths = np.array([1., 2.])
             else:
@@ -311,6 +316,9 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             target = center + [target_right, target_tip]
 
             def on_right(xy):
+                if already_placed and paired_restart:
+                    x, y = xy - center
+                    return 7 <= x <= 11 and -3.5 <= y < 0
                 return bool(np.all(abs(xy - target) <= half_widths))
 
             if not already_placed:
@@ -318,6 +326,9 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                                    "SO101 右侧放球 · 直接抬缘" if direct_right else "SO101 右侧回中",
                                    half_widths=half_widths, display_zero=center)
             initial = baseline_and_review(sample, streams["side"], out, health, on_right)
+            if paired_restart:
+                with np.load(ROOT / "nov30-paired-restart-hil.npz") as records:
+                    verify_placed_release(records, initial - center)
         elif rest_pulse:
             with np.load(ROOT / "nov30-brake-release.npz") as data:
                 after = (data["wrist_s"] >= 0) & (data["wrist_s"] <= 5)
@@ -374,8 +385,12 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 if continuous:
                     cfg, motors = continuous_settings()
                     controller = HandleRestartCatch if paired_restart else ContinuousCatch
+                    options = trial_settings(cfg)
+                    if paired_restart:
+                        options["verified_placement"] = True
                     policy = controller(
-                        initial - center, launch, preload, motors, handle_brake=handle_brake, **trial_settings(cfg)
+                        initial - center, launch, preload, motors,
+                        handle_brake=handle_brake, **options,
                     )
                 else:
                     policy = MiddleVisualBrake(initial, launch[1], preload[1])

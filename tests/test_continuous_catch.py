@@ -16,6 +16,7 @@ with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
         RollingState,
         settings,
         trial_settings,
+        verify_placed_release,
     )
 
 
@@ -73,6 +74,20 @@ class ContinuousWristCatchTest(unittest.TestCase):
                             goal + np.clip(target - goal, -2, 2), written
                         )
                         self.assertEqual(policy.phase, phase)
+
+    def test_placed_release_replays_commands_and_respects_scored_start(self):
+        with np.load(EXPERIMENT / "nov30-paired-restart-hil.npz") as archive:
+            for x in (7., 8.5, 10.):
+                for y in (-3.5, -2.625, -1.75):
+                    with self.subTest(x=x, y=y):
+                        verify_placed_release(archive, [x, y])
+            verify_placed_release(archive, [8.48, -1.73])
+            with self.assertRaisesRegex(ValueError, "不同的双腕动作"):
+                verify_placed_release(archive, [8., -1.08])
+            with self.assertRaisesRegex(ValueError, "范围"):
+                verify_placed_release(archive, [6.80, -1.08])
+            with self.assertRaisesRegex(ValueError, "距离"):
+                verify_placed_release(archive, [11., -3.])
 
     def test_state_estimate_uses_distinct_exposures_and_compensates_delay(self):
         enc = np.array([2089, 2344])

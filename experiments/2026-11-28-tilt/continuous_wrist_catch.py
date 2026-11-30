@@ -355,10 +355,18 @@ class ContinuousCatch:
 class HandleRestartCatch(ContinuousCatch):
     """Use the measured two-wrist pulse when a quiet ball is right and toward the handle."""
 
-    def __init__(self, *args, pitch_mode="hold", release_pulse=True, **kwargs):
+    def __init__(
+        self,
+        *args,
+        pitch_mode="hold",
+        release_pulse=True,
+        verified_placement=False,
+        **kwargs,
+    ):
         super().__init__(*args, **kwargs)
         self.pitch_mode = pitch_mode
         self.release_pulse = release_pulse
+        self.verified_placement = verified_placement
         self.first_command = True
         self.paired_start = None
         self.paired = None
@@ -367,7 +375,9 @@ class HandleRestartCatch(ContinuousCatch):
         if self.paired is None:
             ordinary = super().command(now, frame, xy, encoder, goal)
             at_release = (
-                self.release_pulse and self.first_command and self.initial[1] <= -2.5
+                self.release_pulse
+                and self.first_command
+                and (self.verified_placement or self.initial[1] <= -2.5)
             )
             self.first_command = False
             if not (
@@ -394,3 +404,45 @@ class HandleRestartCatch(ContinuousCatch):
         target = self.paired.command(now - self.paired_start, frame, xy, encoder, goal)
         self.phase = "paired_" + self.paired.phase
         return target
+
+
+def verify_placed_release(archive, initial):
+    """Check the same measured wrist actions and settling score at a new static release."""
+    initial = np.asarray(initial)
+    if not (7 <= initial[0] <= 11 and -3.5 <= initial[1] < 0):
+        raise ValueError("实际球位超出已计分的右后方范围")
+    config, motors = settings()
+    for name in ("hold", "hold-repeat"):
+
+        def get(field):
+            return archive[f"{name}_{field}"]
+
+        delta = initial - get("initial_mm")
+        clock = get("t")
+        passive = get("phase") == "observe"
+        tail = (clock >= 8.4) & ~passive
+        hold = get("hold")
+        control = HandleRestartCatch(
+            initial, get("start"), hold, motors, handle_brake=True,
+            verified_placement=True, **trial_settings(config),
+        )
+        seen = get("seen_mm") + delta
+        truth = get("true_mm") + delta
+        if (
+            np.linalg.norm(truth + get("center"), axis=1).max() >= 20
+            or np.linalg.norm(seen + get("center"), axis=1).max() >= 20
+            or np.linalg.norm(seen[tail], axis=1).max() > 6
+            or np.linalg.norm(truth[tail | passive], axis=1).max() > 6
+        ):
+            raise ValueError("实测腕轨迹在新起点的回放未达到距离要求")
+        goals, actual, written, frame = (
+            get(field) for field in ("goal", "encoder", "written", "frame_s")
+        )
+        for i in np.flatnonzero(~passive):
+            target = control.command(
+                clock[i], frame[i] - 0.04, seen[i], actual[i], goals[i]
+            )
+            if not np.array_equal(
+                goals[i] + np.clip(target - goals[i], -2, 2), written[i]
+            ):
+                raise ValueError("新起点需要不同的双腕动作，无法沿用空载轨迹")
