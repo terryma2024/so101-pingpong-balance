@@ -14,7 +14,7 @@ import numpy as np
 from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 import matched_center_trial as matched
-from rest_angle_pulse import CountergradeReturn, DirectRightPulse, RestAnglePulse, RightReturn, match_empty_start
+from rest_angle_pulse import CountergradeReturn, DirectRightPulse, MiddleRightPulse, RestAnglePulse, RightReturn, match_empty_start
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
 
@@ -187,11 +187,12 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
     with np.load(ref) as archive:
         pulse_profile = str(archive.get("rest_pulse_profile", "original"))
+        middle = pulse_profile == "direct-middle"
         countergrade = pulse_profile == "direct-countergrade"
         extended = pulse_profile == "direct-extended" or countergrade
-        if direct_right != (pulse_profile in ("direct", "direct-extended", "direct-countergrade")):
+        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade")):
             raise ValueError("直接抬缘需要对应的空载实测配置")
-        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-extended", "direct-countergrade"):
+        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade"):
             raise ValueError("未知的空扇面滚转配置")
         short_pulse = pulse_profile == "short"
         samples = None
@@ -218,6 +219,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         low, high = (2073, min(preload[1], origin[1]) - 1), (max_roll_goal, max(preload[1], origin[1]) + 1)
         if direct_right:
             low, high = (2082, low[1]), (2107 if extended else 2102, high[1])
+        if middle:
+            low, high = (MiddleRightPulse.brake_goal, low[1]), (MiddleRightPulse.raise_goal, high[1])
         if countergrade:
             low, high = (2076, origin[1]-37), (2107, origin[1]+2)
         launch_window = (origin[0], origin[0])
@@ -334,6 +337,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 raise RuntimeError("放球后的持位状态与空扇面试验不符")
             if countergrade:
                 policy = CountergradeReturn(initial, origin[1], preload[1])
+            elif middle:
+                policy = MiddleRightPulse(preload[1], initial)
             elif direct_right:
                 policy = DirectRightPulse(preload[1], initial, extended=extended)
             elif right_return:
@@ -369,11 +374,15 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 break
             goals = limited_goals(policy, elapsed, row.xy, row.frame_s, row.encoder, row.goal)
             if direct_right:
-                if not (2078 if countergrade else 2081) <= row.encoder[0] <= (2104 if extended else 2102):
+                lower = 2078 if countergrade else (2080 if middle else 2081)
+                if not lower <= row.encoder[0] <= (2104 if extended or middle else 2102):
                     raise RuntimeError("直接抬缘编码器超出试验行程")
                 if countergrade and abs(row.encoder[1]-origin[1]) > 12:
                     raise RuntimeError("反向制动俯仰超出试验行程")
-                write_step(bus, row, goals, origin[1], health, direct_roll_max=high[0], countergrade=countergrade)
+                if middle and abs(row.encoder[1]-launch[1]) > 1:
+                    raise RuntimeError("固定俯仰超出中间行程空测范围")
+                write_step(bus, row, goals, origin[1], health, direct_roll_max=high[0],
+                           countergrade=countergrade, direct_roll_min=low[0])
             else:
                 write_step(bus, row, goals, origin[1], health, center_step, tip_pulse)
             previous_goals = goals

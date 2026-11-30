@@ -113,6 +113,22 @@ class RecordedWristSteps(unittest.TestCase):
         self.assertEqual(policy.targets(.9, [9., 0.], .9, [2095, 2344])[0], 2093)
         self.assertEqual(policy.targets(2., [12., 0.], 2., [2090, 2344])[0], 2093)
 
+    def test_middle_pulse_replays_all_three_measured_returns(self):
+        from rest_angle_pulse import MiddleRightPulse
+
+        with np.load(EXPERIMENT / "nov30-middle-measured.npz") as z:
+            passed = np.flatnonzero(z["passed"])
+            self.assertEqual(passed.tolist(), [2, 3, 4])
+            for seq in passed:
+                mask = z["sequence"] == seq
+                ctl = MiddleRightPulse(z["pitch_goal"][mask][0], [0., 0.])
+                for i in np.flatnonzero(mask):
+                    before = np.array([z["goal"][i], z["pitch_goal"][i]])
+                    enc = [z["present"][i], z["pitch_present"][i]]
+                    wrote = limited_goals(ctl, z["t"][i], [0., 0.], z["t"][i], enc, before)
+                    np.testing.assert_array_equal(wrote, [z["written"][i], z["pitch_written"][i]])
+                    self.assertEqual(ctl.phase, z["phase"][i])
+
     def test_extended_pulse_replays_empty_and_early_visual_returns(self):
         from rest_angle_pulse import DirectRightPulse
 

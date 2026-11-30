@@ -108,8 +108,8 @@ class DirectRightPulse:
 
 
 class MiddleRightPulse(DirectRightPulse):
-    """Fixed-pitch pulse selected by the November 30 intermediate roll screen."""
-    raise_goal, peak, deadline, brake_goal = 2106, 2096, .27, 2080
+    """Fixed-pitch middle pulse with the return goal verified on the empty fan."""
+    raise_goal, peak, deadline, brake_goal = 2106, 2096, .27, 2082
 
 
 class CountergradeReturn:
