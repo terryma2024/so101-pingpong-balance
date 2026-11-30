@@ -6,6 +6,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from side_ball import upper_arc
 from rigid_wrist_replay import ROOT, evaluate as replay
 
 
@@ -50,20 +51,10 @@ def ball_center(frame):
     candidates = [c for c in contours if 850 < cv2.contourArea(c) < 2600]
     if len(candidates) != 1:
         raise ValueError("Ambiguous side ball")
-    component = cv2.drawContours(np.zeros_like(mask), candidates, 0, 255, -1)
-    x = np.where(component.any(axis=0))[0]
-    y = np.argmax(component[:, x], axis=0)
-    keep = y < y.min()+14
-    x, y = x[keep], y[keep]
-    for _ in range(2):
-        design = np.column_stack([2*x, 2*y, np.ones(len(x))])
-        cx, cy, c = np.linalg.lstsq(design, x*x+y*y, rcond=None)[0]
-        radius = np.sqrt(c+cx*cx+cy*cy)
-        keep = abs(np.hypot(x-cx, y-cy)-radius) < 1.2
-        x, y = x[keep], y[keep]
-    if len(x) < 16 or not 17 < radius < 30:
+    center = upper_arc(mask.shape, candidates[0])
+    if center is None:
         raise ValueError("Insufficient side ball arc")
-    return np.array([cx+290, cy+60])
+    return center + [290, 60]
 
 
 def extract(roll_dir, pitch_dir, movie, times, target):
