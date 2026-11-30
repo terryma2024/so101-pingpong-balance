@@ -11,6 +11,8 @@ from typing import NamedTuple
 
 import cv2
 import numpy as np
+
+from sim.fan_tray import BALL_STOP_RADIUS_MM
 from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 import matched_center_trial as matched
@@ -166,9 +168,10 @@ def read_pair(bus, register):
     return np.array([bus.read(register, axis, normalize=False, num_retry=2) for axis in AXES])
 
 
-def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None, countergrade=False, *, direct_roll_min=None, right_handle=False):
+def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None, countergrade=False, *, direct_roll_min=None, right_handle=False, counter_roll=False):
     if right_handle:
-        in_range = 2082 <= goals[0] <= 2106 and 2314 <= goals[1] <= 2354
+        roll_min, roll_max = (2076, 2103) if counter_roll else (2082, 2106)
+        in_range = roll_min <= goals[0] <= roll_max and 2314 <= goals[1] <= 2354
     elif countergrade:
         roll_min = 2076 if direct_roll_min is None else direct_roll_min
         roll_max = 2107 if direct_roll_max is None else direct_roll_max
@@ -203,7 +206,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
     with np.load(ref) as archive:
         pulse_profile = str(archive.get("rest_pulse_profile", "original"))
-        paired_restart = pulse_profile == "handle-restart-capture"
+        counter_dwell = pulse_profile == "counter-dwell-capture"
+        paired_restart = counter_dwell or pulse_profile == "handle-restart-capture"
         if supplemental and not (paired_restart and already_placed and direct_right):
             raise ValueError("偏柄补充试验需要已放稳的球和双腕空测记录")
         handle_brake = paired_restart or pulse_profile == "continuous-handle-capture"
@@ -212,9 +216,9 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         middle = pulse_profile == "direct-middle"
         countergrade = pulse_profile == "direct-countergrade"
         extended = pulse_profile == "direct-extended" or countergrade
-        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture", "continuous-handle-capture", "handle-restart-capture")):
+        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture", "continuous-handle-capture", "handle-restart-capture", "counter-dwell-capture")):
             raise ValueError("直接抬缘需要对应的空载实测配置")
-        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture", "continuous-handle-capture", "handle-restart-capture"):
+        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture", "continuous-handle-capture", "handle-restart-capture", "counter-dwell-capture"):
             raise ValueError("未知的空扇面滚转配置")
         short_pulse = pulse_profile == "short"
         samples = None
@@ -271,6 +275,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         if not cal.range_min <= lower < upper <= cal.range_max:
             raise ValueError(f"{axis} 校准范围不足")
 
+    with np.load(ROOT / "nov30-short-boost-real.npz") as reference:
+        center = np.median(reference["xy_mm"][reference["phase"] == "baseline"], axis=0)
     rows = []
 
     def sample(phase):
@@ -283,8 +289,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         rows.append(row)
         if phase == "observe":
             return row
-        if not np.isfinite(xy).all() or np.linalg.norm(xy) >= 20:
-            raise RuntimeError("球心丢失或达到 20 mm 停止线")
+        if not np.isfinite(xy).all() or np.linalg.norm(xy - center) >= BALL_STOP_RADIUS_MM:
+            raise RuntimeError(f"球心丢失或达到 {BALL_STOP_RADIUS_MM:g} mm 停止线")
         if tip_pulse and abs(encoder[1] - 2354) > 15:
             raise RuntimeError("俯仰超出空扇面试验行程")
         if np.any(abs(encoder - [enc[0], origin[1]]) > 20) or np.any(abs(encoder - goal) > [32, 42]):
@@ -300,8 +306,6 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             thread.start()
         time.sleep(2)
         if right_return:
-            with np.load(ROOT / "nov30-short-boost-real.npz") as z:
-                center = np.median(z["xy_mm"][z["phase"] == "baseline"], axis=0)
             target_right = 8.0 if continuous and not paired_restart else 9.0
             target_tip = 0.0
 
@@ -329,7 +333,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                                    half_widths=half_widths, display_zero=center)
             initial = baseline_and_review(sample, streams["side"], out, health, on_right)
             if paired_restart:
-                with np.load(ROOT / "nov30-paired-restart-hil.npz") as records:
+                record_file = "nov30-counter-dwell-hil.npz" if counter_dwell else "nov30-paired-restart-hil.npz"
+                with np.load(ROOT / record_file) as records:
                     verify_placed_release(records, initial - center, supplemental=supplemental)
         elif rest_pulse:
             with np.load(ROOT / "nov30-brake-release.npz") as data:
@@ -390,6 +395,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                     options = trial_settings(cfg)
                     if paired_restart:
                         options["verified_placement"] = True
+                    if counter_dwell:
+                        options["counter_dwell"] = 0.55
                     policy = controller(
                         initial - center, launch, preload, motors,
                         handle_brake=handle_brake, **options,
@@ -450,7 +457,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                     raise RuntimeError("固定俯仰超出中间行程空测范围")
                 write_step(bus, row, goals, launch[1] if visual else origin[1], health, direct_roll_max=high[0],
                            countergrade=countergrade or visual, direct_roll_min=low[0],
-                           right_handle=paired_restart and policy.paired is not None)
+                           right_handle=paired_restart and policy.paired is not None,
+                           counter_roll=counter_dwell and policy.paired is not None)
             else:
                 write_step(bus, row, goals, origin[1], health, center_step, tip_pulse)
             previous_goals = goals
@@ -501,6 +509,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                     xy_mm=np.stack([r.xy for r in rows]),
                     reason=reason,
                     supplemental_placement=supplemental,
+                    stop_radius_mm=BALL_STOP_RADIUS_MM, stop_center_mm=center,
                     observer="session_silhouette",
                     observer_weights=observer.weights,
                     observer_zero=observer.zero,

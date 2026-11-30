@@ -4,6 +4,8 @@ from collections import deque
 import json
 import numpy as np
 
+from sim.fan_tray import BALL_STOP_RADIUS_MM
+
 from rest_angle_pulse import MiddleRightPulse
 from right_handle_pulse import RightHandlePulse
 from servo_brake_transfer import ROOT, step
@@ -361,12 +363,14 @@ class HandleRestartCatch(ContinuousCatch):
         pitch_mode="hold",
         release_pulse=True,
         verified_placement=False,
+        counter_dwell=None,
         **kwargs,
     ):
         super().__init__(*args, **kwargs)
         self.pitch_mode = pitch_mode
         self.release_pulse = release_pulse
         self.verified_placement = verified_placement
+        self.counter_dwell = counter_dwell
         self.first_command = True
         self.paired_start = None
         self.paired = None
@@ -396,7 +400,8 @@ class HandleRestartCatch(ContinuousCatch):
                 xy,
                 encoder[1],
                 self.hold[1],
-                mode=self.pitch_mode,
+                mode=self.pitch_mode, counter_dwell=self.counter_dwell,
+                release_tip_mm=self.initial[1],
             )
         if now >= self.finish_at - 1.0:
             self.phase = "finish"
@@ -423,15 +428,16 @@ def verify_placed_release(archive, initial, *, supplemental=False):
         passive = get("phase") == "observe"
         tail = (clock >= 8.4) & ~passive
         hold = get("hold")
+        dwell = float(archive.get(f"{name}_counter_dwell_s", -1.))
         control = HandleRestartCatch(
             initial, get("start"), hold, motors, handle_brake=True,
-            verified_placement=True, **trial_settings(config),
+            verified_placement=True, counter_dwell=dwell if dwell >= 0 else None, **trial_settings(config),
         )
         seen = get("seen_mm") + delta
         truth = get("true_mm") + delta
         if (
-            np.linalg.norm(truth + get("center"), axis=1).max() >= 20
-            or np.linalg.norm(seen + get("center"), axis=1).max() >= 20
+            np.linalg.norm(truth, axis=1).max() >= BALL_STOP_RADIUS_MM
+            or np.linalg.norm(seen, axis=1).max() >= BALL_STOP_RADIUS_MM
             or np.linalg.norm(seen[tail], axis=1).max() > 6
             or np.linalg.norm(truth[tail | passive], axis=1).max() > 6
         ):

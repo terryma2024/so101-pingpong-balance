@@ -14,6 +14,7 @@ HANDLE_MASS = 0.00354
 BALL_MASS = 0.00275
 OUTER_RADIUS = 0.100
 INNER_RADIUS = 0.090
+BALL_STOP_RADIUS_MM = 40.0  # Planar distance from the marked fan centre during balance trials.
 OVERLAP = 0.028  # estimated from photograph
 EXPOSED = HANDLE_LENGTH - OVERLAP
 SAMPLES = 96

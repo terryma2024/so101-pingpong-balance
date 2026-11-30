@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 from intermediate_roll import CUTOFF, ROOT, excursion
 from left_paired_control import limited_goals
+from right_handle_pulse import MeasuredCounterRoll
 from rest_angle_pulse import MiddleRightPulse, MiddleVisualBrake
 from run_left_paired import Sample, read_pair, write_step
 
@@ -20,7 +21,7 @@ from hardware.wrist_response import start_camera
 
 
 def measure_sequence(
-    bus, camera, pose, limits, q_ref, pitch_ref, pitch_goal, rows, replay=None
+    bus, camera, pose, limits, q_ref, pitch_ref, pitch_goal, rows, replay=None, brake_on_goal=None, counter_roll=False
 ):
     enc = read_pair(bus, "Present_Position")
     goals = read_pair(bus, "Goal_Position")
@@ -37,7 +38,11 @@ def measure_sequence(
     anchor = int(enc[1])
     roll_cal = bus.calibration["wrist_roll"]
     pulse = MiddleRightPulse(pitch_goal, np.zeros(2))
+    if brake_on_goal is not None:
+        pulse.raise_goal = brake_on_goal
     roll_min, roll_max = pulse.brake_goal, pulse.raise_goal
+    if counter_roll:
+        roll_min = 2076
     if replay is not None:
         roll_min = 2075
         pitch_cal = bus.calibration["wrist_flex"]
@@ -53,6 +58,7 @@ def measure_sequence(
         raise ValueError("滚转指令超出校准范围")
     started = time.monotonic()
     deadline = started
+    counter = MeasuredCounterRoll(brake_on_goal, 0.) if counter_roll else None
     while True:
         now = time.monotonic()
         elapsed = now - started
@@ -73,8 +79,16 @@ def measure_sequence(
         if replay is not None:
             i = max(0, np.searchsorted(replay["receipt"], elapsed, side="right") - 1)
             xy, stamp = replay["xy"][i], replay["frame"][i]
-        goals = limited_goals(pulse, elapsed, xy, stamp, enc, current)
-        sample = Sample(now, pulse.phase, current, enc, camera[-1][0], xy)
+        if counter is None:
+            if brake_on_goal is not None and current[0] >= brake_on_goal:
+                pulse.deadline = 0.0
+            goals = limited_goals(pulse, elapsed, xy, stamp, enc, current)
+            phase = pulse.phase
+        else:
+            roll_target = counter.command(elapsed, enc[0], current[0])
+            goals = current + [np.clip(roll_target - current[0], -2, 2), 0]
+            phase = counter.phase
+        sample = Sample(now, phase, current, enc, camera[-1][0], xy)
         write_step(
             bus,
             sample,
@@ -85,7 +99,7 @@ def measure_sequence(
             direct_roll_min=roll_min,
             countergrade=replay is not None,
         )
-        rows.append((elapsed, now, pulse.phase, *enc, *current, *goals, stamp, *xy))
+        rows.append((elapsed, now, phase, *enc, *current, *goals, stamp, *xy))
         if elapsed >= (4.0 if replay is not None else 3.0):
             break
         # Keep the maximum write rate at 30 Hz even after a delayed read.
@@ -150,7 +164,7 @@ def middle_camera_replay():
         )
 
 
-def run(bus, camera, out, replay=None):
+def run(bus, camera, out, replay=None, brake_on_goal=None, counter_roll=False):
     with np.load(ROOT / "nov30-countergrade-empty.npz") as ref:
         q_ref = ref["start_pose"][0]
         pitch = int(ref["pitch_anchor"])
@@ -169,7 +183,10 @@ def run(bus, camera, out, replay=None):
         q, bias, limits = held_reference(bus)
         fault = None
         try:
-            measure_sequence(bus, camera, q, limits, q_ref, pitch, hold, rows, replay)
+            if brake_on_goal is None:
+                measure_sequence(bus, camera, q, limits, q_ref, pitch, hold, rows, replay)
+            else:
+                measure_sequence(bus, camera, q, limits, q_ref, pitch, hold, rows, brake_on_goal=brake_on_goal, counter_roll=counter_roll)
         except BaseException as exc:
             fault = str(exc) or type(exc).__name__
             raise
@@ -195,6 +212,18 @@ def run(bus, camera, out, replay=None):
                     start_hold=q + bias,
                 )
                 result = summarize(t, phase, raw, bracket)
+                if brake_on_goal is not None:
+                    reverse = result["measured_reversal_s"]
+                    end = t >= t[-1] - 0.35
+                    result.update(
+                        brake_on_goal=brake_on_goal, counter_roll=counter_roll,
+                        min_roll=int(raw.min()),
+                        passed=bool(result["complete"] and reverse is not None
+                                    and reverse >= 0 and raw.max() > raw[0]
+                                    and (not counter_roll or raw.min() <= 2085)
+                                    and np.ptp(raw[end]) == 0 and raw[-1] in (2089, 2090)
+                                    and np.all(written[end] == 2093) and np.all(pw == hold)),
+                    )
                 if replay is not None:
                     roll_start = np.flatnonzero(
                         np.char.startswith(phase, "counter-drive")
@@ -263,7 +292,14 @@ def main():
         action="store_true",
         help="空扇面回放中间行程的实测球心，触发双腕制动",
     )
+    parser.add_argument("--brake-on-goal", type=int, choices=(2101, 2102, 2103, 2104, 2105),
+                        help="固定俯仰，从预加载起动，滚转目标到达所选计数时立即反向")
+    parser.add_argument("--counter-roll", action="store_true", help="用已实测的 2076 反向目标越过中立位，再恢复持位")
     args = parser.parse_args()
+    if args.counter_roll and args.brake_on_goal is None:
+        parser.error("--counter-roll requires --brake-on-goal")
+    if args.brake_on_goal and args.visual_brake:
+        parser.error("提前制动空测需要固定俯仰")
     cfg = json.loads((ROOT.parents[1] / "hardware/my_follower_park.json").read_text())
     bus = SOFollower(
         SOFollowerRobotConfig(
@@ -286,6 +322,8 @@ def main():
                 camera,
                 args.output,
                 middle_camera_replay() if args.visual_brake else None,
+                args.brake_on_goal,
+                args.counter_roll,
             )
         finally:
             frames = list(camera)

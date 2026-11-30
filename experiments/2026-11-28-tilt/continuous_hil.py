@@ -7,6 +7,8 @@ from pathlib import Path
 import time
 
 import numpy as np
+
+from sim.fan_tray import BALL_STOP_RADIUS_MM
 from continuous_wrist_catch import (
     ContinuousCatch,
     HandleRestartCatch,
@@ -32,6 +34,7 @@ def run(
     contact_release=None,
     handle_brake=False,
     paired_restart=False,
+    counter_dwell=None,
 ):
     q, bias, limits = held_reference(bus)
     start = read_pair(bus, "Present_Position")
@@ -59,12 +62,16 @@ def run(
             raise RuntimeError("舵机校准范围不足")
     cfg, motors = settings()
     options = trial_settings(cfg) if capture else cfg["selected"]
+    if counter_dwell is not None:
+        options["counter_dwell"] = counter_dwell
     controller = HandleRestartCatch if paired_restart else ContinuousCatch
     policy = controller(
         initial, start, hold, motors, handle_brake=handle_brake, **options
     )
     contact_release = contact_release or cfg["heldout_release"]
-    if contact_release == "nov30-finish-real":
+    if contact_release == "nov30-paired-hold-real":
+        contact = json.loads((ROOT / "nov30-paired-hold-real.json").read_text())["fit_on_this_release"]["contact"]
+    elif contact_release == "nov30-finish-real":
         contact = json.loads((ROOT / "nov30-handle-transfer.json").read_text())[
             "fitted"
         ]["contact"]
@@ -115,7 +122,7 @@ def run(
             )
             obs = positions[j] + alpha * (positions[j + 1] - positions[j]) + noise[i]
             check_arm(bus, limits)
-            if max(np.linalg.norm(obs + center), np.linalg.norm(pos + center)) >= 20:
+            if max(np.linalg.norm(obs), np.linalg.norm(pos)) >= BALL_STOP_RADIUS_MM:
                 reason = "virtual_position"
             target = goal
             if reason == "time" and elapsed < 10.4:
@@ -131,6 +138,7 @@ def run(
                     direct_roll_max=2106,
                     countergrade=True,
                     right_handle=paired_restart and policy.paired is not None,
+                    counter_roll=counter_dwell is not None and policy.paired is not None,
                 )
             rows.append(
                 (
@@ -243,6 +251,8 @@ def run(
                 handle_brake=handle_brake,
                 contact=contact,
                 contact_release=contact_release,
+                stop_radius_mm=BALL_STOP_RADIUS_MM,
+                counter_dwell_s=-1. if counter_dwell is None else counter_dwell,
                 reason=reason,
             )
             (out / "result.json").write_text(
@@ -257,12 +267,15 @@ def main():
     ap.add_argument("--capture", action="store_true")
     ap.add_argument("--handle-brake", action="store_true")
     ap.add_argument("--paired-restart", action="store_true")
+    ap.add_argument("--counter-dwell", type=float, choices=(.4, .55, .7, .9, 1.2))
     ap.add_argument("--right-mm", type=float, default=9.0)
     ap.add_argument("--tip-mm", type=float, default=0.0)
     ap.add_argument(
-        "--contact-release", choices=(*settings()[0]["fitted"], "nov30-finish-real")
+        "--contact-release", choices=(*settings()[0]["fitted"], "nov30-finish-real", "nov30-paired-hold-real")
     )
     args = ap.parse_args()
+    if args.counter_dwell is not None and not args.paired_restart:
+        ap.error("--counter-dwell requires --paired-restart")
     if args.paired_restart and not args.handle_brake:
         ap.error("--paired-restart requires --handle-brake")
     if args.handle_brake and not args.capture:
@@ -295,6 +308,7 @@ def main():
             args.contact_release,
             args.handle_brake,
             args.paired_restart,
+            args.counter_dwell,
         )
 
 

@@ -35,10 +35,37 @@ class PitchTravel:
         return target
 
 
+class MeasuredCounterRoll:
+    """Brake at a measured goal, hold the opposite tilt, then recover the neutral encoder."""
+
+    def __init__(self, cap, dwell):
+        self.cap = cap
+        self.dwell = dwell
+        self.phase = "raise"
+        self.brake_at = self.bottom_at = self.restore_at = None
+
+    def command(self, elapsed, encoder, goal):
+        if self.phase == "raise" and (goal >= self.cap or encoder >= 2096 or elapsed >= .27):
+            self.phase, self.brake_at = "brake", elapsed
+        if self.phase == "brake":
+            if encoder <= 2085:
+                self.phase, self.bottom_at = "dwell", elapsed
+            elif elapsed - self.brake_at >= .85:
+                self.phase, self.restore_at = "restore", elapsed
+        if self.phase == "dwell" and elapsed - self.bottom_at >= self.dwell:
+            self.phase, self.restore_at = "restore", elapsed
+        if self.phase == "restore" and (encoder >= 2089 or elapsed - self.restore_at >= .85):
+            self.phase = "hold"
+        return {"raise": self.cap, "brake": 2076, "dwell": 2084, "restore": 2096, "hold": 2093}[self.phase]
+
+
 class RightHandlePulse:
-    def __init__(self, initial, start_pitch, pitch_hold, *, mode="visual"):
+    def __init__(self, initial, start_pitch, pitch_hold, *, mode="visual", counter_dwell=None, release_tip_mm=-3.):
         if mode not in ("visual", "encoder", "load", "short", "hold"):
             raise ValueError(f"Unknown pitch braking mode {mode}")
+        self.counter = MeasuredCounterRoll(2103, counter_dwell) if counter_dwell is not None else None
+        # The paired empty trials reference a release 3 mm toward the handle.
+        self.pitch_offset = release_tip_mm + 3. if self.counter is not None else 0.
         self.mode = mode
         self.pitch_trigger = (
             max(start_pitch + 1, 2346) if mode in ("short", "hold") else 2348
@@ -62,16 +89,17 @@ class RightHandlePulse:
             brake = (
                 xy[1] > self.initial[1] + 0.6
                 and velocity > 0
-                and xy[1] + 0.55 * velocity >= -1
+                and xy[1] + 0.55 * velocity >= self.pitch_offset - 1
             )
         if self.mode != "visual":
             brake |= encoder[1] >= self.pitch_trigger
         roll_age = age - (0.0 if self.mode == "visual" else 0.30)
-        target = (
-            self.roll.targets(roll_age, xy, frame, encoder)
-            if roll_age >= 0
-            else np.array([2093, self.pitch.hold])
-        )
+        target = np.array([2093, self.pitch.hold])
+        if roll_age >= 0:
+            if self.counter is None:
+                target = self.roll.targets(roll_age, xy, frame, encoder)
+            else:
+                target[0] = self.counter.command(roll_age, encoder[0], goal[0])
         target[1] = self.pitch.target(age, encoder[1], brake)
         if (
             self.mode in ("load", "short")
@@ -87,13 +115,15 @@ class RightHandlePulse:
             target[1] = max(2307, int(encoder[1]) - 41)
         if self.mode == "hold" and self.pitch.returning:
             target[1] = self.pitch.hold
-            if xy[1] > 0.3 and velocity > 3 and encoder[1] > self.pitch.reference + 1:
+            if xy[1] > self.pitch_offset + 0.3 and velocity > 3 and encoder[1] > self.pitch.reference + 1:
                 target[1] = 2314
         self.phase = (
             self.roll.phase
             if self.roll.phase != "hold"
             else ("return" if self.pitch.returning else "lower")
         )
+        if self.counter is not None and roll_age >= 0:
+            self.phase = self.counter.phase
         if age >= 8.4:
             self.phase = "finish"
             return np.array([2093, self.pitch.hold])

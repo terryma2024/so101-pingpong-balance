@@ -3,6 +3,8 @@
 import itertools
 import json
 import numpy as np
+
+from sim.fan_tray import BALL_STOP_RADIUS_MM
 from continuous_wrist_catch import RollingState, neutral_target
 from intermediate_roll import parameter_grid, simulate_readback
 from rolling_bias_transfer import ROOT, ball_interval, tray_grade
@@ -35,7 +37,6 @@ def evaluate():
             actual = z["true_mm"]
             velocity = z["velocity_mm_s"]
             ft = z["frame_s"]
-            center = z["center"]
             contact = z["contact"]
         observer = RollingState(seen[0], start)
         states = [
@@ -75,7 +76,7 @@ def evaluate():
                     encoder = new
                     if t[i] + (k + 1) / 30 >= 8.4:
                         tail.append([np.linalg.norm(pos), np.linalg.norm(v)])
-                    if np.linalg.norm(pos + center) >= 20:
+                    if np.linalg.norm(pos) >= BALL_STOP_RADIUS_MM:
                         reason = "position"
                         break
                 results.append(

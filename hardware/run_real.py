@@ -33,6 +33,7 @@ from hardware.pose_guide import JOINTS, TARGET, configure_arm
 from perception.detector import detect
 from perception.velocity import FdVel, ball_state
 from perception.estimator import EstRunner, load_est
+from sim.fan_tray import BALL_STOP_RADIUS_MM
 from sim.policies import load_controller, controller_action
 
 HZ, ACTION_SCALE = 30, 0.04
@@ -128,7 +129,7 @@ class BalanceLoop:
         distance = np.hypot(*b[:2]) * 8
         if self.lost >= self.limits.lost:
             reason = f"ball not seen for {self.lost} frames"
-        elif distance > self.limits.max_ball:
+        elif distance >= self.limits.max_ball:
             reason = f"ball estimate {distance:.1f} cm from centre"
         else:
             obs = np.concatenate([b, joint_state, joint_velocity, self.history.ravel()]).astype(np.float32)
@@ -156,7 +157,7 @@ class TiltFeedbackLoop:
         self.homography = homography
         self.offset = np.array([0., tip_offset])
         self.zero = zero
-        self.max_ball_cm = min(2., limits.max_ball)
+        self.max_ball_cm = min(BALL_STOP_RADIUS_MM / 10, limits.max_ball)
         self.max_angle = np.radians(min(1.8, limits.max_dev))
         self.roll_reference = roll_reference_deg  # (encoder at marked level, hold register at launch)
         self.pitch_reference = pitch_reference_deg
@@ -220,7 +221,7 @@ class TiltFeedbackLoop:
                 self.armed = False
         elif not valid:
             reason = "ball centroid lost"
-        elif np.linalg.norm(pos_m)*100 > self.max_ball_cm:
+        elif np.linalg.norm(pos_m)*100 >= self.max_ball_cm:
             reason = "ball centroid outside position limit"
         else:
             tilt = .7*pos_m + .5*self.velocity
@@ -334,7 +335,7 @@ def main():
     ap.add_argument("--seconds", type=float, default=0, help="total run time; 0 = until Ctrl+C")
     ap.add_argument("--r-corr", type=float, default=1.1, help="divide the real blob radius by this (the real ball looks ~10%% bigger than in sim)")
     ap.add_argument("--max-dev", type=float, default=25, help="stop if any joint target goes this many degrees from home")
-    ap.add_argument("--max-ball", type=float, default=6.5, help="stop if the ball estimate is this many cm from the centre")
+    ap.add_argument("--max-ball", type=float, default=BALL_STOP_RADIUS_MM / 10, help="stop if the ball estimate is this many cm from the centre")
     ap.add_argument("--lost", type=int, default=10, help="hold still after this many frames without the ball")
     ap.add_argument("--kp", type=int, default=32, help="servo P gain (LeRobot default 16: my arm sagged 4-7 deg and ignored small commands)")
     ap.add_argument("--grip-load", type=int, default=70, help="fixed tray clamp target in 0.1%% units (0 = leave gripper untouched)")
@@ -741,6 +742,7 @@ def main():
     metadata = {"vision_matrix": matrix, "vision_calibration": str(calibration)} if matrix is not None else {}
     metadata.update(start_mode="from_current" if a.from_current else "preset",
                     home_deg=home, hold_goal_deg=home + bias, joint_names=JOINTS)
+    metadata["stop_radius_mm"] = (min(BALL_STOP_RADIUS_MM, 10 * a.max_ball) if a.tilt_feedback else 10 * a.max_ball)
     if a.observe_after:
         metadata.update(control_end_s=(control_end - t_start if control_end is not None else np.nan),
                         last_command_s=last_command_s)

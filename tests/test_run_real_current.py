@@ -118,7 +118,9 @@ class CurrentPoseStartTest(unittest.TestCase):
             mock("open_camera", return_value=cam)
             mock("load_controller", return_value=MagicMock(act_hist=3))
             mock("load_est")
-            mock("EstRunner").return_value.update.return_value = np.zeros(4)
+            calibrated_cm = np.array([1., 1.])
+            raw_cm = np.linalg.solve(matrix[:2].T, calibrated_cm - matrix[2])
+            mock("EstRunner").return_value.update.return_value = np.r_[raw_cm / 8, 0., 0.]
             detected = np.array([.2, 0., 0., 1.])
             detector = mock("detect", side_effect=lambda img: detected.copy())
             if lose_ball:
@@ -177,7 +179,7 @@ class CurrentPoseStartTest(unittest.TestCase):
                     self.assertEqual(str(log["why"]), "ball not seen for 1 frames" if lose_ball else "time")
                 return
             policy.assert_called_once()
-            expected_cm = matrix[2] - offset if physical_zero else matrix[2]
+            expected_cm = calibrated_cm - offset if physical_zero else calibrated_cm
             np.testing.assert_allclose(policy.call_args.args[1][:2] * 8, expected_cm)
             np.testing.assert_array_equal(policy.call_args.args[1][4:9], np.zeros(5))
             robot.send_action.assert_called_once()
@@ -191,7 +193,7 @@ class CurrentPoseStartTest(unittest.TestCase):
                 self.assertIn("vision_matrix", log)
                 if physical_zero:
                     np.testing.assert_allclose(log["physical_zero_uw_cm"][-1], expected_cm)
-                    np.testing.assert_allclose(log["corrected_uw_cm"][-1], matrix[2])
+                    np.testing.assert_allclose(log["corrected_uw_cm"][-1], calibrated_cm)
                     self.assertEqual(str(log["control_input"]), "physical_zero")
 
     def test_physical_zero_uses_first_marked_second_and_same_matrix(self):
@@ -266,6 +268,20 @@ class CurrentPoseStartTest(unittest.TestCase):
         far = loop.step(np.array([2.3, 0., 1., 1.]), 4.1, 4.1, 0., 0.)
         self.assertFalse(far.send)
         self.assertEqual(far.stop_reason, "ball centroid outside position limit")
+
+    def test_marked_center_40mm_radial_boundary(self):
+        from types import SimpleNamespace
+        for cm, stopped in [((3., 0.), False), ((0., -3.99), False),
+                            ((4., 0.), True), ((-3., 3.), True)]:
+            with self.subTest(cm=cm):
+                loop = self.run.TiltFeedbackLoop(
+                    np.eye(3), 0., [1., -1.], SimpleNamespace(max_ball=4., max_dev=2.)
+                )
+                loop.armed = False
+                det = np.array([cm[0]+1., cm[1]-1., 1., 1.])
+                result = loop.step(det, .1, .1)
+                self.assertEqual(result.send, not stopped)
+                self.assertEqual(result.stop_reason is not None, stopped)
 
     def test_physical_zero_option_rejected_before_live_hardware_access(self):
         with patch('sys.argv', ['run_real', '--compare-physical-zero', 'source.npz']), \

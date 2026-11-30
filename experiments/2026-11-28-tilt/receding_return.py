@@ -4,6 +4,8 @@ import itertools
 import json
 
 import numpy as np
+
+from sim.fan_tray import BALL_STOP_RADIUS_MM
 from direct_return_screen import DEG, ROOT, tray_grade
 from intermediate_release import HOLDOUT, load_roll, paths
 from right_return_score import score as observed_score
@@ -167,7 +169,7 @@ def rollout(
         xy, v = observe(i, hist, camera, samples)
         observation_log.append(samples[-1][1] + center)
         encoder_log.append(round(state[0][0]))
-        if np.linalg.norm(observation_log[-1]) >= 20:
+        if np.linalg.norm(samples[-1][1]) >= BALL_STOP_RADIUS_MM:
             reason = "camera_position"
             break
         predictive_model = model
@@ -196,7 +198,7 @@ def rollout(
         speeds.append(np.linalg.norm(vel))
         if first_three is None and xy0[0] - pos[0] >= 3:
             first_three = (i + 1) / HZ
-        if np.linalg.norm(pos + center) >= 20:
+        if np.linalg.norm(pos) >= BALL_STOP_RADIUS_MM:
             reason = "position"
             break
         if not 2078 <= enc[0] <= 2104 or abs(enc[1] - start[1]) > 12:

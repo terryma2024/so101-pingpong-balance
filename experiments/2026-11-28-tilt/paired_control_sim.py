@@ -7,6 +7,8 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from sim.fan_tray import BALL_STOP_RADIUS_MM
+
 from center_predictive_control import CenterPredictiveCatch
 from center_step_control import CenterServoFeedback, CenterStep
 from left_paired_control import LeftPairedControl, TwoWristPreview, limited_goals
@@ -78,7 +80,7 @@ def episode(resistance, grade_deg, active, preview=None, initial_mm=(-14., 7.), 
                 lo, hi = before[-1], next(s for s in history if s[0] >= now-.04)
                 fraction = (now-.04-lo[0]) / (hi[0]-lo[0]) if hi[0] != lo[0] else 0.
                 seen, frame = lo[1] + fraction*(hi[1]-lo[1]), now
-            if np.linalg.norm(seen) >= 20:
+            if np.linalg.norm(seen) >= BALL_STOP_RADIUS_MM:
                 break
             if active:
                 measured = np.rint(enc).astype(int)
@@ -96,7 +98,7 @@ def episode(resistance, grade_deg, active, preview=None, initial_mm=(-14., 7.), 
         r = np.linalg.norm(path, axis=1)
         speed = np.linalg.norm(np.diff(path,axis=0), axis=1)/DT
         terminal_radius, terminal_speed = float(r[-60:].max()), float(speed[-60:].max())
-        full = len(path)==312 and np.linalg.norm(seen)<20
+        full = len(path)==312 and np.linalg.norm(seen)<BALL_STOP_RADIUS_MM
         step_result = {} if not center_launch else dict(max_right_displacement_mm=float(path[:,0].max()-xy0[0]))
         return dict(**step_result, seconds_until_stop=10.4 if full else now, start_mm=xy0.tolist(),
                     closest_radius_mm=float(r.min()), final_mm=path[-1].tolist(),

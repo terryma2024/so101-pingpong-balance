@@ -198,6 +198,17 @@ HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/pyt
 
 测从静止开始的滚动时，在同一条录像命令加 `--stationary`。窗口只读舵机，保持空托姿态量好四点高度，再将球扶在中心至静止，轻轻抬手并立即按 **Enter**。双相机继续录 5 秒。每次试验单独保存至 `release-stationary-*`，其中 `release-pose.npz` 记录本次按键时的五轴实测角和持位目标。
 
+#### 测量球在扇面上的留存时间
+
+空扇面已经在工作位持位时，可在仓库根目录启动双相机固定持位对照，最后一个参数是新的采集目录。
+
+```bash
+PYTHONPATH=. /data/work/venvs/so101-real-lerobot-061/bin/python \
+  experiments/2026-11-28-tilt/retention_baseline.py outputs/retention-fixed-01
+```
+
+把球轻放在实物中心附近，松手、手移开后按 Enter。窗口持续观察，可按 Esc 结束。记录包含按键前最多 10 秒的画面，之后按 30 秒分段保存双视角 MJPEG 和逐帧时间戳。腕视坐标单位为 mm，侧视坐标为像素。用侧视核对手离球与首次离面的时刻，两者之差就是留存时间；结束时球仍在扇面则报告已观察到的下限。程序单独记录腕视首次达到径向 40 mm 的时刻。固定持位对照全程只读。
+
 #### 从本轮停球姿态启动动态平衡
 
 1. 已经持位时用 `hardware.init_tray --id my_follower --manual` 微调。如果从卸力状态开始，先取下球，运行 `hardware.init_tray --id my_follower --retighten --manual`。
@@ -216,10 +227,10 @@ HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/pyt
 本机两轴候选控制器使用 `--tilt-feedback`。在同一姿态下用双相机调平窗口的 **C** 键记录中心，取生成的 `center-*.npz` 作为 `--physical-zero`。在上方命令中追加以下参数做只读预演，将文件名替换为本轮中心记录。
 
 ```bash
---tilt-feedback --physical-zero "$center_file" --dry --seconds 3 --observe-after 1 --max-dev 2 --max-ball 2 --lost 1
+--tilt-feedback --physical-zero "$center_file" --dry --seconds 3 --observe-after 1 --max-dev 2 --max-ball 4 --lost 1
 ```
 
-该模式用腕相机球心相对标记位置及其速度计算肘部和腕滚转的目标角。目标相对标记时的持位角最多偏移 1.8°，每个控制周期最多变化 0.18°。任一有效球心距离超过 2 cm、控制中丢球或摄像头超过 250 ms 没有新帧时，控制停止。试验时让出运动范围，移除 `--dry` 后程序才会发送动作。日志的 `control_input` 为 `centroid_tilt_feedback`，`physical_zero_uw_cm` 是标记中心坐标系中的球位置，`tgt` 是相对于启动时持位目标的五轴偏移，`marked_hold_deg` 记录标记时的持位目标。
+该模式用腕相机球心相对标记位置及其速度计算肘部和腕滚转的目标角。目标相对标记时的持位角最多偏移 1.8°，每个控制周期最多变化 0.18°。有效球心到实物标记中心的二维距离达到 40 mm、控制中丢球或摄像头超过 250 ms 没有新帧时，控制停止。试验时让出运动范围，移除 `--dry` 后程序才会发送动作。日志的 `control_input` 为 `centroid_tilt_feedback`，`physical_zero_uw_cm` 是标记中心坐标系中的球位置，`tgt` 是相对于启动时持位目标的五轴偏移，`marked_hold_deg` 记录标记时的持位目标。
 
 在上述只读命令追加 `--roll-breakaway` 可预演单轴横向回正试验。它使用 C 标记时的腕滚转实测角作为水平参考，每拍读取腕滚转编码器，按本机空托阶跃估计的正反向起动间隙计算目标。它只写腕滚转，保留二维球距停止条件。试验限制目标距标记和启动时的持位目标均不超过 20 个编码器计数（1.76°），每拍最多变化 0.18°。日志的 `control_input` 为 `centroid_roll_breakaway`，`marked_home_deg` 保存标记时的实测角，`start_host_s` 可用于对齐同时采集的侧相机帧。
 
@@ -277,14 +288,14 @@ HF_HOME=/data/models/huggingface /data/work/venvs/so101-real-lerobot-061/bin/pyt
   --port /dev/serial/by-id/usb-1a86_USB_Single_Serial_5CE5122459-if00 \
   --cam /dev/v4l/by-id/usb-icSpring_icspring_camera-video-index0 \
   --compare-physical-zero logs/real_164204_dry.npz --compare-centroid \
-  --seconds 2 --max-dev 2 --max-ball 2 --lost 1
+  --seconds 2 --max-dev 2 --max-ball 4 --lost 1
 ```
 
 `--compare-physical-zero` 仅供只读预演。终端每秒显示位置（cm）和两路腕俯仰目标偏移（°）。两路使用相同的检测和关节观测，各自处理动作历史、限幅、HOLD 和重启。`--compare-centroid` 可选，可同时查看球心映射。
 
 日志的 `act`、`tgt` 和 `mode` 对应原控制器。实物定零分支记录 `physical_zero_uw_cm`、`physical_zero_act`、`physical_zero_tgt` 和 `physical_zero_mode`。两路的 `tgt` 都是五轴目标偏移（°），`mode=True` 表示正在等待球进入。逐帧的 `original_stop_reason` 和 `physical_zero_stop_reason` 记录触发 HOLD 的原因。零点来源、标记时间和坐标分别保存在 `physical_zero_reference`、`physical_zero_marker_s`、`physical_zero_cm`。
 
-上述命令中将 `--compare-physical-zero` 换为 `--physical-zero`，即可让主控制器使用实物零点。`--dry` 可用于核对这一路的动作。真机试验使用 `--from-current --physical-zero <标记日志> --seconds 1 --max-dev 2 --max-ball 2 --lost 1`，省略 `--dry` 和 `--compare-centroid`。真机日志的 `control_input` 为 `physical_zero`，`physical_zero_uw_cm` 是控制输入的位置，`corrected_uw_cm` 保留定零前的仿射读数。
+上述命令中将 `--compare-physical-zero` 换为 `--physical-zero`，即可让主控制器使用实物零点。`--dry` 可用于核对这一路的动作。真机试验使用 `--from-current --physical-zero <标记日志> --seconds 1 --max-dev 2 --max-ball 4 --lost 1`，省略 `--dry` 和 `--compare-centroid`。真机日志的 `control_input` 为 `physical_zero`，`physical_zero_uw_cm` 是控制输入的位置，`corrected_uw_cm` 保留定零前的仿射读数。
 
 若要判断球何时越过中心，可在同一命令加上 `--observe-after 5 --record 6`。控制窗口为 1 秒（含最初等待识球的时间）。到时或首次触发 HOLD，机械臂保持最后目标，腕相机继续观察 5 秒。保留 `--dry` 即可只读预演完整流程。
 

@@ -10,6 +10,39 @@ if importlib.util.find_spec("lerobot"):
 
 @unittest.skipUnless(importlib.util.find_spec("lerobot"), "requires the hardware extra")
 class ReleaseTrialTest(unittest.TestCase):
+    def test_retention_keeps_premark_and_later_frames_after_crossing_guard(self):
+        import cv2
+        import sys
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        folder = Path(__file__).resolve().parents[1] / "experiments/2026-11-28-tilt"
+        with patch.object(sys, "path", [str(folder), *sys.path]):
+            from retention_baseline import CameraLog
+        stream = release_trial.Stream("wrist", "")
+        ok, jpg = cv2.imencode(".jpg", np.zeros((32, 32, 3), dtype=np.uint8))
+        self.assertTrue(ok)
+        center = np.array([1., -1.])
+        observer = SimpleNamespace(observe=lambda image, det: (det, None))
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            log = CameraLog(stream, out, 10., observer, center)
+            try:
+                for stamp, point in [(9., [45., 0.]), (10., [30., 0.]), (11., [24., 32.]),
+                                     (39., [3., 1.]), (40., [1., 0.]), (41., [np.nan, np.nan])]:
+                    stream.rows.append((stamp, jpg, center + point))
+                    log.drain()
+                self.assertEqual(log.first_guard, 1.)
+                self.assertEqual(log.last_seen, 30.)
+                log.drain()
+            finally:
+                log.stack.close()
+            first = np.loadtxt(out / "wrist-0000.csv", delimiter=",", skiprows=1)
+            second = np.loadtxt(out / "wrist-0001.csv", delimiter=",", skiprows=1)
+            np.testing.assert_array_equal(first[:, 0], [9., 10., 11., 39.])
+            np.testing.assert_array_equal(second[:, 0], [40., 41.])
+            self.assertEqual((out / "wrist-0001.mjpg").stat().st_size, 2 * jpg.nbytes)
+
     def test_unmarked_placement_keeps_both_videos_without_release_time(self):
         import cv2
 

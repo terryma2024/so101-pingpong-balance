@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 
 import numpy as np
+
+from sim.fan_tray import BALL_STOP_RADIUS_MM
 from rest_angle_pulse import RightReturn
 from left_paired_control import limited_goals
 
@@ -30,7 +32,7 @@ def replay(filename, offset):
         position = origin + change
         positions.append(position)
         times.append(now)
-        if np.linalg.norm(position) >= 20:
+        if np.linalg.norm(position) >= BALL_STOP_RADIUS_MM:
             break
         count = ctl.count
         encoder = int(round(np.interp(local,tick,raw)))

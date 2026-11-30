@@ -4,6 +4,8 @@ import itertools
 import json
 
 import numpy as np
+
+from sim.fan_tray import BALL_STOP_RADIUS_MM
 from direct_return_screen import DEG, ROOT, tray_grade
 from intermediate_roll import screen_command
 from rolling_bias_transfer import DT, score, simulate
@@ -79,8 +81,6 @@ def run():
     with np.load(ROOT / "nov30-countergrade-empty.npz") as z:
         poses = z["start_pose"]
         starts = [z["present"][z["sequence"] == i][0] for i in range(len(poses))]
-    with np.load(ROOT / "nov30-short-boost-real.npz") as z:
-        center = np.median(z["xy_mm"][z["phase"] == "baseline"], axis=0)
     for start in sorted(set(starts)):
         q = poses[starts.index(start)]
         t, roll = screen_command(
@@ -100,7 +100,7 @@ def run():
         tail = clock >= 8.4
         speed = np.linalg.norm(np.diff(trajectories, axis=0) / DT, axis=2)
         stable = (radius[tail].max(axis=0) <= 6) & (speed[tail[1:]].max(axis=0) < 3)
-        crossing = np.linalg.norm(trajectories + center, axis=2) >= 20
+        crossing = radius >= BALL_STOP_RADIUS_MM
         before_stop = ~np.maximum.accumulate(
             np.vstack([np.zeros_like(crossing[:1]), crossing[:-1]]), axis=0
         )

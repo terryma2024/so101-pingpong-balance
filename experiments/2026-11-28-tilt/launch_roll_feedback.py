@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from sim.fan_tray import BALL_STOP_RADIUS_MM
+
 from servo_brake_transfer import step
 
 ROOT = Path(__file__).resolve().parent
@@ -71,14 +73,14 @@ def evaluate():
     sets = list(itertools.product(((227., 6., 33.), (180., 4., 55.), (270., 7., 20.), (227., 6., 150.)),
                                   ((9, 5, .4), (10, 5, .4), (12, 7, .65)), (1, 2)))
     results = np.array([simulate(*case) for case in sets])
-    passed = (results[:, 0] <= 6) & (results[:, 1] < 20) & (results[:, 2] < 3)
+    passed = (results[:, 0] <= 6) & (results[:, 1] < BALL_STOP_RADIUS_MM) & (results[:, 2] < 3)
     selected = np.lexsort((results[:, 0].max(0), results[:, 0].mean(0), -passed.sum(0)))[0]
     return dict(parameters_order=["counts_per_mm", "preview_seconds", "encoder_deadband_counts", "max_desired_counts"],
                 candidate=GRID[selected].tolist(), passing=int(passed[:, selected].sum()),
                 cases=[dict(ball_dynamics=case[0], servo=case[1], image_lag_ticks=case[2],
                             last_two_seconds_peak_mm=row[0, selected], maximum_radius_mm=row[1, selected],
                             last_two_seconds_max_speed_mm_s=row[2, selected]) for case, row in zip(sets, results)],
-                conditions="10.4 seconds from right 11.2 mm, handle 0.4 mm at rest. Pass when radius stays below 20 mm, last 2 s radius <=6 mm and speed <3 mm/s. Screen varies the moving response and motor breakaway. Ball static friction is omitted and requires a hardware test.")
+                conditions=f"10.4 seconds from right 11.2 mm, handle 0.4 mm at rest. Pass when radius stays below {BALL_STOP_RADIUS_MM:g} mm, last 2 s radius <=6 mm and speed <3 mm/s. Screen varies the moving response and motor breakaway. Ball static friction is omitted and requires a hardware test.")
 
 
 if __name__ == "__main__":

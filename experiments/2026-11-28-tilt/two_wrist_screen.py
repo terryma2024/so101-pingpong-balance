@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from sim.fan_tray import BALL_STOP_RADIUS_MM
+
 root = Path.cwd() / "experiments/2026-11-28-tilt"
 unit = 360 / 4095
 with np.load(root / "real_193447_dry.npz") as z:
@@ -112,7 +114,7 @@ def batch(seed, kp, kd, mode, n=64, nominal=False, ki=0.0):
         if i >= 252:
             last2.append(rad)
     tail = np.max(last2, axis=0)
-    ok = max_rad < 20
+    ok = max_rad < BALL_STOP_RADIUS_MM
     return {
         "mode": mode,
         "kp": kp,

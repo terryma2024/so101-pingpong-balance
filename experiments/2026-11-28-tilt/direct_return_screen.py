@@ -4,6 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
+from sim.fan_tray import BALL_STOP_RADIUS_MM
+
 from kinematic_replay import prescribed_motion
 from rolling_bias_transfer import DT, DEG, tray_grade, simulate as simulate_breakaway
 from sim.env import BalanceEnv, follower_angles
@@ -55,7 +57,7 @@ def score(t, xy, edge):
     last_r = float(radius[tail].max()) if full else None
     last_v = float(np.linalg.norm(np.gradient(xy, t, axis=0)[tail], axis=1).max()) if full else None
     return dict(max_radius_mm=float(radius.max()), last2_radius_mm=last_r, last2_speed_mm_s=last_v,
-                edge_s=edge, success=bool(full and radius.max() < 20 and last_r <= 6 and last_v < 3))
+                edge_s=edge, success=bool(full and radius.max() < BALL_STOP_RADIUS_MM and last_r <= 6 and last_v < 3))
 
 
 def hybrid_path(q, ts, raw, initial, model):

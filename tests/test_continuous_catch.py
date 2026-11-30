@@ -106,6 +106,15 @@ class ContinuousWristCatchTest(unittest.TestCase):
         record["supplemental_placement"] = True
         self.assertFalse(score_right_return(record, 0., np.zeros(2))["success"])
 
+    def test_counter_dwell_replays_both_measured_runs_at_nominal_and_shifted_release(self):
+        with np.load(EXPERIMENT / "nov30-counter-dwell-hil.npz") as archive:
+            for xy in ([9., -3.], [8., -2.], [10., -3.5]):
+                verify_placed_release(archive, xy)
+            self.assertEqual(archive["hold-repeat_stop_radius_mm"], 40.)
+            for name in ("hold", "hold-repeat"):
+                self.assertTrue(np.any(archive[name+"_phase"] == "paired_dwell"))
+                self.assertLessEqual(archive[name+"_encoder"][:, 0].min(), 2085)
+
     def test_state_estimate_uses_distinct_exposures_and_compensates_delay(self):
         enc = np.array([2089, 2344])
         state = RollingState([9.0, 0.0], enc)

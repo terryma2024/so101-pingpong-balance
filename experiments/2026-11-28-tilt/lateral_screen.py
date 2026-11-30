@@ -5,6 +5,8 @@ from pathlib import Path
 
 import mujoco
 import numpy as np
+
+from sim.fan_tray import BALL_STOP_RADIUS_MM
 from sim import fan_tray
 from sim.env import BalanceEnv
 from sim.validate_ball import fixed_tray, tray_at_pose
@@ -89,7 +91,7 @@ def episode(method, offset_mm, grade, friction_deg, initial_v, camera_lag=.05, m
             fresh_ix+=1
         samples.append(u_history[-1]*1000)
         joint.append((q-start_count)*count)
-        if abs(obs)>0.02:
+        if abs(obs) * 1000 >= BALL_STOP_RADIUS_MM:
             break
         if i<5 or method=='passive':
             continue

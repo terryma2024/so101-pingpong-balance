@@ -1,0 +1,132 @@
+{
+  "2101": [
+    {
+      "start": 2090,
+      "peak": 2091,
+      "final": 2091,
+      "positive_count_s": 0.5497111325268633,
+      "reverse_command_s": 0.13359296100679785,
+      "measured_reversal_s": null,
+      "command_to_reversal_s": null,
+      "complete": true,
+      "passed": false,
+      "brake_on_goal": 2101
+    }
+  ],
+  "2102": [
+    {
+      "start": 2090,
+      "peak": 2092,
+      "final": 2092,
+      "positive_count_s": 0.9992881130659952,
+      "reverse_command_s": 0.16696684900671244,
+      "measured_reversal_s": null,
+      "command_to_reversal_s": null,
+      "complete": true,
+      "passed": false,
+      "brake_on_goal": 2102
+    }
+  ],
+  "2103": [
+    {
+      "start": 2090,
+      "peak": 2095,
+      "final": 2090,
+      "positive_count_s": 1.836490114335902,
+      "reverse_command_s": 0.16696428006980568,
+      "measured_reversal_s": 0.5342622780008242,
+      "command_to_reversal_s": 0.36729799793101847,
+      "complete": true,
+      "passed": false,
+      "brake_on_goal": 2103
+    }
+  ],
+  "counter3": [
+    {
+      "start": 2090,
+      "peak": 2094,
+      "final": 2090,
+      "positive_count_s": 1.469244743930176,
+      "reverse_command_s": 0.1669979760190472,
+      "measured_reversal_s": 0.5343075749697164,
+      "command_to_reversal_s": 0.36730959895066917,
+      "complete": true,
+      "passed": true,
+      "brake_on_goal": 2103,
+      "counter_roll": true,
+      "min_roll": 2084
+    },
+    {
+      "start": 2090,
+      "peak": 2095,
+      "final": 2090,
+      "positive_count_s": 1.8033097772859037,
+      "reverse_command_s": 0.16695904708467424,
+      "measured_reversal_s": 0.5343005160102621,
+      "command_to_reversal_s": 0.36734146892558783,
+      "complete": true,
+      "passed": true,
+      "brake_on_goal": 2103,
+      "counter_roll": true,
+      "min_roll": 2084
+    },
+    {
+      "start": 2090,
+      "peak": 2095,
+      "final": 2090,
+      "positive_count_s": 1.8030658552306704,
+      "reverse_command_s": 0.1669844799907878,
+      "measured_reversal_s": 0.5342739970656112,
+      "command_to_reversal_s": 0.3672895170748234,
+      "complete": true,
+      "passed": true,
+      "brake_on_goal": 2103,
+      "counter_roll": true,
+      "min_roll": 2084
+    }
+  ],
+  "counter5": [
+    {
+      "start": 2090,
+      "peak": 2097,
+      "final": 2090,
+      "positive_count_s": 3.0054514915682375,
+      "reverse_command_s": 0.20029793598223478,
+      "measured_reversal_s": 0.601029084995389,
+      "command_to_reversal_s": 0.4007311490131542,
+      "complete": true,
+      "passed": true,
+      "brake_on_goal": 2105,
+      "counter_roll": true,
+      "min_roll": 2084
+    },
+    {
+      "start": 2090,
+      "peak": 2097,
+      "final": 2090,
+      "positive_count_s": 3.038833208498545,
+      "reverse_command_s": 0.20035787299275398,
+      "measured_reversal_s": 0.6010834840126336,
+      "command_to_reversal_s": 0.4007256110198796,
+      "complete": true,
+      "passed": true,
+      "brake_on_goal": 2105,
+      "counter_roll": true,
+      "min_roll": 2084
+    },
+    {
+      "start": 2090,
+      "peak": 2097,
+      "final": 2090,
+      "positive_count_s": 3.0384159773238935,
+      "reverse_command_s": 0.20035101904068142,
+      "measured_reversal_s": 0.6010211140383035,
+      "command_to_reversal_s": 0.4006700949976221,
+      "complete": true,
+      "passed": true,
+      "brake_on_goal": 2105,
+      "counter_roll": true,
+      "min_roll": 2084
+    }
+  ]
+}

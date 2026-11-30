@@ -6,6 +6,8 @@ import json
 
 import numpy as np
 
+from sim.fan_tray import BALL_STOP_RADIUS_MM
+
 from continuous_wrist_catch import ContinuousCatch, settings, trial_settings
 from direct_return_screen import ROOT, tray_grade
 from intermediate_release import load_roll, paths
@@ -110,13 +112,13 @@ def run_case(name, contact, camera, motors, cfg, offset=None):
         arrived.append(frame + 0.04)
         seen.append(observed + center)
         roll_log.append(enc[0])
-        if np.linalg.norm(seen[-1]) >= 20:
+        if np.linalg.norm(observed) >= BALL_STOP_RADIUS_MM:
             reason = "camera_position"
             break
         state = advance(state, target, start, grade, contact, motors)
         points.append(state[3].copy())
         speeds.append(np.linalg.norm(state[4]))
-        if np.linalg.norm(state[3] + center) >= 20:
+        if np.linalg.norm(state[3]) >= BALL_STOP_RADIUS_MM:
             reason = "position"
             break
         if not 2078 <= state[0][0] <= 2104 or abs(state[0][1] - start[1]) > 12:
