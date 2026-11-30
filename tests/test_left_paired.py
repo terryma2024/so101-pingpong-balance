@@ -185,6 +185,31 @@ class RecordedWristSteps(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec("lerobot"), "requires the hardware extra")
 class LivePitchTrial(unittest.TestCase):
+    def test_already_placed_still_requires_baseline_and_side_review(self):
+        q = np.zeros(5)
+        goals = dict(zip(live.AXES, [2093, 2314]))
+        enc = dict(zip(live.AXES, [2089, 2348]))
+        bus = Mock(calibration=dict.fromkeys(live.AXES, SimpleNamespace(range_min=0, range_max=4095)))
+        bus.read.side_effect = lambda reg, axis, **kw: (goals if reg == "Goal_Position" else enc)[axis]
+        def reject(sample, side, out, health, accepted):
+            self.assertTrue(accepted(np.array([.9, .1])))
+            self.assertTrue(accepted(np.array([-7.6, .3])))
+            self.assertFalse(accepted(np.array([12., 4.])))
+            raise RuntimeError("side review missing")
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            ref = out / "rest.npz"
+            np.savez(ref, home_deg=q, hold_goal_deg=q, launch_roll_raw=2089, pitch_launch_raw=2348,
+                     hold_roll_raw=2093, pitch_hold_raw=2314)
+            with (patch.object(live, "held_reference", return_value=(q, q, {})),
+                  patch.object(live.time, "sleep"), patch.object(live, "wait_for_placement") as window,
+                  patch.object(live, "baseline_and_review", side_effect=reject), patch.object(live, "save_capture"),
+                  self.assertRaisesRegex(RuntimeError, "side review missing")):
+                live.run(bus, {name: Mock() for name in ("side", "wrist")}, Mock(), ref, out, already_placed=True)
+            window.assert_not_called()
+            bus.write.assert_not_called()
+            self.assertFalse((out / "activation-host-s").exists())
+
     def test_matched_mode_records_shadow_without_changing_center_policy_goals(self):
         q = np.zeros(5)
         with tempfile.TemporaryDirectory() as folder:

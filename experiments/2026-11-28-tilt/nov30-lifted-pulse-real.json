@@ -1,0 +1,59 @@
+{
+  "operator": "Ball was steady, hands clear; authorized short pulse.",
+  "baseline_mm": [
+    0.717099913042432,
+    -0.009135196416764302
+  ],
+  "baseline_unique_frames": 425,
+  "baseline_span_s": 28.376964487950318,
+  "baseline_max_radius_mm": 0.29489672547514734,
+  "placement_tail": {
+    "frames": 165,
+    "span_s": 9.960312203969806,
+    "max_radius_mm": 0.6078639784821758
+  },
+  "return_goal_first_observed_s": 0.43339986400678754,
+  "encoder_reversal_s": 0.733410662971437,
+  "encoder_restored_s": 0.8667224179953337,
+  "pitch_range_counts": 0,
+  "first_3mm_frame_s": 0.7379523209528998,
+  "half_second_delta_mm": [
+    0.5682756840183382,
+    0.30106602535396554
+  ],
+  "guard_time_s": 1.2333887650165707,
+  "guard_xy_mm": [
+    15.580985813092695,
+    13.258189835913072
+  ],
+  "guard_delta_mm": [
+    14.863885900050263,
+    13.267325032329836
+  ],
+  "roll_extrema": [
+    2080,
+    2089
+  ],
+  "goal_range_counts": [
+    2073,
+    2093
+  ],
+  "post_guard_lateral_peak": {
+    "frame_s": 1.8900332930497825,
+    "delta_right_tip_mm": [
+      25.987474094055813,
+      30.418314103876696
+    ]
+  },
+  "fitted_velocity_right_tip_mm_s": {
+    ".90_to_1.23": [
+      26.465796254331163,
+      23.798626870186787
+    ],
+    "2.0_to_2.60": [
+      -11.082356074074942,
+      35.07994041095254
+    ]
+  },
+  "outcome": "Ball visible near the edge at 2.68 s and off the tray by 3.13 s. Later wrist positions are post-stop estimates. Motor samples and camera timestamps are host receipt times."
+}

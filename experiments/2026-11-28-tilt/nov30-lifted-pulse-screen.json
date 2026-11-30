@@ -1,0 +1,1193 @@
+{
+  "assumptions": "Measured trajectory plus simulated paired difference, scored through last valid guard frame, assuming identical initial sticking and onset. Extra tip-up is a hypothetical static relevel relative to recorded setup, not another application of the same servo goal. Early roll traces are previous empty-tray responses; their endpoints differ. These are counterfactuals, without a continuation or proof of settling.",
+  "cases": [
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        14.862510984576485,
+        13.265530862403015
+      ],
+      "peak_from_start_mm": 19.921559723777243
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        14.602497658540056,
+        5.4476211323564065
+      ],
+      "peak_from_start_mm": 15.58555465388909
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        14.725088205010945,
+        -1.9161982723795141
+      ],
+      "peak_from_start_mm": 14.849243700081923
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        14.725002669085963,
+        -9.741935437187525
+      ],
+      "peak_from_start_mm": 17.655905801371926
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        14.646412474062938,
+        -18.03666407410539
+      ],
+      "peak_from_start_mm": 23.234428103194414
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        14.807948587004713,
+        -33.272549068298304
+      ],
+      "peak_from_start_mm": 36.41892176956497
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        7.394557978910452,
+        13.303264716101527
+      ],
+      "peak_from_start_mm": 15.220260832526494
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        7.82623373893102,
+        5.347604966865578
+      ],
+      "peak_from_start_mm": 9.478755900329304
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        7.333967619032311,
+        -2.0018959955107682
+      ],
+      "peak_from_start_mm": 7.602280487712652
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        7.385003576743426,
+        -9.737213346322172
+      ],
+      "peak_from_start_mm": 12.220949291291076
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        7.353202605389651,
+        -18.023691860673107
+      ],
+      "peak_from_start_mm": 19.465946081411076
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        7.104599387314607,
+        -33.22094096190877
+      ],
+      "peak_from_start_mm": 33.97213933282476
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        6.681709016830791,
+        13.256872548928502
+      ],
+      "peak_from_start_mm": 14.84553485611522
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        6.792926144002887,
+        5.494708353021455
+      ],
+      "peak_from_start_mm": 8.737028412603548
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        6.662467401771561,
+        -1.9341732942712966
+      ],
+      "peak_from_start_mm": 6.937542663792488
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        6.647403587314763,
+        -9.785556483732275
+      ],
+      "peak_from_start_mm": 11.829838973923522
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        6.840269723134757,
+        -18.020571555072273
+      ],
+      "peak_from_start_mm": 19.275120986824284
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        6.911596682688991,
+        -33.46862591068352
+      ],
+      "peak_from_start_mm": 34.174831222018256
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        14.86251098457649,
+        13.265530862403011
+      ],
+      "peak_from_start_mm": 19.921559723777243
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        14.78466092569633,
+        8.302468601935189
+      ],
+      "peak_from_start_mm": 16.956331666192764
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        14.958087158080454,
+        3.7152144636926536
+      ],
+      "peak_from_start_mm": 15.412565975202263
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        14.807404114011144,
+        -1.0890467634538368
+      ],
+      "peak_from_start_mm": 14.847398406745318
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        14.82874888759635,
+        -6.2473317382040925
+      ],
+      "peak_from_start_mm": 16.091020707791106
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        14.885276096075247,
+        -15.753134852885612
+      ],
+      "peak_from_start_mm": 21.673317746703862
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        8.639021597913521,
+        13.356263802068042
+      ],
+      "peak_from_start_mm": 15.906680260810216
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        8.53071244601598,
+        8.280284151330246
+      ],
+      "peak_from_start_mm": 11.888488569342313
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        8.549785945855804,
+        3.7524623021150703
+      ],
+      "peak_from_start_mm": 9.33701306889672
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        8.385748581943213,
+        -1.2060120113431196
+      ],
+      "peak_from_start_mm": 8.47202716302695
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        8.55345068927049,
+        -6.24309110903234
+      ],
+      "peak_from_start_mm": 10.589509209092764
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        8.701099772783445,
+        -15.735062406628
+      ],
+      "peak_from_start_mm": 17.98058192040541
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        11.187240530855961,
+        13.475037551509622
+      ],
+      "peak_from_start_mm": 17.513737114328876
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        11.192172772769526,
+        8.551612795854766
+      ],
+      "peak_from_start_mm": 14.085269354391148
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        11.070435170905315,
+        3.7640083433266867
+      ],
+      "peak_from_start_mm": 11.692830866896617
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        11.132162370528563,
+        -1.0723732294275834
+      ],
+      "peak_from_start_mm": 11.183694532085767
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        11.181802006936666,
+        -6.246141713976696
+      ],
+      "peak_from_start_mm": 12.80808269935093
+    },
+    {
+      "resistance": 0.0,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        11.114916958068813,
+        -15.760803665813555
+      ],
+      "peak_from_start_mm": 19.285857802469863
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        14.862510984576486,
+        13.265530862403011
+      ],
+      "peak_from_start_mm": 19.92155972377724
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        13.948804981442555,
+        8.180391240451417
+      ],
+      "peak_from_start_mm": 16.17058939114994
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        13.960720183592047,
+        4.364841188124906
+      ],
+      "peak_from_start_mm": 14.627151009068921
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        13.615911107819008,
+        0.5200412606107072
+      ],
+      "peak_from_start_mm": 13.625838624054175
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        13.419918995292873,
+        -3.3910455121891925
+      ],
+      "peak_from_start_mm": 13.841727331007533
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        13.537380643348284,
+        -10.770704016972473
+      ],
+      "peak_from_start_mm": 17.29938552966919
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        10.040156726229194,
+        12.180672837831391
+      ],
+      "peak_from_start_mm": 15.785231638133435
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        10.00196726778253,
+        7.93641020477385
+      ],
+      "peak_from_start_mm": 12.768161816182925
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        9.89928264967393,
+        4.234163788653287
+      ],
+      "peak_from_start_mm": 10.76679803689463
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        9.754956503619878,
+        0.6942259219389513
+      ],
+      "peak_from_start_mm": 9.779628112469704
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        10.133841185835324,
+        -3.3896649269396946
+      ],
+      "peak_from_start_mm": 10.685717827860577
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        9.769479982698025,
+        -10.79268514140746
+      ],
+      "peak_from_start_mm": 14.557636885631362
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        11.198066952666233,
+        12.449165612027251
+      ],
+      "peak_from_start_mm": 16.744504409270448
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        10.6700945624224,
+        7.724412117121737
+      ],
+      "peak_from_start_mm": 13.172602648154738
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        10.903875961678752,
+        4.438175618234077
+      ],
+      "peak_from_start_mm": 11.772506691693284
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        10.928188082092321,
+        0.6114252817261487
+      ],
+      "peak_from_start_mm": 10.945279148231831
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        10.802212783972339,
+        -3.3846223003899762
+      ],
+      "peak_from_start_mm": 11.32004722368739
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        10.836110345669857,
+        -10.694075510367504
+      ],
+      "peak_from_start_mm": 15.22447169674453
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        14.862510984576488,
+        13.265530862403011
+      ],
+      "peak_from_start_mm": 19.921559723777243
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        14.859633449931234,
+        10.530922982850836
+      ],
+      "peak_from_start_mm": 18.21288129695714
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        15.006182332038044,
+        7.945426433842378
+      ],
+      "peak_from_start_mm": 16.9798500993964
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        14.850932542148833,
+        5.353202383347966
+      ],
+      "peak_from_start_mm": 15.78629067034234
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        14.883664212233182,
+        2.4597092474404008
+      ],
+      "peak_from_start_mm": 15.08554374109381
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        14.751175791796584,
+        -2.802943563856335
+      ],
+      "peak_from_start_mm": 15.015115046600515
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        11.689712956737374,
+        13.273432151434168
+      ],
+      "peak_from_start_mm": 17.68709671171727
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        11.50901762195657,
+        10.478679605356813
+      ],
+      "peak_from_start_mm": 15.564710498246592
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        11.481585932321074,
+        7.872856868098317
+      ],
+      "peak_from_start_mm": 13.921518982741649
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        11.61101951180374,
+        5.288515640774989
+      ],
+      "peak_from_start_mm": 12.758690049774266
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        11.526586838664638,
+        2.463504133831538
+      ],
+      "peak_from_start_mm": 11.786901915545151
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        11.612547852079452,
+        -2.741728231637655
+      ],
+      "peak_from_start_mm": 11.931820536405752
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        13.89204649894016,
+        13.32673817534993
+      ],
+      "peak_from_start_mm": 19.250737812433186
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        13.899657812455885,
+        10.62149311748323
+      ],
+      "peak_from_start_mm": 17.493330253216783
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        13.994318935813027,
+        8.15236050970977
+      ],
+      "peak_from_start_mm": 16.195738462865172
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        13.726878067751784,
+        5.236949299414576
+      ],
+      "peak_from_start_mm": 14.69193041950457
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        13.89199507779426,
+        2.459873364867626
+      ],
+      "peak_from_start_mm": 14.10810065928951
+    },
+    {
+      "resistance": 0.6268,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        13.6510821988688,
+        -2.5842675741181775
+      ],
+      "peak_from_start_mm": 13.893541092713235
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        14.862510984576488,
+        13.265530862403013
+      ],
+      "peak_from_start_mm": 19.921559723777243
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        14.654763040134661,
+        10.784702852834352
+      ],
+      "peak_from_start_mm": 18.19538115529406
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        14.76725149995129,
+        8.794287265372533
+      ],
+      "peak_from_start_mm": 17.18753051978984
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        14.604827288541312,
+        6.747385385130206
+      ],
+      "peak_from_start_mm": 16.088138166475
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        14.384707618213813,
+        4.511914463120927
+      ],
+      "peak_from_start_mm": 15.07571508698736
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "loaded",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        14.697075314231785,
+        0.5365867111652491
+      ],
+      "peak_from_start_mm": 14.706867378568438
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        12.813984681183978,
+        12.610202798726627
+      ],
+      "peak_from_start_mm": 17.97819284674159
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        12.661291651017983,
+        10.649705671415417
+      ],
+      "peak_from_start_mm": 16.544622605545143
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        12.840169019610254,
+        8.675805848672384
+      ],
+      "peak_from_start_mm": 15.496436608976172
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        12.806820386962592,
+        6.737348361310483
+      ],
+      "peak_from_start_mm": 14.470884954472332
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        12.586819293253683,
+        4.462886782418524
+      ],
+      "peak_from_start_mm": 13.354601392542913
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_1",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        12.715156528838357,
+        0.4899433716432675
+      ],
+      "peak_from_start_mm": 12.724592333755838
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        13.591941909954581,
+        12.800347608104333
+      ],
+      "peak_from_start_mm": 18.670559278497315
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        13.55101579219016,
+        10.724051035552135
+      ],
+      "peak_from_start_mm": 17.281067664161085
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        13.64762741646328,
+        8.591381980136001
+      ],
+      "peak_from_start_mm": 16.126672887710154
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        13.675105624712561,
+        6.670315435428831
+      ],
+      "peak_from_start_mm": 15.215177352077275
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        13.672781039534154,
+        4.509441258833885
+      ],
+      "peak_from_start_mm": 14.397222017525396
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.3,
+      "roll": "early_2",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        13.664063351624723,
+        0.5172232587638561
+      ],
+      "peak_from_start_mm": 13.673849025662824
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        14.862510984576488,
+        13.26553086240301
+      ],
+      "peak_from_start_mm": 19.92155972377724
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        15.220811583910454,
+        11.862339350546803
+      ],
+      "peak_from_start_mm": 19.297362517723343
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        15.072449435609926,
+        10.094167594016225
+      ],
+      "peak_from_start_mm": 18.140312880573624
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        14.90299345216539,
+        8.622414131725556
+      ],
+      "peak_from_start_mm": 17.21758517604211
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        15.029971619331832,
+        7.001841435246098
+      ],
+      "peak_from_start_mm": 16.58088750224937
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "loaded",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        15.051470237539093,
+        4.068523151732039
+      ],
+      "peak_from_start_mm": 15.591652797176595
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        13.365686535990093,
+        13.249025858233923
+      ],
+      "peak_from_start_mm": 18.819624405670215
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        13.250370561356839,
+        11.755453432917152
+      ],
+      "peak_from_start_mm": 17.713356695633824
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        13.354439204658746,
+        10.152056713322432
+      ],
+      "peak_from_start_mm": 16.77513940274243
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        13.366948896412524,
+        8.866360611672848
+      ],
+      "peak_from_start_mm": 16.040189316075036
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        13.541659169361118,
+        6.996821624317503
+      ],
+      "peak_from_start_mm": 15.24244225515252
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_1",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        13.534093326997926,
+        3.7334708999776733
+      ],
+      "peak_from_start_mm": 14.039604237473002
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.0,
+      "end_delta_right_tip_mm": [
+        14.777940570437522,
+        13.01680933157221
+      ],
+      "peak_from_start_mm": 19.693269222703698
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.18,
+      "end_delta_right_tip_mm": [
+        14.874201115193209,
+        11.661334223246163
+      ],
+      "peak_from_start_mm": 18.900491387301734
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.35,
+      "end_delta_right_tip_mm": [
+        14.77072397143289,
+        10.084832483454198
+      ],
+      "peak_from_start_mm": 17.885137205500975
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.53,
+      "end_delta_right_tip_mm": [
+        15.015885739217921,
+        8.718906817468369
+      ],
+      "peak_from_start_mm": 17.363644796670556
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 0.72,
+      "end_delta_right_tip_mm": [
+        14.782268122288261,
+        7.001343044627475
+      ],
+      "peak_from_start_mm": 16.35647441436489
+    },
+    {
+      "resistance": 0.9564,
+      "onset_s": 0.5,
+      "roll": "early_2",
+      "extra_tip_up_deg": 1.07,
+      "end_delta_right_tip_mm": [
+        14.891108195179832,
+        3.965381731146822
+      ],
+      "peak_from_start_mm": 15.410040738241575
+    }
+  ]
+}

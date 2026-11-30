@@ -175,7 +175,8 @@ def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_
                 raise RuntimeError(f"{axis} 写入后读回不符")
 
 
-def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False, tip_pulse=False, matched_repeat=False, rest_pulse=False):
+def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False, tip_pulse=False, matched_repeat=False, rest_pulse=False, already_placed=False):
+    rest_pulse = rest_pulse or already_placed
     tip_pulse = tip_pulse or matched_repeat
     roundtrip = roundtrip or tip_pulse
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
@@ -249,9 +250,16 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 target = np.median(data["wrist_xy_mm"][after], axis=0)
             def near_rest_mark(xy):
                 return np.linalg.norm(xy - target) <= 5
-            wait_for_placement(streams, observer, health, target, near_rest_mark,
-                               "SO101 中心短行程滚转", radius_mm=5)
-            initial = baseline_and_review(sample, streams["side"], out, health, near_rest_mark)
+            if already_placed:
+                # The operator placed the ball on the physical mark. Reuse either previously
+                # accepted center region and measure displacement from this release's baseline.
+                def center_region(xy):
+                    return near_rest_mark(xy) or np.linalg.norm(xy) <= 6
+                initial = baseline_and_review(sample, streams["side"], out, health, center_region)
+            else:
+                wait_for_placement(streams, observer, health, target, near_rest_mark,
+                                   "SO101 中心短行程滚转", radius_mm=5)
+                initial = baseline_and_review(sample, streams["side"], out, health, near_rest_mark)
         elif matched_repeat:
             wait_for_placement(streams, observer, health, matched.TARGET_MM, matched.in_target,
                                "SO101 中心起滚位置复测", radius_mm=matched.TOLERANCE_MM)
@@ -372,6 +380,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path, help="本轮空载预加载后保存的 preloaded.npz")
     profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--placed-rest-angle-pulse", action="store_true", help="复用实物中心已松手的球，重新检查静止基线和侧视后执行同一次短滚转")
     profiles.add_argument("--rest-angle-pulse", action="store_true", help="从 2089 实测、2093 持位的静球姿态测一次滚转往返")
     profiles.add_argument("--matched-center-repeat", action="store_true", help="复现已记录的中心起滚位置，使用 2322 预加载和原双腕控制，保存只读起滚判定")
     profiles.add_argument("--tip-pulse-roundtrip", action="store_true", help="中心右移再返回，向尖漂移 1 mm 后执行一次实测抬尖脉冲")
@@ -415,6 +424,7 @@ def main():
             tip_pulse=args.tip_pulse_roundtrip,
             matched_repeat=args.matched_center_repeat,
             rest_pulse=args.rest_angle_pulse,
+            already_placed=args.placed_rest_angle_pulse,
         )
     finally:
         bus.disconnect(disable_torque=False)
