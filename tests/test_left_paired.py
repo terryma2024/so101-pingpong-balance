@@ -413,7 +413,7 @@ class LivePitchTrial(unittest.TestCase):
             )
             with (
                 patch.object(live, "time", clock),
-                patch.object(live, "held_reference", return_value=(pose, pose, {})),
+                patch.object(live, "held_reference", side_effect=[(pose, pose, {}), (pose + .04, pose - .02, {})]),
                 patch.object(live, "check_arm"),
                 patch.object(live, "wait_for_placement"),
                 patch.object(live, "baseline_and_review", side_effect=review),
@@ -422,6 +422,10 @@ class LivePitchTrial(unittest.TestCase):
             ):
                 live.run(bus, {axis: Stream() for axis in ("side", "wrist")}, observer, ref, out)
             with np.load(out / "motor.npz") as record:
+                np.testing.assert_allclose(record["launch_q_deg"], pose + .04)
+                np.testing.assert_allclose(record["launch_hold_goal_deg"], pose + .02)
+                np.testing.assert_array_equal(record["launch_roll_pitch_counts"], [2092, 2373])
+                self.assertEqual(record["action_start_host_s"], float((out / "activation-host-s").read_text()))
                 self.assertIn("20 mm", str(record["reason"]))
                 self.assertGreater(np.sum(record["phase"] == "observe"), 2)
                 self.assertEqual(record["xy_mm"][-1, 0], 21.0)

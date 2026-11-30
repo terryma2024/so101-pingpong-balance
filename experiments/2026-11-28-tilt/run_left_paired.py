@@ -400,6 +400,14 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 if thread.is_alive():
                     thread.join(2)
             if rows:
+                launch_state = {}
+                if trial.marked is not None:
+                    launch_state = {
+                        "action_start_host_s": trial.marked,
+                        "launch_q_deg": pose,
+                        "launch_hold_goal_deg": pose + hold_bias,
+                        "launch_roll_pitch_counts": launch,
+                    }
                 goal, encoder = (np.stack([getattr(r, k) for r in rows]) for k in ("goal", "encoder"))
                 np.savez_compressed(
                     out / "motor.npz",
@@ -415,6 +423,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                     observer="session_silhouette",
                     observer_weights=observer.weights,
                     observer_zero=observer.zero,
+                    **launch_state,
                 )
             print(reason, "samples", len(rows), flush=True)
             save_capture(

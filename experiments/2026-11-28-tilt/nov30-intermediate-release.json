@@ -1,0 +1,78 @@
+{
+  "train_quiet": "nov30-direct-right-real",
+  "train_moving": "nov30-direct-extended-real",
+  "holdout": "nov30-countergrade-real",
+  "quiet_observed_max_excursion_mm": 0.3804124349152547,
+  "quiet_peak_grade_deg": 0.5623801438165607,
+  "moving_peak_grade_deg": 1.1182379308329211,
+  "parameter_order": [
+    "static_grade_deg",
+    "rolling_resistance_deg",
+    "rolling_grade_bias_x_deg",
+    "rolling_grade_bias_y_deg"
+  ],
+  "best_parameters": [
+    1.1000000000000005,
+    0.6268,
+    0.4,
+    0.2
+  ],
+  "near_fit_parameters": [
+    [
+      1.0000000000000004,
+      0.3,
+      0.0,
+      0.2
+    ],
+    [
+      1.0500000000000003,
+      0.3,
+      0.0,
+      0.2
+    ],
+    [
+      1.1000000000000005,
+      0.6268,
+      0.4,
+      0.2
+    ]
+  ],
+  "fit_rmse_mm": 1.0721991455673412,
+  "holdout_rmse_mm": 6.255578324583998,
+  "holdout_end_s": 1.1828842410258948,
+  "holdout_predicted_displacement_mm": [
+    -18.515436576882244,
+    1.1315670011774759
+  ],
+  "holdout_observed_displacement_mm": [
+    -31.073771374926196,
+    -7.106040079077616
+  ],
+  "assumptions": "Fit the observed planar displacement on the stronger single roll using measured encoders. Constrain the breakaway grade with the quiet release. For holdout, freeze all contact parameters and replay measured roll AND pitch. For the middle pulse, hold pitch constant, simulate the nominal actuator model and propagate contact fits within 0.30 mm of best training RMSE. Hold the last simulated actuator position after 3 s. Right release at (9,0) mm from physical center. Future visual brake and actuator scatter are excluded. Correlated grid points, not success probabilities.",
+  "middle_pulse_forecast": [
+    {
+      "start_count": 2089,
+      "grade_deg": [
+        0.0,
+        -0.45878538298800375
+      ],
+      "weak_or_no_onset": 1,
+      "left_at_least_3mm": 2,
+      "reached_guard": 2,
+      "settled_without_guard": 0,
+      "near_fit_cases": 3
+    },
+    {
+      "start_count": 2090,
+      "grade_deg": [
+        0.08791208791208804,
+        -0.45878538298800375
+      ],
+      "weak_or_no_onset": 1,
+      "left_at_least_3mm": 2,
+      "reached_guard": 2,
+      "settled_without_guard": 0,
+      "near_fit_cases": 3
+    }
+  ]
+}

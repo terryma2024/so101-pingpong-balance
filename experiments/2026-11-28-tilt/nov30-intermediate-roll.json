@@ -1,0 +1,178 @@
+{
+  "fit_sources": [
+    "nov30-direct-empty",
+    "nov30-direct-extended-empty"
+  ],
+  "holdout": {
+    "nov30-direct-early-trigger-empty": [
+      {
+        "rmse_counts": 0.9500846502303189,
+        "observed_count_s": 2.2996823427844246,
+        "predicted_count_s": 2.323636067899842
+      },
+      {
+        "rmse_counts": 0.966717260549902,
+        "observed_count_s": 5.196853113700803,
+        "predicted_count_s": 5.324422890593774
+      },
+      {
+        "rmse_counts": 0.9669272310112179,
+        "observed_count_s": 5.047909059213099,
+        "predicted_count_s": 5.1541625190119795
+      }
+    ],
+    "nov30-direct-right-real": [
+      {
+        "rmse_counts": 0.8969216080148662,
+        "observed_count_s": 2.549938019993715,
+        "predicted_count_s": 2.7186164219840543
+      }
+    ],
+    "nov30-direct-extended-real": [
+      {
+        "rmse_counts": 1.0494856377057824,
+        "observed_count_s": 5.06616248508646,
+        "predicted_count_s": 5.326520184165976
+      }
+    ],
+    "nov30-countergrade-real": [
+      {
+        "rmse_counts": 1.0341102075132957,
+        "observed_count_s": 5.1497820058552435,
+        "predicted_count_s": 5.1559871447659225
+      }
+    ]
+  },
+  "training_rmse_counts": 0.9014883838992066,
+  "parameter_order": [
+    "positive_breakaway",
+    "negative_breakaway",
+    "positive_residual",
+    "negative_residual",
+    "response_per_tick"
+  ],
+  "best_parameters": [
+    11.0,
+    13.0,
+    6.0,
+    8.0,
+    0.55
+  ],
+  "eligible_models": 28,
+  "assumptions": "Goal register read at each tick describes the preceding interval. Screen simulates a fixed pitch and a stationary ball until encoder/deadline brake. Each prediction uses the same 2-count command slew as hardware. Model ranges span the two observed starting encoders and fits within 0.20 counts of best training RMSE. Count-seconds integrate positive measured roll excursion up to 0.70 s. This predicts motor motion only.",
+  "candidate_count": 800,
+  "ranking": "Keep near-fit launch areas between the measured quiet and overshooting runs, then minimize worst rounded encoder error outside [2089,2090] at 3 seconds, then maximize the number returned, then minimize the worst area error from 3.8 across both starts and all near fits, then the median error and finally the worst error under the best fit. Show the first three distinct nominal responses.",
+  "shortlist": [
+    {
+      "best_fit_by_start": [
+        {
+          "start": 2089,
+          "area_count_s": 4.6856897292874535,
+          "peak": 2099.9981112967407
+        },
+        {
+          "start": 2090,
+          "area_count_s": 4.140867721474054,
+          "peak": 2099.998142325376
+        }
+      ],
+      "cap": 2106,
+      "brake_goal": 2080,
+      "one_home_correction": false,
+      "within_observed_area_bracket": true,
+      "worst_home_error_counts": 2,
+      "returned_in_start_window": 32,
+      "motor_cases": 56,
+      "brake_at": 2096,
+      "deadline_s": 0.27,
+      "area_min_median_max_count_s": [
+        2.976421580238085,
+        3.8594301814965926,
+        4.725356699737585
+      ],
+      "peak_range_counts": [
+        2095.9890655135773,
+        2100.847288477657
+      ],
+      "returned_range_counts": [
+        2087.0000000000005,
+        2091.0
+      ],
+      "worst_distance_to_3_8": 0.925356699737585
+    },
+    {
+      "best_fit_by_start": [
+        {
+          "start": 2089,
+          "area_count_s": 4.875439729287465,
+          "peak": 2099.9981112967407
+        },
+        {
+          "start": 2090,
+          "area_count_s": 4.319379098068703,
+          "peak": 2099.998142325376
+        }
+      ],
+      "cap": 2106,
+      "brake_goal": 2082,
+      "one_home_correction": true,
+      "within_observed_area_bracket": true,
+      "worst_home_error_counts": 3,
+      "returned_in_start_window": 44,
+      "motor_cases": 56,
+      "brake_at": 2096,
+      "deadline_s": 0.24,
+      "area_min_median_max_count_s": [
+        2.827729913571397,
+        3.8755385059367007,
+        4.875439729287465
+      ],
+      "peak_range_counts": [
+        2095.983177713196,
+        2100.847288477657
+      ],
+      "returned_range_counts": [
+        2086.0,
+        2092.999999999066
+      ],
+      "worst_distance_to_3_8": 1.0754397292874653
+    },
+    {
+      "best_fit_by_start": [
+        {
+          "start": 2089,
+          "area_count_s": 5.173375611432469,
+          "peak": 2100.9977707904513
+        },
+        {
+          "start": 2090,
+          "area_count_s": 4.617314980213693,
+          "peak": 2100.9978018190873
+        }
+      ],
+      "cap": 2107,
+      "brake_goal": 2082,
+      "one_home_correction": false,
+      "within_observed_area_bracket": false,
+      "worst_home_error_counts": 1,
+      "returned_in_start_window": 46,
+      "motor_cases": 56,
+      "brake_at": 2097,
+      "deadline_s": 0.24,
+      "area_min_median_max_count_s": [
+        4.160484735209948,
+        4.773626757905946,
+        5.390549114063514
+      ],
+      "peak_range_counts": [
+        2099.8916814854874,
+        2101.8673603923885
+      ],
+      "returned_range_counts": [
+        2089.0000000000005,
+        2091.0000000000005
+      ],
+      "worst_distance_to_3_8": 1.5905491140635144
+    }
+  ]
+}
