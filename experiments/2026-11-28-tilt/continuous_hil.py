@@ -25,17 +25,7 @@ from hardware.temperature import SOFollower, SOFollowerRobotConfig
 from hardware.wrist_response import start_camera
 
 
-def run(
-    bus,
-    side,
-    out,
-    initial,
-    capture=False,
-    contact_release=None,
-    handle_brake=False,
-    paired_restart=False,
-    counter_dwell=None,
-):
+def held_wrist_start(bus):
     q, bias, limits = held_reference(bus)
     start = read_pair(bus, "Present_Position")
     hold = read_pair(bus, "Goal_Position")
@@ -49,6 +39,21 @@ def run(
         or not np.array_equal(hold, [2093, 2319])
     ):
         raise RuntimeError(f"空测起始姿态不符 {q}, {start}, {hold}")
+    return q, bias, limits, start, hold
+
+
+def run(
+    bus,
+    side,
+    out,
+    initial,
+    capture=False,
+    contact_release=None,
+    handle_brake=False,
+    paired_restart=False,
+    counter_dwell=None,
+):
+    q, bias, limits, start, hold = held_wrist_start(bus)
     for axis, lo, hi in (
         ("wrist_roll", 2076, 2106),
         (

@@ -209,6 +209,14 @@ PYTHONPATH=. /data/work/venvs/so101-real-lerobot-061/bin/python \
 
 把球轻放在实物中心附近，松手、手移开后按 Enter。窗口持续观察，可按 Esc 结束。记录包含按键前最多 10 秒的画面，之后按 30 秒分段保存双视角 MJPEG 和逐帧时间戳。腕视坐标单位为 mm，侧视坐标为像素。用侧视核对手离球与首次离面的时刻，两者之差就是留存时间；结束时球仍在扇面则报告已观察到的下限。程序单独记录腕视首次达到径向 40 mm 的时刻。固定持位对照全程只读。
 
+空扇面上的硬件在环对照使用实测腕部编码器驱动模拟球。结束放球窗口、取下真球并核对侧视后，在已验证的起始腕位运行下列命令。固定持位组用 `--mode fixed`，主动组用 `--mode brake`，每组从相同腕位、初速和接触参数单独启动，输出到不同目录。主动组会实际移动双腕。观察持续到模拟球越过扇缘模型或达到 60 秒，40 mm 触线时锁住最近指令并继续计时。
+
+```bash
+PYTHONPATH=. /data/work/venvs/so101-real-lerobot-061/bin/python \
+  experiments/2026-11-28-tilt/retention_hil.py outputs/retention-hil-fixed-01 \
+  --launch observed_right --mode fixed --contact-fit nov30-paired-hold-real
+```
+
 #### 从本轮停球姿态启动动态平衡
 
 1. 已经持位时用 `hardware.init_tray --id my_follower --manual` 微调。如果从卸力状态开始，先取下球，运行 `hardware.init_tray --id my_follower --retighten --manual`。

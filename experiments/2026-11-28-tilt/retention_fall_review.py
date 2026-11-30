@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 
 
-from retention_screen import read
+from retention_screen import contact_fits
 from rolling_bias_transfer import ROOT, ball_interval, tray_grade
 from sim.fan_tray import edge_radius
 # Last possible contact interval and last clearly supported / first clearly off frames.
@@ -24,9 +24,7 @@ def forecast(track, clear_s, fall):
         grade = tray_grade(z["q"])
     # Initialize at the last of three real observations. All later ball positions are held out.
     speed, _ = np.polyfit(t - t[-1], xy, 1)
-    fits = {k: v["contact"] for k, v in read("nov30-continuous-catch")["fitted"].items()}
-    fits["nov30-finish-real"] = read("nov30-handle-transfer")["fitted"]["contact"]
-    fits["nov30-paired-hold-real"] = read("nov30-paired-hold-real")["fit_on_this_release"]["contact"]
+    fits = contact_fits()
     pos = np.tile(xy[-1], (len(fits), 1))
     vel = np.tile(speed, (len(fits), 1))
     contacts = np.array(list(fits.values()))

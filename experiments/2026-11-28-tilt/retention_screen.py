@@ -5,7 +5,6 @@ import json
 import numpy as np
 
 from continuous_wrist_catch import settings
-from receding_return import advance, camera_trace
 from rolling_bias_transfer import ROOT, tray_grade
 from sim.fan_tray import BALL_STOP_RADIUS_MM, edge_radius
 
@@ -34,26 +33,37 @@ def brake_target(samples, start, enc, goal, started, startup_delay):
     return target, started
 
 
-def evaluate(horizon=60., *, startup_delay=.37):
-    cfg, motors = settings()
-    fits = {name: fit["contact"] for name, fit in cfg["fitted"].items()}
+def contact_fits():
+    fits = {name: fit["contact"] for name, fit in read("nov30-continuous-catch")["fitted"].items()}
     fits["nov30-finish-real"] = read("nov30-handle-transfer")["fitted"]["contact"]
     fits["nov30-paired-hold-real"] = read("nov30-paired-hold-real")["fit_on_this_release"]["contact"]
+    return fits
+
+
+def launches():
     first = read("center-brake-push")["rightward_free_roll_fit"]
     other = read("advanced-preload-push")
     faster = np.array(other["free_displacement_right_tip_mm"]) / np.ptp(other["observed_time_from_enter_s"])
-    launches = {
+    return {
         "rest": ([0., 0.], [0., 0.]),
         "observed_right": (first["first_mm"], first["initial_velocity_mm_s"]),
         "observed_diagonal": (other["first_xy_mm"], faster),
         "mirrored_right": (-np.array(first["first_mm"]), -np.array(first["initial_velocity_mm_s"])),
     }
+
+
+def evaluate(horizon=60., *, startup_delay=.37):
+    from receding_return import advance, camera_trace
+
+    _, motors = settings()
+    fits = contact_fits()
+    scenarios = launches()
     with np.load(ROOT / "nov30-counter-dwell-hil.npz") as z:
         start, hold = z["hold-repeat_start"], z["hold-repeat_hold"]
         grade = tray_grade(z["hold-repeat_launch_q_deg"])
-    cases = [(launch, contact, active) for launch in launches for contact in fits for active in (False, True)]
-    initial = np.array([launches[name][0] for name, _, _ in cases])
-    velocity = np.array([launches[name][1] for name, _, _ in cases])
+    cases = [(launch, contact, active) for launch in scenarios for contact in fits for active in (False, True)]
+    initial = np.array([scenarios[name][0] for name, _, _ in cases])
+    velocity = np.array([scenarios[name][1] for name, _, _ in cases])
     contact = np.array([fits[name] for _, name, _ in cases])
     controlled = np.array([active for _, _, active in cases])
     n = len(cases)
@@ -103,7 +113,7 @@ def evaluate(horizon=60., *, startup_delay=.37):
                          retained_s=float(first_loss[i]) if np.isfinite(first_loss[i]) else horizon,
                          censored=bool(np.isnan(first_loss[i])), command_changes=int(writes[i])))
     compared = {}
-    for name in launches:
+    for name in scenarios:
         group = [r for r in rows if r["launch"] == name]
         change = np.array([b["retained_s"] - a["retained_s"] for a, b in zip(group[::2], group[1::2], strict=True)])
         compared[name] = dict(longer=int((change > 0).sum()), shorter=int((change < 0).sum()),

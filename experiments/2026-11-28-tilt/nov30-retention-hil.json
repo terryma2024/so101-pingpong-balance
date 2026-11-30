@@ -1,0 +1,123 @@
+{
+  "fixed": {
+    "launch": "observed_right",
+    "mode": "fixed",
+    "contact_fit": "nov30-paired-hold-real",
+    "horizon_s": 60.0,
+    "start_counts": [
+      2090,
+      2344
+    ],
+    "hold_counts": [
+      2093,
+      2319
+    ],
+    "pose_deg": [
+      1.010989010989011,
+      -36.879120879120876,
+      15.252747252747254,
+      24.175824175824175,
+      3.7362637362637363
+    ],
+    "hold_goal_deg": [
+      0.8351648351648352,
+      -37.142857142857146,
+      14.989010989010989,
+      21.978021978021978,
+      4.0
+    ],
+    "initial_mm": [
+      18.182666427753873,
+      -1.8708694739743805
+    ],
+    "initial_mm_s": [
+      35.601389558799525,
+      1.6872824463326772
+    ],
+    "stop_radius_mm": 40.0,
+    "outcome": "virtual_fall",
+    "observed_s": 4.040492414031178,
+    "first_guard_s": 3.1055209760088474,
+    "virtual_fall_s": 4.040492414031178,
+    "command_changes": 0,
+    "last_verified_goal": [
+      2093,
+      2319
+    ],
+    "frames": 122,
+    "encoder_roll_min_max": [
+      2090,
+      2090
+    ],
+    "encoder_pitch_min_max": [
+      2344,
+      2344
+    ],
+    "final_virtual_right_tip_mm": [
+      -89.03514073033008,
+      15.820054989928733
+    ],
+    "virtual_final_two_s_peak_speed_mm_s": 57.63301895763096
+  },
+  "brake": {
+    "launch": "observed_right",
+    "mode": "brake",
+    "contact_fit": "nov30-paired-hold-real",
+    "horizon_s": 60.0,
+    "start_counts": [
+      2090,
+      2344
+    ],
+    "hold_counts": [
+      2093,
+      2319
+    ],
+    "pose_deg": [
+      1.010989010989011,
+      -36.879120879120876,
+      15.252747252747254,
+      24.175824175824175,
+      3.7362637362637363
+    ],
+    "hold_goal_deg": [
+      0.8351648351648352,
+      -37.142857142857146,
+      14.989010989010989,
+      21.978021978021978,
+      4.0
+    ],
+    "initial_mm": [
+      18.182666427753873,
+      -1.8708694739743805
+    ],
+    "initial_mm_s": [
+      35.601389558799525,
+      1.6872824463326772
+    ],
+    "stop_radius_mm": 40.0,
+    "outcome": "observation_limit",
+    "observed_s": 60.0073913190281,
+    "first_guard_s": null,
+    "virtual_fall_s": null,
+    "command_changes": 30,
+    "last_verified_goal": [
+      2095,
+      2314
+    ],
+    "frames": 1798,
+    "encoder_roll_min_max": [
+      2084,
+      2095
+    ],
+    "encoder_pitch_min_max": [
+      2344,
+      2344
+    ],
+    "final_virtual_right_tip_mm": [
+      -12.825426266498644,
+      4.034310026221267
+    ],
+    "virtual_final_two_s_peak_speed_mm_s": 0.0
+  },
+  "hardware": "Empty fan on the real arm. The ball trajectory and fall are modeled. A window ending with the ball still on the surface is right-censored."
+}

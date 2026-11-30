@@ -168,8 +168,10 @@ def read_pair(bus, register):
     return np.array([bus.read(register, axis, normalize=False, num_retry=2) for axis in AXES])
 
 
-def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None, countergrade=False, *, direct_roll_min=None, right_handle=False, counter_roll=False):
-    if right_handle:
+def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None, countergrade=False, *, direct_roll_min=None, right_handle=False, counter_roll=False, retention=False):
+    if retention:
+        in_range = 2076 <= goals[0] <= 2106 and 2314 <= goals[1] <= 2354
+    elif right_handle:
         roll_min, roll_max = (2076, 2103) if counter_roll else (2082, 2106)
         in_range = roll_min <= goals[0] <= roll_max and 2314 <= goals[1] <= 2354
     elif countergrade:
