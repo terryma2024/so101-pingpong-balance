@@ -46,6 +46,23 @@ class MatchedLaunchEvidence(unittest.TestCase):
 
 
 class RecordedWristSteps(unittest.TestCase):
+    def test_static_rest_pulse_replays_three_traces_and_latches_visual_return(self):
+        from rest_angle_pulse import RestAnglePulse
+
+        with np.load(EXPERIMENT / "nov30-rest-pulse-empty.npz") as data:
+            for seq in (1, 2, 3):
+                policy = RestAnglePulse(2324, [0., 0.])
+                use = (data["sequence"] == seq) & np.isin(data["phase"], ["drive", "restore"])
+                for i in np.flatnonzero(use):
+                    t = data["t"][i]
+                    enc = [data["present"][i], 2356]
+                    current = np.array([data["goal"][i], 2324])
+                    command = limited_goals(policy, t, [0., 0.], t, enc, current)
+                    self.assertEqual(command.tolist(), [data["written"][i], 2324])
+        policy = RestAnglePulse(2324, [-7., 1.])
+        self.assertEqual(policy.targets(.03, [-5., 1.], .03, [2089, 2356]).tolist(), [2093, 2324])
+        self.assertEqual(policy.targets(.06, [-7., 1.], .06, [2089, 2356]).tolist(), [2093, 2324])
+
     def test_roundtrip_tip_pulse_replays_empty_pitch_response_once(self):
         from center_predictive_control import TipDriftRoundTrip
 

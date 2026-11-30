@@ -1,0 +1,351 @@
+{
+  "assumptions": "From rest. Stick throughout or start rolling when the measured wrist crosses a threshold. Linear acceleration interpolation between the two wrist angles after onset. No local slope map, camera lag, rolling-to-stick transition or wrist-induced impulse. An earlier visual reversal changes the hardware trajectory and invalidates this nominal pulse comparison.",
+  "stationary_displacement_mm": [
+    0,
+    0
+  ],
+  "cases": [
+    {
+      "sequence": 1,
+      "breakaway_count": 2086,
+      "restored_grade": "same_day_rolling",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.9363045795398206,
+          0.9347431402746829
+        ],
+        "0.8": [
+          13.563821260827385,
+          5.913173088477761
+        ],
+        "1.0": [
+          25.444071060668968,
+          11.61643191802842
+        ]
+      }
+    },
+    {
+      "sequence": 1,
+      "breakaway_count": 2086,
+      "restored_grade": "earlier_moving_ball",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.6661479787697113,
+          0.9101972876807958
+        ],
+        "0.8": [
+          12.756045471734936,
+          5.839780302991665
+        ],
+        "1.0": [
+          23.033228585795378,
+          11.397387912267899
+        ]
+      }
+    },
+    {
+      "sequence": 1,
+      "breakaway_count": 2083,
+      "restored_grade": "same_day_rolling",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.4850123698370503,
+          0.6570192320530857
+        ],
+        "0.8": [
+          12.364920459696913,
+          5.17766251835243
+        ],
+        "1.0": [
+          23.74676453192003,
+          10.575730239967271
+        ]
+      }
+    },
+    {
+      "sequence": 1,
+      "breakaway_count": 2083,
+      "restored_grade": "earlier_moving_ball",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.380125314759809,
+          0.647489417917159
+        ],
+        "0.8": [
+          11.992286404508201,
+          5.143805782799603
+        ],
+        "1.0": [
+          21.950978583090762,
+          10.412568958456887
+        ]
+      }
+    },
+    {
+      "sequence": 1,
+      "breakaway_count": 2080,
+      "restored_grade": "same_day_rolling",
+      "travel_right_tip_mm": {
+        "0.5": [
+          0.5708968797527918,
+          0.22898870317309616
+        ],
+        "0.8": [
+          9.349424650926725,
+          3.7768353329270155
+        ],
+        "1.0": [
+          19.330348510692538,
+          8.52637195017823
+        ]
+      }
+    },
+    {
+      "sequence": 1,
+      "breakaway_count": 2080,
+      "restored_grade": "earlier_moving_ball",
+      "travel_right_tip_mm": {
+        "0.5": [
+          0.5708968797527916,
+          0.22898870317309616
+        ],
+        "0.8": [
+          9.303712450068376,
+          3.7726820198455964
+        ],
+        "1.0": [
+          18.009507615695725,
+          8.406363163362917
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "breakaway_count": 2086,
+      "restored_grade": "same_day_rolling",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.8884777346249748,
+          0.9347431402746829
+        ],
+        "0.8": [
+          13.429294297997394,
+          5.913173088477761
+        ],
+        "1.0": [
+          25.251770649109435,
+          11.61643191802842
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "breakaway_count": 2086,
+      "restored_grade": "earlier_moving_ball",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.5855377456029933,
+          0.9072186589400403
+        ],
+        "0.8": [
+          12.529305659392222,
+          5.83140204014356
+        ],
+        "1.0": [
+          22.709113937599994,
+          11.385411551842072
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "breakaway_count": 2083,
+      "restored_grade": "same_day_rolling",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.2148948495855234,
+          0.5222582834551746
+        ],
+        "0.8": [
+          11.577741644782941,
+          4.785396572433672
+        ],
+        "1.0": [
+          22.614904817111647,
+          10.01179429583461
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "breakaway_count": 2083,
+      "restored_grade": "earlier_moving_ball",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.1551508371175963,
+          0.5168300698959842
+        ],
+        "0.8": [
+          11.335885283883105,
+          4.763422019279625
+        ],
+        "1.0": [
+          21.007004584075055,
+          9.86570390976488
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "breakaway_count": 2080,
+      "restored_grade": "same_day_rolling",
+      "travel_right_tip_mm": {
+        "0.5": [
+          0.5708968797527918,
+          0.22898870317309616
+        ],
+        "0.8": [
+          9.349431422129234,
+          3.7768353329270155
+        ],
+        "1.0": [
+          19.3303864259106,
+          8.52637195017823
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "breakaway_count": 2080,
+      "restored_grade": "earlier_moving_ball",
+      "travel_right_tip_mm": {
+        "0.5": [
+          0.5708968797527916,
+          0.22898870317309616
+        ],
+        "0.8": [
+          9.303723862659218,
+          3.77268244155224
+        ],
+        "1.0": [
+          18.009571520278453,
+          8.406365524701165
+        ]
+      }
+    },
+    {
+      "sequence": 3,
+      "breakaway_count": 2086,
+      "restored_grade": "same_day_rolling",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.744642153408439,
+          0.8427089467877869
+        ],
+        "0.8": [
+          13.059867685115075,
+          5.678080563145948
+        ],
+        "1.0": [
+          24.73104916702072,
+          11.285967171466664
+        ]
+      }
+    },
+    {
+      "sequence": 3,
+      "breakaway_count": 2086,
+      "restored_grade": "earlier_moving_ball",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.5003891463994106,
+          0.8205166394794815
+        ],
+        "0.8": [
+          12.308409891465546,
+          5.60980471061868
+        ],
+        "1.0": [
+          22.396201713775874,
+          11.073827911299816
+        ]
+      }
+    },
+    {
+      "sequence": 3,
+      "breakaway_count": 2083,
+      "restored_grade": "same_day_rolling",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.2146634956367304,
+          0.5222582834551746
+        ],
+        "0.8": [
+          11.576711409091624,
+          4.785396572433672
+        ],
+        "1.0": [
+          22.612441145496128,
+          10.01179429583461
+        ]
+      }
+    },
+    {
+      "sequence": 3,
+      "breakaway_count": 2083,
+      "restored_grade": "earlier_moving_ball",
+      "travel_right_tip_mm": {
+        "0.5": [
+          1.1547608992952405,
+          0.5168156613034378
+        ],
+        "0.8": [
+          11.334148862853434,
+          4.763357856785832
+        ],
+        "1.0": [
+          21.002852164158476,
+          9.865550473695766
+        ]
+      }
+    },
+    {
+      "sequence": 3,
+      "breakaway_count": 2080,
+      "restored_grade": "same_day_rolling",
+      "travel_right_tip_mm": {
+        "0.5": [
+          0.5708968797527918,
+          0.22898870317309616
+        ],
+        "0.8": [
+          9.349224212042657,
+          3.7768353329270155
+        ],
+        "1.0": [
+          19.32914022767044,
+          8.52637195017823
+        ]
+      }
+    },
+    {
+      "sequence": 3,
+      "breakaway_count": 2080,
+      "restored_grade": "earlier_moving_ball",
+      "travel_right_tip_mm": {
+        "0.5": [
+          0.5708968797527916,
+          0.22898870317309616
+        ],
+        "0.8": [
+          9.30337461835044,
+          3.772669536625722
+        ],
+        "1.0": [
+          18.00747110301512,
+          8.406287912182478
+        ]
+      }
+    }
+  ]
+}
