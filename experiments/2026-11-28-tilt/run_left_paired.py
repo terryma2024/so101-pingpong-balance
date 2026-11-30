@@ -191,14 +191,15 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
     with np.load(ref) as archive:
         pulse_profile = str(archive.get("rest_pulse_profile", "original"))
-        continuous = pulse_profile == "continuous-capture"
+        handle_brake = pulse_profile == "continuous-handle-capture"
+        continuous = handle_brake or pulse_profile == "continuous-capture"
         visual = continuous or pulse_profile == "middle-visual-brake"
         middle = pulse_profile == "direct-middle"
         countergrade = pulse_profile == "direct-countergrade"
         extended = pulse_profile == "direct-extended" or countergrade
-        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture")):
+        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture", "continuous-handle-capture")):
             raise ValueError("直接抬缘需要对应的空载实测配置")
-        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture"):
+        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture", "continuous-handle-capture"):
             raise ValueError("未知的空扇面滚转配置")
         short_pulse = pulse_profile == "short"
         samples = None
@@ -354,7 +355,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 if continuous:
                     cfg, motors = continuous_settings()
                     policy = ContinuousCatch(
-                        initial - center, launch, preload, motors, **trial_settings(cfg)
+                        initial - center, launch, preload, motors, handle_brake=handle_brake, **trial_settings(cfg)
                     )
                 else:
                     policy = MiddleVisualBrake(initial, launch[1], preload[1])
@@ -484,6 +485,7 @@ def main():
     parser.add_argument("reference", type=Path, help="本轮空载预加载后保存的 preloaded.npz")
     profiles = parser.add_mutually_exclusive_group()
     profiles.add_argument("--direct-right", action="store_true", help="从右侧静止松手后直接抬缘一次并制动")
+    profiles.add_argument("--placed-direct-right", action="store_true", help="原地复用已松手的右侧球，重新核对静止基线、侧视和直接抬缘起始腕位")
     profiles.add_argument("--placed-right-return", action="store_true", help="复用已在右侧独立松手的球，复核新的只读基线后回中")
     profiles.add_argument("--right-return", action="store_true", help="独立右侧释放，按静止位置误差判断是否再次执行短滚转")
     profiles.add_argument("--placed-rest-angle-pulse", action="store_true", help="复用实物中心已松手的球，重新检查静止基线和侧视后执行同一次短滚转")
@@ -530,9 +532,9 @@ def main():
             tip_pulse=args.tip_pulse_roundtrip,
             matched_repeat=args.matched_center_repeat,
             rest_pulse=args.rest_angle_pulse,
-            already_placed=args.placed_rest_angle_pulse or args.placed_right_return,
+            already_placed=args.placed_rest_angle_pulse or args.placed_right_return or args.placed_direct_right,
             right_return=args.right_return or args.placed_right_return,
-            direct_right=args.direct_right,
+            direct_right=args.direct_right or args.placed_direct_right,
         )
     finally:
         bus.disconnect(disable_torque=False)

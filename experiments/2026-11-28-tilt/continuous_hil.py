@@ -18,7 +18,9 @@ from hardware.temperature import SOFollower, SOFollowerRobotConfig
 from hardware.wrist_response import start_camera
 
 
-def run(bus, side, out, initial, capture=False, contact_release=None):
+def run(
+    bus, side, out, initial, capture=False, contact_release=None, handle_brake=False
+):
     q, bias, limits = held_reference(bus)
     start = read_pair(bus, "Present_Position")
     hold = read_pair(bus, "Goal_Position")
@@ -41,9 +43,16 @@ def run(bus, side, out, initial, capture=False, contact_release=None):
             raise RuntimeError("舵机校准范围不足")
     cfg, motors = settings()
     options = trial_settings(cfg) if capture else cfg["selected"]
-    policy = ContinuousCatch(initial, start, hold, motors, **options)
+    policy = ContinuousCatch(
+        initial, start, hold, motors, handle_brake=handle_brake, **options
+    )
     contact_release = contact_release or cfg["heldout_release"]
-    contact = cfg["fitted"][contact_release]["contact"]
+    if contact_release == "nov30-finish-real":
+        contact = json.loads((ROOT / "nov30-handle-transfer.json").read_text())[
+            "fitted"
+        ]["contact"]
+    else:
+        contact = cfg["fitted"][contact_release]["contact"]
     grade = tray_grade(q)
     with np.load(ROOT / "nov30-right-return-real.npz") as z:
         active = ~np.isin(z["phase"], ["observe", "baseline"])
@@ -167,6 +176,9 @@ def run(bus, side, out, initial, capture=False, contact_release=None):
             result.update(
                 reason=reason,
                 end_hold_confirmed=hold_confirmed,
+                handle_trigger_s=policy.handle_pitch.trigger_s
+                if policy.handle_pitch
+                else None,
                 passive_radius_mm=passive_r,
                 passive_speed_mm_s=passive_v,
                 virtual_tail_radius_mm=tr,
@@ -208,6 +220,7 @@ def run(bus, side, out, initial, capture=False, contact_release=None):
                 center=center,
                 initial_mm=initial,
                 capture=capture,
+                handle_brake=handle_brake,
                 contact=contact,
                 contact_release=contact_release,
                 reason=reason,
@@ -222,10 +235,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("output", type=Path)
     ap.add_argument("--capture", action="store_true")
+    ap.add_argument("--handle-brake", action="store_true")
     ap.add_argument("--right-mm", type=float, default=9.0)
     ap.add_argument("--tip-mm", type=float, default=0.0)
-    ap.add_argument("--contact-release", choices=tuple(settings()[0]["fitted"]))
+    ap.add_argument(
+        "--contact-release", choices=(*settings()[0]["fitted"], "nov30-finish-real")
+    )
     args = ap.parse_args()
+    if args.handle_brake and not args.capture:
+        ap.error("--handle-brake requires --capture")
     if not -3.5 <= args.tip_mm <= 3.5:
         ap.error("--tip-mm must be within the scored release region [-3.5, 3.5]")
     if not 7 <= args.right_mm <= 11:
@@ -252,6 +270,7 @@ def main():
             np.array([args.right_mm, args.tip_mm]),
             args.capture,
             args.contact_release,
+            args.handle_brake,
         )
 
 

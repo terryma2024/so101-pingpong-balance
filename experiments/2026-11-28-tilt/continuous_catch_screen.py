@@ -6,7 +6,7 @@ import json
 
 import numpy as np
 
-from continuous_wrist_catch import ContinuousCatch, settings
+from continuous_wrist_catch import ContinuousCatch, settings, trial_settings
 from direct_return_screen import ROOT, tray_grade
 from intermediate_release import load_roll, paths
 from receding_return import advance, camera_trace
@@ -235,14 +235,60 @@ def capture_transfer():
         contact = config["fitted"][release]["contact"]
         for offset in ([7, -2], [9, 0], [11, 2]):
             result = run_case(
-                release, contact, camera, motors, dict(config["selected"], capture=True), offset
+                release,
+                contact,
+                camera,
+                motors,
+                dict(config["selected"], capture=True),
+                offset,
             )
             results.append(dict(release=release, **result))
     return results
 
 
+def handle_transfer():
+    source = "nov30-finish-real"
+    config, motors = settings()
+    measured_fit = fit(source)
+    camera = camera_trace("nov30-right-return-real")
+    contacts = {**config["fitted"], source: measured_fit}
+    rows = []
+    for release, model in contacts.items():
+        offsets = (
+            ([7.87, 1.97], [8, 0], [8, 1])
+            if release == source
+            else ([7.87, 1.97], [8, 0])
+        )
+        for offset in offsets:
+            comparison = {
+                key: run_case(
+                    source,
+                    model["contact"],
+                    camera,
+                    motors,
+                    dict(trial_settings(config), handle_brake=enabled),
+                    offset,
+                )
+                for key, enabled in (("original", False), ("handle", True))
+            }
+            rows.append(dict(release=release, initial_mm=offset, **comparison))
+    return dict(
+        source=source,
+        fitted=measured_fit,
+        comparison=rows,
+        assumptions="The new contact fit uses all active frames of this release. Each comparison uses the same simulated initial posture, two wrist motors, contact and delayed observations. Transfer to new real releases is unverified.",
+    )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--capture-transfer", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--capture-transfer", action="store_true")
+    modes.add_argument("--handle-transfer", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(capture_transfer() if args.capture_transfer else run(), indent=2, allow_nan=False))
+    result = (
+        handle_transfer()
+        if args.handle_transfer
+        else (capture_transfer() if args.capture_transfer else run())
+    )
+    print(json.dumps(result, indent=2, allow_nan=False))

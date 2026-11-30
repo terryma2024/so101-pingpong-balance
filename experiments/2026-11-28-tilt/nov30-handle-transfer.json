@@ -1,0 +1,489 @@
+{
+  "source": "nov30-finish-real",
+  "fitted": {
+    "contact": [
+      0.8500000000000001,
+      0.3,
+      -0.20000000000000018,
+      0.3999999999999997
+    ],
+    "rest_grade_deg": 0.19504911925173385,
+    "replay_rmse_mm": 3.1680598006650724
+  },
+  "comparison": [
+    {
+      "release": "nov30-direct-extended-real",
+      "initial_mm": [
+        7.87,
+        1.97
+      ],
+      "original": {
+        "start_mm": [
+          7.87,
+          1.97
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.7666666666666667,
+        "tail_radius_mm": 17.412740820701245,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          -17.323773461033763,
+          1.7579578947454217
+        ],
+        "wrist_tail_radius_mm": 17.520920251176985,
+        "wrist_tail_speed_mm_s": 1.9066557425701396,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          7.87,
+          1.97
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.7666666666666667,
+        "tail_radius_mm": 17.412740820701245,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          -17.323773461033763,
+          1.7579578947454217
+        ],
+        "wrist_tail_radius_mm": 17.520920251176985,
+        "wrist_tail_speed_mm_s": 1.9066557425701396,
+        "success": false
+      }
+    },
+    {
+      "release": "nov30-direct-extended-real",
+      "initial_mm": [
+        8,
+        0
+      ],
+      "original": {
+        "start_mm": [
+          8,
+          0
+        ],
+        "reason": "position",
+        "end_s": 4.6,
+        "handoff_s": 0.7666666666666667,
+        "tail_radius_mm": null,
+        "tail_speed_mm_s": null,
+        "last_xy_mm": [
+          -19.790401838527536,
+          -0.20917276293908715
+        ],
+        "wrist_tail_radius_mm": null,
+        "wrist_tail_speed_mm_s": null,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          8,
+          0
+        ],
+        "reason": "position",
+        "end_s": 4.6,
+        "handoff_s": 0.7666666666666667,
+        "tail_radius_mm": null,
+        "tail_speed_mm_s": null,
+        "last_xy_mm": [
+          -19.790401838527536,
+          -0.20917276293908715
+        ],
+        "wrist_tail_radius_mm": null,
+        "wrist_tail_speed_mm_s": null,
+        "success": false
+      }
+    },
+    {
+      "release": "nov30-countergrade-real",
+      "initial_mm": [
+        7.87,
+        1.97
+      ],
+      "original": {
+        "start_mm": [
+          7.87,
+          1.97
+        ],
+        "reason": "position",
+        "end_s": 8.133333333333333,
+        "handoff_s": 1.3666666666666667,
+        "tail_radius_mm": null,
+        "tail_speed_mm_s": null,
+        "last_xy_mm": [
+          -19.929119051979992,
+          -7.226147222704125
+        ],
+        "wrist_tail_radius_mm": null,
+        "wrist_tail_speed_mm_s": null,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          7.87,
+          1.97
+        ],
+        "reason": "position",
+        "end_s": 8.133333333333333,
+        "handoff_s": 1.3666666666666667,
+        "tail_radius_mm": null,
+        "tail_speed_mm_s": null,
+        "last_xy_mm": [
+          -19.803020642678224,
+          -6.168869777965243
+        ],
+        "wrist_tail_radius_mm": null,
+        "wrist_tail_speed_mm_s": null,
+        "success": false
+      }
+    },
+    {
+      "release": "nov30-countergrade-real",
+      "initial_mm": [
+        8,
+        0
+      ],
+      "original": {
+        "start_mm": [
+          8,
+          0
+        ],
+        "reason": "position",
+        "end_s": 8.1,
+        "handoff_s": 1.3666666666666667,
+        "tail_radius_mm": null,
+        "tail_speed_mm_s": null,
+        "last_xy_mm": [
+          -18.568840137668406,
+          -8.743198870873163
+        ],
+        "wrist_tail_radius_mm": null,
+        "wrist_tail_speed_mm_s": null,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          8,
+          0
+        ],
+        "reason": "position",
+        "end_s": 8.133333333333333,
+        "handoff_s": 1.3666666666666667,
+        "tail_radius_mm": null,
+        "tail_speed_mm_s": null,
+        "last_xy_mm": [
+          -19.607613812390646,
+          -7.8310921300641
+        ],
+        "wrist_tail_radius_mm": null,
+        "wrist_tail_speed_mm_s": null,
+        "success": false
+      }
+    },
+    {
+      "release": "nov30-middle-real",
+      "initial_mm": [
+        7.87,
+        1.97
+      ],
+      "original": {
+        "start_mm": [
+          7.87,
+          1.97
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 10.62836350835613,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          -10.466982391077558,
+          1.845099046292251
+        ],
+        "wrist_tail_radius_mm": 10.716614485555121,
+        "wrist_tail_speed_mm_s": 1.906655742570133,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          7.87,
+          1.97
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 10.62836350835613,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          -10.466982391077558,
+          1.845099046292251
+        ],
+        "wrist_tail_radius_mm": 10.716614485555121,
+        "wrist_tail_speed_mm_s": 1.906655742570133,
+        "success": false
+      }
+    },
+    {
+      "release": "nov30-middle-real",
+      "initial_mm": [
+        8,
+        0
+      ],
+      "original": {
+        "start_mm": [
+          8,
+          0
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 10.337736947789132,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          -10.336982391077555,
+          -0.12490095370775045
+        ],
+        "wrist_tail_radius_mm": 10.479449392189547,
+        "wrist_tail_speed_mm_s": 1.9066557425701385,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          8,
+          0
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 10.337736947789132,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          -10.336982391077555,
+          -0.12490095370775045
+        ],
+        "wrist_tail_radius_mm": 10.479449392189547,
+        "wrist_tail_speed_mm_s": 1.9066557425701385,
+        "success": false
+      }
+    },
+    {
+      "release": "nov30-middle-visual-real",
+      "initial_mm": [
+        7.87,
+        1.97
+      ],
+      "original": {
+        "start_mm": [
+          7.87,
+          1.97
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 3.2909867609662142,
+        "tail_speed_mm_s": 4.68987752725973,
+        "last_xy_mm": [
+          -1.2226075739401574,
+          1.855528456671198
+        ],
+        "wrist_tail_radius_mm": 3.630548789759523,
+        "wrist_tail_speed_mm_s": 4.123806844005601,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          7.87,
+          1.97
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 3.2909867609662142,
+        "tail_speed_mm_s": 4.68987752725973,
+        "last_xy_mm": [
+          -1.2226075739401574,
+          1.855528456671198
+        ],
+        "wrist_tail_radius_mm": 3.630548789759523,
+        "wrist_tail_speed_mm_s": 4.123806844005601,
+        "success": false
+      }
+    },
+    {
+      "release": "nov30-middle-visual-real",
+      "initial_mm": [
+        8,
+        0
+      ],
+      "original": {
+        "start_mm": [
+          8,
+          0
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 2.807357041509641,
+        "tail_speed_mm_s": 4.68987752725973,
+        "last_xy_mm": [
+          -1.0926075739401588,
+          -0.11447154332880026
+        ],
+        "wrist_tail_radius_mm": 2.9668334204569318,
+        "wrist_tail_speed_mm_s": 4.1238068440056,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          8,
+          0
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 2.807357041509641,
+        "tail_speed_mm_s": 4.68987752725973,
+        "last_xy_mm": [
+          -1.0926075739401588,
+          -0.11447154332880026
+        ],
+        "wrist_tail_radius_mm": 2.9668334204569318,
+        "wrist_tail_speed_mm_s": 4.1238068440056,
+        "success": false
+      }
+    },
+    {
+      "release": "nov30-finish-real",
+      "initial_mm": [
+        7.87,
+        1.97
+      ],
+      "original": {
+        "start_mm": [
+          7.87,
+          1.97
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 12.202715758727177,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          0.07556318576478747,
+          -12.202481800570146
+        ],
+        "wrist_tail_radius_mm": 12.482152358102903,
+        "wrist_tail_speed_mm_s": 1.9066557425701425,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          7.87,
+          1.97
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 4.071519205445825,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          3.7302063563888637,
+          -1.6318177530197175
+        ],
+        "wrist_tail_radius_mm": 4.114717402063976,
+        "wrist_tail_speed_mm_s": 1.906655742570134,
+        "success": true
+      }
+    },
+    {
+      "release": "nov30-finish-real",
+      "initial_mm": [
+        8,
+        0
+      ],
+      "original": {
+        "start_mm": [
+          8,
+          0
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 18.33083982325392,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          -9.185968922607588,
+          -15.863091236536448
+        ],
+        "wrist_tail_radius_mm": 18.640235122775323,
+        "wrist_tail_speed_mm_s": 1.906655742570123,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          8,
+          0
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 4.962271796265423,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          3.653588143919871,
+          -3.3578914596245393
+        ],
+        "wrist_tail_radius_mm": 5.060997418078482,
+        "wrist_tail_speed_mm_s": 1.9066557425701347,
+        "success": true
+      }
+    },
+    {
+      "release": "nov30-finish-real",
+      "initial_mm": [
+        8,
+        1
+      ],
+      "original": {
+        "start_mm": [
+          8,
+          1
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 15.279060341218864,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          -9.624953961659854,
+          -11.86633667761603
+        ],
+        "wrist_tail_radius_mm": 15.581147528433673,
+        "wrist_tail_speed_mm_s": 1.9066557425701374,
+        "success": false
+      },
+      "handle": {
+        "start_mm": [
+          8,
+          1
+        ],
+        "reason": "time",
+        "end_s": 10.4,
+        "handoff_s": 0.6333333333333333,
+        "tail_radius_mm": 4.34837423191268,
+        "tail_speed_mm_s": 0.0,
+        "last_xy_mm": [
+          3.653588143919871,
+          -2.3578914596245393
+        ],
+        "wrist_tail_radius_mm": 4.3975960054717,
+        "wrist_tail_speed_mm_s": 1.9066557425701387,
+        "success": true
+      }
+    }
+  ],
+  "assumptions": "The new contact fit uses all active frames of this release. Each comparison uses the same simulated initial posture, two wrist motors, contact and delayed observations. Transfer to new real releases is unverified."
+}

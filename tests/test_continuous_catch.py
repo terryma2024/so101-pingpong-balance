@@ -10,6 +10,7 @@ import numpy as np
 EXPERIMENT = Path(__file__).resolve().parents[1] / "experiments/2026-11-28-tilt"
 with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
     from continuous_wrist_catch import (
+        HandleDriftPitch,
         ContinuousCatch,
         RollingState,
         settings,
@@ -144,6 +145,33 @@ class ContinuousWristCatchTest(unittest.TestCase):
                 self.assertLess(
                     np.linalg.norm(z["velocity_mm_s"][passive], axis=1).max(), 3.0
                 )
+
+    def test_handle_pitch_replays_the_measured_writes_and_returns_to_hold(self):
+        with np.load(EXPERIMENT / "nov30-finish-real.npz") as z:
+            use = ~np.isin(z["phase"], ["baseline", "observe"])
+            t = z["host_s"][use] - z["action_start_host_s"]
+            frame = z["frame_host_s"][use] - z["action_start_host_s"] - 0.04
+            center = json.loads((EXPERIMENT / "nov30-finish-real.json").read_text())[
+                "center_mm"
+            ]
+            y = z["xy_mm"][use, 1] - center[1]
+            phase = z["phase"][use]
+        for seq in (1, 2):
+            with np.load(EXPERIMENT / f"nov30-handle-pitch-{seq}.npz") as z:
+                start, hold = z["start"][1], z["hold"][1]
+                policy = HandleDriftPitch(start, hold)
+                for now, enc, goal, written in zip(
+                    z["t"], z["encoder"], z["goal"], z["written"], strict=True
+                ):
+                    i = max(0, np.searchsorted(t, now, side="right") - 1)
+                    target = policy.target(now, frame[i], y[i], phase[i], enc[1], hold)
+                    self.assertEqual(
+                        goal[1] + np.clip(target - goal[1], -2, 2), written[1]
+                    )
+                self.assertEqual(policy.trigger_s, z["trigger_s"])
+                self.assertTrue(policy.finished)
+                self.assertLessEqual(abs(enc[1] - start), 1)
+                self.assertEqual(written[1], hold)
 
     def test_real_encoder_and_camera_records_reproduce_all_written_goals(self):
         config = json.loads((EXPERIMENT / "nov30-continuous-catch.json").read_text())[

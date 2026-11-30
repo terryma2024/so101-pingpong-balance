@@ -96,6 +96,48 @@ class RollingState:
         )
 
 
+class HandleDriftPitch:
+    """Briefly lower the tip on confirmed handle drift during the roll catch."""
+
+    def __init__(self, start, hold):
+        self.start, self.hold = int(start), int(hold)
+        self.reference_y = None
+        self.last_frame = -np.inf
+        self.frames = 0
+        self.trigger_s = None
+        self.finished = False
+
+    def target(self, now, frame, y, phase, encoder, ordinary):
+        if self.finished or phase == "finish":
+            return ordinary
+        if self.trigger_s is None:
+            if phase != "capture":
+                self.reference_y = None
+                self.frames = 0
+                return ordinary
+            if self.reference_y is None:
+                if abs(encoder - self.start) > 1:
+                    return ordinary
+                self.reference_y = y
+            if frame > self.last_frame:
+                if frame - self.last_frame > 0.15:
+                    self.frames = 0
+                self.last_frame = frame
+                self.frames = (
+                    self.frames + 1 if y <= min(-0.5, self.reference_y - 1.0) else 0
+                )
+            if self.frames < 2:
+                return self.start - 5
+            self.trigger_s = now
+        age = now - self.trigger_s
+        if age < 0.55:
+            return self.start + 2
+        if encoder > self.start + 1 and age < 1.55:
+            return self.start - 37
+        self.finished = True
+        return self.hold
+
+
 class ContinuousCatch:
     """After confirmed motion, choose roll and pitch from measured position and speed."""
 
@@ -116,6 +158,7 @@ class ContinuousCatch:
         compensate_capture=True,
         finish_at=None,
         protect_restart=False,
+        handle_brake=False,
     ):
         self.start = np.asarray(start)
         self.hold = np.asarray(hold)
@@ -137,6 +180,9 @@ class ContinuousCatch:
         self.cache = {}
         self.finish_at = finish_at
         self.protect_restart = protect_restart
+        self.handle_pitch = (
+            HandleDriftPitch(start[1], hold[1]) if handle_brake else None
+        )
         self.capture = capture
         self.compensate_capture = compensate_capture
         self.capturing = False
@@ -173,9 +219,21 @@ class ContinuousCatch:
             (encoder - reference) * (self.capture_previous - reference) < 0
         )
         self.capture_previous = encoder.copy()
-        return np.where(self.capture_hold, hold, neutral_target(encoder, reference, hold))
+        return np.where(
+            self.capture_hold, hold, neutral_target(encoder, reference, hold)
+        )
 
     def command(self, now, frame, xy, encoder, goal):
+        ordinary = self.wrist_targets(now, frame, xy, encoder, goal)
+        if self.handle_pitch is None:
+            return ordinary
+        target = ordinary.copy()
+        target[1] = self.handle_pitch.target(
+            now, frame, xy[1], self.phase, encoder[1], ordinary[1]
+        )
+        return target
+
+    def wrist_targets(self, now, frame, xy, encoder, goal):
         if self.finish_at is not None and now >= self.finish_at - 2.0:
             reference = self.start + [2, 0]
             hold = self.hold + [2, 0]
@@ -208,10 +266,7 @@ class ContinuousCatch:
             points = np.array([point for _, point in self.recent])
             median = np.median(points, axis=0)
             quiet_radius = np.linalg.norm(median)
-            quiet = (
-                np.max(np.linalg.norm(points - median, axis=1))
-                < 0.60
-            )
+            quiet = np.max(np.linalg.norm(points - median, axis=1)) < 0.60
         if self.capture and self.active:
             radius = np.linalg.norm(xy)
             if self.capturing and (
@@ -225,9 +280,19 @@ class ContinuousCatch:
             if (
                 not self.capturing
                 and self.capture_armed
-                and (not self.protect_restart or (self.restart_goal is None and not quiet))
+                and (
+                    not self.protect_restart
+                    or (self.restart_goal is None and not quiet)
+                )
                 and fresh
-                and (radius <= 7 or (self.compensate_capture and radius <= 8 and np.linalg.norm(p) <= 7))
+                and (
+                    radius <= 7
+                    or (
+                        self.compensate_capture
+                        and radius <= 8
+                        and np.linalg.norm(p) <= 7
+                    )
+                )
                 and xy[0] > 0
                 and v[0] < -1
             ):
