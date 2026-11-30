@@ -1,0 +1,396 @@
+{
+  "handle": {
+    "center_mm": [
+      -0.30309896374836853,
+      1.6251824449767582
+    ],
+    "baseline_relative_to_center_mm": [
+      9.0,
+      -3.5
+    ],
+    "baseline_peak_from_median_mm": 0.0,
+    "end_control_s": 2.7047619009390473,
+    "reason": "virtual_position",
+    "phases": [
+      "brake",
+      "hold",
+      "paired_brake",
+      "paired_lower",
+      "paired_raise",
+      "paired_return",
+      "raise"
+    ],
+    "pose_changed": true,
+    "initial_to_last_mm": [
+      0.11138577016148332,
+      16.083144281989455
+    ],
+    "last_relative_to_center_mm": [
+      9.111385770161483,
+      12.583144281989453
+    ],
+    "closest_mm": 8.148451477565265,
+    "max_radius_mm": 15.535535738237837,
+    "largest_frame_gap_s": 0.08819988602772355,
+    "tail_frames": 0,
+    "tail_peak_radius_mm": null,
+    "tail_peak_speed_mm_s": null,
+    "success": false,
+    "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+    "paired_start_s": 1.2020831949776039,
+    "end_hold_confirmed": false,
+    "handle_trigger_s": null,
+    "passive_radius_mm": null,
+    "passive_speed_mm_s": null,
+    "virtual_tail_radius_mm": null,
+    "virtual_tail_speed_mm_s": null,
+    "enc_min": [
+      2090,
+      2344
+    ],
+    "enc_max": [
+      2097,
+      2354
+    ],
+    "end_counts": [
+      2090,
+      2348
+    ]
+  },
+  "early": {
+    "center_mm": [
+      -0.30309896374836853,
+      1.6251824449767582
+    ],
+    "baseline_relative_to_center_mm": [
+      9.0,
+      -3.5
+    ],
+    "baseline_peak_from_median_mm": 0.0,
+    "end_control_s": 10.386618396965787,
+    "reason": "time",
+    "phases": [
+      "brake",
+      "capture",
+      "feedback",
+      "finish",
+      "hold",
+      "raise",
+      "restart"
+    ],
+    "pose_changed": true,
+    "initial_to_last_mm": [
+      -15.287079560826736,
+      -2.4852388036475617
+    ],
+    "last_relative_to_center_mm": [
+      -6.287079560826737,
+      -5.985238803647562
+    ],
+    "closest_mm": 5.102382877625031,
+    "max_radius_mm": 10.437820781794485,
+    "largest_frame_gap_s": 0.088332221028395,
+    "tail_frames": 32,
+    "tail_peak_radius_mm": 8.957513363911179,
+    "tail_peak_speed_mm_s": 1.9066557425701363,
+    "success": false,
+    "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+    "paired_start_s": null,
+    "end_hold_confirmed": true,
+    "handle_trigger_s": null,
+    "passive_radius_mm": 8.666595923960859,
+    "passive_speed_mm_s": 0.0,
+    "virtual_tail_radius_mm": 8.666595923960859,
+    "virtual_tail_speed_mm_s": 0.0,
+    "enc_min": [
+      2084,
+      2344
+    ],
+    "enc_max": [
+      2101,
+      2346
+    ],
+    "end_counts": [
+      2093,
+      2345
+    ]
+  },
+  "release": {
+    "center_mm": [
+      -0.30309896374836853,
+      1.6251824449767582
+    ],
+    "baseline_relative_to_center_mm": [
+      9.0,
+      -3.0
+    ],
+    "baseline_peak_from_median_mm": 0.0,
+    "end_control_s": 10.385288796038367,
+    "reason": "time",
+    "phases": [
+      "finish",
+      "paired_brake",
+      "paired_finish",
+      "paired_raise",
+      "paired_return"
+    ],
+    "pose_changed": true,
+    "initial_to_last_mm": [
+      -3.9769530896731524,
+      6.4589703586861775
+    ],
+    "last_relative_to_center_mm": [
+      5.023046910326848,
+      3.4589703586861775
+    ],
+    "closest_mm": 3.8624651973108675,
+    "max_radius_mm": 9.547185081460842,
+    "largest_frame_gap_s": 0.088332221028395,
+    "tail_frames": 32,
+    "tail_peak_radius_mm": 6.5255679765544485,
+    "tail_peak_speed_mm_s": 1.9066557425701336,
+    "success": false,
+    "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+    "paired_start_s": 1.9802246242761612e-07,
+    "end_hold_confirmed": true,
+    "handle_trigger_s": null,
+    "passive_radius_mm": 6.11221220082941,
+    "passive_speed_mm_s": 0.0,
+    "virtual_tail_radius_mm": 6.11221220082941,
+    "virtual_tail_speed_mm_s": 0.0,
+    "enc_min": [
+      2090,
+      2345
+    ],
+    "enc_max": [
+      2099,
+      2348
+    ],
+    "end_counts": [
+      2090,
+      2348
+    ]
+  },
+  "return": {
+    "center_mm": [
+      -0.30309896374836853,
+      1.6251824449767582
+    ],
+    "baseline_relative_to_center_mm": [
+      9.0,
+      -3.0
+    ],
+    "baseline_peak_from_median_mm": 0.0,
+    "end_control_s": 10.384956284891814,
+    "reason": "time",
+    "phases": [
+      "finish",
+      "paired_brake",
+      "paired_finish",
+      "paired_raise",
+      "paired_return"
+    ],
+    "pose_changed": true,
+    "initial_to_last_mm": [
+      -3.5712307486877766,
+      10.47379497704625
+    ],
+    "last_relative_to_center_mm": [
+      5.428769251312223,
+      7.47379497704625
+    ],
+    "closest_mm": 3.730168353801929,
+    "max_radius_mm": 9.842232956592797,
+    "largest_frame_gap_s": 0.088332221028395,
+    "tail_frames": 32,
+    "tail_peak_radius_mm": 9.715565759257206,
+    "tail_peak_speed_mm_s": 1.9066557425701207,
+    "success": false,
+    "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+    "paired_start_s": 3.6298297345638275e-07,
+    "end_hold_confirmed": true,
+    "handle_trigger_s": null,
+    "passive_radius_mm": 9.25135621212179,
+    "passive_speed_mm_s": 0.0,
+    "virtual_tail_radius_mm": 9.25135621212179,
+    "virtual_tail_speed_mm_s": 0.0,
+    "enc_min": [
+      2090,
+      2344
+    ],
+    "enc_max": [
+      2099,
+      2349
+    ],
+    "end_counts": [
+      2090,
+      2348
+    ]
+  },
+  "short": {
+    "center_mm": [
+      -0.30309896374836853,
+      1.6251824449767582
+    ],
+    "baseline_relative_to_center_mm": [
+      9.0,
+      -3.0
+    ],
+    "baseline_peak_from_median_mm": 0.0,
+    "end_control_s": 2.6712950268993154,
+    "reason": "virtual_position",
+    "phases": [
+      "paired_brake",
+      "paired_raise",
+      "paired_return"
+    ],
+    "pose_changed": true,
+    "initial_to_last_mm": [
+      -0.3852059516370172,
+      -15.489373718327712
+    ],
+    "last_relative_to_center_mm": [
+      8.614794048362983,
+      -18.489373718327712
+    ],
+    "closest_mm": 4.872140670761347,
+    "max_radius_mm": 20.397833634768613,
+    "largest_frame_gap_s": 0.08819988602772355,
+    "tail_frames": 0,
+    "tail_peak_radius_mm": null,
+    "tail_peak_speed_mm_s": null,
+    "success": false,
+    "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+    "paired_start_s": 2.7799978852272034e-07,
+    "end_hold_confirmed": false,
+    "handle_trigger_s": null,
+    "passive_radius_mm": null,
+    "passive_speed_mm_s": null,
+    "virtual_tail_radius_mm": null,
+    "virtual_tail_speed_mm_s": null,
+    "enc_min": [
+      2090,
+      2340
+    ],
+    "enc_max": [
+      2099,
+      2347
+    ],
+    "end_counts": [
+      2090,
+      2340
+    ]
+  },
+  "hold": {
+    "center_mm": [
+      -0.30309896374836853,
+      1.6251824449767582
+    ],
+    "baseline_relative_to_center_mm": [
+      9.0,
+      -3.0
+    ],
+    "baseline_peak_from_median_mm": 0.0,
+    "end_control_s": 10.384978631976992,
+    "reason": "time",
+    "phases": [
+      "finish",
+      "paired_brake",
+      "paired_finish",
+      "paired_raise",
+      "paired_return"
+    ],
+    "pose_changed": true,
+    "initial_to_last_mm": [
+      -4.367030707079239,
+      1.771565086254004
+    ],
+    "last_relative_to_center_mm": [
+      4.632969292920761,
+      -1.228434913745996
+    ],
+    "closest_mm": 4.703490291645611,
+    "max_radius_mm": 9.547185081460842,
+    "largest_frame_gap_s": 0.088332221028395,
+    "tail_frames": 32,
+    "tail_peak_radius_mm": 4.909714124938091,
+    "tail_peak_speed_mm_s": 1.9066557425701345,
+    "success": true,
+    "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+    "paired_start_s": 1.969747245311737e-07,
+    "end_hold_confirmed": true,
+    "handle_trigger_s": null,
+    "passive_radius_mm": 4.798741571081242,
+    "passive_speed_mm_s": 0.0,
+    "virtual_tail_radius_mm": 4.798741571081242,
+    "virtual_tail_speed_mm_s": 0.0,
+    "enc_min": [
+      2090,
+      2344
+    ],
+    "enc_max": [
+      2099,
+      2347
+    ],
+    "end_counts": [
+      2090,
+      2347
+    ]
+  },
+  "hold-repeat": {
+    "center_mm": [
+      -0.30309896374836853,
+      1.6251824449767582
+    ],
+    "baseline_relative_to_center_mm": [
+      8.5,
+      -2.75
+    ],
+    "baseline_peak_from_median_mm": 0.0,
+    "end_control_s": 10.384813041076995,
+    "reason": "time",
+    "phases": [
+      "finish",
+      "paired_brake",
+      "paired_finish",
+      "paired_raise",
+      "paired_return"
+    ],
+    "pose_changed": true,
+    "initial_to_last_mm": [
+      -4.366656844290578,
+      1.7714116027472278
+    ],
+    "last_relative_to_center_mm": [
+      4.133343155709422,
+      -0.9785883972527722
+    ],
+    "closest_mm": 4.149812227545446,
+    "max_radius_mm": 8.997144660545338,
+    "largest_frame_gap_s": 0.088332221028395,
+    "tail_frames": 32,
+    "tail_peak_radius_mm": 4.379468225250818,
+    "tail_peak_speed_mm_s": 1.9066557425701365,
+    "success": true,
+    "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+    "paired_start_s": 1.8801074475049973e-07,
+    "end_hold_confirmed": true,
+    "handle_trigger_s": null,
+    "passive_radius_mm": 4.253626182933368,
+    "passive_speed_mm_s": 0.0,
+    "virtual_tail_radius_mm": 4.253626182933368,
+    "virtual_tail_speed_mm_s": 0.0,
+    "enc_min": [
+      2089,
+      2344
+    ],
+    "enc_max": [
+      2099,
+      2347
+    ],
+    "end_counts": [
+      2090,
+      2347
+    ]
+  }
+}

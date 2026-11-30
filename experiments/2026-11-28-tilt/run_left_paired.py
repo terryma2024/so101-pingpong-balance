@@ -14,7 +14,7 @@ import numpy as np
 from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 import matched_center_trial as matched
-from continuous_wrist_catch import ContinuousCatch, settings as continuous_settings, trial_settings
+from continuous_wrist_catch import ContinuousCatch, HandleRestartCatch, settings as continuous_settings, trial_settings
 from rest_angle_pulse import CountergradeReturn, DirectRightPulse, MiddleRightPulse, MiddleVisualBrake, RestAnglePulse, RightReturn, match_empty_start
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
@@ -156,8 +156,10 @@ def read_pair(bus, register):
     return np.array([bus.read(register, axis, normalize=False, num_retry=2) for axis in AXES])
 
 
-def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None, countergrade=False, *, direct_roll_min=None):
-    if countergrade:
+def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None, countergrade=False, *, direct_roll_min=None, right_handle=False):
+    if right_handle:
+        in_range = 2082 <= goals[0] <= 2106 and 2314 <= goals[1] <= 2354
+    elif countergrade:
         roll_min = 2076 if direct_roll_min is None else direct_roll_min
         roll_max = 2107 if direct_roll_max is None else direct_roll_max
         in_range = roll_min <= goals[0] <= roll_max and launch_pitch-37 <= goals[1] <= launch_pitch+2
@@ -191,15 +193,16 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
     with np.load(ref) as archive:
         pulse_profile = str(archive.get("rest_pulse_profile", "original"))
-        handle_brake = pulse_profile == "continuous-handle-capture"
+        paired_restart = pulse_profile == "handle-restart-capture"
+        handle_brake = paired_restart or pulse_profile == "continuous-handle-capture"
         continuous = handle_brake or pulse_profile == "continuous-capture"
         visual = continuous or pulse_profile == "middle-visual-brake"
         middle = pulse_profile == "direct-middle"
         countergrade = pulse_profile == "direct-countergrade"
         extended = pulse_profile == "direct-extended" or countergrade
-        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture", "continuous-handle-capture")):
+        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture", "continuous-handle-capture", "handle-restart-capture")):
             raise ValueError("直接抬缘需要对应的空载实测配置")
-        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture", "continuous-handle-capture"):
+        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture", "continuous-handle-capture", "handle-restart-capture"):
             raise ValueError("未知的空扇面滚转配置")
         short_pulse = pulse_profile == "short"
         samples = None
@@ -232,6 +235,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             low, high = (2076, origin[1]-37), (2107, origin[1]+2)
         if visual:
             low, high = (2076 if continuous else 2075, origin[1]-37), (2106, origin[1]+2)
+        if paired_restart:
+            low, high = (low[0], min(2314, low[1])), (high[0], 2354)
         launch_window = (origin[0], origin[0])
     elif center_step:
         preload_ok = abs(preload[0] - 2073) <= 1
@@ -285,10 +290,13 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         if right_return:
             with np.load(ROOT / "nov30-short-boost-real.npz") as z:
                 center = np.median(z["xy_mm"][z["phase"] == "baseline"], axis=0)
-            target_right = 8.0 if continuous else 9.0
+            target_right = 8.0 if continuous and not paired_restart else 9.0
+            target_tip = -3.0 if paired_restart else 0.0
 
             def on_right(xy):
                 x, y = xy - center
+                if paired_restart:
+                    return 7 <= x <= 11 and -3.5 <= y <= -2.5
                 if continuous:
                     return 7.0 <= x <= 9.0 and abs(y) <= 2.0
                 # On a placed retry allow the observed sub-mm localization jitter.
@@ -296,7 +304,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 allowance = .5 if already_placed else 0.
                 return 7.-allowance <= x <= 11.+allowance and abs(y) <= 3.5
             if not already_placed:
-                wait_for_placement(streams, observer, health, center + [target_right, 0.], on_right,
+                wait_for_placement(streams, observer, health, center + [target_right, target_tip], on_right,
                                    "SO101 右侧放球 · 直接抬缘" if direct_right else "SO101 右侧回中", radius_mm=2.)
             initial = baseline_and_review(sample, streams["side"], out, health, on_right)
         elif rest_pulse:
@@ -354,7 +362,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                     raise ValueError("实测俯仰起点超出校准范围")
                 if continuous:
                     cfg, motors = continuous_settings()
-                    policy = ContinuousCatch(
+                    controller = HandleRestartCatch if paired_restart else ContinuousCatch
+                    policy = controller(
                         initial - center, launch, preload, motors, handle_brake=handle_brake, **trial_settings(cfg)
                     )
                 else:
@@ -412,7 +421,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 if middle and abs(row.encoder[1]-launch[1]) > 1:
                     raise RuntimeError("固定俯仰超出中间行程空测范围")
                 write_step(bus, row, goals, launch[1] if visual else origin[1], health, direct_roll_max=high[0],
-                           countergrade=countergrade or visual, direct_roll_min=low[0])
+                           countergrade=countergrade or visual, direct_roll_min=low[0],
+                           right_handle=paired_restart and policy.paired is not None)
             else:
                 write_step(bus, row, goals, origin[1], health, center_step, tip_pulse)
             previous_goals = goals
@@ -446,7 +456,10 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                         "launch_q_deg": pose,
                         "launch_hold_goal_deg": pose + hold_bias,
                         "launch_roll_pitch_counts": launch,
+                        "control_profile": pulse_profile,
                     }
+                    if paired_restart:
+                        launch_state["paired_start_s"] = np.nan if policy.paired_start is None else policy.paired_start
                 goal, encoder = (np.stack([getattr(r, k) for r in rows]) for k in ("goal", "encoder"))
                 np.savez_compressed(
                     out / "motor.npz",

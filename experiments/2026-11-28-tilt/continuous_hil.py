@@ -7,7 +7,12 @@ from pathlib import Path
 import time
 
 import numpy as np
-from continuous_wrist_catch import ContinuousCatch, settings, trial_settings
+from continuous_wrist_catch import (
+    ContinuousCatch,
+    HandleRestartCatch,
+    settings,
+    trial_settings,
+)
 from right_return_score import score
 from rolling_bias_transfer import ROOT, ball_interval, tray_grade
 from run_left_paired import Sample, read_pair, write_step
@@ -19,7 +24,14 @@ from hardware.wrist_response import start_camera
 
 
 def run(
-    bus, side, out, initial, capture=False, contact_release=None, handle_brake=False
+    bus,
+    side,
+    out,
+    initial,
+    capture=False,
+    contact_release=None,
+    handle_brake=False,
+    paired_restart=False,
 ):
     q, bias, limits = held_reference(bus)
     start = read_pair(bus, "Present_Position")
@@ -36,14 +48,19 @@ def run(
         raise RuntimeError(f"空测起始姿态不符 {q}, {start}, {hold}")
     for axis, lo, hi in (
         ("wrist_roll", 2076, 2106),
-        ("wrist_flex", start[1] - 37, start[1] + 2),
+        (
+            "wrist_flex",
+            min(2307, start[1] - 37) if paired_restart else start[1] - 37,
+            2354 if paired_restart else start[1] + 2,
+        ),
     ):
         cal = bus.calibration[axis]
         if not cal.range_min <= lo < hi <= cal.range_max:
             raise RuntimeError("舵机校准范围不足")
     cfg, motors = settings()
     options = trial_settings(cfg) if capture else cfg["selected"]
-    policy = ContinuousCatch(
+    controller = HandleRestartCatch if paired_restart else ContinuousCatch
+    policy = controller(
         initial, start, hold, motors, handle_brake=handle_brake, **options
     )
     contact_release = contact_release or cfg["heldout_release"]
@@ -113,6 +130,7 @@ def run(
                     direct_roll_min=2076,
                     direct_roll_max=2106,
                     countergrade=True,
+                    right_handle=paired_restart and policy.paired is not None,
                 )
             rows.append(
                 (
@@ -175,6 +193,7 @@ def run(
                 tr = tv = None
             result.update(
                 reason=reason,
+                paired_start_s=policy.paired_start if paired_restart else None,
                 end_hold_confirmed=hold_confirmed,
                 handle_trigger_s=policy.handle_pitch.trigger_s
                 if policy.handle_pitch
@@ -220,6 +239,7 @@ def run(
                 center=center,
                 initial_mm=initial,
                 capture=capture,
+                paired_restart=paired_restart,
                 handle_brake=handle_brake,
                 contact=contact,
                 contact_release=contact_release,
@@ -236,12 +256,15 @@ def main():
     ap.add_argument("output", type=Path)
     ap.add_argument("--capture", action="store_true")
     ap.add_argument("--handle-brake", action="store_true")
+    ap.add_argument("--paired-restart", action="store_true")
     ap.add_argument("--right-mm", type=float, default=9.0)
     ap.add_argument("--tip-mm", type=float, default=0.0)
     ap.add_argument(
         "--contact-release", choices=(*settings()[0]["fitted"], "nov30-finish-real")
     )
     args = ap.parse_args()
+    if args.paired_restart and not args.handle_brake:
+        ap.error("--paired-restart requires --handle-brake")
     if args.handle_brake and not args.capture:
         ap.error("--handle-brake requires --capture")
     if not -3.5 <= args.tip_mm <= 3.5:
@@ -271,6 +294,7 @@ def main():
             args.capture,
             args.contact_release,
             args.handle_brake,
+            args.paired_restart,
         )
 
 

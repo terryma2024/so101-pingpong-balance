@@ -5,6 +5,7 @@ import json
 import numpy as np
 
 from rest_angle_pulse import MiddleRightPulse
+from right_handle_pulse import RightHandlePulse
 from servo_brake_transfer import ROOT, step
 
 # Planar acceleration per encoder count, in mm/s². Positive pitch lowers the tip.
@@ -348,4 +349,48 @@ class ContinuousCatch:
                 + 0.002 * (self.choices[:, axis] - goal[axis]) ** 2
             )
             target[axis] = self.choices[np.argmin(cost), axis]
+        return target
+
+
+class HandleRestartCatch(ContinuousCatch):
+    """Use the measured two-wrist pulse when a quiet ball is right and toward the handle."""
+
+    def __init__(self, *args, pitch_mode="hold", release_pulse=True, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.pitch_mode = pitch_mode
+        self.release_pulse = release_pulse
+        self.first_command = True
+        self.paired_start = None
+        self.paired = None
+
+    def command(self, now, frame, xy, encoder, goal):
+        if self.paired is None:
+            ordinary = super().command(now, frame, xy, encoder, goal)
+            at_release = (
+                self.release_pulse and self.first_command and self.initial[1] <= -2.5
+            )
+            self.first_command = False
+            if not (
+                (at_release or (self.phase == "restart" and self.restart_at == now))
+                and xy[0] >= 5.5
+                and (at_release or xy[1] <= -3.0)
+                and 2088 <= encoder[0] <= 2092
+                and abs(encoder[1] - 2344) <= 2
+                and 2082 <= goal[0] <= 2106
+                and abs(goal[1] - 2319) <= 3
+                and now <= self.finish_at - 3.4
+            ):
+                return ordinary
+            self.paired_start = now
+            self.paired = RightHandlePulse(
+                xy,
+                encoder[1],
+                self.hold[1],
+                mode=self.pitch_mode,
+            )
+        if now >= self.finish_at - 1.0:
+            self.phase = "finish"
+            return self.hold + [2, 0]
+        target = self.paired.command(now - self.paired_start, frame, xy, encoder, goal)
+        self.phase = "paired_" + self.paired.phase
         return target

@@ -1,0 +1,138 @@
+{
+  "1": {
+    "start": [
+      2089,
+      2344
+    ],
+    "peak_pitch": 2354,
+    "last": [
+      2090,
+      2342
+    ],
+    "first_over_2346_s": 0.5343026680639014,
+    "returned": false,
+    "return_floor": 2314,
+    "latch_counts": 1,
+    "correct_return": false,
+    "paired": false
+  },
+  "2": {
+    "start": [
+      2090,
+      2344
+    ],
+    "peak_pitch": 2353,
+    "last": [
+      2090,
+      2350
+    ],
+    "first_over_2346_s": 0.5342694049468264,
+    "returned": false,
+    "return_floor": 2319,
+    "latch_counts": 1,
+    "correct_return": false,
+    "paired": false
+  },
+  "3": {
+    "start": [
+      2090,
+      2344
+    ],
+    "peak_pitch": 2353,
+    "last": [
+      2090,
+      2348
+    ],
+    "first_over_2346_s": 0.5342861890094355,
+    "returned": false,
+    "return_floor": 2316,
+    "latch_counts": 1,
+    "correct_return": false,
+    "paired": false
+  },
+  "4": {
+    "start": [
+      2090,
+      2344
+    ],
+    "peak_pitch": 2354,
+    "last": [
+      2090,
+      2346
+    ],
+    "first_over_2346_s": 0.5342756439931691,
+    "returned": false,
+    "return_floor": 2314,
+    "latch_counts": 4,
+    "correct_return": false,
+    "paired": false
+  },
+  "5": {
+    "start": [
+      2090,
+      2346
+    ],
+    "peak_pitch": 2353,
+    "last": [
+      2090,
+      2344
+    ],
+    "first_over_2346_s": 0.567662768997252,
+    "returned": true,
+    "return_floor": 2314,
+    "latch_counts": 3,
+    "correct_return": true,
+    "paired": false
+  },
+  "6": {
+    "start": [
+      2090,
+      2344
+    ],
+    "peak_pitch": 2354,
+    "last": [
+      2090,
+      2344
+    ],
+    "first_over_2346_s": 0.5009370560292155,
+    "returned": true,
+    "return_floor": 2314,
+    "latch_counts": 3,
+    "correct_return": true,
+    "paired": false
+  },
+  "paired-1": {
+    "start": [
+      2090,
+      2344
+    ],
+    "peak_pitch": 2354,
+    "last": [
+      2090,
+      2344
+    ],
+    "first_over_2346_s": 0.5343171079875901,
+    "returned": true,
+    "return_floor": 2314,
+    "latch_counts": 3,
+    "correct_return": true,
+    "paired": true
+  },
+  "paired-2": {
+    "start": [
+      2090,
+      2344
+    ],
+    "peak_pitch": 2354,
+    "last": [
+      2090,
+      2344
+    ],
+    "first_over_2346_s": 0.5342691120458767,
+    "returned": true,
+    "return_floor": 2314,
+    "latch_counts": 3,
+    "correct_return": true,
+    "paired": true
+  }
+}

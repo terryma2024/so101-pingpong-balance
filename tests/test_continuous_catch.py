@@ -11,6 +11,7 @@ EXPERIMENT = Path(__file__).resolve().parents[1] / "experiments/2026-11-28-tilt"
 with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
     from continuous_wrist_catch import (
         HandleDriftPitch,
+        HandleRestartCatch,
         ContinuousCatch,
         RollingState,
         settings,
@@ -19,6 +20,60 @@ with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
 
 
 class ContinuousWristCatchTest(unittest.TestCase):
+    def test_paired_restart_reproduces_measured_hil_commands(self):
+        cfg, motors = settings()
+        with np.load(EXPERIMENT / "nov30-paired-restart-hil.npz") as z:
+            modes = {
+                "handle": "visual",
+                "early": "encoder",
+                "release": "encoder",
+                "return": "load",
+                "short": "short",
+                "hold": "hold",
+                "hold-repeat": "hold",
+            }
+            for key, mode in modes.items():
+                with self.subTest(key=key):
+                    initial, start, hold = (
+                        z[f"{key}_{k}"] for k in ("initial_mm", "start", "hold")
+                    )
+                    policy = HandleRestartCatch(
+                        initial,
+                        start,
+                        hold,
+                        motors,
+                        handle_brake=True,
+                        pitch_mode=mode,
+                        release_pulse=key not in ("handle", "early"),
+                        **trial_settings(cfg),
+                    )
+                    rows = zip(
+                        *(
+                            z[f"{key}_{k}"]
+                            for k in (
+                                "t",
+                                "frame_s",
+                                "seen_mm",
+                                "encoder",
+                                "goal",
+                                "written",
+                                "phase",
+                            )
+                        ),
+                        strict=True,
+                    )
+                    for now, frame, xy, enc, goal, written, phase in rows:
+                        if phase == "observe" or (
+                            str(z[f"{key}_reason"]) != "time"
+                            and now == z[f"{key}_t"][-1]
+                        ):
+                            continue
+                        target = policy.command(now, frame - 0.04, xy, enc, goal)
+                        np.testing.assert_array_equal(
+                            goal + np.clip(target - goal, -2, 2), written
+                        )
+                        self.assertEqual(policy.phase, phase)
+
     def test_state_estimate_uses_distinct_exposures_and_compensates_delay(self):
         enc = np.array([2089, 2344])
         state = RollingState([9.0, 0.0], enc)
