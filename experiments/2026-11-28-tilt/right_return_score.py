@@ -34,15 +34,16 @@ def score(z, start, center):
     tail_radius = None if not tail.any() else float(np.linalg.norm(xy[tail],axis=1).max())
     tail_speed = max(speeds) if speeds else None
     corrected = tail.any() and tail_radius < np.linalg.norm(xy0)
+    supplemental = bool(z.get("supplemental_placement", False))
     phases = sorted(set(z["phase"][active].tolist()))
-    return dict(center_mm=center.tolist(),baseline_relative_to_center_mm=xy0.tolist(),
+    return dict(center_mm=center.tolist(),supplemental_placement=supplemental,baseline_relative_to_center_mm=xy0.tolist(),
                 baseline_peak_from_median_mm=float(np.linalg.norm(z["xy_mm"][baseline]-center-xy0,axis=1).max()),
                 end_control_s=float(stopped),reason=str(z["reason"]),phases=phases,pose_changed=bool(np.ptp(z["present"][active])>0),
                 initial_to_last_mm=(xy[-1]-xy0).tolist(),last_relative_to_center_mm=xy[-1].tolist(),
                 closest_mm=float(np.linalg.norm(xy,axis=1).min()),max_radius_mm=float(np.linalg.norm(xy,axis=1).max()),
                 largest_frame_gap_s=float(dt.max()) if len(dt) else None,tail_frames=int(tail.sum()),
                 tail_peak_radius_mm=tail_radius,tail_peak_speed_mm_s=tail_speed,
-                success=bool(complete and np.ptp(z["present"][active])>0 and 7<=xy0[0]<=11 and abs(xy0[1])<=3.5
+                success=bool(not supplemental and complete and np.ptp(z["present"][active])>0 and 7<=xy0[0]<=11 and abs(xy0[1])<=3.5
                              and corrected and tail_radius<=6 and len(speeds)==int(tail.sum()) and tail_speed<3),
                 speed_method="Linear regression over up to 0.35 s of received, distinct frames; at least "
                              "0.20 s and four frames. Score final two seconds of active control only.")

@@ -1,0 +1,240 @@
+{
+  "through_exposure_s": 1.5208466640114784,
+  "servo_parameters": [
+    [
+      13.0,
+      10.0,
+      4.0,
+      6.0,
+      0.35
+    ],
+    [
+      13.0,
+      10.0,
+      4.0,
+      8.0,
+      0.35
+    ],
+    [
+      15.0,
+      10.0,
+      6.0,
+      8.0,
+      0.55
+    ],
+    [
+      15.0,
+      12.0,
+      6.0,
+      8.0,
+      0.55
+    ],
+    [
+      15.0,
+      11.0,
+      7.0,
+      8.0,
+      0.55
+    ],
+    [
+      15.0,
+      12.0,
+      7.0,
+      8.0,
+      0.55
+    ],
+    [
+      11.0,
+      11.0,
+      7.0,
+      8.0,
+      0.55
+    ],
+    [
+      11.0,
+      12.0,
+      7.0,
+      8.0,
+      0.55
+    ]
+  ],
+  "three_run_rmse_counts": [
+    [
+      1.0045926617420318,
+      0.8416148029503578,
+      1.1711280072174908,
+      0.9728150872386377,
+      0.9242359929376965,
+      0.9242359929376965,
+      1.0469620960838912,
+      1.0469620960838912
+    ],
+    [
+      0.5290141463093153,
+      0.7019594204925832,
+      0.3561714475552545,
+      0.5955621030962402,
+      0.6684636642088435,
+      0.6684636642088435,
+      0.6896599897571628,
+      0.6896599897571628
+    ],
+    [
+      0.5472424867305247,
+      0.7155267661076744,
+      0.5092059732736133,
+      0.6979434732667806,
+      0.7766761494661588,
+      0.7766761494661588,
+      0.6530181066673986,
+      0.6530181066673986
+    ]
+  ],
+  "candidates": [
+    {
+      "brake_s": 0.4,
+      "floor": 2082,
+      "min_peak_count": 2090.0,
+      "largest_peak_count": 2090.0,
+      "min_radius_mm": 9.756918867695854,
+      "max_radius_mm": 9.756918867695854
+    },
+    {
+      "brake_s": 0.4,
+      "floor": 2078,
+      "min_peak_count": 2090.0,
+      "largest_peak_count": 2090.0,
+      "min_radius_mm": 9.756918867695854,
+      "max_radius_mm": 9.756918867695854
+    },
+    {
+      "brake_s": 0.4,
+      "floor": 2076,
+      "min_peak_count": 2090.0,
+      "largest_peak_count": 2090.0,
+      "min_radius_mm": 9.756918867695854,
+      "max_radius_mm": 9.756918867695854
+    },
+    {
+      "brake_s": 0.433,
+      "floor": 2082,
+      "min_peak_count": 2090.0,
+      "largest_peak_count": 2093.9986373633546,
+      "min_radius_mm": 1.9608201167491004,
+      "max_radius_mm": 10.299952345508764
+    },
+    {
+      "brake_s": 0.433,
+      "floor": 2078,
+      "min_peak_count": 2090.0,
+      "largest_peak_count": 2093.9986373633546,
+      "min_radius_mm": 1.7873978526813343,
+      "max_radius_mm": 9.756918867695854
+    },
+    {
+      "brake_s": 0.433,
+      "floor": 2076,
+      "min_peak_count": 2090.0,
+      "largest_peak_count": 2093.9986373633546,
+      "min_radius_mm": 1.304335525999757,
+      "max_radius_mm": 9.756918867695854
+    },
+    {
+      "brake_s": 0.467,
+      "floor": 2082,
+      "min_peak_count": 2097.9939464027443,
+      "largest_peak_count": 2098.9931897030874,
+      "min_radius_mm": 9.854988636825917,
+      "max_radius_mm": 27.506691021276257
+    },
+    {
+      "brake_s": 0.467,
+      "floor": 2078,
+      "min_peak_count": 2097.9939464027443,
+      "largest_peak_count": 2098.9931897030874,
+      "min_radius_mm": 5.22460013674583,
+      "max_radius_mm": 21.00238283695405
+    },
+    {
+      "brake_s": 0.467,
+      "floor": 2076,
+      "min_peak_count": 2097.9939464027443,
+      "largest_peak_count": 2098.9931897030874,
+      "min_radius_mm": 3.415163312859869,
+      "max_radius_mm": 18.943972059031662
+    },
+    {
+      "brake_s": 0.5,
+      "floor": 2082,
+      "min_peak_count": 2097.9939464027443,
+      "largest_peak_count": 2098.9931897030874,
+      "min_radius_mm": 9.854988636825917,
+      "max_radius_mm": 27.506691021276257
+    },
+    {
+      "brake_s": 0.5,
+      "floor": 2078,
+      "min_peak_count": 2097.9939464027443,
+      "largest_peak_count": 2098.9931897030874,
+      "min_radius_mm": 5.22460013674583,
+      "max_radius_mm": 21.00238283695405
+    },
+    {
+      "brake_s": 0.5,
+      "floor": 2076,
+      "min_peak_count": 2097.9939464027443,
+      "largest_peak_count": 2098.9931897030874,
+      "min_radius_mm": 3.415163312859869,
+      "max_radius_mm": 18.943972059031662
+    },
+    {
+      "brake_s": 0.533,
+      "floor": 2082,
+      "min_peak_count": 2097.99877420788,
+      "largest_peak_count": 2098.9986209838653,
+      "min_radius_mm": 10.59016852929776,
+      "max_radius_mm": 25.901901625478
+    },
+    {
+      "brake_s": 0.533,
+      "floor": 2078,
+      "min_peak_count": 2097.99877420788,
+      "largest_peak_count": 2098.9986209838653,
+      "min_radius_mm": 6.861350711582354,
+      "max_radius_mm": 21.366794715685757
+    },
+    {
+      "brake_s": 0.533,
+      "floor": 2076,
+      "min_peak_count": 2097.99877420788,
+      "largest_peak_count": 2098.9986209838653,
+      "min_radius_mm": 5.957341045920614,
+      "max_radius_mm": 21.366794715685757
+    },
+    {
+      "brake_s": 0.567,
+      "floor": 2082,
+      "min_peak_count": 2097.999751815787,
+      "largest_peak_count": 2098.9997207927604,
+      "min_radius_mm": 13.023347704681616,
+      "max_radius_mm": 28.943650456029864
+    },
+    {
+      "brake_s": 0.567,
+      "floor": 2078,
+      "min_peak_count": 2097.999751815787,
+      "largest_peak_count": 2098.9997207927604,
+      "min_radius_mm": 9.99872837231887,
+      "max_radius_mm": 25.48441116394386
+    },
+    {
+      "brake_s": 0.567,
+      "floor": 2076,
+      "min_peak_count": 2097.999751815787,
+      "largest_peak_count": 2098.9997207927604,
+      "min_radius_mm": 9.814289987745621,
+      "max_radius_mm": 25.48441116394386
+    }
+  ],
+  "assumptions": "Two contact fits and eight servo fits. Pitch follows actual encoders. Brake target held through actual guard exposure only. Predicted transient radius does not measure subsequent settling or validate hardware travel."
+}

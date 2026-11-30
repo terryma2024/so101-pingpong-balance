@@ -1,0 +1,175 @@
+{
+  "center_mm": [
+    -0.30309896374836853,
+    1.6251824449767582
+  ],
+  "supplemental_placement": true,
+  "baseline_relative_to_center_mm": [
+    8.925104608836648,
+    -3.9420773092523405
+  ],
+  "baseline_peak_from_median_mm": 0.6183696524832545,
+  "end_control_s": 1.5667259179754183,
+  "reason": "球心丢失或达到 20 mm 停止线",
+  "phases": [
+    "paired_brake",
+    "paired_raise",
+    "paired_return",
+    "raise"
+  ],
+  "pose_changed": true,
+  "initial_to_last_mm": [
+    -30.82642855958079,
+    9.079284012037647
+  ],
+  "last_relative_to_center_mm": [
+    -21.901323950744143,
+    5.137206702785306
+  ],
+  "closest_mm": 3.4253879697409624,
+  "max_radius_mm": 22.495752565819647,
+  "largest_frame_gap_s": 0.08822910999879241,
+  "tail_frames": 0,
+  "tail_peak_radius_mm": null,
+  "tail_peak_speed_mm_s": null,
+  "success": false,
+  "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+  "fit_on_this_release": {
+    "contact": [
+      0.7500000000000001,
+      0.9564,
+      0.9999999999999996,
+      0.19999999999999973
+    ],
+    "rest_grade_deg": 0.38115028033773013,
+    "replay_rmse_mm": 0.8350984903489149
+  },
+  "roll_brake_comparison": {
+    "actual": {
+      "xy_at_actual_guard_exposure_mm": [
+        -23.334304488823587,
+        5.592287262970436
+      ],
+      "radius_mm": 23.995071219079847
+    },
+    "empty_0_reverse_at_0.700s": {
+      "xy_at_actual_guard_exposure_mm": [
+        -0.9010050805341755,
+        0.5002164478390123
+      ],
+      "radius_mm": 1.0305467722704658
+    },
+    "empty_0_reverse_at_0.800s": {
+      "xy_at_actual_guard_exposure_mm": [
+        -8.421226007503279,
+        3.0985623423713626
+      ],
+      "radius_mm": 8.973189848599635
+    },
+    "empty_0_reverse_at_0.933s": {
+      "xy_at_actual_guard_exposure_mm": [
+        -17.309284744460744,
+        4.973589964369022
+      ],
+      "radius_mm": 18.00966228163354
+    },
+    "empty_1_reverse_at_0.700s": {
+      "xy_at_actual_guard_exposure_mm": [
+        -0.9014635207839354,
+        0.5004069482599126
+      ],
+      "radius_mm": 1.0310400541060312
+    },
+    "empty_1_reverse_at_0.800s": {
+      "xy_at_actual_guard_exposure_mm": [
+        -8.421650699299501,
+        3.0986791023830076
+      ],
+      "radius_mm": 8.973628735386647
+    },
+    "empty_1_reverse_at_0.933s": {
+      "xy_at_actual_guard_exposure_mm": [
+        -17.309658974766375,
+        4.97364796361214
+      ],
+      "radius_mm": 18.010037975769325
+    },
+    "empty_2_reverse_at_0.700s": {
+      "xy_at_actual_guard_exposure_mm": [
+        -0.9009468432907229,
+        0.5001925866225191
+      ],
+      "radius_mm": 1.0304842736052038
+    },
+    "empty_2_reverse_at_0.800s": {
+      "xy_at_actual_guard_exposure_mm": [
+        -8.421158763837589,
+        3.098543861669938
+      ],
+      "radius_mm": 8.973120359632489
+    },
+    "empty_2_reverse_at_0.933s": {
+      "xy_at_actual_guard_exposure_mm": [
+        -17.309232088921277,
+        4.973581836853194
+      ],
+      "radius_mm": 18.009609429302404
+    }
+  },
+  "first_left_1mm_received_s": 0.7207310240482911,
+  "closest_received_s": 1.0727385169593617,
+  "first_left_of_center_received_s": 1.0287545600440353,
+  "launch_counts": [
+    2090,
+    2344
+  ],
+  "peak_counts": [
+    2098,
+    2347
+  ],
+  "guard_counts": [
+    2090,
+    2345
+  ],
+  "contact_replay_on_actual_encoders": {
+    "nov30-direct-extended-real": {
+      "last_xy_mm": [
+        8.925104608836648,
+        -3.9420773092523405
+      ],
+      "active_rmse_mm": 12.822600823188537
+    },
+    "nov30-countergrade-real": {
+      "last_xy_mm": [
+        8.925104608836648,
+        -3.9420773092523405
+      ],
+      "active_rmse_mm": 12.822600823188537
+    },
+    "nov30-middle-real": {
+      "last_xy_mm": [
+        -10.653878063615116,
+        5.756161459174063
+      ],
+      "active_rmse_mm": 4.432202030319854
+    },
+    "nov30-middle-visual-real": {
+      "last_xy_mm": [
+        0.816283478394341,
+        7.799119566557938
+      ],
+      "active_rmse_mm": 8.617635924703672
+    },
+    "nov30-finish-real": {
+      "last_xy_mm": [
+        3.2987032382078367,
+        0.5154574255740566
+      ],
+      "active_rmse_mm": 9.599509930141354
+    }
+  },
+  "side_last_second_displacement_px": [
+    31.49408460558368,
+    0.9386945839435015
+  ]
+}

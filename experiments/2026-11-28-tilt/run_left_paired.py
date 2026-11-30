@@ -195,7 +195,7 @@ def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_
                 raise RuntimeError(f"{axis} 写入后读回不符")
 
 
-def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False, tip_pulse=False, matched_repeat=False, rest_pulse=False, already_placed=False, right_return=False, direct_right=False):
+def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False, tip_pulse=False, matched_repeat=False, rest_pulse=False, already_placed=False, right_return=False, direct_right=False, supplemental=False):
     right_return = right_return or direct_right
     rest_pulse = rest_pulse or already_placed or right_return
     tip_pulse = tip_pulse or matched_repeat
@@ -204,6 +204,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     with np.load(ref) as archive:
         pulse_profile = str(archive.get("rest_pulse_profile", "original"))
         paired_restart = pulse_profile == "handle-restart-capture"
+        if supplemental and not (paired_restart and already_placed and direct_right):
+            raise ValueError("偏柄补充试验需要已放稳的球和双腕空测记录")
         handle_brake = paired_restart or pulse_profile == "continuous-handle-capture"
         continuous = handle_brake or pulse_profile == "continuous-capture"
         visual = continuous or pulse_profile == "middle-visual-brake"
@@ -318,7 +320,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             def on_right(xy):
                 if already_placed and paired_restart:
                     x, y = xy - center
-                    return 7 <= x <= 11 and -3.5 <= y < 0
+                    return 7 <= x <= 11 and (-4.5 if supplemental else -3.5) <= y < 0
                 return bool(np.all(abs(xy - target) <= half_widths))
 
             if not already_placed:
@@ -328,7 +330,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             initial = baseline_and_review(sample, streams["side"], out, health, on_right)
             if paired_restart:
                 with np.load(ROOT / "nov30-paired-restart-hil.npz") as records:
-                    verify_placed_release(records, initial - center)
+                    verify_placed_release(records, initial - center, supplemental=supplemental)
         elif rest_pulse:
             with np.load(ROOT / "nov30-brake-release.npz") as data:
                 after = (data["wrist_s"] >= 0) & (data["wrist_s"] <= 5)
@@ -498,6 +500,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                     frame_host_s=[r.frame_s for r in rows],
                     xy_mm=np.stack([r.xy for r in rows]),
                     reason=reason,
+                    supplemental_placement=supplemental,
                     observer="session_silhouette",
                     observer_weights=observer.weights,
                     observer_zero=observer.zero,
@@ -542,6 +545,7 @@ def main():
     parser.add_argument(
         "--out", type=Path, required=True, help="新的采集目录，核对 clearance.jpg 后创建 path-reviewed"
     )
+    parser.add_argument("--supplemental-placement", action="store_true", help="单列偏柄至 4.5 mm 的已放球试验，使用同样的逐拍回放和运动限制")
     args = parser.parse_args()
     cv2.setNumThreads(1)
     observer = SessionBallObserver(
@@ -574,6 +578,7 @@ def main():
             already_placed=args.placed_rest_angle_pulse or args.placed_right_return or args.placed_direct_right,
             right_return=args.right_return or args.placed_right_return,
             direct_right=args.direct_right or args.placed_direct_right,
+            supplemental=args.supplemental_placement,
         )
     finally:
         bus.disconnect(disable_torque=False)

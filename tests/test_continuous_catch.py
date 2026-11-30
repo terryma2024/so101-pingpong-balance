@@ -9,6 +9,7 @@ import numpy as np
 
 EXPERIMENT = Path(__file__).resolve().parents[1] / "experiments/2026-11-28-tilt"
 with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
+    from right_return_score import score as score_right_return
     from continuous_wrist_catch import (
         HandleDriftPitch,
         HandleRestartCatch,
@@ -82,12 +83,28 @@ class ContinuousWristCatchTest(unittest.TestCase):
                     with self.subTest(x=x, y=y):
                         verify_placed_release(archive, [x, y])
             verify_placed_release(archive, [8.48, -1.73])
+            verify_placed_release(archive, [8.86, -3.96], supplemental=True)
+            with self.assertRaisesRegex(ValueError, "范围"):
+                verify_placed_release(archive, [8.86, -3.96])
+            with self.assertRaisesRegex(ValueError, "范围"):
+                verify_placed_release(archive, [8.86, -4.6], supplemental=True)
             with self.assertRaisesRegex(ValueError, "不同的双腕动作"):
                 verify_placed_release(archive, [8., -1.08])
             with self.assertRaisesRegex(ValueError, "范围"):
                 verify_placed_release(archive, [6.80, -1.08])
             with self.assertRaisesRegex(ValueError, "距离"):
                 verify_placed_release(archive, [11., -3.])
+
+    def test_supplemental_trial_is_separate_even_when_motion_meets_standard(self):
+        t = np.arange(-30, 313) / 30
+        record = dict(
+            frame_host_s=t, host_s=t, phase=np.where(t < 0, "baseline", "hold"),
+            xy_mm=np.column_stack((np.clip(9. - 3. * t, 2., 9.), np.zeros_like(t))),
+            present=np.where(t > 0.5, 2093, 2090), reason="time",
+        )
+        self.assertTrue(score_right_return(record, 0., np.zeros(2))["success"])
+        record["supplemental_placement"] = True
+        self.assertFalse(score_right_return(record, 0., np.zeros(2))["success"])
 
     def test_state_estimate_uses_distinct_exposures_and_compensates_delay(self):
         enc = np.array([2089, 2344])

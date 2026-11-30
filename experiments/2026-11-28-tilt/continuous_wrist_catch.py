@@ -406,10 +406,11 @@ class HandleRestartCatch(ContinuousCatch):
         return target
 
 
-def verify_placed_release(archive, initial):
+def verify_placed_release(archive, initial, *, supplemental=False):
     """Check the same measured wrist actions and settling score at a new static release."""
     initial = np.asarray(initial)
-    if not (7 <= initial[0] <= 11 and -3.5 <= initial[1] < 0):
+    min_tip = -4.5 if supplemental else -3.5
+    if not (7 <= initial[0] <= 11 and min_tip <= initial[1] < 0):
         raise ValueError("实际球位超出已计分的右后方范围")
     config, motors = settings()
     for name in ("hold", "hold-repeat"):
