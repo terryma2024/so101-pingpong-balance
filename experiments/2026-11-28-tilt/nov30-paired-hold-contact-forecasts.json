@@ -1,0 +1,155 @@
+{
+  "description": "Fixed measured encoder paths. Positions are relative to physical center. The 20 mm guard uses camera origin as in the live runner. Stop reporting positions at the first virtual guard. Alternate contact parameters do not feed back into the measured command trace.",
+  "cases": [
+    {
+      "trace": "hold",
+      "contact": "nov30-finish-real",
+      "initial_mm": [
+        9.0,
+        -3.0
+      ],
+      "first_left_1mm_s": 0.801367542007938,
+      "first_guard_s": null,
+      "last_xy_mm": [
+        4.641721375085039,
+        -1.2175152328007746
+      ],
+      "peak_tail_radius_mm": 4.798741571081242
+    },
+    {
+      "trace": "hold",
+      "contact": "nov30-direct-extended-real",
+      "initial_mm": [
+        9.0,
+        -3.0
+      ],
+      "first_left_1mm_s": null,
+      "first_guard_s": null,
+      "last_xy_mm": [
+        9.0,
+        -3.0
+      ],
+      "peak_tail_radius_mm": 9.486832980505138
+    },
+    {
+      "trace": "hold",
+      "contact": "nov30-countergrade-real",
+      "initial_mm": [
+        9.0,
+        -3.0
+      ],
+      "first_left_1mm_s": null,
+      "first_guard_s": null,
+      "last_xy_mm": [
+        9.0,
+        -3.0
+      ],
+      "peak_tail_radius_mm": 9.486832980505138
+    },
+    {
+      "trace": "hold",
+      "contact": "nov30-middle-real",
+      "initial_mm": [
+        9.0,
+        -3.0
+      ],
+      "first_left_1mm_s": 0.7011904109967873,
+      "first_guard_s": 1.936740500968881,
+      "last_xy_mm": [
+        -16.665020660222808,
+        9.623641518007425
+      ],
+      "peak_tail_radius_mm": null
+    },
+    {
+      "trace": "hold",
+      "contact": "nov30-middle-visual-real",
+      "initial_mm": [
+        9.0,
+        -3.0
+      ],
+      "first_left_1mm_s": 0.767972816945985,
+      "first_guard_s": 2.304053667932749,
+      "last_xy_mm": [
+        5.339207248228115,
+        17.745444048453884
+      ],
+      "peak_tail_radius_mm": null
+    },
+    {
+      "trace": "hold-repeat",
+      "contact": "nov30-finish-real",
+      "initial_mm": [
+        8.5,
+        -2.75
+      ],
+      "first_left_1mm_s": 0.8013631930807605,
+      "first_guard_s": null,
+      "last_xy_mm": [
+        4.142095237873701,
+        -0.9676687163075508
+      ],
+      "peak_tail_radius_mm": 4.253626182933368
+    },
+    {
+      "trace": "hold-repeat",
+      "contact": "nov30-direct-extended-real",
+      "initial_mm": [
+        8.5,
+        -2.75
+      ],
+      "first_left_1mm_s": null,
+      "first_guard_s": null,
+      "last_xy_mm": [
+        8.5,
+        -2.75
+      ],
+      "peak_tail_radius_mm": 8.933784192602818
+    },
+    {
+      "trace": "hold-repeat",
+      "contact": "nov30-countergrade-real",
+      "initial_mm": [
+        8.5,
+        -2.75
+      ],
+      "first_left_1mm_s": null,
+      "first_guard_s": null,
+      "last_xy_mm": [
+        8.5,
+        -2.75
+      ],
+      "peak_tail_radius_mm": 8.933784192602818
+    },
+    {
+      "trace": "hold-repeat",
+      "contact": "nov30-middle-real",
+      "initial_mm": [
+        8.5,
+        -2.75
+      ],
+      "first_left_1mm_s": 0.7011938830837607,
+      "first_guard_s": 1.903312681009993,
+      "last_xy_mm": [
+        -16.570835865484465,
+        9.471962274783353
+      ],
+      "peak_tail_radius_mm": null
+    },
+    {
+      "trace": "hold-repeat",
+      "contact": "nov30-middle-visual-real",
+      "initial_mm": [
+        8.5,
+        -2.75
+      ],
+      "first_left_1mm_s": 0.7679720080923289,
+      "first_guard_s": 2.3039655290776864,
+      "last_xy_mm": [
+        4.839436923756577,
+        17.993442518980046
+      ],
+      "peak_tail_radius_mm": null
+    }
+  ]
+}
