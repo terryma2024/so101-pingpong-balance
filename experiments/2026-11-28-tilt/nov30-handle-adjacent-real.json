@@ -1,0 +1,164 @@
+{
+  "center_mm": [
+    -0.30309896374836853,
+    1.6251824449767582
+  ],
+  "baseline_relative_to_center_mm": [
+    7.187133544373012,
+    -1.6593759062442928
+  ],
+  "baseline_peak_from_median_mm": 0.45754308539999794,
+  "end_control_s": 7.466724746976979,
+  "reason": "球心丢失或达到 20 mm 停止线",
+  "phases": [
+    "brake",
+    "capture",
+    "feedback",
+    "hold",
+    "raise",
+    "restart"
+  ],
+  "pose_changed": true,
+  "initial_to_last_mm": [
+    -12.46320058811665,
+    -19.23973578638214
+  ],
+  "last_relative_to_center_mm": [
+    -5.276067043743637,
+    -20.899111692626434
+  ],
+  "closest_mm": 3.954995109391324,
+  "max_radius_mm": 21.554808117702013,
+  "largest_frame_gap_s": 0.0880988989956677,
+  "tail_frames": 0,
+  "tail_peak_radius_mm": null,
+  "tail_peak_speed_mm_s": null,
+  "success": false,
+  "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+  "encoder_replay": {
+    "fit": "nov30-finish-real",
+    "first_raise_max": 2098,
+    "restart_entries_s": [
+      1.5333990169456229,
+      6.200056977919303
+    ],
+    "second_capture_pitch_goal_first_reaches_2346_s": 7.333389990031719,
+    "second_capture_pitch_encoder_first_reaches_2346_s": 7.400060246000066,
+    "last_compared_frame_s": 7.460307608940639,
+    "last_observed_xy_mm": [
+      -5.276067043743637,
+      -20.899111692626434
+    ],
+    "last_predicted_xy_mm": [
+      -27.28113937858211,
+      -2.2213488804590655
+    ],
+    "encoder_replay_rmse_mm": 18.707384300142515,
+    "side_last_registered_s": 12.553158683003858,
+    "side_registered_after_7p5": 43
+  },
+  "fixed_encoder_forecasts_before_release": [
+    {
+      "trace": "hil-handle-y0",
+      "start_roll": 2089,
+      "initial_mm": [
+        8.0,
+        0.0
+      ],
+      "first_interval_roll_max": 2098,
+      "first_restart_s": null,
+      "first_left_1mm_s": 0.534,
+      "first_left_3mm_s": 0.735,
+      "last_xy_mm": [
+        3.7523717592690184,
+        -0.29574354534982844
+      ],
+      "tail_max_radius_mm": 3.764008244461714
+    },
+    {
+      "trace": "hil-handle-y0",
+      "start_roll": 2089,
+      "initial_mm": [
+        7.5,
+        1.84
+      ],
+      "first_interval_roll_max": 2098,
+      "first_restart_s": null,
+      "first_left_1mm_s": 0.534,
+      "first_left_3mm_s": 0.735,
+      "last_xy_mm": [
+        3.25237175926902,
+        1.544256454650172
+      ],
+      "tail_max_radius_mm": 3.600368044828109
+    },
+    {
+      "trace": "hil-handle-2090",
+      "start_roll": 2090,
+      "initial_mm": [
+        8.0,
+        0.0
+      ],
+      "first_interval_roll_max": 2097,
+      "first_restart_s": 1.202,
+      "first_left_1mm_s": 1.703,
+      "first_left_3mm_s": 1.837,
+      "last_xy_mm": [
+        -8.324303306157821,
+        -1.0053607121512187
+      ],
+      "tail_max_radius_mm": 8.384794314379288
+    },
+    {
+      "trace": "hil-handle-2090",
+      "start_roll": 2090,
+      "initial_mm": [
+        7.5,
+        1.84
+      ],
+      "first_interval_roll_max": 2097,
+      "first_restart_s": 1.202,
+      "first_left_1mm_s": 1.703,
+      "first_left_3mm_s": 1.837,
+      "last_xy_mm": [
+        -8.824303306157821,
+        0.8346392878487817
+      ],
+      "tail_max_radius_mm": 8.863687245153033
+    },
+    {
+      "trace": "hil-handle-2090-placement",
+      "start_roll": 2090,
+      "initial_mm": [
+        8.0,
+        0.0
+      ],
+      "first_interval_roll_max": 2099,
+      "first_restart_s": null,
+      "first_left_1mm_s": 0.501,
+      "first_left_3mm_s": 0.701,
+      "last_xy_mm": [
+        4.424967925460225,
+        -0.23819872755162838
+      ],
+      "tail_max_radius_mm": 4.43137447922865
+    },
+    {
+      "trace": "hil-handle-2090-placement",
+      "start_roll": 2090,
+      "initial_mm": [
+        7.5,
+        1.84
+      ],
+      "first_interval_roll_max": 2099,
+      "first_restart_s": null,
+      "first_left_1mm_s": 0.501,
+      "first_left_3mm_s": 0.701,
+      "last_xy_mm": [
+        3.924967925460224,
+        1.6018012724483717
+      ],
+      "tail_max_radius_mm": 4.239238201883537
+    }
+  ]
+}
