@@ -53,17 +53,20 @@ def fresh_wrist(streams):
     return streams["wrist"].latest
 
 
-def wait_for_placement(streams, observer, health, target, in_target, title, *, radius_mm=None):
+def wait_for_placement(streams, observer, health, target, in_target, title, *, radius_mm=None, half_widths=None, display_zero=None):
     window = tk.Tk()
     window.title(title)
-    tk.Label(window, text="在绿圈静止松手，手移开后按 Enter。放不稳按 Esc。", font=("Sans", 16)).pack()
+    tk.Label(window, text="在绿色标记内静止松手，手移开后按 Enter。放不稳按 Esc。", font=("Sans", 16)).pack()
     label = tk.Label(window)
     label.pack()
     status = tk.StringVar()
     tk.Label(window, textvariable=status, font=("Sans", 16)).pack()
     center = tuple(np.rint(observer.pixel(target)).astype(int))
     outline = None
-    if radius_mm is not None:
+    if half_widths is not None:
+        corners = np.array([[-1,-1], [1,-1], [1,1], [-1,1]]) * half_widths
+        outline = np.rint([observer.pixel(target + corner) for corner in corners]).astype(np.int32)
+    elif radius_mm is not None:
         angles = np.linspace(0., 2*np.pi, 48, endpoint=False)
         offsets = radius_mm * np.column_stack((np.cos(angles), np.sin(angles)))
         outline = np.rint([observer.pixel(target + offset) for offset in offsets]).astype(np.int32)
@@ -93,10 +96,14 @@ def wait_for_placement(streams, observer, health, target, in_target, title, *, r
                 status.set("等待球")
             else:
                 cv2.circle(display, tuple(np.rint(circle[:2]).astype(int)), 3, (255, 255, 255), -1)
-                status.set(
-                    f"向右 {xy[0]:+.1f} mm，向尖 {xy[1]:+.1f} mm。"
-                    + ("位置合适" if in_target(xy) else "请稍向绿圈移动")
-                )
+                shown = xy if display_zero is None else xy - display_zero
+                hint = "位置合适"
+                if not in_target(xy):
+                    offset = np.asarray(target) - xy
+                    axis = int(np.argmax(abs(offset) / half_widths)) if half_widths is not None else int(np.argmax(abs(offset)))
+                    direction = (("左", "右"), ("柄", "尖"))[axis][int(offset[axis] > 0)]
+                    hint = f"请向{direction}移约 {abs(offset[axis]):.1f} mm"
+                status.set(f"向右 {shown[0]:+.1f} mm，向尖 {shown[1]:+.1f} mm。{hint}")
             label.photo = tk.PhotoImage(data=cv2.imencode(".ppm", display)[1].tobytes(), format="PPM")
             label.configure(image=label.photo)
             window.after(75, check)
@@ -293,19 +300,23 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             target_right = 8.0 if continuous and not paired_restart else 9.0
             target_tip = -3.0 if paired_restart else 0.0
 
-            def on_right(xy):
-                x, y = xy - center
-                if paired_restart:
-                    return 7 <= x <= 11 and -3.5 <= y <= -2.5
-                if continuous:
-                    return 7.0 <= x <= 9.0 and abs(y) <= 2.0
-                # On a placed retry allow the observed sub-mm localization jitter.
-                # The separate scorer retains the originally declared 7--11 mm range.
+            # Use the same bounds for Enter, the baseline, and the visible placement outline.
+            if paired_restart:
+                half_widths = np.array([2., .5])
+            elif continuous:
+                half_widths = np.array([1., 2.])
+            else:
                 allowance = .5 if already_placed else 0.
-                return 7.-allowance <= x <= 11.+allowance and abs(y) <= 3.5
+                half_widths = np.array([2. + allowance, 3.5])
+            target = center + [target_right, target_tip]
+
+            def on_right(xy):
+                return bool(np.all(abs(xy - target) <= half_widths))
+
             if not already_placed:
-                wait_for_placement(streams, observer, health, center + [target_right, target_tip], on_right,
-                                   "SO101 右侧放球 · 直接抬缘" if direct_right else "SO101 右侧回中", radius_mm=2.)
+                wait_for_placement(streams, observer, health, target, on_right,
+                                   "SO101 右侧放球 · 直接抬缘" if direct_right else "SO101 右侧回中",
+                                   half_widths=half_widths, display_zero=center)
             initial = baseline_and_review(sample, streams["side"], out, health, on_right)
         elif rest_pulse:
             with np.load(ROOT / "nov30-brake-release.npz") as data:
