@@ -63,6 +63,28 @@ class RecordedWristSteps(unittest.TestCase):
         self.assertEqual(policy.targets(.03, [-5., 1.], .03, [2089, 2356]).tolist(), [2093, 2324])
         self.assertEqual(policy.targets(.06, [-7., 1.], .06, [2089, 2356]).tolist(), [2093, 2324])
 
+    def test_short_pulse_boosts_a_stalled_return_only_once(self):
+        from rest_angle_pulse import RestAnglePulse
+
+        policy = RestAnglePulse(2344, [0., 0.], short=True)
+        def command(t, encoder):
+            return policy.targets(t, [0., 0.], t, [encoder, 2344]).tolist()
+        self.assertEqual(command(0., 2089), [2075, 2344])
+        self.assertEqual(command(.34, 2084), [2093, 2344])
+        self.assertEqual(command(.73, 2084), [2093, 2344])
+        self.assertEqual(command(.75, 2084), [2095, 2344])
+        self.assertEqual(command(.86, 2089), [2093, 2344])
+        self.assertEqual(command(.90, 2087), [2093, 2344])
+        with np.load(EXPERIMENT / "nov30-short-boost-empty.npz") as data:
+            boosted = []
+            for seq in (1, 2, 3):
+                use = (data["sequence"] == seq) & np.isin(data["phase"], ["drive", "restore"])
+                goals, enc = data["written"][use], data["present"][use]
+                self.assertLessEqual(np.max(np.abs(np.diff(goals))), 2)
+                self.assertTrue(np.all(enc[-20:] == 2089))
+                boosted.append(np.any(goals > 2093))
+            self.assertEqual(boosted, [False, True, False])
+
     def test_roundtrip_tip_pulse_replays_empty_pitch_response_once(self):
         from center_predictive_control import TipDriftRoundTrip
 

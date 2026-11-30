@@ -18,7 +18,7 @@ def simulate(env, grade, times, poses, sample):
     return 1000 * np.column_stack([np.interp(sample, clock, c) for c in path.T])
 
 
-def screen():
+def screen(measured_short=False):
     reference = json.loads((ROOT / "nov30-height-forecast.json").read_text())["cases"][1]["grade_deg"]
     with np.load(ROOT / "nov30-lifted-pulse-real.npz") as z:
         t = z["host_s"] - z["action_start_host_s"]
@@ -35,6 +35,15 @@ def screen():
         for seq in (1, 2):
             mask = (bench["sequence"]==seq) & np.isin(bench["phase"], ["drive","restore"])
             roll[f"early_{seq}"] = (bench["t"][mask], bench["present"][mask])
+    extra_angles = (0., .18, .35, .53, .72, 1.07)
+    if measured_short:
+        roll = {"loaded": (t, raw)}
+        with np.load(ROOT / "nov30-short-boost-empty.npz") as bench:
+            pitch_change = float(np.sum((start - bench["reference_deg"])[1:4]))
+            for seq in (1, 2, 3):
+                mask = (bench["sequence"] == seq) & np.isin(bench["phase"], ["drive", "restore"])
+                roll[f"short_{seq}"] = bench["t"][mask], bench["present"][mask]
+        extra_angles = (0., pitch_change)
     grid = np.linspace(0., stop+.01, 180)
     rows = []
     for resistance in (0., .6268, .9564):
@@ -55,7 +64,7 @@ def screen():
                     raw_path = np.interp(tt,tr,enc)
                     pose = np.tile(start, (len(tt),1))
                     pose[:,4] += (raw_path-2089)*360/4095
-                    for extra in (0., .18, .35, .53, .72, 1.07):
+                    for extra in extra_angles:
                         slope = np.array(reference) + [(raw_path[0]-2089)*360/4095, extra]
                         new = simulate(env,slope,tt-tt[0],pose,st)
                         if name=="loaded" and extra==0.:
@@ -77,4 +86,8 @@ def screen():
 
 
 if __name__ == "__main__":
-    print(json.dumps(screen(), indent=2, allow_nan=False))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--measured-short", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(screen(args.measured_short), indent=2, allow_nan=False))

@@ -181,6 +181,10 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     roundtrip = roundtrip or tip_pulse
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
     with np.load(ref) as archive:
+        pulse_profile = str(archive.get("rest_pulse_profile", "original"))
+        if rest_pulse and pulse_profile not in ("original", "short"):
+            raise ValueError("未知的空扇面滚转配置")
+        short_pulse = pulse_profile == "short"
         level = archive["home_deg"]
         hold = archive["hold_goal_deg"]
         origin = np.array([archive["launch_roll_raw"], archive["pitch_launch_raw"]], dtype=int)
@@ -290,7 +294,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         if rest_pulse:
             if not np.array_equal(rows[-1].goal, preload) or abs(launch[1] - origin[1]) > 1:
                 raise RuntimeError("放球后的持位状态与空扇面试验不符")
-            policy = RestAnglePulse(preload[1], initial)
+            policy = RestAnglePulse(preload[1], initial, short=short_pulse)
         elif predictive or early_brake_probe or roundtrip:
             if launch[0] != 2080 or preload[0] != 2073:
                 raise RuntimeError("起始编码器或预加载目标与空载制动试验不同")
