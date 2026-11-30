@@ -1,0 +1,463 @@
+{
+  "same_setup": [
+    {
+      "sessions": [
+        "retained",
+        "retained"
+      ],
+      "seconds": [
+        0.5,
+        3.0
+      ],
+      "gripper_inliers": 69,
+      "gripper_tracks": 69,
+      "fan_tracks": 64,
+      "fan_shift_px": [
+        0.002788543701171875,
+        0.005123138427734375
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        0.012962595741299765,
+        0.006963148449422363
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          0.025000000000000355,
+          0.9878656503801758
+        ],
+        "near_starting_ball_height": [
+          0.0,
+          0.9949348295233118
+        ],
+        "near_pad": [
+          -0.04999999999999982,
+          0.9930880196752858
+        ]
+      }
+    },
+    {
+      "sessions": [
+        "retained",
+        "retained"
+      ],
+      "seconds": [
+        3.0,
+        8.0
+      ],
+      "gripper_inliers": 69,
+      "gripper_tracks": 69,
+      "fan_tracks": 63,
+      "fan_shift_px": [
+        0.014801025390625,
+        0.02556610107421875
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        0.007350856569416919,
+        0.0046108824969621764
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          0.05000000000000071,
+          0.9942980829853466
+        ],
+        "near_starting_ball_height": [
+          0.0,
+          0.994228710472906
+        ],
+        "near_pad": [
+          0.0,
+          0.9984447478523599
+        ]
+      }
+    },
+    {
+      "sessions": [
+        "repeat",
+        "repeat"
+      ],
+      "seconds": [
+        0.5,
+        1.5
+      ],
+      "gripper_inliers": 74,
+      "gripper_tracks": 74,
+      "fan_tracks": 55,
+      "fan_shift_px": [
+        0.0015869140625,
+        0.00186920166015625
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        0.003657328039338381,
+        -0.009587314960100457
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          4.440892098500626e-16,
+          0.9919123860265898
+        ],
+        "near_starting_ball_height": [
+          0.0,
+          0.9945146839211141
+        ],
+        "near_pad": [
+          0.0,
+          0.9980327338923412
+        ]
+      }
+    },
+    {
+      "sessions": [
+        "repeat",
+        "repeat"
+      ],
+      "seconds": [
+        28.8,
+        33.0
+      ],
+      "gripper_inliers": 76,
+      "gripper_tracks": 76,
+      "fan_tracks": 59,
+      "fan_shift_px": [
+        0.0429229736328125,
+        -0.13138580322265625
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        -0.01456613074756774,
+        -0.05442779247884744
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          0.0,
+          0.9873661735853188
+        ],
+        "near_starting_ball_height": [
+          -0.04999999999999982,
+          0.9920867818041069
+        ],
+        "near_pad": [
+          -0.04999999999999982,
+          0.9932767631435004
+        ]
+      }
+    },
+    {
+      "sessions": [
+        "repeat",
+        "repeat"
+      ],
+      "seconds": [
+        33.0,
+        39.0
+      ],
+      "gripper_inliers": 76,
+      "gripper_tracks": 76,
+      "fan_tracks": 59,
+      "fan_shift_px": [
+        -0.360107421875,
+        -0.09357452392578125
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        -0.1324394192887155,
+        -0.1660829043215557
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          -0.02499999999999991,
+          0.9935872943858183
+        ],
+        "near_starting_ball_height": [
+          0.05000000000000071,
+          0.9932908581686966
+        ],
+        "near_pad": [
+          -0.04999999999999982,
+          0.996036566029036
+        ]
+      }
+    },
+    {
+      "sessions": [
+        "repeat",
+        "repeat"
+      ],
+      "seconds": [
+        39.0,
+        44.0
+      ],
+      "gripper_inliers": 64,
+      "gripper_tracks": 65,
+      "fan_tracks": 61,
+      "fan_shift_px": [
+        1.9041748046875,
+        0.26752471923828125
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        0.45988904396756425,
+        0.44959627257550494
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          -0.04999999999999982,
+          0.9937334037529354
+        ],
+        "near_starting_ball_height": [
+          4.440892098500626e-16,
+          0.9948690560473838
+        ],
+        "near_pad": [
+          0.0,
+          0.9982548056173819
+        ]
+      }
+    }
+  ],
+  "restaged_before_touch": [
+    {
+      "sessions": [
+        "retained",
+        "repeat"
+      ],
+      "seconds": [
+        0.5,
+        0.5
+      ],
+      "gripper_inliers": 69,
+      "gripper_tracks": 69,
+      "fan_tracks": 61,
+      "fan_shift_px": [
+        -0.806396484375,
+        1.5649642944335938
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        -0.2671427187928117,
+        0.31778232870580325
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          -0.07499999999999973,
+          0.9839510297922035
+        ],
+        "near_starting_ball_height": [
+          0.0,
+          0.9944785457381011
+        ],
+        "near_pad": [
+          -0.04999999999999982,
+          0.9931811671168198
+        ]
+      }
+    },
+    {
+      "sessions": [
+        "retained",
+        "repeat"
+      ],
+      "seconds": [
+        3.0,
+        1.5
+      ],
+      "gripper_inliers": 69,
+      "gripper_tracks": 69,
+      "fan_tracks": 61,
+      "fan_shift_px": [
+        -0.8156890869140625,
+        1.5525360107421875
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        -0.316851891129474,
+        0.2840257245005091
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          -0.07499999999999973,
+          0.9924648934845715
+        ],
+        "near_starting_ball_height": [
+          0.0,
+          0.9944595468372017
+        ],
+        "near_pad": [
+          0.025000000000000355,
+          0.9978221145327619
+        ]
+      }
+    },
+    {
+      "sessions": [
+        "retained",
+        "repeat"
+      ],
+      "seconds": [
+        8.0,
+        0.5
+      ],
+      "gripper_inliers": 69,
+      "gripper_tracks": 69,
+      "fan_tracks": 56,
+      "fan_shift_px": [
+        -0.8264198303222656,
+        1.6137351989746094
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        -0.2081338967652826,
+        0.25834124144510895
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          -0.09999999999999964,
+          0.9927465100698283
+        ],
+        "near_starting_ball_height": [
+          4.440892098500626e-16,
+          0.9958711524024676
+        ],
+        "near_pad": [
+          0.025000000000000355,
+          0.9977415351923278
+        ]
+      }
+    }
+  ],
+  "across_touch": [
+    {
+      "sessions": [
+        "repeat",
+        "repeat"
+      ],
+      "seconds": [
+        0.5,
+        28.8
+      ],
+      "gripper_inliers": 56,
+      "gripper_tracks": 74,
+      "fan_tracks": 53,
+      "fan_shift_px": [
+        0.17600250244140625,
+        3.3289260864257812
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        -0.7873578024168921,
+        0.04779424548102895
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          0.8250000000000006,
+          0.9726771529374936
+        ],
+        "near_starting_ball_height": [
+          0.40000000000000036,
+          0.967064557117651
+        ],
+        "near_pad": [
+          -0.04999999999999982,
+          0.9838938242952152
+        ]
+      }
+    },
+    {
+      "sessions": [
+        "repeat",
+        "repeat"
+      ],
+      "seconds": [
+        1.5,
+        33.0
+      ],
+      "gripper_inliers": 52,
+      "gripper_tracks": 70,
+      "fan_tracks": 50,
+      "fan_shift_px": [
+        0.188385009765625,
+        3.0633087158203125
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        -1.073262940190702,
+        0.07705321739868509
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          0.8500000000000005,
+          0.9848531263020448
+        ],
+        "near_starting_ball_height": [
+          0.40000000000000036,
+          0.9794667243326509
+        ],
+        "near_pad": [
+          -0.09999999999999964,
+          0.9937266990529294
+        ]
+      }
+    },
+    {
+      "sessions": [
+        "repeat",
+        "repeat"
+      ],
+      "seconds": [
+        0.5,
+        39.0
+      ],
+      "gripper_inliers": 57,
+      "gripper_tracks": 74,
+      "fan_tracks": 53,
+      "fan_shift_px": [
+        -0.225006103515625,
+        3.0804061889648438
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        -0.984020934595236,
+        0.14864554910471384
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          0.8500000000000005,
+          0.9850028401608407
+        ],
+        "near_starting_ball_height": [
+          0.42500000000000027,
+          0.9843625988007831
+        ],
+        "near_pad": [
+          -0.09999999999999964,
+          0.9948088395230139
+        ]
+      }
+    },
+    {
+      "sessions": [
+        "repeat",
+        "repeat"
+      ],
+      "seconds": [
+        1.5,
+        44.0
+      ],
+      "gripper_inliers": 48,
+      "gripper_tracks": 70,
+      "fan_tracks": 49,
+      "fan_shift_px": [
+        1.7613372802734375,
+        3.1485595703125
+      ],
+      "fan_residual_after_gripper_similarity_px": [
+        -1.2805589724678725,
+        0.04234171062906
+      ],
+      "wrist_shift_px_and_correlation": {
+        "distal": [
+          0.8750000000000004,
+          0.9866930076750606
+        ],
+        "near_starting_ball_height": [
+          0.42500000000000027,
+          0.9884466263951862
+        ],
+        "near_pad": [
+          -0.12499999999999956,
+          0.9951790380825187
+        ]
+      }
+    }
+  ]
+}
