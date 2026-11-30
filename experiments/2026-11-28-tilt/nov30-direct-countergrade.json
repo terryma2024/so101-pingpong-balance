@@ -1,0 +1,1102 @@
+{
+  "assumptions": "Condition on the same observed onset and the same disturbances until the final camera receipt before the real guard. Reversal is spliced at the last plateau sample before descent, using the older right-active-braking stroke scaled to the requested opposite tilt. Recovery onset and scaled preloaded pitch response are hypothetical encoder paths. Only incremental gravity and linear differential damping are modelled. This does not predict the real wrist response, changed contact, later rest or full-episode success.",
+  "last_compared_s": 1.5833333333333333,
+  "pitch_trigger_replay_s": 0.5333949089981616,
+  "results": [
+    {
+      "opposite_roll_counts": 0,
+      "opposite_roll_recovery_s": 1.0,
+      "tip_up_counts": 0,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 19.838968251121795,
+          "speed_mm_s": 24.437050101868522,
+          "end_xy_mm": [
+            -17.479449291644986,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 20.9144483349063
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 19.838968251121795,
+          "speed_mm_s": 24.437050101868522,
+          "end_xy_mm": [
+            -17.479449291644986,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 20.9144483349063
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 19.838968251121795,
+          "speed_mm_s": 24.437050101868522,
+          "end_xy_mm": [
+            -17.479449291644986,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 20.9144483349063
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 19.838968251121795,
+          "speed_mm_s": 24.437050101868522,
+          "end_xy_mm": [
+            -17.479449291644986,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 20.9144483349063
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 19.838968251121795,
+          "speed_mm_s": 24.437050101868522,
+          "end_xy_mm": [
+            -17.479449291644986,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 20.9144483349063
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 19.838968251121795,
+          "speed_mm_s": 24.437050101868522,
+          "end_xy_mm": [
+            -17.479449291644986,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 20.9144483349063
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 0,
+      "opposite_roll_recovery_s": 1.0,
+      "tip_up_counts": 4,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 17.502085773414464,
+          "speed_mm_s": 24.08007015934261,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -0.8898645294473457
+          ],
+          "max_from_observer_zero_mm": 17.797744657464097
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 17.66998525724934,
+          "speed_mm_s": 22.245408479075166,
+          "end_xy_mm": [
+            -17.479449291644986,
+            2.5879009741913572
+          ],
+          "max_from_observer_zero_mm": 18.274821322033837
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 18.263215042454316,
+          "speed_mm_s": 28.32772642454469,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -5.292813632439859
+          ],
+          "max_from_observer_zero_mm": 18.156831799150567
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 17.482462581029168,
+          "speed_mm_s": 22.86529975194806,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -0.3245771986702781
+          ],
+          "max_from_observer_zero_mm": 17.830047573187045
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 19.9884707409293,
+          "speed_mm_s": 34.10410817772755,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -9.695762735432337
+          ],
+          "max_from_observer_zero_mm": 19.5282689627136
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 17.776660963677966,
+          "speed_mm_s": 24.369499521795497,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -3.2370553715319215
+          ],
+          "max_from_observer_zero_mm": 17.85545173852386
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 0,
+      "opposite_roll_recovery_s": 1.0,
+      "tip_up_counts": 7,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 19.478336946254135,
+          "speed_mm_s": 32.55753845660135,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -8.59502545968425
+          ],
+          "max_from_observer_zero_mm": 19.099678900574744
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 17.658592994058125,
+          "speed_mm_s": 23.917994735296848,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -2.5089358283165186
+          ],
+          "max_from_observer_zero_mm": 17.80449500822637
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 23.90036032961341,
+          "speed_mm_s": 44.30375259218523,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -16.30018638992113
+          ],
+          "max_from_observer_zero_mm": 23.05590517068298
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 19.0625004878947,
+          "speed_mm_s": 27.950602729773575,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -7.605772630824378
+          ],
+          "max_from_observer_zero_mm": 18.761302764638977
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 29.694912821906147,
+          "speed_mm_s": 57.34402609747875,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -24.005347320158016
+          ],
+          "max_from_observer_zero_mm": 28.584800196882437
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 21.607578160334622,
+          "speed_mm_s": 33.50157251235716,
+          "end_xy_mm": [
+            -17.479449291644986,
+            -12.702609433332247
+          ],
+          "max_from_observer_zero_mm": 20.95061839511521
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 6,
+      "opposite_roll_recovery_s": 1.0,
+      "tip_up_counts": 0,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 16.536944048858615,
+          "speed_mm_s": 18.602064800886527,
+          "end_xy_mm": [
+            -13.61679127934515,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 17.747069365893676
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 17.598917920148637,
+          "speed_mm_s": 21.54131261382054,
+          "end_xy_mm": [
+            -14.88853244044888,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 18.761151121907837
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 15.202887893091667,
+          "speed_mm_s": 16.29073702126662,
+          "end_xy_mm": [
+            -11.961366416930927,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 16.48066254044274
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 16.670052247297622,
+          "speed_mm_s": 20.33097825944047,
+          "end_xy_mm": [
+            -13.77813950422198,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 17.87390286115261
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 13.9379318786879,
+          "speed_mm_s": 14.174877221749371,
+          "end_xy_mm": [
+            -10.305941554516707,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 15.288782404634507
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 15.764685751412273,
+          "speed_mm_s": 19.144133507705863,
+          "end_xy_mm": [
+            -12.667746567995074,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 17.012876314909846
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 6,
+      "opposite_roll_recovery_s": 1.0,
+      "tip_up_counts": 4,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 13.645836860596667,
+          "speed_mm_s": 18.13055917653981,
+          "end_xy_mm": [
+            -13.61679127934515,
+            -0.8898645294473457
+          ],
+          "max_from_observer_zero_mm": 13.939298289966704
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 15.111771229161699,
+          "speed_mm_s": 19.01885721714165,
+          "end_xy_mm": [
+            -14.88853244044888,
+            2.5879009741913572
+          ],
+          "max_from_observer_zero_mm": 15.76501622637482
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 13.080067381624005,
+          "speed_mm_s": 21.695132619983728,
+          "end_xy_mm": [
+            -11.961366416930927,
+            -5.292813632439859
+          ],
+          "max_from_observer_zero_mm": 12.801118294943334
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 13.781962072059947,
+          "speed_mm_s": 18.411985011156318,
+          "end_xy_mm": [
+            -13.77813950422198,
+            -0.3245771986702781
+          ],
+          "max_from_observer_zero_mm": 14.141175721932312
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 14.1499203653912,
+          "speed_mm_s": 27.69201908797153,
+          "end_xy_mm": [
+            -10.305941554516707,
+            -9.695762735432337
+          ],
+          "max_from_observer_zero_mm": 13.329891482787104
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 13.074797535308708,
+          "speed_mm_s": 19.0578313829886,
+          "end_xy_mm": [
+            -12.667746567995074,
+            -3.2370553715319215
+          ],
+          "max_from_observer_zero_mm": 13.070614681020567
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 6,
+      "opposite_roll_recovery_s": 1.0,
+      "tip_up_counts": 7,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 16.102529844650828,
+          "speed_mm_s": 28.440476569991315,
+          "end_xy_mm": [
+            -13.61679127934515,
+            -8.59502545968425
+          ],
+          "max_from_observer_zero_mm": 15.567339401112735
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 15.098448834927016,
+          "speed_mm_s": 20.95063730779566,
+          "end_xy_mm": [
+            -14.88853244044888,
+            -2.5089358283165186
+          ],
+          "max_from_observer_zero_mm": 15.217315294215224
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 20.218070207273815,
+          "speed_mm_s": 40.38615095257772,
+          "end_xy_mm": [
+            -11.961366416930927,
+            -16.30018638992113
+          ],
+          "max_from_observer_zero_mm": 19.12518893653116
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 15.738008308219927,
+          "speed_mm_s": 24.442083631765822,
+          "end_xy_mm": [
+            -13.77813950422198,
+            -7.605772630824378
+          ],
+          "max_from_observer_zero_mm": 15.298651436087587
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 26.124110153008694,
+          "speed_mm_s": 53.7782024210438,
+          "end_xy_mm": [
+            -10.305941554516707,
+            -24.005347320158016
+          ],
+          "max_from_observer_zero_mm": 24.76738824661347
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 17.93956770735383,
+          "speed_mm_s": 29.861074844693032,
+          "end_xy_mm": [
+            -12.667746567995074,
+            -12.702609433332247
+          ],
+          "max_from_observer_zero_mm": 17.05732166814871
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 6,
+      "opposite_roll_recovery_s": 1.2,
+      "tip_up_counts": 0,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 14.05737592700835,
+          "speed_mm_s": 12.921005877621587,
+          "end_xy_mm": [
+            -10.466914742339487,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 15.400919515645548
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 15.669204604076505,
+          "speed_mm_s": 17.467398574356213,
+          "end_xy_mm": [
+            -12.54872340896006,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 16.922306728035647
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 11.988666922397394,
+          "speed_mm_s": 10.317597380636997,
+          "end_xy_mm": [
+            -7.461542792637141,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 13.471629014453933
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 14.034041666942798,
+          "speed_mm_s": 14.80643116186854,
+          "end_xy_mm": [
+            -10.43555517352366,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 15.37900579940138
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 10.388020615653982,
+          "speed_mm_s": 10.967257048432778,
+          "end_xy_mm": [
+            -4.456170842934771,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 11.99357226979841
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 12.542553092455924,
+          "speed_mm_s": 12.526931739694229,
+          "end_xy_mm": [
+            -8.322386938087265,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 13.985497264696628
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 6,
+      "opposite_roll_recovery_s": 1.2,
+      "tip_up_counts": 4,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 10.504673393503115,
+          "speed_mm_s": 12.232446774344119,
+          "end_xy_mm": [
+            -10.466914742339487,
+            -0.8898645294473457
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 12.812794021867468,
+          "speed_mm_s": 14.240744140496961,
+          "end_xy_mm": [
+            -12.54872340896006,
+            2.5879009741913572
+          ],
+          "max_from_observer_zero_mm": 13.524770245609282
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 9.148141723546727,
+          "speed_mm_s": 17.65625901519183,
+          "end_xy_mm": [
+            -7.461542792637141,
+            -5.292813632439859
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 10.440601617605811,
+          "speed_mm_s": 12.036732065488359,
+          "end_xy_mm": [
+            -10.43555517352366,
+            -0.3245771986702781
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 10.670767245293112,
+          "speed_mm_s": 26.195448155801973,
+          "end_xy_mm": [
+            -4.456170842934771,
+            -9.695762735432337
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 8.929762137123765,
+          "speed_mm_s": 12.394640296213414,
+          "end_xy_mm": [
+            -8.322386938087265,
+            -3.2370553715319215
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 6,
+      "opposite_roll_recovery_s": 1.2,
+      "tip_up_counts": 7,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 13.543661501825277,
+          "speed_mm_s": 25.095343902034397,
+          "end_xy_mm": [
+            -10.466914742339487,
+            -8.59502545968425
+          ],
+          "max_from_observer_zero_mm": 12.82855825410584
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 12.79707850195475,
+          "speed_mm_s": 16.73353123019397,
+          "end_xy_mm": [
+            -12.54872340896006,
+            -2.5089358283165186
+          ],
+          "max_from_observer_zero_mm": 12.88217211273834
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 17.92681503202745,
+          "speed_mm_s": 38.368032159302295,
+          "end_xy_mm": [
+            -7.461542792637141,
+            -16.30018638992113
+          ],
+          "max_from_observer_zero_mm": 16.602572161841017
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 12.913116939432307,
+          "speed_mm_s": 20.082260306737023,
+          "end_xy_mm": [
+            -10.43555517352366,
+            -7.605772630824378
+          ],
+          "max_from_observer_zero_mm": 12.291710688549683
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 24.415449177576882,
+          "speed_mm_s": 53.023095331690044,
+          "end_xy_mm": [
+            -4.456170842934771,
+            -24.005347320158016
+          ],
+          "max_from_observer_zero_mm": 22.88061251219256
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 15.186125600791893,
+          "speed_mm_s": 26.11723495951383,
+          "end_xy_mm": [
+            -8.322386938087265,
+            -12.702609433332247
+          ],
+          "max_from_observer_zero_mm": 14.039529754415275
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 8,
+      "opposite_roll_recovery_s": 1.0,
+      "tip_up_counts": 0,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 14.681747049901567,
+          "speed_mm_s": 15.766047286451709,
+          "end_xy_mm": [
+            -11.291597881055772,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 15.988499667604296
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 16.3725231568563,
+          "speed_mm_s": 20.193583772317975,
+          "end_xy_mm": [
+            -13.416631499447455,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 17.590512518992025
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 12.755283832190331,
+          "speed_mm_s": 12.742710516442443,
+          "end_xy_mm": [
+            -8.639661562231815,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 14.183373806083692
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 14.978953113369945,
+          "speed_mm_s": 18.453955153861635,
+          "end_xy_mm": [
+            -11.675423874219941,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 16.26899308739788
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 11.13132370027815,
+          "speed_mm_s": 10.682249349073922,
+          "end_xy_mm": [
+            -5.987725243407873,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 12.679495096549173
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 13.665363742380782,
+          "speed_mm_s": 16.78322379366849,
+          "end_xy_mm": [
+            -9.934216248992424,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 15.033221526442217
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 8,
+      "opposite_roll_recovery_s": 1.0,
+      "tip_up_counts": 4,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 11.326607682277679,
+          "speed_mm_s": 15.206860564766862,
+          "end_xy_mm": [
+            -11.291597881055772,
+            -0.8898645294473457
+          ],
+          "max_from_observer_zero_mm": 11.617989815790407
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 13.663939118870012,
+          "speed_mm_s": 17.477688814294094,
+          "end_xy_mm": [
+            -13.416631499447455,
+            2.5879009741913572
+          ],
+          "max_from_observer_zero_mm": 14.352040826294106
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 10.132010069953893,
+          "speed_mm_s": 19.174653530337075,
+          "end_xy_mm": [
+            -8.639661562231815,
+            -5.292813632439859
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 11.67993463169215,
+          "speed_mm_s": 16.315666578045175,
+          "end_xy_mm": [
+            -11.675423874219941,
+            -0.3245771986702781
+          ],
+          "max_from_observer_zero_mm": 12.048924573855059
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 11.395642527402403,
+          "speed_mm_s": 26.077408384897083,
+          "end_xy_mm": [
+            -5.987725243407873,
+            -9.695762735432337
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 10.448309909268042,
+          "speed_mm_s": 16.684714266954614,
+          "end_xy_mm": [
+            -9.934216248992424,
+            -3.2370553715319215
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 8,
+      "opposite_roll_recovery_s": 1.0,
+      "tip_up_counts": 7,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 14.190653450778214,
+          "speed_mm_s": 26.67193543240675,
+          "end_xy_mm": [
+            -11.291597881055772,
+            -8.59502545968425
+          ],
+          "max_from_observer_zero_mm": 13.52832977763988
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 13.649203631808557,
+          "speed_mm_s": 19.56225651723439,
+          "end_xy_mm": [
+            -13.416631499447455,
+            -2.5089358283165186
+          ],
+          "max_from_observer_zero_mm": 13.748164387484897
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 18.448301500573866,
+          "speed_mm_s": 39.09002107154945,
+          "end_xy_mm": [
+            -8.639661562231815,
+            -16.30018638992113
+          ],
+          "max_from_observer_zero_mm": 17.1851303925563
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 13.934249170820156,
+          "speed_mm_s": 22.904480699136798,
+          "end_xy_mm": [
+            -11.675423874219941,
+            -7.605772630824378
+          ],
+          "max_from_observer_zero_mm": 13.388520020927826
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 24.740847874556795,
+          "speed_mm_s": 52.96487857574,
+          "end_xy_mm": [
+            -5.987725243407873,
+            -24.005347320158016
+          ],
+          "max_from_observer_zero_mm": 23.247499845050864
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 16.12590893244553,
+          "speed_mm_s": 28.405325979961095,
+          "end_xy_mm": [
+            -9.934216248992424,
+            -12.702609433332247
+          ],
+          "max_from_observer_zero_mm": 15.083501299345608
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 8,
+      "opposite_roll_recovery_s": 1.2,
+      "tip_up_counts": 0,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 11.762083534105738,
+          "speed_mm_s": 10.326033598766928,
+          "end_xy_mm": [
+            -7.091762498381566,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 13.261941891825876
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 13.931237474937788,
+          "speed_mm_s": 15.024090164693543,
+          "end_xy_mm": [
+            -10.296886124129024,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 15.282500141053317
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 9.747952014349003,
+          "speed_mm_s": 12.169281644009383,
+          "end_xy_mm": [
+            -2.6398967298401335,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 11.839017948990197,
+          "speed_mm_s": 11.941875833227046,
+          "end_xy_mm": [
+            -7.218644766622186,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 13.33310749388305
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 9.557025977104095,
+          "speed_mm_s": 18.4546475356569,
+          "end_xy_mm": [
+            1.8119690387013598,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 10.256532265831572,
+          "speed_mm_s": 10.253745618082066,
+          "end_xy_mm": [
+            -4.140403409115342,
+            9.383683377535187
+          ],
+          "max_from_observer_zero_mm": 11.871808625298717
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 8,
+      "opposite_roll_recovery_s": 1.2,
+      "tip_up_counts": 4,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 7.147373938323061,
+          "speed_mm_s": 9.4502556092676,
+          "end_xy_mm": [
+            -7.091762498381566,
+            -0.8898645294473457
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 10.61711332262689,
+          "speed_mm_s": 11.109098343093303,
+          "end_xy_mm": [
+            -10.296886124129024,
+            2.5879009741913572
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 5.9146370042431045,
+          "speed_mm_s": 18.79845957608865,
+          "end_xy_mm": [
+            -2.6398967298401335,
+            -5.292813632439859
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 7.225938183002849,
+          "speed_mm_s": 8.262016308469505,
+          "end_xy_mm": [
+            -7.218644766622186,
+            -0.3245771986702781
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 9.863622398440175,
+          "speed_mm_s": 30.108051955950884,
+          "end_xy_mm": [
+            1.8119690387013598,
+            -9.695762735432337
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 5.255612986948107,
+          "speed_mm_s": 10.091698987875917,
+          "end_xy_mm": [
+            -4.140403409115342,
+            -3.2370553715319215
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        }
+      ]
+    },
+    {
+      "opposite_roll_counts": 8,
+      "opposite_roll_recovery_s": 1.2,
+      "tip_up_counts": 7,
+      "scenarios": [
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 0.0,
+          "radial_mm": 11.143049761446441,
+          "speed_mm_s": 23.863169583161138,
+          "end_xy_mm": [
+            -7.091762498381566,
+            -8.59502545968425
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 0.7,
+          "damping_s_inv": 1.5,
+          "radial_mm": 10.598142424212421,
+          "speed_mm_s": 14.164192167338621,
+          "end_xy_mm": [
+            -10.296886124129024,
+            -2.5089358283165186
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 0.0,
+          "radial_mm": 16.5125749382218,
+          "speed_mm_s": 38.906869467994355,
+          "end_xy_mm": [
+            -2.6398967298401335,
+            -16.30018638992113
+          ],
+          "max_from_observer_zero_mm": 14.967196278415452
+        },
+        {
+          "gain_fraction": 1.0,
+          "damping_s_inv": 1.5,
+          "radial_mm": 10.486019720488754,
+          "speed_mm_s": 18.074157620553322,
+          "end_xy_mm": [
+            -7.218644766622186,
+            -7.605772630824378
+          ],
+          "max_from_observer_zero_mm": 11.444308382340699
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 0.0,
+          "radial_mm": 24.07363561572348,
+          "speed_mm_s": 55.06125613398608,
+          "end_xy_mm": [
+            1.8119690387013598,
+            -24.005347320158016
+          ],
+          "max_from_observer_zero_mm": 22.43097119483206
+        },
+        {
+          "gain_fraction": 1.3,
+          "damping_s_inv": 1.5,
+          "radial_mm": 13.360360279797673,
+          "speed_mm_s": 25.106278942125808,
+          "end_xy_mm": [
+            -4.140403409115342,
+            -12.702609433332247
+          ],
+          "max_from_observer_zero_mm": 11.93541377665609
+        }
+      ]
+    }
+  ]
+}

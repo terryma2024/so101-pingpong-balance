@@ -1,0 +1,118 @@
+{
+  "assumptions": "Velocity is a causal fit to at least four distinct camera samples in the past 0.25 s. Straight-line motion followed by constant deceleration opposite to velocity. Distance is to the far intersection with the 6 mm disk; no allowance for frame age, actuator lag, cross-slope, or tracking error. It is an optimistic braking requirement.",
+  "clock": "host receipt",
+  "causal_braking": [
+    {
+      "host_s": 0.5333949089981616,
+      "position_mm": [
+        9.647229478934662,
+        1.5420233591844408
+      ],
+      "velocity_mm_s": [
+        -5.841353135554044,
+        -3.1771853351068313
+      ],
+      "distance_to_far_boundary_mm": 14.251931956789253,
+      "available_at_constant_velocity_s": 2.143307290236581,
+      "immediate_min_deceleration_mm_s2": 1.5512252388632004
+    },
+    {
+      "host_s": 0.633391133043915,
+      "position_mm": [
+        8.312139711939949,
+        1.7489134149808478
+      ],
+      "velocity_mm_s": [
+        -10.949458565797292,
+        -1.3373440461058757
+      ],
+      "distance_to_far_boundary_mm": 14.41849636146162,
+      "available_at_constant_velocity_s": 1.307109348331307,
+      "immediate_min_deceleration_mm_s2": 4.219549977034906
+    },
+    {
+      "host_s": 0.8667412840295583,
+      "position_mm": [
+        2.2664272548187228,
+        2.3965575378947506
+      ],
+      "velocity_mm_s": [
+        -27.95060882006652,
+        2.361054208575864
+      ],
+      "distance_to_far_boundary_mm": 7.474193097615506,
+      "available_at_constant_velocity_s": 0.26645818898265883,
+      "immediate_min_deceleration_mm_s2": 52.63518751202927
+    },
+    {
+      "host_s": 0.90006696106866,
+      "position_mm": [
+        0.9957564938371206,
+        2.4891601359692004
+      ],
+      "velocity_mm_s": [
+        -28.73514499100331,
+        5.46454431314913
+      ],
+      "distance_to_far_boundary_mm": 5.905406567793059,
+      "available_at_constant_velocity_s": 0.20189338005833643,
+      "immediate_min_deceleration_mm_s2": 72.43953421179032
+    },
+    {
+      "host_s": 0.9333964220713824,
+      "position_mm": [
+        -0.1342247210069445,
+        3.0263005200951056
+      ],
+      "velocity_mm_s": [
+        -28.150457460286187,
+        6.5134948140070605
+      ],
+      "distance_to_far_boundary_mm": 4.429582371728518,
+      "available_at_constant_velocity_s": 0.15330359803095617,
+      "immediate_min_deceleration_mm_s2": 94.23844054058009
+    },
+    {
+      "host_s": 1.0000619100173935,
+      "position_mm": [
+        -1.49997010067068,
+        3.2488869539989764
+      ],
+      "velocity_mm_s": [
+        -27.462341196786713,
+        8.357974883460834
+      ],
+      "distance_to_far_boundary_mm": 2.9915647018418796,
+      "available_at_constant_velocity_s": 0.1042138226601881,
+      "immediate_min_deceleration_mm_s2": 137.7265762719321
+    },
+    {
+      "host_s": 1.0333967980695888,
+      "position_mm": [
+        -2.759766501395518,
+        3.7553573357615733
+      ],
+      "velocity_mm_s": [
+        -27.87792089097489,
+        8.600686942190205
+      ],
+      "distance_to_far_boundary_mm": 1.575574542479941,
+      "available_at_constant_velocity_s": 0.05400523118499082,
+      "immediate_min_deceleration_mm_s2": 270.10790861767543
+    }
+  ],
+  "post_stop_4_to_6s_median_mm": [
+    -30.176339174801114,
+    11.123731229607756
+  ],
+  "post_stop_frames": 33,
+  "active_rmse_measured_grade_model_mm": 8.562460497393703,
+  "model_final_at_guard_relative_to_center_mm": [
+    1.2663382258114009,
+    8.214790830019917
+  ],
+  "actual_final_at_guard_relative_to_center_mm": [
+    -17.575681486894553,
+    9.455110962376125
+  ]
+}
