@@ -1,0 +1,258 @@
+{
+  "branch_s": 6.166731908917427,
+  "end_exposure_s": 7.420307608940639,
+  "history_frames": 5,
+  "initial_mm": [
+    9.406598075953404,
+    -3.875901587175624
+  ],
+  "initial_velocity_mm_s": [
+    0.5571712357987899,
+    -0.2243983031333238
+  ],
+  "launch_at_branch_counts": [
+    2091.0,
+    2346.0
+  ],
+  "actual_final_mm": [
+    -5.276067043743637,
+    -20.899111692626434
+  ],
+  "cases": [
+    {
+      "drag_deg": 0.0,
+      "trajectory": "measured",
+      "simulated_final_mm": [
+        -34.90816019159254,
+        35.990142032322005
+      ],
+      "paired_final_mm": [
+        -5.276067043743637,
+        -20.899111692626434
+      ],
+      "paired_radius_mm": 21.554808117702013
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "hold_both",
+      "simulated_final_mm": [
+        -4.142799781920496,
+        40.13741336749031
+      ],
+      "paired_final_mm": [
+        25.48929336592841,
+        -16.75184035745813
+      ],
+      "paired_radius_mm": 30.50128245920366
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "keep_pitch",
+      "simulated_final_mm": [
+        -34.99090669886302,
+        40.12355025570421
+      ],
+      "paired_final_mm": [
+        -5.358813551014116,
+        -16.76570346924423
+      ],
+      "paired_radius_mm": 17.601298119546765
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-direct-empty.npz:1",
+      "simulated_final_mm": [
+        -18.844673991372776,
+        39.924319512537124
+      ],
+      "paired_final_mm": [
+        10.78741915647613,
+        -16.964934212411315
+      ],
+      "paired_radius_mm": 20.104163869431428
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-middle-measured.npz:3",
+      "simulated_final_mm": [
+        -28.62840789419556,
+        40.03923482054204
+      ],
+      "paired_final_mm": [
+        1.0036852536533445,
+        -16.850018904406397
+      ],
+      "paired_radius_mm": 16.87988510527409
+    },
+    {
+      "drag_deg": 0.0,
+      "trajectory": "nov30-middle-measured.npz:4",
+      "simulated_final_mm": [
+        -27.102190915949055,
+        40.02423213124109
+      ],
+      "paired_final_mm": [
+        2.529902231899854,
+        -16.865021593707347
+      ],
+      "paired_radius_mm": 17.053719789511817
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "measured",
+      "simulated_final_mm": [
+        -13.293871971195756,
+        13.795492689853488
+      ],
+      "paired_final_mm": [
+        -5.276067043743637,
+        -20.899111692626434
+      ],
+      "paired_radius_mm": 21.554808117702013
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "hold_both",
+      "simulated_final_mm": [
+        3.950472948877053,
+        13.593554091877774
+      ],
+      "paired_final_mm": [
+        11.968277876329172,
+        -21.101050290602146
+      ],
+      "paired_radius_mm": 24.258895248785574
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "keep_pitch",
+      "simulated_final_mm": [
+        -13.863308551440227,
+        17.103562358030807
+      ],
+      "paired_final_mm": [
+        -5.845503623988108,
+        -17.591042024449116
+      ],
+      "paired_radius_mm": 18.53684633706589
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-direct-empty.npz:1",
+      "simulated_final_mm": [
+        -1.5005615655344686,
+        14.05312336211008
+      ],
+      "paired_final_mm": [
+        6.51724336191765,
+        -20.64148102036984
+      ],
+      "paired_radius_mm": 21.645904918777315
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-middle-measured.npz:3",
+      "simulated_final_mm": [
+        -7.2645725779546115,
+        15.39677184671526
+      ],
+      "paired_final_mm": [
+        0.7532323494975071,
+        -19.297832535764663
+      ],
+      "paired_radius_mm": 19.31252701100368
+    },
+    {
+      "drag_deg": 0.6268,
+      "trajectory": "nov30-middle-measured.npz:4",
+      "simulated_final_mm": [
+        -6.140704219561556,
+        15.337248155253903
+      ],
+      "paired_final_mm": [
+        1.8771007078905626,
+        -19.35735622722602
+      ],
+      "paired_radius_mm": 19.448155366905347
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "measured",
+      "simulated_final_mm": [
+        -1.7467436120135806,
+        4.805613868784595
+      ],
+      "paired_final_mm": [
+        -5.276067043743637,
+        -20.899111692626434
+      ],
+      "paired_radius_mm": 21.554808117702013
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "hold_both",
+      "simulated_final_mm": [
+        6.5254482405434215,
+        5.3166825211745765
+      ],
+      "paired_final_mm": [
+        2.9961248088133647,
+        -20.38804304023645
+      ],
+      "paired_radius_mm": 20.60701489494587
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "keep_pitch",
+      "simulated_final_mm": [
+        -2.065389500737016,
+        6.709352931070082
+      ],
+      "paired_final_mm": [
+        -5.594712932467073,
+        -18.995372630340945
+      ],
+      "paired_radius_mm": 19.802146200910148
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-direct-empty.npz:1",
+      "simulated_final_mm": [
+        4.368681503024193,
+        5.173241876048794
+      ],
+      "paired_final_mm": [
+        0.8393580712941358,
+        -20.531483685362232
+      ],
+      "paired_radius_mm": 20.54863363569807
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-middle-measured.npz:3",
+      "simulated_final_mm": [
+        2.125866357797907,
+        5.1174131545060195
+      ],
+      "paired_final_mm": [
+        -1.4034570739321497,
+        -20.58731240690501
+      ],
+      "paired_radius_mm": 20.635094472715046
+    },
+    {
+      "drag_deg": 0.9564,
+      "trajectory": "nov30-middle-measured.npz:4",
+      "simulated_final_mm": [
+        2.5434929304188945,
+        5.374337738982106
+      ],
+      "paired_final_mm": [
+        -0.9858305013111623,
+        -20.33038782242892
+      ],
+      "paired_radius_mm": 20.354275491593445
+    }
+  ],
+  "assumptions": "Same initial state and rolling velocity for all paths. Measured wrist angles are prescribed. Keep-pitch holds its measured value at restart. Empty roll excursions are translated to this wrist starting angle. Paired endpoints retain the original model residual, which can change if sticking or contact changes. These are short counterfactuals, not full closed-loop trials."
+}
