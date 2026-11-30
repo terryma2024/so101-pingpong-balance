@@ -155,9 +155,9 @@ def read_pair(bus, register):
     return np.array([bus.read(register, axis, normalize=False, num_retry=2) for axis in AXES])
 
 
-def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_right=False):
-    if direct_right:
-        in_range = 2082 <= goals[0] <= 2102 and goals[1] == sample.goal[1]
+def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None):
+    if direct_roll_max is not None:
+        in_range = 2082 <= goals[0] <= direct_roll_max and goals[1] == sample.goal[1]
     elif tip_pulse:
         in_range = 2062 <= goals[0] <= 2096 and 2314 <= goals[1] <= 2354
     elif center_step:
@@ -185,9 +185,10 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
     with np.load(ref) as archive:
         pulse_profile = str(archive.get("rest_pulse_profile", "original"))
-        if direct_right != (pulse_profile == "direct"):
+        extended = pulse_profile == "direct-extended"
+        if direct_right != (pulse_profile in ("direct", "direct-extended")):
             raise ValueError("直接抬缘需要对应的空载实测配置")
-        if rest_pulse and pulse_profile not in ("original", "short", "direct"):
+        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-extended"):
             raise ValueError("未知的空扇面滚转配置")
         short_pulse = pulse_profile == "short"
         samples = None
@@ -213,7 +214,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         max_roll_goal = 2095 if short_pulse else 2093
         low, high = (2073, min(preload[1], origin[1]) - 1), (max_roll_goal, max(preload[1], origin[1]) + 1)
         if direct_right:
-            low, high = (2082, low[1]), (2102, high[1])
+            low, high = (2082, low[1]), (2107 if extended else 2102, high[1])
         launch_window = (origin[0], origin[0])
     elif center_step:
         preload_ok = abs(preload[0] - 2073) <= 1
@@ -327,7 +328,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             if not np.array_equal(rows[-1].goal, preload) or abs(launch[1] - origin[1]) > 1:
                 raise RuntimeError("放球后的持位状态与空扇面试验不符")
             if direct_right:
-                policy = DirectRightPulse(preload[1], initial)
+                policy = DirectRightPulse(preload[1], initial, extended=extended)
             elif right_return:
                 policy = RightReturn(initial, center, preload[1])
             else:
@@ -361,9 +362,9 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 break
             goals = limited_goals(policy, elapsed, row.xy, row.frame_s, row.encoder, row.goal)
             if direct_right:
-                if not 2081 <= row.encoder[0] <= 2102:
+                if not 2081 <= row.encoder[0] <= (2104 if extended else 2102):
                     raise RuntimeError("直接抬缘编码器超出试验行程")
-                write_step(bus, row, goals, origin[1], health, direct_right=True)
+                write_step(bus, row, goals, origin[1], health, direct_roll_max=high[0])
             else:
                 write_step(bus, row, goals, origin[1], health, center_step, tip_pulse)
             previous_goals = goals

@@ -112,6 +112,22 @@ class RecordedWristSteps(unittest.TestCase):
         self.assertEqual(policy.targets(.9, [9., 0.], .9, [2095, 2344])[0], 2093)
         self.assertEqual(policy.targets(2., [12., 0.], 2., [2090, 2344])[0], 2093)
 
+    def test_extended_pulse_replays_empty_and_early_visual_returns(self):
+        from rest_angle_pulse import DirectRightPulse
+
+        for name, visual in (("nov30-direct-extended-empty", False), ("nov30-direct-early-trigger-empty", True)):
+            with self.subTest(trace=name), np.load(EXPERIMENT / (name + ".npz")) as z:
+                for seq in np.unique(z["sequence"]):
+                    policy = DirectRightPulse(2344, [0., 0.], extended=True)
+                    for i in np.flatnonzero(z["sequence"] == seq):
+                        t = z["t"][i]
+                        triggered = visual and t >= (.20, .33, .50)[seq]
+                        xy = [2. if triggered else 0., 0.]
+                        current = np.array([z["goal"][i], 2344])
+                        result = limited_goals(policy, t, xy, t, [z["policy_encoder"][i], 2344], current)
+                        self.assertEqual(result.tolist(), [z["written"][i], 2344])
+                        self.assertEqual(policy.phase, z["phase"][i])
+
     def test_short_pulse_boosts_a_stalled_return_only_once(self):
         from rest_angle_pulse import RestAnglePulse
 

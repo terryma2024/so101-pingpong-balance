@@ -1,0 +1,464 @@
+{
+  "assumptions": "Retain uniform grade offsets compatible to within 1 mm with both archived, independently placed quiet balls. Static and rolling thresholds frozen. Offsets of two encoder counts per axis are a sensitivity check, not a measured confidence interval. Full empty-tray trajectories from the longer pulse, including the measured return. An earlier visual brake may shorten the real excursion. Predicted score checks radius and speed, assuming noiseless sensing and the same neutral hold for the rest of the episode.",
+  "cases": [
+    {
+      "grade_bias_deg": [
+        -0.17582417582417584,
+        -0.17582417582417584
+      ],
+      "max_observation_error_mm": [
+        0.6548589415570772,
+        0.3905007464351182
+      ],
+      "forecast": [
+        {
+          "sequence": 0,
+          "first_left_3mm_s": 0.7,
+          "last_xy_mm": [
+            3.7166348381865753,
+            13.214648594969274
+          ],
+          "max_radius_mm": 13.727356337217504,
+          "last2_radius_mm": 13.727356337217504,
+          "last2_speed_mm_s": 1.1718571004216928e-13,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 1,
+          "first_left_3mm_s": 0.7,
+          "last_xy_mm": [
+            3.645615490822763,
+            13.395684284244162
+          ],
+          "max_radius_mm": 13.882898463580036,
+          "last2_radius_mm": 13.882898463580036,
+          "last2_speed_mm_s": 1.1718571004216928e-13,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 2,
+          "first_left_3mm_s": 0.7,
+          "last_xy_mm": [
+            4.422358357235539,
+            11.436372554464898
+          ],
+          "max_radius_mm": 12.26164224907614,
+          "last2_radius_mm": 12.26164224907614,
+          "last2_speed_mm_s": 5.684341886080802e-14,
+          "edge_s": null,
+          "success": false
+        }
+      ]
+    },
+    {
+      "grade_bias_deg": [
+        -0.17582417582417584,
+        0.0
+      ],
+      "max_observation_error_mm": [
+        0.6548589415570772,
+        0.3905007464351182
+      ],
+      "forecast": [
+        {
+          "sequence": 0,
+          "first_left_3mm_s": null,
+          "last_xy_mm": [
+            9.0,
+            0.0
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 9.0,
+          "last2_speed_mm_s": 0.0,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 1,
+          "first_left_3mm_s": null,
+          "last_xy_mm": [
+            9.0,
+            0.0
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 9.0,
+          "last2_speed_mm_s": 0.0,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 2,
+          "first_left_3mm_s": null,
+          "last_xy_mm": [
+            9.0,
+            0.0
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 9.0,
+          "last2_speed_mm_s": 0.0,
+          "edge_s": null,
+          "success": false
+        }
+      ]
+    },
+    {
+      "grade_bias_deg": [
+        -0.17582417582417584,
+        0.17582417582417584
+      ],
+      "max_observation_error_mm": [
+        0.6548589415570772,
+        0.3905007464351182
+      ],
+      "forecast": [
+        {
+          "sequence": 0,
+          "first_left_3mm_s": null,
+          "last_xy_mm": [
+            9.0,
+            0.0
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 9.0,
+          "last2_speed_mm_s": 0.0,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 1,
+          "first_left_3mm_s": null,
+          "last_xy_mm": [
+            9.0,
+            0.0
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 9.0,
+          "last2_speed_mm_s": 0.0,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 2,
+          "first_left_3mm_s": null,
+          "last_xy_mm": [
+            9.0,
+            0.0
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 9.0,
+          "last2_speed_mm_s": 0.0,
+          "edge_s": null,
+          "success": false
+        }
+      ]
+    },
+    {
+      "grade_bias_deg": [
+        0.0,
+        -0.17582417582417584
+      ],
+      "max_observation_error_mm": [
+        0.6548589415570772,
+        0.3905007464351182
+      ],
+      "forecast": [
+        {
+          "sequence": 0,
+          "first_left_3mm_s": 0.6166666666666667,
+          "last_xy_mm": [
+            -7.883467856532186,
+            30.803270367141423
+          ],
+          "max_radius_mm": 31.79607728566826,
+          "last2_radius_mm": 31.79607728566826,
+          "last2_speed_mm_s": 2.5421149729252077e-13,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 1,
+          "first_left_3mm_s": 0.6083333333333333,
+          "last_xy_mm": [
+            -8.491089350362772,
+            31.921182939864952
+          ],
+          "max_radius_mm": 33.03120522530429,
+          "last2_radius_mm": 33.03120522530429,
+          "last2_speed_mm_s": 2.3437142008433856e-13,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 2,
+          "first_left_3mm_s": 0.6083333333333333,
+          "last_xy_mm": [
+            -6.083723144219185,
+            27.522586260056105
+          ],
+          "max_radius_mm": 28.18695516968332,
+          "last2_radius_mm": 28.18695516968332,
+          "last2_speed_mm_s": 2.3437142008433856e-13,
+          "edge_s": null,
+          "success": false
+        }
+      ]
+    },
+    {
+      "grade_bias_deg": [
+        0.0,
+        0.0
+      ],
+      "max_observation_error_mm": [
+        0.6548589415570772,
+        0.3905007464351182
+      ],
+      "forecast": [
+        {
+          "sequence": 0,
+          "first_left_3mm_s": 0.6416666666666666,
+          "last_xy_mm": [
+            -1.2505259014433314,
+            6.355413222380905
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 6.4772750642067605,
+          "last2_speed_mm_s": 5.859285502108464e-14,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 1,
+          "first_left_3mm_s": 0.6416666666666666,
+          "last_xy_mm": [
+            -1.3879331447510468,
+            6.4414642631813885
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 6.589295885611866,
+          "last2_speed_mm_s": 5.684341886080802e-14,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 2,
+          "first_left_3mm_s": 0.6416666666666666,
+          "last_xy_mm": [
+            0.10080706740680184,
+            5.518290901802458
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 5.519211586971,
+          "last2_speed_mm_s": 5.684341886080802e-14,
+          "edge_s": null,
+          "success": true
+        }
+      ]
+    },
+    {
+      "grade_bias_deg": [
+        0.0,
+        0.17582417582417584
+      ],
+      "max_observation_error_mm": [
+        0.6548589415570772,
+        0.3905007464351182
+      ],
+      "forecast": [
+        {
+          "sequence": 0,
+          "first_left_3mm_s": 0.6583333333333333,
+          "last_xy_mm": [
+            0.812739894280804,
+            2.1861033066603976
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 2.3322936785806148,
+          "last2_speed_mm_s": 7.105427357601002e-15,
+          "edge_s": null,
+          "success": true
+        },
+        {
+          "sequence": 1,
+          "first_left_3mm_s": 0.6583333333333333,
+          "last_xy_mm": [
+            0.7015593304197018,
+            2.216155903194489
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 2.3245499524343893,
+          "last2_speed_mm_s": 2.929642751054232e-14,
+          "edge_s": null,
+          "success": true
+        },
+        {
+          "sequence": 2,
+          "first_left_3mm_s": 0.6583333333333333,
+          "last_xy_mm": [
+            1.910705731403105,
+            1.8936202920673657
+          ],
+          "max_radius_mm": 9.0,
+          "last2_radius_mm": 2.690091857640919,
+          "last2_speed_mm_s": 3.1776437161565096e-14,
+          "edge_s": null,
+          "success": true
+        }
+      ]
+    },
+    {
+      "grade_bias_deg": [
+        0.17582417582417584,
+        -0.17582417582417584
+      ],
+      "max_observation_error_mm": [
+        0.6548589415570772,
+        0.3905007464351182
+      ],
+      "forecast": [
+        {
+          "sequence": 0,
+          "first_left_3mm_s": 0.55,
+          "last_xy_mm": [
+            -48.27425832246432,
+            80.77321659253148
+          ],
+          "max_radius_mm": 94.09950337429002,
+          "last2_radius_mm": null,
+          "last2_speed_mm_s": null,
+          "edge_s": 4.075,
+          "success": false
+        },
+        {
+          "sequence": 1,
+          "first_left_3mm_s": 0.55,
+          "last_xy_mm": [
+            -48.768921146008765,
+            80.35720659237099
+          ],
+          "max_radius_mm": 93.99834211875553,
+          "last2_radius_mm": null,
+          "last2_speed_mm_s": null,
+          "edge_s": 3.9833333333333334,
+          "success": false
+        },
+        {
+          "sequence": 2,
+          "first_left_3mm_s": 0.55,
+          "last_xy_mm": [
+            -47.01297299573892,
+            81.92106165269422
+          ],
+          "max_radius_mm": 94.45252761150759,
+          "last2_radius_mm": null,
+          "last2_speed_mm_s": null,
+          "edge_s": 4.325,
+          "success": false
+        }
+      ]
+    },
+    {
+      "grade_bias_deg": [
+        0.17582417582417584,
+        0.0
+      ],
+      "max_observation_error_mm": [
+        0.6548589415570772,
+        0.3905007464351182
+      ],
+      "forecast": [
+        {
+          "sequence": 0,
+          "first_left_3mm_s": 0.5666666666666667,
+          "last_xy_mm": [
+            -16.654089997943597,
+            16.29226142251714
+          ],
+          "max_radius_mm": 23.297993388256536,
+          "last2_radius_mm": 23.297993388256536,
+          "last2_speed_mm_s": 1.6077746776921858e-13,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 1,
+          "first_left_3mm_s": 0.5666666666666667,
+          "last_xy_mm": [
+            -17.587248565323122,
+            16.89002790624769
+          ],
+          "max_radius_mm": 24.3841004503403,
+          "last2_radius_mm": 24.3841004503403,
+          "last2_speed_mm_s": 2.5421149729252077e-13,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 2,
+          "first_left_3mm_s": 0.5666666666666667,
+          "last_xy_mm": [
+            -13.977729356507611,
+            14.598242041030447
+          ],
+          "max_radius_mm": 20.211026412636333,
+          "last2_radius_mm": 20.211026412636333,
+          "last2_speed_mm_s": 1.6077746776921858e-13,
+          "edge_s": null,
+          "success": false
+        }
+      ]
+    },
+    {
+      "grade_bias_deg": [
+        0.17582417582417584,
+        0.17582417582417584
+      ],
+      "max_observation_error_mm": [
+        0.6548589415570772,
+        0.3905007464351182
+      ],
+      "forecast": [
+        {
+          "sequence": 0,
+          "first_left_3mm_s": 0.5833333333333334,
+          "last_xy_mm": [
+            -9.953009742513661,
+            5.138926589454329
+          ],
+          "max_radius_mm": 11.201382478353846,
+          "last2_radius_mm": 11.201382478353846,
+          "last2_speed_mm_s": 5.684341886080802e-14,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 1,
+          "first_left_3mm_s": 0.575,
+          "last_xy_mm": [
+            -10.629190532787751,
+            5.324140776397807
+          ],
+          "max_radius_mm": 11.888068236227726,
+          "last2_radius_mm": 11.888068236227726,
+          "last2_speed_mm_s": 2.3437142008433856e-13,
+          "edge_s": null,
+          "success": false
+        },
+        {
+          "sequence": 2,
+          "first_left_3mm_s": 0.575,
+          "last_xy_mm": [
+            -7.926746517982091,
+            4.591863196820727
+          ],
+          "max_radius_mm": 9.160705102701312,
+          "last2_radius_mm": 9.160705102701312,
+          "last2_speed_mm_s": 8.038873388460929e-14,
+          "edge_s": null,
+          "success": false
+        }
+      ]
+    }
+  ]
+}

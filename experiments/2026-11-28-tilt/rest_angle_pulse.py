@@ -83,7 +83,8 @@ class RightReturn:
 
 class DirectRightPulse:
     """Raise the right edge once, then take up reverse slack before holding."""
-    def __init__(self, pitch, origin):
+    def __init__(self, pitch, origin, *, extended=False):
+        self.extended = extended
         self.pitch = pitch
         self.origin = np.array(origin)
         self.phase = "raise"
@@ -91,12 +92,13 @@ class DirectRightPulse:
 
     def targets(self, elapsed, xy, stamp, enc):
         displacement = np.linalg.norm(np.asarray(xy) - self.origin)
-        if self.phase == "raise" and (enc[0] >= 2095 or elapsed >= .40 or displacement >= 1.5):
+        peak, deadline = (2101, .50) if self.extended else (2095, .40)
+        if self.phase == "raise" and (enc[0] >= peak or elapsed >= deadline or displacement >= 1.5):
             self.phase = "brake"
             self.reverse_time = elapsed
         if self.phase == "brake":
             dt = elapsed - self.reverse_time
             if (dt >= .15 and enc[0] <= 2090) or dt >= .70:
                 self.phase = "hold"
-        roll = {"raise": 2102, "brake": 2082, "hold": 2093}[self.phase]
+        roll = {"raise": 2107 if self.extended else 2102, "brake": 2082, "hold": 2093}[self.phase]
         return np.array([roll, self.pitch])
