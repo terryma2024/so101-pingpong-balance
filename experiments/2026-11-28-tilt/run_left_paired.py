@@ -14,7 +14,7 @@ import numpy as np
 from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 import matched_center_trial as matched
-from rest_angle_pulse import RestAnglePulse
+from rest_angle_pulse import RestAnglePulse, RightReturn, match_empty_start
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
 
@@ -175,8 +175,8 @@ def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_
                 raise RuntimeError(f"{axis} 写入后读回不符")
 
 
-def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False, tip_pulse=False, matched_repeat=False, rest_pulse=False, already_placed=False):
-    rest_pulse = rest_pulse or already_placed
+def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_probe=False, predictive=False, roundtrip=False, tip_pulse=False, matched_repeat=False, rest_pulse=False, already_placed=False, right_return=False):
+    rest_pulse = rest_pulse or already_placed or right_return
     tip_pulse = tip_pulse or matched_repeat
     roundtrip = roundtrip or tip_pulse
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
@@ -185,20 +185,29 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         if rest_pulse and pulse_profile not in ("original", "short"):
             raise ValueError("未知的空扇面滚转配置")
         short_pulse = pulse_profile == "short"
+        samples = None
+        if rest_pulse and short_pulse and "rest_pose_samples" in archive:
+            samples = tuple(archive[key] for key in ("rest_pose_samples", "rest_goal_samples", "rest_roll_samples"))
         level = archive["home_deg"]
         hold = archive["hold_goal_deg"]
         origin = np.array([archive["launch_roll_raw"], archive["pitch_launch_raw"]], dtype=int)
         preload = np.array([archive["hold_roll_raw"], archive["pitch_hold_raw"]], dtype=int)
     if matched_repeat and preload[1] != 2322:
         raise ValueError("定点复测需要俯仰预加载目标 2322")
+    if right_return and (not short_pulse or samples is None):
+        raise ValueError("右侧回中需要相邻起始腕位的短滚转空测记录")
     q, bias, limits = held_reference(bus)
     health = partial(check_arm, bus, limits)
+    if samples is not None:
+        raw = bus.read("Present_Position", AXES[0], normalize=False, num_retry=2)
+        level, hold, origin[0] = match_empty_start(*samples, q, q + bias, raw)
     if max(abs(q - level)) > 0.18 or max(abs(q + bias - hold)) > 0.10:
         raise ValueError("持位角度已变化")
     if rest_pulse:
-        preload_ok = preload[0] == 2093 and origin[0] == 2089
-        low, high = (2073, min(preload[1], origin[1]) - 1), (2093, max(preload[1], origin[1]) + 1)
-        launch_window = (2089, 2089)
+        preload_ok = preload[0] == 2093 and (origin[0] == 2089 or (samples is not None and origin[0] == 2090))
+        max_roll_goal = 2095 if short_pulse else 2093
+        low, high = (2073, min(preload[1], origin[1]) - 1), (max_roll_goal, max(preload[1], origin[1]) + 1)
+        launch_window = (origin[0], origin[0])
     elif center_step:
         preload_ok = abs(preload[0] - 2073) <= 1
         low, high = (2062, min(preload[1], origin[1]) - 1), (2096, max(preload[1], origin[1]) + 1)
@@ -248,7 +257,20 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         for thread in threads:
             thread.start()
         time.sleep(2)
-        if rest_pulse:
+        if right_return:
+            with np.load(ROOT / "nov30-short-boost-real.npz") as z:
+                center = np.median(z["xy_mm"][z["phase"] == "baseline"], axis=0)
+            def on_right(xy):
+                x, y = xy - center
+                # On a placed retry allow the observed sub-mm localization jitter.
+                # The separate scorer retains the originally declared 7--11 mm range.
+                allowance = .5 if already_placed else 0.
+                return 7.-allowance <= x <= 11.+allowance and abs(y) <= 3.5
+            if not already_placed:
+                wait_for_placement(streams, observer, health, center + [9., 0.], on_right,
+                                   "SO101 右侧回中", radius_mm=2.)
+            initial = baseline_and_review(sample, streams["side"], out, health, on_right)
+        elif rest_pulse:
             with np.load(ROOT / "nov30-brake-release.npz") as data:
                 after = (data["wrist_s"] >= 0) & (data["wrist_s"] <= 5)
                 target = np.median(data["wrist_xy_mm"][after], axis=0)
@@ -283,6 +305,9 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             initial = baseline_and_review(sample, streams["side"], out, health)
         pose, hold_bias, _ = held_reference(bus)
         launch = read_pair(bus, "Present_Position")
+        if samples is not None:
+            level, hold, origin[0] = match_empty_start(*samples, pose, pose+hold_bias, launch[0])
+            launch_window = (origin[0], origin[0])
         if (
             abs(sum(pose[1:4] - level[1:4])) > 0.3
             or abs(pose[4] - level[4]) > 0.26
@@ -294,7 +319,10 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         if rest_pulse:
             if not np.array_equal(rows[-1].goal, preload) or abs(launch[1] - origin[1]) > 1:
                 raise RuntimeError("放球后的持位状态与空扇面试验不符")
-            policy = RestAnglePulse(preload[1], initial, short=short_pulse)
+            if right_return:
+                policy = RightReturn(initial, center, preload[1])
+            else:
+                policy = RestAnglePulse(preload[1], initial, short=short_pulse)
         elif predictive or early_brake_probe or roundtrip:
             if launch[0] != 2080 or preload[0] != 2073:
                 raise RuntimeError("起始编码器或预加载目标与空载制动试验不同")
@@ -384,6 +412,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path, help="本轮空载预加载后保存的 preloaded.npz")
     profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--placed-right-return", action="store_true", help="复用已在右侧独立松手的球，复核新的只读基线后回中")
+    profiles.add_argument("--right-return", action="store_true", help="独立右侧释放，按静止位置误差判断是否再次执行短滚转")
     profiles.add_argument("--placed-rest-angle-pulse", action="store_true", help="复用实物中心已松手的球，重新检查静止基线和侧视后执行同一次短滚转")
     profiles.add_argument("--rest-angle-pulse", action="store_true", help="从 2089 实测、2093 持位的静球姿态测一次滚转往返")
     profiles.add_argument("--matched-center-repeat", action="store_true", help="复现已记录的中心起滚位置，使用 2322 预加载和原双腕控制，保存只读起滚判定")
@@ -428,7 +458,8 @@ def main():
             tip_pulse=args.tip_pulse_roundtrip,
             matched_repeat=args.matched_center_repeat,
             rest_pulse=args.rest_angle_pulse,
-            already_placed=args.placed_rest_angle_pulse,
+            already_placed=args.placed_rest_angle_pulse or args.placed_right_return,
+            right_return=args.right_return or args.placed_right_return,
         )
     finally:
         bus.disconnect(disable_torque=False)

@@ -1,0 +1,35 @@
+{
+  "center_mm": [
+    -0.30309896374836853,
+    1.6251824449767582
+  ],
+  "baseline_relative_to_center_mm": [
+    11.182937248448866,
+    -0.3693559792516794
+  ],
+  "baseline_peak_from_median_mm": 0.7475725314195002,
+  "end_control_s": 10.366735004005022,
+  "reason": "time",
+  "phases": [
+    "hold",
+    "pulse1-drive",
+    "pulse1-restore"
+  ],
+  "pose_changed": true,
+  "initial_to_last_mm": [
+    0.0038514230404302907,
+    0.02220478466762188
+  ],
+  "last_relative_to_center_mm": [
+    11.186788671489296,
+    -0.3471511945840575
+  ],
+  "closest_mm": 10.985260655327526,
+  "max_radius_mm": 11.457157898526887,
+  "largest_frame_gap_s": 0.088332221028395,
+  "tail_frames": 32,
+  "tail_peak_radius_mm": 11.399555003277744,
+  "tail_peak_speed_mm_s": 1.9066557425701285,
+  "success": false,
+  "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only."
+}

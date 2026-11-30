@@ -14,6 +14,7 @@ with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
     from center_predictive_control import CenterPredictiveCatch
     from center_step_control import CenterBrakeProbe, CenterStep
     from left_paired_control import LeftPairedControl, limited_goals
+    from right_return_replay import replay
     import matched_center_trial as matched
 
     if importlib.util.find_spec("lerobot"):
@@ -62,6 +63,32 @@ class RecordedWristSteps(unittest.TestCase):
         policy = RestAnglePulse(2324, [-7., 1.])
         self.assertEqual(policy.targets(.03, [-5., 1.], .03, [2089, 2356]).tolist(), [2093, 2324])
         self.assertEqual(policy.targets(.06, [-7., 1.], .06, [2089, 2356]).tolist(), [2093, 2324])
+
+    def test_match_requires_joint_pose_goal_and_roll_from_one_empty_run(self):
+        from rest_angle_pulse import match_empty_start
+
+        with np.load(EXPERIMENT / "nov30-adjacent-starts.npz") as z:
+            qs, gs, rs = (z[k] for k in ("rest_pose_samples", "rest_goal_samples", "rest_roll_samples"))
+            for q, g, raw in zip(qs, gs, rs):
+                selected, hold, actual = match_empty_start(qs, gs, rs, q, g, raw)
+                np.testing.assert_allclose(selected, q)
+                np.testing.assert_allclose(hold, g)
+                self.assertEqual(actual, raw)
+            with self.assertRaises(ValueError):
+                match_empty_start(qs, gs, rs, qs[0], gs[0], 2090)
+            with self.assertRaises(ValueError):
+                match_empty_start(qs, gs, rs, qs[1], gs[1] + 1., 2090)
+
+    def test_right_return_repeats_only_after_a_settled_improvement(self):
+        for trace, offset, pulses in (
+            ("nov30-right-return-real.npz", 11., 1),
+            ("nov30-short-boost-real.npz", 7., 2),
+            ("nov30-short-boost-real.npz", 11., 3),
+        ):
+            with self.subTest(trace=trace, offset=offset):
+                result = replay(trace, offset)
+                self.assertEqual(result["pulses"], pulses)
+                self.assertGreater(result["stop_s"], 10.3)
 
     def test_short_pulse_boosts_a_stalled_return_only_once(self):
         from rest_angle_pulse import RestAnglePulse

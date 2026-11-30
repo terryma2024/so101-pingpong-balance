@@ -1,0 +1,75 @@
+{
+  "assumption": "Translate the observed ball displacement from each pulse to the current starting point. Subsequent pulses repeat the same displacement. The preceding longer pulse is a moving-contact stress case. This ignores spatially varying friction and cannot establish that an independent right-side release will settle.",
+  "rows": {
+    "nov30-short-boost-real.npz": [
+      {
+        "offset": 7,
+        "pulses": 2,
+        "stop_s": 10.366666666666667,
+        "peak_radius": 8.951106765806012,
+        "final_xy": [
+          2.8518193513307653,
+          1.0233572658099546
+        ],
+        "last_2s_max_radius": 3.224071190307353
+      },
+      {
+        "offset": 9,
+        "pulses": 3,
+        "stop_s": 10.366666666666667,
+        "peak_radius": 10.947336381331489,
+        "final_xy": [
+          2.852619658586698,
+          1.5591728753854814
+        ],
+        "last_2s_max_radius": 3.389271534602199
+      },
+      {
+        "offset": 11,
+        "pulses": 3,
+        "stop_s": 10.366666666666667,
+        "peak_radius": 12.944730022645889,
+        "final_xy": [
+          4.852619658586698,
+          1.5591728753854814
+        ],
+        "last_2s_max_radius": 5.209589463879914
+      }
+    ],
+    "nov30-lifted-pulse-real.npz": [
+      {
+        "offset": 7,
+        "pulses": 1,
+        "stop_s": 1.0666666666666667,
+        "peak_radius": 20.139609674971066,
+        "final_xy": [
+          17.877358192988243,
+          9.27383102605306
+        ],
+        "last_2s_max_radius": null
+      },
+      {
+        "offset": 9,
+        "pulses": 1,
+        "stop_s": 1.0333333333333332,
+        "peak_radius": 20.690986451425953,
+        "final_xy": [
+          18.92294221018164,
+          8.368941297632484
+        ],
+        "last_2s_max_radius": null
+      },
+      {
+        "offset": 11,
+        "pulses": 1,
+        "stop_s": 0.9666666666666667,
+        "peak_radius": 20.214946405123296,
+        "final_xy": [
+          19.0352192969524,
+          6.804739853876732
+        ],
+        "last_2s_max_radius": null
+      }
+    ]
+  }
+}

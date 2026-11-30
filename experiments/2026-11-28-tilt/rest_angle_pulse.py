@@ -2,6 +2,21 @@
 import numpy as np
 
 
+def match_empty_start(poses, holds, rolls, q, goal, raw):
+    """Choose a measured empty-tray start, using the original pose and goal tolerances."""
+    poses, holds, rolls = np.asarray(poses), np.asarray(holds), np.asarray(rolls)
+    if (poses.ndim != 2 or poses.shape[1] != 5 or holds.shape != poses.shape
+            or rolls.shape != (len(poses),) or not np.all(np.isin(rolls, [2089, 2090]))):
+        raise ValueError("Invalid empty-tray starting poses")
+    distance = np.max(np.abs(poses - q), axis=1)
+    matches = np.flatnonzero((rolls == raw) & (distance <= .18)
+                             & (np.max(np.abs(holds - goal), axis=1) <= .10))
+    if not len(matches):
+        raise ValueError("当前姿态与已实测的空扇面起点均不符")
+    i = matches[np.argmin(distance[matches])]
+    return poses[i], holds[i], int(rolls[i])
+
+
 class RestAnglePulse:
     def __init__(self, hold_pitch, initial_xy, *, short=False):
         self.hold_pitch = hold_pitch
@@ -25,3 +40,42 @@ class RestAnglePulse:
             if since >= .4 and not self.boost_done:
                 roll = 2095
         return np.array([roll, self.hold_pitch])
+
+
+class RightReturn:
+    """Repeat the verified pulse while a settled ball still needs leftward correction."""
+    def __init__(self, initial, center, pitch):
+        self.center = np.asarray(center)
+        self.pitch = pitch
+        self.initial = np.asarray(initial)
+        self.pulse = RestAnglePulse(pitch, initial, short=True)
+        self.start = 0.
+        self.count = 1
+        self.history = []
+        self.phase = "pulse1-drive"
+        self.finished = False
+
+    def targets(self, elapsed, xy, stamp, enc):
+        if not self.history or stamp > self.history[-1][0]:
+            self.history.append((stamp, np.array(xy)))
+            self.history = [(t, v) for t, v in self.history if t >= stamp-.50]
+        if (not self.finished and elapsed - self.start >= 2.6 and enc[0] in (2089, 2090)
+                and len(self.history) >= 4 and stamp-self.history[0][0] >= .35):
+            positions = np.array([v for _, v in self.history])
+            position = np.median(positions, axis=0)
+            if np.max(np.linalg.norm(positions-position, axis=1)) <= .5:
+                error = position-self.center
+                if (self.count >= 3 or error[0] <= 4.5 or abs(error[1]) > 5
+                        or self.initial[0]-position[0] < .8):
+                    self.finished = True
+                else:
+                    self.count += 1
+                    self.start = elapsed
+                    self.initial = position
+                    self.pulse = RestAnglePulse(self.pitch, position, short=True)
+        if self.finished:
+            self.phase = "hold"
+            return np.array([2093, self.pitch])
+        goal = self.pulse.targets(elapsed-self.start, xy, stamp, enc)
+        self.phase = f"pulse{self.count}-{self.pulse.phase}"
+        return goal
