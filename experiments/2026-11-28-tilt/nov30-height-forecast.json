@@ -1,0 +1,194 @@
+{
+  "assumptions": "Treat table as level, full-span slopes as uniform at center, ball initially at rest. Infer lift from measured joint change. Nominal pulse starts at the center from rest at t=0; conditional on attaining a prior stable release. No manual impulse or fitting.",
+  "signed_axes": [
+    "right",
+    "tip"
+  ],
+  "cases": [
+    {
+      "case": "before",
+      "sequence": null,
+      "grade_deg": [
+        0.0,
+        -1.0741699983726205
+      ],
+      "models": [
+        {
+          "resistance_deg": 0.0,
+          "first_3mm_s": 0.23958333333333334,
+          "half_second_mm": [
+            2.0773171223090964e-06,
+            13.58072257020994
+          ],
+          "edge_s": 1.3583333333333334
+        },
+        {
+          "resistance_deg": 0.6268,
+          "first_3mm_s": 0.26875,
+          "half_second_mm": [
+            -7.568875518474456e-08,
+            8.92309102195117
+          ],
+          "edge_s": 1.925
+        },
+        {
+          "resistance_deg": 0.9564,
+          "first_3mm_s": 0.3208333333333333,
+          "half_second_mm": [
+            -6.953704946489885e-08,
+            5.807983497090143
+          ],
+          "edge_s": null
+        }
+      ]
+    },
+    {
+      "case": "after",
+      "sequence": null,
+      "grade_deg": [
+        0.0,
+        -0.7225216467242701
+      ],
+      "models": [
+        {
+          "resistance_deg": 0.0,
+          "first_3mm_s": 0.28125,
+          "half_second_mm": [
+            1.0352263940152883e-07,
+            9.397916691139335
+          ],
+          "edge_s": 1.6520833333333333
+        },
+        {
+          "resistance_deg": 0.6268,
+          "first_3mm_s": 0.325,
+          "half_second_mm": [
+            -1.2160427350801716e-08,
+            6.087223762304658
+          ],
+          "edge_s": null
+        },
+        {
+          "resistance_deg": 0.9564,
+          "first_3mm_s": 0.4083333333333333,
+          "half_second_mm": [
+            -1.235520301878658e-07,
+            3.925117256824346
+          ],
+          "edge_s": null
+        }
+      ]
+    },
+    {
+      "case": "pulse_from_rest",
+      "sequence": 1,
+      "grade_deg": [
+        0.0,
+        -0.7225216467242701
+      ],
+      "models": [
+        {
+          "resistance_deg": 0.0,
+          "first_3mm_s": 0.28125,
+          "half_second_mm": [
+            0.7287599322900856,
+            9.410268160211178
+          ],
+          "edge_s": 1.58125
+        },
+        {
+          "resistance_deg": 0.6268,
+          "first_3mm_s": 0.3229166666666667,
+          "half_second_mm": [
+            0.7785120226557637,
+            6.0806091284015915
+          ],
+          "edge_s": null
+        },
+        {
+          "resistance_deg": 0.9564,
+          "first_3mm_s": 0.425,
+          "half_second_mm": [
+            0.6392981958293192,
+            3.797980733218187
+          ],
+          "edge_s": null
+        }
+      ]
+    },
+    {
+      "case": "pulse_from_rest",
+      "sequence": 2,
+      "grade_deg": [
+        0.0,
+        -0.7225216467242701
+      ],
+      "models": [
+        {
+          "resistance_deg": 0.0,
+          "first_3mm_s": 0.28125,
+          "half_second_mm": [
+            0.9879720745756264,
+            9.43628419606127
+          ],
+          "edge_s": 1.5666666666666667
+        },
+        {
+          "resistance_deg": 0.6268,
+          "first_3mm_s": 0.325,
+          "half_second_mm": [
+            0.8956899889271557,
+            6.0874332161005915
+          ],
+          "edge_s": null
+        },
+        {
+          "resistance_deg": 0.9564,
+          "first_3mm_s": 0.4166666666666667,
+          "half_second_mm": [
+            0.8148385117332736,
+            3.9348466450164383
+          ],
+          "edge_s": null
+        }
+      ]
+    },
+    {
+      "case": "pulse_from_rest",
+      "sequence": 3,
+      "grade_deg": [
+        0.0,
+        -0.7225216467242701
+      ],
+      "models": [
+        {
+          "resistance_deg": 0.0,
+          "first_3mm_s": 0.28125,
+          "half_second_mm": [
+            0.9166953866688047,
+            9.409967379065732
+          ],
+          "edge_s": 1.56875
+        },
+        {
+          "resistance_deg": 0.6268,
+          "first_3mm_s": 0.325,
+          "half_second_mm": [
+            0.6317155275678524,
+            6.067001991934633
+          ],
+          "edge_s": null
+        },
+        {
+          "resistance_deg": 0.9564,
+          "first_3mm_s": 0.41041666666666665,
+          "half_second_mm": [
+            0.5656463605320265,
+            3.9053018639795174
+          ],
+          "edge_s": null
+        }
+      ]
+    }
+  ]
+}
