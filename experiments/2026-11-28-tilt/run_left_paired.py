@@ -14,7 +14,7 @@ import numpy as np
 from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 import matched_center_trial as matched
-from continuous_wrist_catch import ContinuousCatch, settings as continuous_settings
+from continuous_wrist_catch import ContinuousCatch, settings as continuous_settings, trial_settings
 from rest_angle_pulse import CountergradeReturn, DirectRightPulse, MiddleRightPulse, MiddleVisualBrake, RestAnglePulse, RightReturn, match_empty_start
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
@@ -354,7 +354,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 if continuous:
                     cfg, motors = continuous_settings()
                     policy = ContinuousCatch(
-                        initial - center, launch, preload, motors, capture=True, **cfg["selected"]
+                        initial - center, launch, preload, motors, **trial_settings(cfg)
                     )
                 else:
                     policy = MiddleVisualBrake(initial, launch[1], preload[1])

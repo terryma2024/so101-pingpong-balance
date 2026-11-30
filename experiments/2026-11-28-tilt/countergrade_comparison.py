@@ -22,11 +22,11 @@ def side_ball(frame):
     return np.array([x + 250.0, y + 38.0]) if 15 < radius < 29 else np.full(2, np.nan)
 
 
-def side_trace(folder):
+def side_trace(folder, end_s=1.65):
     with np.load(folder / "capture.npz") as z:
         times = z["side_host_s"] - float((folder / "activation-host-s").read_text())
     cap = cv2.VideoCapture(str(folder / "side.mp4"))
-    indices = np.flatnonzero((times >= -1.0) & (times <= 1.65))
+    indices = np.flatnonzero((times >= -1.0) & (times <= end_s))
     cap.set(cv2.CAP_PROP_POS_FRAMES, int(indices[0]))
     positions, features = [], []
     try:

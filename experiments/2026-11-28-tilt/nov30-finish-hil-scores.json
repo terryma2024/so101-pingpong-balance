@@ -1,0 +1,112 @@
+{
+  "hil-finish8b": {
+    "center_mm": [
+      -0.30309896374836853,
+      1.6251824449767582
+    ],
+    "baseline_relative_to_center_mm": [
+      8.0,
+      0.0
+    ],
+    "baseline_peak_from_median_mm": 0.0,
+    "end_control_s": 10.38483927201014,
+    "reason": "time",
+    "phases": [
+      "brake",
+      "capture",
+      "finish",
+      "raise"
+    ],
+    "pose_changed": true,
+    "initial_to_last_mm": [
+      -3.4466127392143298,
+      -0.8731654405575123
+    ],
+    "last_relative_to_center_mm": [
+      4.55338726078567,
+      -0.8731654405575123
+    ],
+    "closest_mm": 4.5209060245143515,
+    "max_radius_mm": 8.15451272923823,
+    "largest_frame_gap_s": 0.088332221028395,
+    "tail_frames": 32,
+    "tail_peak_radius_mm": 4.785788473476617,
+    "tail_peak_speed_mm_s": 1.906655742570135,
+    "success": true,
+    "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+    "end_hold_confirmed": true,
+    "passive_radius_mm": 4.642906754874705,
+    "passive_speed_mm_s": 0.0,
+    "virtual_tail_radius_mm": 4.642906754874705,
+    "virtual_tail_speed_mm_s": 0.0,
+    "enc_min": [
+      2089,
+      2344
+    ],
+    "enc_max": [
+      2097,
+      2344
+    ],
+    "end_counts": [
+      2090,
+      2344
+    ]
+  },
+  "hil-finish-strong": {
+    "center_mm": [
+      -0.30309896374836853,
+      1.6251824449767582
+    ],
+    "baseline_relative_to_center_mm": [
+      7.71,
+      1.62
+    ],
+    "baseline_peak_from_median_mm": 0.0,
+    "end_control_s": 10.385336425038986,
+    "reason": "time",
+    "phases": [
+      "brake",
+      "capture",
+      "feedback",
+      "finish",
+      "hold",
+      "raise",
+      "restart",
+      "settled"
+    ],
+    "pose_changed": true,
+    "initial_to_last_mm": [
+      -10.79366424474246,
+      -5.333982053648931
+    ],
+    "last_relative_to_center_mm": [
+      -3.0836642447424603,
+      -3.7139820536489316
+    ],
+    "closest_mm": 1.292351947457774,
+    "max_radius_mm": 17.27101332532589,
+    "largest_frame_gap_s": 0.088332221028395,
+    "tail_frames": 32,
+    "tail_peak_radius_mm": 5.114919433345656,
+    "tail_peak_speed_mm_s": 1.9066557425701396,
+    "success": true,
+    "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only.",
+    "end_hold_confirmed": true,
+    "passive_radius_mm": 4.813289493029197,
+    "passive_speed_mm_s": 0.0,
+    "virtual_tail_radius_mm": 4.813289493029197,
+    "virtual_tail_speed_mm_s": 0.0,
+    "enc_min": [
+      2084,
+      2342
+    ],
+    "enc_max": [
+      2101,
+      2346
+    ],
+    "end_counts": [
+      2092,
+      2344
+    ]
+  }
+}

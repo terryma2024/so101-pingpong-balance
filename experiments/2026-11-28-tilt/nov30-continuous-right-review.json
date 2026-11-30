@@ -1,0 +1,171 @@
+{
+  "scored_interval": {
+    "center_mm": [
+      -0.30309896374836853,
+      1.6251824449767582
+    ],
+    "baseline_relative_to_center_mm": [
+      7.7076668400770245,
+      1.6226800843442106
+    ],
+    "baseline_peak_from_median_mm": 0.3378504630465389,
+    "end_control_s": 10.366728158900514,
+    "reason": "time",
+    "phases": [
+      "brake",
+      "capture",
+      "feedback",
+      "raise",
+      "restart"
+    ],
+    "pose_changed": true,
+    "initial_to_last_mm": [
+      -1.1097039635928923,
+      1.176305220056065
+    ],
+    "last_relative_to_center_mm": [
+      6.597962876484132,
+      2.7989853044002757
+    ],
+    "closest_mm": 6.14448201247113,
+    "max_radius_mm": 9.504069154151704,
+    "largest_frame_gap_s": 0.0882847789907828,
+    "tail_frames": 33,
+    "tail_peak_radius_mm": 7.4942765901481385,
+    "tail_peak_speed_mm_s": 0.8755487420135457,
+    "success": false,
+    "speed_method": "Linear regression over up to 0.35 s of received, distinct frames; at least 0.20 s and four frames. Score final two seconds of active control only."
+  },
+  "after_control": {
+    "last_restart_s": 10.200068158912472,
+    "first_observe_s": 10.400060678948648,
+    "last_written_counts": [
+      2106,
+      2319
+    ],
+    "final_active_counts": [
+      2093,
+      2344
+    ],
+    "passive_peak_roll_count": 2101,
+    "passive_closest_mm": 3.581518885247266,
+    "first_passive_inside_6_s": 11.053259213920683,
+    "first_passive_20mm_guard_s": 11.84929563489277,
+    "first_lost_after_guard_s": 12.546056634979323,
+    "side_first_over_5px_s": 11.386530257994309,
+    "side_first_over_20px_s": 11.786540013970807
+  },
+  "roll_first_070_rmse_counts": {
+    "right8": 0.8195616880781048,
+    "right8p5": 0.319826891927201
+  },
+  "fixed_models_on_actual_encoders": {
+    "nov30-direct-extended-real": {
+      "active_rmse_mm": 1.6397033789221072,
+      "passive_to_guard_rmse_mm": 18.847555746387993,
+      "predicted_at_guard_mm": [
+        -58.31361592999999,
+        6.815676093081407
+      ]
+    },
+    "nov30-countergrade-real": {
+      "active_rmse_mm": 1.6397033789221072,
+      "passive_to_guard_rmse_mm": 9.756070012295451,
+      "predicted_at_guard_mm": [
+        7.7076668400770245,
+        1.6226800843442106
+      ]
+    },
+    "nov30-middle-real": {
+      "active_rmse_mm": 15.417606603412164,
+      "passive_to_guard_rmse_mm": 39.47057378454311,
+      "predicted_at_guard_mm": [
+        -89.44373619469215,
+        8.24018996076745
+      ]
+    },
+    "nov30-middle-visual-real": {
+      "active_rmse_mm": 1.3185804804413457,
+      "passive_to_guard_rmse_mm": 14.581126035954243,
+      "predicted_at_guard_mm": [
+        -46.33445249788356,
+        8.015855805869245
+      ]
+    }
+  },
+  "protected_simulated_release": {
+    "nov30-direct-extended-real": {
+      "start_mm": [
+        7.7076668400770245,
+        1.6226800843442106
+      ],
+      "reason": "time",
+      "end_s": 10.4,
+      "handoff_s": 0.7,
+      "tail_radius_mm": 4.5591205908630235,
+      "tail_speed_mm_s": 0.0,
+      "last_xy_mm": [
+        3.8862773289719987,
+        2.3837846136657297
+      ],
+      "wrist_tail_radius_mm": 4.961744529795495,
+      "wrist_tail_speed_mm_s": 1.9066557425701356,
+      "success": true
+    },
+    "nov30-countergrade-real": {
+      "start_mm": [
+        7.7076668400770245,
+        1.6226800843442106
+      ],
+      "reason": "position",
+      "end_s": 3.8666666666666667,
+      "handoff_s": 1.3666666666666667,
+      "tail_radius_mm": null,
+      "tail_speed_mm_s": null,
+      "last_xy_mm": [
+        -20.554961501159642,
+        -5.222700462815457
+      ],
+      "wrist_tail_radius_mm": null,
+      "wrist_tail_speed_mm_s": null,
+      "success": false
+    },
+    "nov30-middle-real": {
+      "start_mm": [
+        7.7076668400770245,
+        1.6226800843442106
+      ],
+      "reason": "time",
+      "end_s": 10.4,
+      "handoff_s": 0.6333333333333333,
+      "tail_radius_mm": 12.008395966893728,
+      "tail_speed_mm_s": 0.0,
+      "last_xy_mm": [
+        -11.387466037743858,
+        3.811455225624428
+      ],
+      "wrist_tail_radius_mm": 12.056478108297762,
+      "wrist_tail_speed_mm_s": 1.9066557425701316,
+      "success": false
+    },
+    "nov30-middle-visual-real": {
+      "start_mm": [
+        7.7076668400770245,
+        1.6226800843442106
+      ],
+      "reason": "time",
+      "end_s": 10.4,
+      "handoff_s": 0.6333333333333333,
+      "tail_radius_mm": 4.977651800875085,
+      "tail_speed_mm_s": 6.552883801213682,
+      "last_xy_mm": [
+        -2.9742696154207886,
+        3.991332823198242
+      ],
+      "wrist_tail_radius_mm": 4.486811902523988,
+      "wrist_tail_speed_mm_s": 5.604925983227593,
+      "success": false
+    }
+  },
+  "assumptions": "Time is relative to activation. Post-cutoff ball positions use fresh wrist frames, and side displacement uses registered fan features in pixels. The virtual-contact replay uses the full measured actuator trajectory and a 40 ms wrist exposure lag. Errors after a model would have crossed the guard describe open-loop divergence; they do not certify an alternate policy."
+}

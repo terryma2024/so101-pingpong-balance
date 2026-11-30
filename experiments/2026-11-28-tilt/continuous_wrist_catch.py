@@ -24,6 +24,10 @@ def settings():
     return config, motors
 
 
+def trial_settings(config):
+    return dict(config["selected"], capture=True, finish_at=10.4, protect_restart=True)
+
+
 def neutral_target(enc, start, hold):
     error = start - enc
     up = np.array([13, 3])
@@ -110,6 +114,8 @@ class ContinuousCatch:
         recover=True,
         capture=False,
         compensate_capture=True,
+        finish_at=None,
+        protect_restart=False,
     ):
         self.start = np.asarray(start)
         self.hold = np.asarray(hold)
@@ -129,6 +135,8 @@ class ContinuousCatch:
         )
         self.choices = np.vstack([self.choices, hold])
         self.cache = {}
+        self.finish_at = finish_at
+        self.protect_restart = protect_restart
         self.capture = capture
         self.compensate_capture = compensate_capture
         self.capturing = False
@@ -160,7 +168,26 @@ class ContinuousCatch:
             self.cache[key] = displacement, speed
         return self.cache[key]
 
+    def return_to_hold(self, encoder, reference, hold):
+        self.capture_hold |= (abs(encoder - reference) <= 1) | (
+            (encoder - reference) * (self.capture_previous - reference) < 0
+        )
+        self.capture_previous = encoder.copy()
+        return np.where(self.capture_hold, hold, neutral_target(encoder, reference, hold))
+
     def command(self, now, frame, xy, encoder, goal):
+        if self.finish_at is not None and now >= self.finish_at - 2.0:
+            reference = self.start + [2, 0]
+            hold = self.hold + [2, 0]
+            if self.phase != "finish":
+                self.capture_hold[:] = False
+                self.capture_previous = encoder.copy()
+            self.phase = "finish"
+            self.restart_goal = None
+            if now >= self.finish_at - 1.0:
+                # At two counts/tick, the entire allowed goal range can return to hold in <1 s.
+                return hold
+            return self.return_to_hold(encoder, reference, hold)
         fresh = frame > self.state.last_frame
         if fresh:
             if frame - self.state.last_frame > 0.15:
@@ -198,6 +225,7 @@ class ContinuousCatch:
             if (
                 not self.capturing
                 and self.capture_armed
+                and (not self.protect_restart or (self.restart_goal is None and not quiet))
                 and fresh
                 and (radius <= 7 or (self.compensate_capture and radius <= 8 and np.linalg.norm(p) <= 7))
                 and xy[0] > 0
@@ -212,15 +240,7 @@ class ContinuousCatch:
                 self.phase = "capture"
                 shift = np.array([2, 0])
                 reference = self.start + shift
-                self.capture_hold |= (abs(encoder - reference) <= 1) | (
-                    (encoder - reference) * (self.capture_previous - reference) < 0
-                )
-                self.capture_previous = encoder.copy()
-                return np.where(
-                    self.capture_hold,
-                    self.hold + shift,
-                    neutral_target(encoder, reference, self.hold + shift),
-                )
+                return self.return_to_hold(encoder, reference, self.hold + shift)
         if self.restart_goal is not None:
             if (
                 np.linalg.norm(xy - self.restart_xy) < 0.90

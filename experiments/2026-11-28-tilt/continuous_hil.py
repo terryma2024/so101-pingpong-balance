@@ -7,7 +7,7 @@ from pathlib import Path
 import time
 
 import numpy as np
-from continuous_wrist_catch import ContinuousCatch, settings
+from continuous_wrist_catch import ContinuousCatch, settings, trial_settings
 from right_return_score import score
 from rolling_bias_transfer import ROOT, ball_interval, tray_grade
 from run_left_paired import Sample, read_pair, write_step
@@ -18,7 +18,7 @@ from hardware.temperature import SOFollower, SOFollowerRobotConfig
 from hardware.wrist_response import start_camera
 
 
-def run(bus, side, out, initial, capture=False):
+def run(bus, side, out, initial, capture=False, contact_release=None):
     q, bias, limits = held_reference(bus)
     start = read_pair(bus, "Present_Position")
     hold = read_pair(bus, "Goal_Position")
@@ -40,16 +40,17 @@ def run(bus, side, out, initial, capture=False):
         if not cal.range_min <= lo < hi <= cal.range_max:
             raise RuntimeError("舵机校准范围不足")
     cfg, motors = settings()
-    policy = ContinuousCatch(
-        initial, start, hold, motors, capture=capture, **cfg["selected"]
-    )
-    contact = cfg["fitted"][cfg["heldout_release"]]["contact"]
+    options = trial_settings(cfg) if capture else cfg["selected"]
+    policy = ContinuousCatch(initial, start, hold, motors, **options)
+    contact_release = contact_release or cfg["heldout_release"]
+    contact = cfg["fitted"][contact_release]["contact"]
     grade = tray_grade(q)
     with np.load(ROOT / "nov30-right-return-real.npz") as z:
         active = ~np.isin(z["phase"], ["observe", "baseline"])
-        receipt = z["host_s"][active] - z["action_start_host_s"]
-        frame = z["frame_host_s"][active] - z["action_start_host_s"] - 0.04
-        noise = z["xy_mm"][active] - np.median(z["xy_mm"][active], axis=0)
+        trace = z["phase"] != "baseline" if capture else active
+        receipt = z["host_s"][trace] - z["action_start_host_s"]
+        frame = z["frame_host_s"][trace] - z["action_start_host_s"] - 0.04
+        noise = z["xy_mm"][trace] - np.median(z["xy_mm"][active], axis=0)
     center = np.array(
         json.loads((ROOT / "nov30-middle-real.json").read_text())["center_mm"]
     )
@@ -108,7 +109,7 @@ def run(bus, side, out, initial, capture=False):
                 (
                     elapsed,
                     frame[i] + 0.04,
-                    policy.phase,
+                    "observe" if capture and elapsed >= 10.4 else policy.phase,
                     *obs,
                     *pos,
                     *speed,
@@ -118,7 +119,7 @@ def run(bus, side, out, initial, capture=False):
                 )
             )
             previous, expected = enc, target
-            if reason != "time" or elapsed >= 10.4:
+            if reason != "time" or elapsed >= (15.4 if capture else 10.4):
                 break
             time.sleep(max(0, now + 1 / 30 - time.monotonic()))
     except BaseException as exc:
@@ -143,7 +144,21 @@ def run(bus, side, out, initial, capture=False):
                 0,
                 center,
             )
-            tail = t >= 8.4
+            tail = (t >= 8.4) & (phase != "observe")
+            passive = phase == "observe"
+            hold_confirmed = bool(
+                passive.any() and np.all(goal[passive] == hold + [2, 0])
+            )
+            passive_r = (
+                float(np.linalg.norm(truth[passive], axis=1).max())
+                if passive.any()
+                else None
+            )
+            passive_v = (
+                float(np.linalg.norm(velocity[passive], axis=1).max())
+                if passive.any()
+                else None
+            )
             if tail.any():
                 tr = float(np.linalg.norm(truth[tail], axis=1).max())
                 tv = float(np.linalg.norm(velocity[tail], axis=1).max())
@@ -151,10 +166,25 @@ def run(bus, side, out, initial, capture=False):
                 tr = tv = None
             result.update(
                 reason=reason,
+                end_hold_confirmed=hold_confirmed,
+                passive_radius_mm=passive_r,
+                passive_speed_mm_s=passive_v,
                 virtual_tail_radius_mm=tr,
                 virtual_tail_speed_mm_s=tv,
                 success=bool(
-                    result["success"] and tr is not None and tr <= 6 and tv < 3
+                    result["success"]
+                    and tr is not None
+                    and tr <= 6
+                    and tv < 3
+                    and (
+                        not capture
+                        or (
+                            hold_confirmed
+                            and t[-1] >= 15.4
+                            and passive_r <= 6
+                            and passive_v < 3
+                        )
+                    )
                 ),
                 enc_min=enc.min(axis=0).tolist(),
                 enc_max=enc.max(axis=0).tolist(),
@@ -179,6 +209,7 @@ def run(bus, side, out, initial, capture=False):
                 initial_mm=initial,
                 capture=capture,
                 contact=contact,
+                contact_release=contact_release,
                 reason=reason,
             )
             (out / "result.json").write_text(
@@ -192,7 +223,11 @@ def main():
     ap.add_argument("output", type=Path)
     ap.add_argument("--capture", action="store_true")
     ap.add_argument("--right-mm", type=float, default=9.0)
+    ap.add_argument("--tip-mm", type=float, default=0.0)
+    ap.add_argument("--contact-release", choices=tuple(settings()[0]["fitted"]))
     args = ap.parse_args()
+    if not -3.5 <= args.tip_mm <= 3.5:
+        ap.error("--tip-mm must be within the scored release region [-3.5, 3.5]")
     if not 7 <= args.right_mm <= 11:
         ap.error("--right-mm must be within the scored release region [7, 11]")
     args.output.mkdir(parents=True, exist_ok=False)
@@ -210,7 +245,14 @@ def main():
         stack.callback(bus.disconnect, False)
         side = start_camera(stack, CAMERAS["side"])
         time.sleep(0.8)
-        run(bus, side, args.output, np.array([args.right_mm, 0.0]), args.capture)
+        run(
+            bus,
+            side,
+            args.output,
+            np.array([args.right_mm, args.tip_mm]),
+            args.capture,
+            args.contact_release,
+        )
 
 
 if __name__ == "__main__":

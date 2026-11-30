@@ -9,7 +9,12 @@ import numpy as np
 
 EXPERIMENT = Path(__file__).resolve().parents[1] / "experiments/2026-11-28-tilt"
 with patch.object(sys, "path", [str(EXPERIMENT), *sys.path]):
-    from continuous_wrist_catch import ContinuousCatch, RollingState, settings
+    from continuous_wrist_catch import (
+        ContinuousCatch,
+        RollingState,
+        settings,
+        trial_settings,
+    )
 
 
 class ContinuousWristCatchTest(unittest.TestCase):
@@ -33,15 +38,112 @@ class ContinuousWristCatchTest(unittest.TestCase):
             self.assertLess(np.linalg.norm(z["true_mm"][restart]), 6.0)
             self.assertGreater(np.linalg.norm(z["seen_mm"][restart]), 6.0)
             policy = ContinuousCatch(
-                [9.0, 0.0], z["start"], z["hold"], motors, capture=True, **cfg["selected"]
+                [9.0, 0.0],
+                z["start"],
+                z["hold"],
+                motors,
+                capture=True,
+                **cfg["selected"],
             )
             for i in range(restart + 1):
                 target = policy.command(
-                    z["t"][i], z["frame_s"][i] - 0.04, z["seen_mm"][i],
-                    z["encoder"][i], z["goal"][i],
+                    z["t"][i],
+                    z["frame_s"][i] - 0.04,
+                    z["seen_mm"][i],
+                    z["encoder"][i],
+                    z["goal"][i],
                 )
             self.assertEqual(policy.phase, "capture")
             np.testing.assert_array_equal(target, z["goal"][restart])
+
+    def test_settling_interval_clears_restart_before_read_only_observation(self):
+        cfg, motors = settings()
+        with np.load(EXPERIMENT / "nov30-continuous-right-real.npz") as z:
+            start = z["launch_roll_pitch_counts"]
+            hold = np.array([2093, 2319])
+            origin = z["action_start_host_s"]
+            i = np.flatnonzero(z["phase"] == "observe")[0]
+            self.assertEqual(z["goal"][i], 2106)
+            controller = ContinuousCatch(
+                [8, 0],
+                start,
+                hold,
+                motors,
+                capture=True,
+                finish_at=10.4,
+                **cfg["selected"],
+            )
+            observed = np.array([6.6, 2.8])
+            goal = np.array([2106, start[1] + 2])
+            # Model a stalled encoder: even a missed neutral angle must not leave a boost pending.
+            for now in np.arange(8.4, 10.4, 1 / 30):
+                target = controller.command(
+                    now, now - 0.08, observed, start + [12, -10], goal
+                )
+                goal = goal + np.clip(target - goal, -2, 2)
+                self.assertEqual(controller.phase, "finish")
+            np.testing.assert_array_equal(goal, hold + [2, 0])
+            self.assertGreater(z["host_s"][i], origin + 10.35)
+
+    def test_stationary_ball_does_not_interrupt_an_already_launched_restart(self):
+        cfg, motors = settings()
+        with np.load(EXPERIMENT / "nov30-continuous-right-real.npz") as z:
+            clock = z["host_s"] - z["action_start_host_s"]
+            frame = z["frame_host_s"] - z["action_start_host_s"] - 0.04
+            xy = z["xy_mm"] - [-0.30309896374836853, 1.6251824449767582]
+            initial = np.median(xy[z["phase"] == "baseline"], axis=0)
+            policy = ContinuousCatch(
+                initial,
+                z["launch_roll_pitch_counts"],
+                [2093, 2319],
+                motors,
+                capture=True,
+                **cfg["selected"],
+            )
+            restart = np.flatnonzero((z["phase"] == "restart") & (clock > 3.9))[0]
+            for i in np.flatnonzero((clock >= 0) & (clock <= clock[restart])):
+                if i == restart:
+                    self.assertIsNotNone(policy.restart_goal)
+                    policy.protect_restart = True
+                enc = np.array([z["present"][i], z["pitch_present"][i]])
+                goal = np.array([z["goal"][i], z["pitch_goal"][i]])
+                target = policy.command(clock[i], frame[i], xy[i], enc, goal)
+            self.assertEqual(policy.phase, "restart")
+            np.testing.assert_array_equal(target, [2106, 2319])
+
+    def test_current_policy_reproduces_both_empty_wrist_runs_through_final_hold(self):
+        config, motors = settings()
+        for name in ("nov30-finish-right8-hil", "nov30-finish-strong-hil"):
+            with self.subTest(name=name), np.load(EXPERIMENT / (name + ".npz")) as z:
+                policy = ContinuousCatch(
+                    z["initial_mm"],
+                    z["start"],
+                    z["hold"],
+                    motors,
+                    **trial_settings(config),
+                )
+                for i in np.flatnonzero(z["phase"] != "observe"):
+                    goal = z["goal"][i]
+                    target = policy.command(
+                        z["t"][i],
+                        z["frame_s"][i] - 0.04,
+                        z["seen_mm"][i],
+                        z["encoder"][i],
+                        goal,
+                    )
+                    np.testing.assert_array_equal(
+                        goal + np.clip(target - goal, -2, 2), z["written"][i]
+                    )
+                    self.assertEqual(policy.phase, z["phase"][i])
+                passive = z["phase"] == "observe"
+                self.assertGreaterEqual(z["t"][-1], 15.4)
+                self.assertTrue(np.all(z["written"][passive] == z["hold"] + [2, 0]))
+                self.assertLessEqual(
+                    np.linalg.norm(z["true_mm"][passive], axis=1).max(), 6.0
+                )
+                self.assertLess(
+                    np.linalg.norm(z["velocity_mm_s"][passive], axis=1).max(), 3.0
+                )
 
     def test_real_encoder_and_camera_records_reproduce_all_written_goals(self):
         config = json.loads((EXPERIMENT / "nov30-continuous-catch.json").read_text())[
@@ -72,7 +174,12 @@ class ContinuousWristCatchTest(unittest.TestCase):
                     z["start"],
                     z["hold"],
                     motors,
-                    **dict(config, recover=recover, capture=capture, compensate_capture=compensate),
+                    **dict(
+                        config,
+                        recover=recover,
+                        capture=capture,
+                        compensate_capture=compensate,
+                    ),
                 )
                 for i in range(len(z["t"]) - 1):
                     g = z["goal"][i]
