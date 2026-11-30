@@ -102,3 +102,57 @@ class DirectRightPulse:
                 self.phase = "hold"
         roll = {"raise": 2107 if self.extended else 2102, "brake": 2082, "hold": 2093}[self.phase]
         return np.array([roll, self.pitch])
+
+
+class CountergradeReturn:
+    """Continue the wrist reversal past neutral when the ball starts moving left."""
+    def __init__(self, origin, pitch_raw, pitch_hold):
+        self.origin = np.asarray(origin)
+        self.pitch_raw = int(pitch_raw)
+        self.pitch_hold = int(pitch_hold)
+        self.launch = DirectRightPulse(self.pitch_hold, origin, extended=True)
+        self.trigger = None
+        self.recovering = False
+        self.roll_home = False
+        self.pitch_home = False
+        self.lifting = True
+        self.points = []
+        self.phase = "raise"
+
+    def targets(self, elapsed, xy, stamp, enc):
+        roll, pitch = self.launch.targets(elapsed, xy, stamp, enc)
+        if not self.points or stamp > self.points[-1][0]:
+            self.points.append((stamp, xy[0]))
+            self.points = [point for point in self.points if stamp-point[0] <= .25]
+        if self.trigger is None and elapsed <= .85 and self.origin[0]-xy[0] >= 1.:
+            self.trigger = elapsed
+        if self.trigger is None:
+            self.phase = self.launch.phase
+            return np.array([roll, pitch])
+
+        # Allow a slowing ball to shorten the counter-tilt. Cap both excursions
+        # when friction, camera cadence or a servo delay obscures that change.
+        span = self.points[-1][0]-self.points[0][0]
+        slowed = (len(self.points) >= 3 and span >= .12
+                  and (self.points[-1][1]-self.points[0][1])/span >= -8.)
+        if self.launch.phase != "raise":
+            if elapsed >= 1.20 or (elapsed >= .96 and enc[0] <= 2085 and slowed):
+                self.recovering = True
+            if self.recovering:
+                if enc[0] >= 2089 or elapsed >= 1.95:
+                    self.roll_home = True
+                roll = 2093 if self.roll_home else 2096
+            else:
+                roll = 2076
+
+        since = elapsed - self.trigger
+        if enc[1] <= self.pitch_raw-4 or since >= .44:
+            self.lifting = False
+        if self.lifting:
+            pitch = self.pitch_raw-37
+        else:
+            if enc[1] >= self.pitch_raw-1 or since >= 1.65:
+                self.pitch_home = True
+            pitch = self.pitch_hold if self.pitch_home else self.pitch_raw+2
+        self.phase = "hold" if self.roll_home and self.pitch_home else "countergrade"
+        return np.array([roll, pitch])

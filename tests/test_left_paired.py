@@ -128,6 +128,26 @@ class RecordedWristSteps(unittest.TestCase):
                         self.assertEqual(result.tolist(), [z["written"][i], 2344])
                         self.assertEqual(policy.phase, z["phase"][i])
 
+    def test_countergrade_replays_both_axes_and_stays_dormant_for_a_stationary_ball(self):
+        from rest_angle_pulse import CountergradeReturn, DirectRightPulse
+
+        with np.load(EXPERIMENT / "nov30-countergrade-empty.npz") as z:
+            pitch, hold = int(z["pitch_anchor"]), int(z["pitch_hold"])
+            for seq in np.unique(z["sequence"]):
+                policy = CountergradeReturn(z["origin"], pitch, hold)
+                stationary = CountergradeReturn(z["origin"], pitch, hold)
+                direct = DirectRightPulse(hold, z["origin"], extended=True)
+                for i in np.flatnonzero(z["sequence"] == seq):
+                    t, stamp = z["t"][i], z["stamp"][i]
+                    enc = np.array([z["present"][i], z["pitch_present"][i]])
+                    goal = np.array([z["goal"][i], z["pitch_goal"][i]])
+                    result = limited_goals(policy, t, z["xy"][i], stamp, enc, goal)
+                    np.testing.assert_array_equal(result, [z["written"][i], z["pitch_written"][i]])
+                    np.testing.assert_array_equal(stationary.targets(t, z["origin"], stamp, enc),
+                                                  direct.targets(t, z["origin"], stamp, enc))
+                self.assertEqual(policy.phase, "hold")
+                self.assertIsNone(stationary.trigger)
+
     def test_short_pulse_boosts_a_stalled_return_only_once(self):
         from rest_angle_pulse import RestAnglePulse
 

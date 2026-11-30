@@ -1,0 +1,226 @@
+{
+  "assumptions": "Same observed breakaway and disturbances. Replace only the real wrist trajectory and starting grade by a measured two-axis trajectory; static threshold and camera feedback are not resimulated. Compare to the last pre-guard wrist frame; no settling claim.",
+  "end_s": 1.5833333333333333,
+  "observed_end_xy_mm": [
+    -17.479449291644986,
+    9.383683377535187
+  ],
+  "cases": [
+    {
+      "sequence": 0,
+      "resistance_deg": 0.0,
+      "onset_s": 0.35,
+      "end_xy_mm": [
+        1.693032479443751,
+        -7.479646053862407
+      ],
+      "radius_mm": 7.6688632839235655,
+      "speed_mm_s": 29.91909950212008,
+      "peak_mm": 11.130314289264065
+    },
+    {
+      "sequence": 1,
+      "resistance_deg": 0.0,
+      "onset_s": 0.35,
+      "end_xy_mm": [
+        2.0566441645453466,
+        -6.516502315986667
+      ],
+      "radius_mm": 6.833343812059951,
+      "speed_mm_s": 30.452303505818268,
+      "peak_mm": 11.130314289264065
+    },
+    {
+      "sequence": 2,
+      "resistance_deg": 0.0,
+      "onset_s": 0.35,
+      "end_xy_mm": [
+        1.9998809928461796,
+        -6.14564411741252
+      ],
+      "radius_mm": 6.462852744990754,
+      "speed_mm_s": 30.849457856211327,
+      "peak_mm": 11.130314289264065
+    },
+    {
+      "sequence": 0,
+      "resistance_deg": 0.0,
+      "onset_s": 0.5,
+      "end_xy_mm": [
+        1.7259724052165115,
+        -8.962115906966055
+      ],
+      "radius_mm": 9.126801316642258,
+      "speed_mm_s": 31.319187378423134,
+      "peak_mm": 10.056266947602138
+    },
+    {
+      "sequence": 1,
+      "resistance_deg": 0.0,
+      "onset_s": 0.5,
+      "end_xy_mm": [
+        1.8287310104615404,
+        -8.036778006784463
+      ],
+      "radius_mm": 8.24221195062091,
+      "speed_mm_s": 32.1071253680204,
+      "peak_mm": 10.056266947602138
+    },
+    {
+      "sequence": 2,
+      "resistance_deg": 0.0,
+      "onset_s": 0.5,
+      "end_xy_mm": [
+        1.6757130218119336,
+        -7.675098708079684
+      ],
+      "radius_mm": 7.855899331727496,
+      "speed_mm_s": 31.749508112065442,
+      "peak_mm": 10.056266947602138
+    },
+    {
+      "sequence": 0,
+      "resistance_deg": 0.6268,
+      "onset_s": 0.35,
+      "end_xy_mm": [
+        -7.641204350292939,
+        0.7362389087684473
+      ],
+      "radius_mm": 7.676591148010964,
+      "speed_mm_s": 5.482199235722465,
+      "peak_mm": 11.130314289264065
+    },
+    {
+      "sequence": 1,
+      "resistance_deg": 0.6268,
+      "onset_s": 0.35,
+      "end_xy_mm": [
+        -7.558351381045985,
+        0.944819778395674
+      ],
+      "radius_mm": 7.6171753303312775,
+      "speed_mm_s": 6.0820513706031285,
+      "peak_mm": 11.130314289264065
+    },
+    {
+      "sequence": 2,
+      "resistance_deg": 0.6268,
+      "onset_s": 0.35,
+      "end_xy_mm": [
+        -7.406213857938266,
+        0.9624263578244747
+      ],
+      "radius_mm": 7.4684850005708725,
+      "speed_mm_s": 6.1674518737967885,
+      "peak_mm": 11.130314289264065
+    },
+    {
+      "sequence": 0,
+      "resistance_deg": 0.6268,
+      "onset_s": 0.5,
+      "end_xy_mm": [
+        -7.84323376324972,
+        0.3174283277481198
+      ],
+      "radius_mm": 7.849654553433376,
+      "speed_mm_s": 5.805925551974717,
+      "peak_mm": 10.056266947602138
+    },
+    {
+      "sequence": 1,
+      "resistance_deg": 0.6268,
+      "onset_s": 0.5,
+      "end_xy_mm": [
+        -7.47938313951849,
+        0.4445865794638486
+      ],
+      "radius_mm": 7.492584959435084,
+      "speed_mm_s": 6.327494122375105,
+      "peak_mm": 10.056266947602138
+    },
+    {
+      "sequence": 2,
+      "resistance_deg": 0.6268,
+      "onset_s": 0.5,
+      "end_xy_mm": [
+        -7.62710675352947,
+        0.5432974327300215
+      ],
+      "radius_mm": 7.646432470776544,
+      "speed_mm_s": 6.782558061272759,
+      "peak_mm": 10.056266947602138
+    },
+    {
+      "sequence": 0,
+      "resistance_deg": 0.9564,
+      "onset_s": 0.35,
+      "end_xy_mm": [
+        -11.35379896532267,
+        4.416143796747024
+      ],
+      "radius_mm": 12.182408504828155,
+      "speed_mm_s": 15.326706814765956,
+      "peak_mm": 12.182408504828155
+    },
+    {
+      "sequence": 1,
+      "resistance_deg": 0.9564,
+      "onset_s": 0.35,
+      "end_xy_mm": [
+        -11.44189065584754,
+        4.436839091687597
+      ],
+      "radius_mm": 12.272017067536146,
+      "speed_mm_s": 15.294785568739815,
+      "peak_mm": 12.272017067536146
+    },
+    {
+      "sequence": 2,
+      "resistance_deg": 0.9564,
+      "onset_s": 0.35,
+      "end_xy_mm": [
+        -11.574780104961697,
+        4.628200144925245
+      ],
+      "radius_mm": 12.465784013037574,
+      "speed_mm_s": 14.861280797990407,
+      "peak_mm": 12.465784013037574
+    },
+    {
+      "sequence": 0,
+      "resistance_deg": 0.9564,
+      "onset_s": 0.5,
+      "end_xy_mm": [
+        -11.92236705816467,
+        4.545345407813279
+      ],
+      "radius_mm": 12.759427931766353,
+      "speed_mm_s": 15.204243586166713,
+      "peak_mm": 12.759427931766353
+    },
+    {
+      "sequence": 1,
+      "resistance_deg": 0.9564,
+      "onset_s": 0.5,
+      "end_xy_mm": [
+        -11.783005252496498,
+        4.359154841896155
+      ],
+      "radius_mm": 12.563496476538159,
+      "speed_mm_s": 15.052529519707257,
+      "peak_mm": 12.563496476538159
+    },
+    {
+      "sequence": 2,
+      "resistance_deg": 0.9564,
+      "onset_s": 0.5,
+      "end_xy_mm": [
+        -12.333421157847106,
+        4.671768537024619
+      ],
+      "radius_mm": 13.188582134572457,
+      "speed_mm_s": 14.855085095955184,
+      "peak_mm": 13.188582134572457
+    }
+  ]
+}

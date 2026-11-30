@@ -14,7 +14,7 @@ import numpy as np
 from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 import matched_center_trial as matched
-from rest_angle_pulse import DirectRightPulse, RestAnglePulse, RightReturn, match_empty_start
+from rest_angle_pulse import CountergradeReturn, DirectRightPulse, RestAnglePulse, RightReturn, match_empty_start
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
 
@@ -155,8 +155,10 @@ def read_pair(bus, register):
     return np.array([bus.read(register, axis, normalize=False, num_retry=2) for axis in AXES])
 
 
-def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None):
-    if direct_roll_max is not None:
+def write_step(bus, sample, goals, launch_pitch, health, center_step=False, tip_pulse=False, direct_roll_max=None, countergrade=False):
+    if countergrade:
+        in_range = 2076 <= goals[0] <= 2107 and launch_pitch-37 <= goals[1] <= launch_pitch+2
+    elif direct_roll_max is not None:
         in_range = 2082 <= goals[0] <= direct_roll_max and goals[1] == sample.goal[1]
     elif tip_pulse:
         in_range = 2062 <= goals[0] <= 2096 and 2314 <= goals[1] <= 2354
@@ -185,10 +187,11 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
     with np.load(ref) as archive:
         pulse_profile = str(archive.get("rest_pulse_profile", "original"))
-        extended = pulse_profile == "direct-extended"
-        if direct_right != (pulse_profile in ("direct", "direct-extended")):
+        countergrade = pulse_profile == "direct-countergrade"
+        extended = pulse_profile == "direct-extended" or countergrade
+        if direct_right != (pulse_profile in ("direct", "direct-extended", "direct-countergrade")):
             raise ValueError("直接抬缘需要对应的空载实测配置")
-        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-extended"):
+        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-extended", "direct-countergrade"):
             raise ValueError("未知的空扇面滚转配置")
         short_pulse = pulse_profile == "short"
         samples = None
@@ -215,6 +218,8 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         low, high = (2073, min(preload[1], origin[1]) - 1), (max_roll_goal, max(preload[1], origin[1]) + 1)
         if direct_right:
             low, high = (2082, low[1]), (2107 if extended else 2102, high[1])
+        if countergrade:
+            low, high = (2076, origin[1]-37), (2107, origin[1]+2)
         launch_window = (origin[0], origin[0])
     elif center_step:
         preload_ok = abs(preload[0] - 2073) <= 1
@@ -327,7 +332,9 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         if rest_pulse:
             if not np.array_equal(rows[-1].goal, preload) or abs(launch[1] - origin[1]) > 1:
                 raise RuntimeError("放球后的持位状态与空扇面试验不符")
-            if direct_right:
+            if countergrade:
+                policy = CountergradeReturn(initial, origin[1], preload[1])
+            elif direct_right:
                 policy = DirectRightPulse(preload[1], initial, extended=extended)
             elif right_return:
                 policy = RightReturn(initial, center, preload[1])
@@ -362,9 +369,11 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 break
             goals = limited_goals(policy, elapsed, row.xy, row.frame_s, row.encoder, row.goal)
             if direct_right:
-                if not 2081 <= row.encoder[0] <= (2104 if extended else 2102):
+                if not (2078 if countergrade else 2081) <= row.encoder[0] <= (2104 if extended else 2102):
                     raise RuntimeError("直接抬缘编码器超出试验行程")
-                write_step(bus, row, goals, origin[1], health, direct_roll_max=high[0])
+                if countergrade and abs(row.encoder[1]-origin[1]) > 12:
+                    raise RuntimeError("反向制动俯仰超出试验行程")
+                write_step(bus, row, goals, origin[1], health, direct_roll_max=high[0], countergrade=countergrade)
             else:
                 write_step(bus, row, goals, origin[1], health, center_step, tip_pulse)
             previous_goals = goals
