@@ -1,0 +1,2527 @@
+{
+  "holdout_motor_rmse_counts": [
+    2.3515682485404277,
+    2.3672945416756557
+  ],
+  "first_hil_motor": [
+    11.0,
+    11.0,
+    7.0,
+    5.0,
+    0.35
+  ],
+  "cases": [
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.8014170839451253,
+      "observed_mm": [
+        5.2738197983815995,
+        0.5296225209774376
+      ],
+      "estimated_speed_mm_s": 9.02175327021723,
+      "true_speed_mm_s": 1.3376946388755382,
+      "motor": "joined",
+      "roll_offset_counts": 0,
+      "reason": "position",
+      "tail_max": null,
+      "end_xy_mm": [
+        19.469726047372923,
+        4.160002106554558
+      ],
+      "radius_mm": 19.909190086145895,
+      "end_speed_mm_s": 4.241571249525517,
+      "final_encoder": [
+        2088.5453315625614,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.8014170839451253,
+      "observed_mm": [
+        5.2738197983815995,
+        0.5296225209774376
+      ],
+      "estimated_speed_mm_s": 9.02175327021723,
+      "true_speed_mm_s": 1.3376946388755382,
+      "motor": "joined",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        10.999331940315672,
+        2.170191743610637
+      ],
+      "end_xy_mm": [
+        10.786036732504853,
+        2.1556239788758584
+      ],
+      "radius_mm": 10.999331940315672,
+      "end_speed_mm_s": 1.3397737356914723,
+      "final_encoder": [
+        2090.404465515665,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.8014170839451253,
+      "observed_mm": [
+        5.2738197983815995,
+        0.5296225209774376
+      ],
+      "estimated_speed_mm_s": 9.02175327021723,
+      "true_speed_mm_s": 1.3376946388755382,
+      "motor": "joined",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        5.8980906637599935,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.825181669846633,
+        0.9245171665337518
+      ],
+      "radius_mm": 5.8980906637599935,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.8014170839451253,
+      "observed_mm": [
+        5.2738197983815995,
+        0.5296225209774376
+      ],
+      "estimated_speed_mm_s": 9.02175327021723,
+      "true_speed_mm_s": 1.3376946388755382,
+      "motor": "joined",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        6.85037911838025,
+        4.827472719904289
+      ],
+      "end_xy_mm": [
+        -4.734364001543387,
+        4.945038377064025
+      ],
+      "radius_mm": 6.845992042775533,
+      "end_speed_mm_s": 0.45874915174697684,
+      "final_encoder": [
+        2086.879663518022,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.8014170839451253,
+      "observed_mm": [
+        5.2738197983815995,
+        0.5296225209774376
+      ],
+      "estimated_speed_mm_s": 9.02175327021723,
+      "true_speed_mm_s": 1.3376946388755382,
+      "motor": "joined",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        4.52235193607182,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.344565325641926,
+        1.2555553213309247
+      ],
+      "radius_mm": 4.52235193607182,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.0000000000005,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.8014170839451253,
+      "observed_mm": [
+        5.2738197983815995,
+        0.5296225209774376
+      ],
+      "estimated_speed_mm_s": 9.02175327021723,
+      "true_speed_mm_s": 1.3376946388755382,
+      "motor": "first_hil",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        9.00831221071228,
+        0.0
+      ],
+      "end_xy_mm": [
+        8.859680519667712,
+        1.6296471934404775
+      ],
+      "radius_mm": 9.00831221071228,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2089.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.8014170839451253,
+      "observed_mm": [
+        5.2738197983815995,
+        0.5296225209774376
+      ],
+      "estimated_speed_mm_s": 9.02175327021723,
+      "true_speed_mm_s": 1.3376946388755382,
+      "motor": "first_hil",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        6.279054999757302,
+        0.0
+      ],
+      "end_xy_mm": [
+        6.195607540746507,
+        1.020283730646625
+      ],
+      "radius_mm": 6.279054999757302,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2090.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.8014170839451253,
+      "observed_mm": [
+        5.2738197983815995,
+        0.5296225209774376
+      ],
+      "estimated_speed_mm_s": 9.02175327021723,
+      "true_speed_mm_s": 1.3376946388755382,
+      "motor": "first_hil",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        6.4592915810587055,
+        0.0
+      ],
+      "end_xy_mm": [
+        6.372359991227644,
+        1.0561609116688075
+      ],
+      "radius_mm": 6.4592915810587055,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.8014170839451253,
+      "observed_mm": [
+        5.2738197983815995,
+        0.5296225209774376
+      ],
+      "estimated_speed_mm_s": 9.02175327021723,
+      "true_speed_mm_s": 1.3376946388755382,
+      "motor": "first_hil",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        6.094880137651925,
+        0.0
+      ],
+      "end_xy_mm": [
+        6.017468894017492,
+        0.9683139996281418
+      ],
+      "radius_mm": 6.094880137651925,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.8014170839451253,
+      "observed_mm": [
+        5.2738197983815995,
+        0.5296225209774376
+      ],
+      "estimated_speed_mm_s": 9.02175327021723,
+      "true_speed_mm_s": 1.3376946388755382,
+      "motor": "first_hil",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        5.820650505753742,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.7263159087544295,
+        1.0436850211041784
+      ],
+      "radius_mm": 5.820650505753742,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "joined",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        7.421435378019824,
+        0.14154419485230677
+      ],
+      "end_xy_mm": [
+        7.285040406115538,
+        1.416294231926476
+      ],
+      "radius_mm": 7.421435378019824,
+      "end_speed_mm_s": 0.06476811573500971,
+      "final_encoder": [
+        2088.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "joined",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        5.12674330036342,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067406337203162,
+        0.7777466692274794
+      ],
+      "radius_mm": 5.12674330036342,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2088.6742803947054,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "joined",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        5.874459396448655,
+        0.5603831441770518
+      ],
+      "end_xy_mm": [
+        5.793415778733654,
+        0.9724231667560297
+      ],
+      "radius_mm": 5.874459396448655,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.3258866803685,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "joined",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        5.12674330036342,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067406337203162,
+        0.7777466692274794
+      ],
+      "radius_mm": 5.12674330036342,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.404465515665,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "joined",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        5.12674330036342,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067406337203162,
+        0.7777466692274794
+      ],
+      "radius_mm": 5.12674330036342,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "first_hil",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        7.421435378019824,
+        0.14154419485230677
+      ],
+      "end_xy_mm": [
+        7.285040406115538,
+        1.416294231926476
+      ],
+      "radius_mm": 7.421435378019824,
+      "end_speed_mm_s": 0.06476811573500971,
+      "final_encoder": [
+        2088.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "first_hil",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        5.2095190651967265,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.147745857587414,
+        0.7998759130888977
+      ],
+      "radius_mm": 5.2095190651967265,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2090.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "first_hil",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        5.505838196991467,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.436699974717486,
+        0.8697974685851526
+      ],
+      "radius_mm": 5.505838196991467,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "first_hil",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        5.1418928556824,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.082077823818367,
+        0.7820147901230993
+      ],
+      "radius_mm": 5.1418928556824,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "first_hil",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        4.071441881841196,
+        0.0
+      ],
+      "end_xy_mm": [
+        3.929377203821285,
+        1.0661302862690838
+      ],
+      "radius_mm": 4.071441881841196,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "joined",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        7.421435378019824,
+        0.14154419485230677
+      ],
+      "end_xy_mm": [
+        7.285040406115538,
+        1.416294231926476
+      ],
+      "radius_mm": 7.421435378019824,
+      "end_speed_mm_s": 0.06476811573500971,
+      "final_encoder": [
+        2088.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "joined",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        5.12674330036342,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067406337203162,
+        0.7777466692274794
+      ],
+      "radius_mm": 5.12674330036342,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2088.6742803947054,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "joined",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        5.874459396448655,
+        0.5603831441770518
+      ],
+      "end_xy_mm": [
+        5.793415778733654,
+        0.9724231667560297
+      ],
+      "radius_mm": 5.874459396448655,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.3258866803685,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "joined",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        5.12674330036342,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067406337203162,
+        0.7777466692274794
+      ],
+      "radius_mm": 5.12674330036342,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.404465515665,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "joined",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        5.12674330036342,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067406337203162,
+        0.7777466692274794
+      ],
+      "radius_mm": 5.12674330036342,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "first_hil",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        7.421435378019824,
+        0.14154419485230677
+      ],
+      "end_xy_mm": [
+        7.285040406115538,
+        1.416294231926476
+      ],
+      "radius_mm": 7.421435378019824,
+      "end_speed_mm_s": 0.06476811573500971,
+      "final_encoder": [
+        2088.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "first_hil",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        5.2095190651967265,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.147745857587414,
+        0.7998759130888977
+      ],
+      "radius_mm": 5.2095190651967265,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2090.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "first_hil",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        5.505838196991467,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.436699974717486,
+        0.8697974685851526
+      ],
+      "radius_mm": 5.505838196991467,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "first_hil",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        5.1418928556824,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.082077823818367,
+        0.7820147901230993
+      ],
+      "radius_mm": 5.1418928556824,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012405690038577,
+      "observed_mm": [
+        5.938309692748969,
+        0.24070543088761637
+      ],
+      "estimated_speed_mm_s": 16.448300826583576,
+      "true_speed_mm_s": 7.735271437548159,
+      "motor": "first_hil",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        4.071441881841196,
+        0.0
+      ],
+      "end_xy_mm": [
+        3.929377203821285,
+        1.0661302862690838
+      ],
+      "radius_mm": 4.071441881841196,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344490549527109,
+      "observed_mm": [
+        6.72324536551374,
+        -0.1747496770673339
+      ],
+      "estimated_speed_mm_s": 20.481382847603623,
+      "true_speed_mm_s": 10.868989474141419,
+      "motor": "joined",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        6.745061836624931,
+        0.0
+      ],
+      "end_xy_mm": [
+        6.6371295158503365,
+        1.2018198574338708
+      ],
+      "radius_mm": 6.745061836624931,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2089.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344490549527109,
+      "observed_mm": [
+        6.72324536551374,
+        -0.1747496770673339
+      ],
+      "estimated_speed_mm_s": 20.481382847603623,
+      "true_speed_mm_s": 10.868989474141419,
+      "motor": "joined",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        4.409307220220629,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.299499477921718,
+        0.9779030635194109
+      ],
+      "radius_mm": 4.409307220220629,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344490549527109,
+      "observed_mm": [
+        6.72324536551374,
+        -0.1747496770673339
+      ],
+      "estimated_speed_mm_s": 20.481382847603623,
+      "true_speed_mm_s": 10.868989474141419,
+      "motor": "joined",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        4.409307220220629,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.299499477921718,
+        0.9779030635194109
+      ],
+      "radius_mm": 4.409307220220629,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344490549527109,
+      "observed_mm": [
+        6.72324536551374,
+        -0.1747496770673339
+      ],
+      "estimated_speed_mm_s": 20.481382847603623,
+      "true_speed_mm_s": 10.868989474141419,
+      "motor": "joined",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        4.409307220220629,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.299499477921718,
+        0.9779030635194109
+      ],
+      "radius_mm": 4.409307220220629,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344490549527109,
+      "observed_mm": [
+        6.72324536551374,
+        -0.1747496770673339
+      ],
+      "estimated_speed_mm_s": 20.481382847603623,
+      "true_speed_mm_s": 10.868989474141419,
+      "motor": "joined",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        2.6656932878315396,
+        0.0
+      ],
+      "end_xy_mm": [
+        2.197760097822541,
+        1.5085659605099078
+      ],
+      "radius_mm": 2.6656932878315396,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.0000000000005,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344490549527109,
+      "observed_mm": [
+        6.72324536551374,
+        -0.1747496770673339
+      ],
+      "estimated_speed_mm_s": 20.481382847603623,
+      "true_speed_mm_s": 10.868989474141419,
+      "motor": "first_hil",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        8.744678228831882,
+        0.0
+      ],
+      "end_xy_mm": [
+        8.60379328610092,
+        1.563374048604825
+      ],
+      "radius_mm": 8.744678228831882,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2089.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344490549527109,
+      "observed_mm": [
+        6.72324536551374,
+        -0.1747496770673339
+      ],
+      "estimated_speed_mm_s": 20.481382847603623,
+      "true_speed_mm_s": 10.868989474141419,
+      "motor": "first_hil",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        4.409307220220629,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.299499477921718,
+        0.9779030635194109
+      ],
+      "radius_mm": 4.409307220220629,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344490549527109,
+      "observed_mm": [
+        6.72324536551374,
+        -0.1747496770673339
+      ],
+      "estimated_speed_mm_s": 20.481382847603623,
+      "true_speed_mm_s": 10.868989474141419,
+      "motor": "first_hil",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        4.409307220220629,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.299499477921718,
+        0.9779030635194109
+      ],
+      "radius_mm": 4.409307220220629,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344490549527109,
+      "observed_mm": [
+        6.72324536551374,
+        -0.1747496770673339
+      ],
+      "estimated_speed_mm_s": 20.481382847603623,
+      "true_speed_mm_s": 10.868989474141419,
+      "motor": "first_hil",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        4.409307220220629,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.299499477921718,
+        0.9779030635194109
+      ],
+      "radius_mm": 4.409307220220629,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344490549527109,
+      "observed_mm": [
+        6.72324536551374,
+        -0.1747496770673339
+      ],
+      "estimated_speed_mm_s": 20.481382847603623,
+      "true_speed_mm_s": 10.868989474141419,
+      "motor": "first_hil",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        4.07594285321788,
+        0.0
+      ],
+      "end_xy_mm": [
+        3.9299976856880927,
+        1.080938635253708
+      ],
+      "radius_mm": 4.07594285321788,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.0,
+      "receipt_s": 2.4710189520847052,
+      "observed_mm": [
+        4.661904294458454,
+        1.5055388312555864
+      ],
+      "estimated_speed_mm_s": 29.54094403046285,
+      "true_speed_mm_s": 20.864306942650316,
+      "motor": "joined",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        8.964685794229714,
+        0.8557004794052716
+      ],
+      "end_xy_mm": [
+        -5.153374555205157,
+        6.381525938475098
+      ],
+      "radius_mm": 8.202508312075425,
+      "end_speed_mm_s": 0.778924400280087,
+      "final_encoder": [
+        2088.0000000000005,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.0,
+      "receipt_s": 2.4710189520847052,
+      "observed_mm": [
+        4.661904294458454,
+        1.5055388312555864
+      ],
+      "estimated_speed_mm_s": 29.54094403046285,
+      "true_speed_mm_s": 20.864306942650316,
+      "motor": "joined",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        14.809607465088597,
+        0.0
+      ],
+      "end_xy_mm": [
+        -13.782194816764525,
+        5.419924289393437
+      ],
+      "radius_mm": 14.809607465088597,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.5533871377825,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.0,
+      "receipt_s": 2.4710189520847052,
+      "observed_mm": [
+        4.661904294458454,
+        1.5055388312555864
+      ],
+      "estimated_speed_mm_s": 29.54094403046285,
+      "true_speed_mm_s": 20.864306942650316,
+      "motor": "joined",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        15.264216701801512,
+        0.0
+      ],
+      "end_xy_mm": [
+        -14.210671628974156,
+        5.572532940506075
+      ],
+      "radius_mm": 15.264216701801512,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.9629025851823,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.0,
+      "receipt_s": 2.4710189520847052,
+      "observed_mm": [
+        4.661904294458454,
+        1.5055388312555864
+      ],
+      "estimated_speed_mm_s": 29.54094403046285,
+      "true_speed_mm_s": 20.864306942650316,
+      "motor": "joined",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        17.438529309993044,
+        0.0
+      ],
+      "end_xy_mm": [
+        -16.351591659953165,
+        6.06034278581967
+      ],
+      "radius_mm": 17.438529309993044,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.9629025851823,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.0,
+      "receipt_s": 2.4710189520847052,
+      "observed_mm": [
+        4.661904294458454,
+        1.5055388312555864
+      ],
+      "estimated_speed_mm_s": 29.54094403046285,
+      "true_speed_mm_s": 20.864306942650316,
+      "motor": "joined",
+      "roll_offset_counts": 4,
+      "reason": "position",
+      "tail_max": null,
+      "end_xy_mm": [
+        -18.108921583643863,
+        6.22208688009741
+      ],
+      "radius_mm": 19.148039222490716,
+      "end_speed_mm_s": 11.90206246545742,
+      "final_encoder": [
+        2093.999559873842,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.0,
+      "receipt_s": 2.4710189520847052,
+      "observed_mm": [
+        4.661904294458454,
+        1.5055388312555864
+      ],
+      "estimated_speed_mm_s": 29.54094403046285,
+      "true_speed_mm_s": 20.864306942650316,
+      "motor": "first_hil",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        6.850959225010892,
+        0.0
+      ],
+      "end_xy_mm": [
+        -5.267967366255101,
+        4.379972845901346
+      ],
+      "radius_mm": 6.850959225010892,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2089.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.0,
+      "receipt_s": 2.4710189520847052,
+      "observed_mm": [
+        4.661904294458454,
+        1.5055388312555864
+      ],
+      "estimated_speed_mm_s": 29.54094403046285,
+      "true_speed_mm_s": 20.864306942650316,
+      "motor": "first_hil",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        11.979015041902375,
+        0.0
+      ],
+      "end_xy_mm": [
+        -11.041806498627672,
+        4.644923101730218
+      ],
+      "radius_mm": 11.979015041902375,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2089.0000000000005,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.0,
+      "receipt_s": 2.4710189520847052,
+      "observed_mm": [
+        4.661904294458454,
+        1.5055388312555864
+      ],
+      "estimated_speed_mm_s": 29.54094403046285,
+      "true_speed_mm_s": 20.864306942650316,
+      "motor": "first_hil",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        14.225861814089752,
+        0.0
+      ],
+      "end_xy_mm": [
+        -13.11045454543201,
+        5.521877032833864
+      ],
+      "radius_mm": 14.225861814089752,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.0,
+      "receipt_s": 2.4710189520847052,
+      "observed_mm": [
+        4.661904294458454,
+        1.5055388312555864
+      ],
+      "estimated_speed_mm_s": 29.54094403046285,
+      "true_speed_mm_s": 20.864306942650316,
+      "motor": "first_hil",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        16.750453968798816,
+        0.0
+      ],
+      "end_xy_mm": [
+        -15.566097567745745,
+        6.1866238508792515
+      ],
+      "radius_mm": 16.750453968798816,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.0,
+      "receipt_s": 2.4710189520847052,
+      "observed_mm": [
+        4.661904294458454,
+        1.5055388312555864
+      ],
+      "estimated_speed_mm_s": 29.54094403046285,
+      "true_speed_mm_s": 20.864306942650316,
+      "motor": "first_hil",
+      "roll_offset_counts": 4,
+      "reason": "position",
+      "tail_max": null,
+      "end_xy_mm": [
+        -18.449808240330395,
+        5.873179304460477
+      ],
+      "radius_mm": 19.362067535449466,
+      "end_speed_mm_s": 15.895239329897997,
+      "final_encoder": [
+        2091.18749958439,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.801388050080277,
+      "observed_mm": [
+        5.274007195248727,
+        0.5296156124082425
+      ],
+      "estimated_speed_mm_s": 9.021175673707758,
+      "true_speed_mm_s": 1.3379484400513395,
+      "motor": "joined",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        19.572321389985845,
+        3.9523976253151996
+      ],
+      "end_xy_mm": [
+        19.14182432879704,
+        4.082441176351621
+      ],
+      "radius_mm": 19.572321389985845,
+      "end_speed_mm_s": 2.5499955994895473,
+      "final_encoder": [
+        2090.3258866803685,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.801388050080277,
+      "observed_mm": [
+        5.274007195248727,
+        0.5296156124082425
+      ],
+      "estimated_speed_mm_s": 9.021175673707758,
+      "true_speed_mm_s": 1.3379484400513395,
+      "motor": "joined",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        8.674027866619987,
+        1.5393023319864865
+      ],
+      "end_xy_mm": [
+        8.525960657888191,
+        1.5958553477815058
+      ],
+      "radius_mm": 8.674027866619987,
+      "end_speed_mm_s": 0.7157335886223705,
+      "final_encoder": [
+        2090.404465515665,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.801388050080277,
+      "observed_mm": [
+        5.274007195248727,
+        0.5296156124082425
+      ],
+      "estimated_speed_mm_s": 9.021175673707758,
+      "true_speed_mm_s": 1.3379484400513395,
+      "motor": "joined",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        5.898288677642408,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.825392517711678,
+        0.9244519129697478
+      ],
+      "radius_mm": 5.898288677642408,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.801388050080277,
+      "observed_mm": [
+        5.274007195248727,
+        0.5296156124082425
+      ],
+      "estimated_speed_mm_s": 9.021175673707758,
+      "true_speed_mm_s": 1.3379484400513395,
+      "motor": "joined",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        6.850182852788776,
+        4.827472719904289
+      ],
+      "end_xy_mm": [
+        -4.734147576081943,
+        4.944974087650419
+      ],
+      "radius_mm": 6.8457959361681695,
+      "end_speed_mm_s": 0.45874915174697684,
+      "final_encoder": [
+        2086.879663518022,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.801388050080277,
+      "observed_mm": [
+        5.274007195248727,
+        0.5296156124082425
+      ],
+      "estimated_speed_mm_s": 9.021175673707758,
+      "true_speed_mm_s": 1.3379484400513395,
+      "motor": "joined",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        4.52254233324057,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.344782124332803,
+        1.2554909191352976
+      ],
+      "radius_mm": 4.52254233324057,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.0000000000005,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.801388050080277,
+      "observed_mm": [
+        5.274007195248727,
+        0.5296156124082425
+      ],
+      "estimated_speed_mm_s": 9.021175673707758,
+      "true_speed_mm_s": 1.3379484400513395,
+      "motor": "first_hil",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        8.702208263284584,
+        0.0
+      ],
+      "end_xy_mm": [
+        8.562083141625454,
+        1.5553652090334593
+      ],
+      "radius_mm": 8.702208263284584,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2089.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.801388050080277,
+      "observed_mm": [
+        5.274007195248727,
+        0.5296156124082425
+      ],
+      "estimated_speed_mm_s": 9.021175673707758,
+      "true_speed_mm_s": 1.3379484400513395,
+      "motor": "first_hil",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        6.279237180982551,
+        0.0
+      ],
+      "end_xy_mm": [
+        6.195803618911649,
+        1.0202142377535288
+      ],
+      "radius_mm": 6.279237180982551,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2090.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.801388050080277,
+      "observed_mm": [
+        5.274007195248727,
+        0.5296156124082425
+      ],
+      "estimated_speed_mm_s": 9.021175673707758,
+      "true_speed_mm_s": 1.3379484400513395,
+      "motor": "first_hil",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        6.3050275687100905,
+        0.0
+      ],
+      "end_xy_mm": [
+        6.222128632948305,
+        1.019062273484374
+      ],
+      "radius_mm": 6.3050275687100905,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.801388050080277,
+      "observed_mm": [
+        5.274007195248727,
+        0.5296156124082425
+      ],
+      "estimated_speed_mm_s": 9.021175673707758,
+      "true_speed_mm_s": 1.3379484400513395,
+      "motor": "first_hil",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        6.095075097902337,
+        0.0
+      ],
+      "end_xy_mm": [
+        6.017676955310204,
+        0.968248165811692
+      ],
+      "radius_mm": 6.095075097902337,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 5.5,
+      "receipt_s": 0.801388050080277,
+      "observed_mm": [
+        5.274007195248727,
+        0.5296156124082425
+      ],
+      "estimated_speed_mm_s": 9.021175673707758,
+      "true_speed_mm_s": 1.3379484400513395,
+      "motor": "first_hil",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        5.820843391433889,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.7265239700471415,
+        1.0436191872877285
+      ],
+      "radius_mm": 5.820843391433889,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "joined",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        7.421523012172199,
+        0.14152933475553064
+      ],
+      "end_xy_mm": [
+        7.285146639622064,
+        1.4162069973718034
+      ],
+      "radius_mm": 7.421523012172199,
+      "end_speed_mm_s": 0.06475325563823418,
+      "final_encoder": [
+        2088.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "joined",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        5.126973552519244,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067646743458745,
+        0.7776980723544168
+      ],
+      "radius_mm": 5.126973552519244,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2088.6742803947054,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "joined",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        5.126973552519244,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067646743458745,
+        0.7776980723544168
+      ],
+      "radius_mm": 5.126973552519244,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.3258866803685,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "joined",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        5.126973552519244,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067646743458745,
+        0.7776980723544168
+      ],
+      "radius_mm": 5.126973552519244,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.404465515665,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "joined",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        5.126973552519244,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067646743458745,
+        0.7776980723544168
+      ],
+      "radius_mm": 5.126973552519244,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "first_hil",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        7.421523012172199,
+        0.14152933475553064
+      ],
+      "end_xy_mm": [
+        7.285146639622064,
+        1.4162069973718034
+      ],
+      "radius_mm": 7.421523012172199,
+      "end_speed_mm_s": 0.06475325563823418,
+      "final_encoder": [
+        2088.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "first_hil",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        5.142122465177004,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.0823176416139235,
+        0.7819660073289081
+      ],
+      "radius_mm": 5.142122465177004,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2090.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "first_hil",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        5.351899929842131,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.286712819697378,
+        0.8327667266957789
+      ],
+      "radius_mm": 5.351899929842131,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "first_hil",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        5.142122465177004,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.0823176416139235,
+        0.7819660073289081
+      ],
+      "radius_mm": 5.142122465177004,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.0,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "first_hil",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        4.071660559112473,
+        0.0
+      ],
+      "end_xy_mm": [
+        3.929617021616841,
+        1.0660815034748925
+      ],
+      "radius_mm": 4.071660559112473,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "joined",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        7.421523012172199,
+        0.14152933475553064
+      ],
+      "end_xy_mm": [
+        7.285146639622064,
+        1.4162069973718034
+      ],
+      "radius_mm": 7.421523012172199,
+      "end_speed_mm_s": 0.06475325563823418,
+      "final_encoder": [
+        2088.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "joined",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        5.126973552519244,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067646743458745,
+        0.7776980723544168
+      ],
+      "radius_mm": 5.126973552519244,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2088.6742803947054,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "joined",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        5.126973552519244,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067646743458745,
+        0.7776980723544168
+      ],
+      "radius_mm": 5.126973552519244,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.3258866803685,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "joined",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        5.126973552519244,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067646743458745,
+        0.7776980723544168
+      ],
+      "radius_mm": 5.126973552519244,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.404465515665,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "joined",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        5.126973552519244,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.067646743458745,
+        0.7776980723544168
+      ],
+      "radius_mm": 5.126973552519244,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "first_hil",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        7.421523012172199,
+        0.14152933475553064
+      ],
+      "end_xy_mm": [
+        7.285146639622064,
+        1.4162069973718034
+      ],
+      "radius_mm": 7.421523012172199,
+      "end_speed_mm_s": 0.06475325563823418,
+      "final_encoder": [
+        2088.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "first_hil",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        5.142122465177004,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.0823176416139235,
+        0.7819660073289081
+      ],
+      "radius_mm": 5.142122465177004,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2090.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "first_hil",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        5.351899929842131,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.286712819697378,
+        0.8327667266957789
+      ],
+      "radius_mm": 5.351899929842131,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "first_hil",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        5.142122465177004,
+        0.0
+      ],
+      "end_xy_mm": [
+        5.0823176416139235,
+        0.7819660073289081
+      ],
+      "radius_mm": 5.142122465177004,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 6.5,
+      "receipt_s": 0.7012114470126107,
+      "observed_mm": [
+        5.938364446497725,
+        0.2407050316040476
+      ],
+      "estimated_speed_mm_s": 16.447763822654572,
+      "true_speed_mm_s": 7.7358301181313855,
+      "motor": "first_hil",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        4.071660559112473,
+        0.0
+      ],
+      "end_xy_mm": [
+        3.929617021616841,
+        1.0660815034748925
+      ],
+      "radius_mm": 4.071660559112473,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344300070777535,
+      "observed_mm": [
+        6.723272856459558,
+        -0.17474938831657116
+      ],
+      "estimated_speed_mm_s": 20.480416163867567,
+      "true_speed_mm_s": 10.869074474413985,
+      "motor": "joined",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        6.745261651141897,
+        0.0
+      ],
+      "end_xy_mm": [
+        6.637341792103796,
+        1.201768978280715
+      ],
+      "radius_mm": 6.745261651141897,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2089.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344300070777535,
+      "observed_mm": [
+        6.723272856459558,
+        -0.17474938831657116
+      ],
+      "estimated_speed_mm_s": 20.480416163867567,
+      "true_speed_mm_s": 10.869074474413985,
+      "motor": "joined",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        4.409512022061311,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.2997193065258825,
+        0.9778599888490265
+      ],
+      "radius_mm": 4.409512022061311,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344300070777535,
+      "observed_mm": [
+        6.723272856459558,
+        -0.17474938831657116
+      ],
+      "estimated_speed_mm_s": 20.480416163867567,
+      "true_speed_mm_s": 10.869074474413985,
+      "motor": "joined",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        4.409512022061311,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.2997193065258825,
+        0.9778599888490265
+      ],
+      "radius_mm": 4.409512022061311,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344300070777535,
+      "observed_mm": [
+        6.723272856459558,
+        -0.17474938831657116
+      ],
+      "estimated_speed_mm_s": 20.480416163867567,
+      "true_speed_mm_s": 10.869074474413985,
+      "motor": "joined",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        4.409512022061311,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.2997193065258825,
+        0.9778599888490265
+      ],
+      "radius_mm": 4.409512022061311,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344300070777535,
+      "observed_mm": [
+        6.723272856459558,
+        -0.17474938831657116
+      ],
+      "estimated_speed_mm_s": 20.480416163867567,
+      "true_speed_mm_s": 10.869074474413985,
+      "motor": "joined",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        2.6658282577359276,
+        0.0
+      ],
+      "end_xy_mm": [
+        2.1979464366531443,
+        1.508532983181712
+      ],
+      "radius_mm": 2.6658282577359276,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2092.0000000000005,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344300070777535,
+      "observed_mm": [
+        6.723272856459558,
+        -0.17474938831657116
+      ],
+      "estimated_speed_mm_s": 20.480416163867567,
+      "true_speed_mm_s": 10.869074474413985,
+      "motor": "first_hil",
+      "roll_offset_counts": 0,
+      "reason": "time",
+      "tail_max": [
+        8.258189952549277,
+        0.0
+      ],
+      "end_xy_mm": [
+        8.131287743071647,
+        1.4421722961417043
+      ],
+      "radius_mm": 8.258189952549277,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2089.9999999999995,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344300070777535,
+      "observed_mm": [
+        6.723272856459558,
+        -0.17474938831657116
+      ],
+      "estimated_speed_mm_s": 20.480416163867567,
+      "true_speed_mm_s": 10.869074474413985,
+      "motor": "first_hil",
+      "roll_offset_counts": 1,
+      "reason": "time",
+      "tail_max": [
+        4.409512022061311,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.2997193065258825,
+        0.9778599888490265
+      ],
+      "radius_mm": 4.409512022061311,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344300070777535,
+      "observed_mm": [
+        6.723272856459558,
+        -0.17474938831657116
+      ],
+      "estimated_speed_mm_s": 20.480416163867567,
+      "true_speed_mm_s": 10.869074474413985,
+      "motor": "first_hil",
+      "roll_offset_counts": 2,
+      "reason": "time",
+      "tail_max": [
+        4.409512022061311,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.2997193065258825,
+        0.9778599888490265
+      ],
+      "radius_mm": 4.409512022061311,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344300070777535,
+      "observed_mm": [
+        6.723272856459558,
+        -0.17474938831657116
+      ],
+      "estimated_speed_mm_s": 20.480416163867567,
+      "true_speed_mm_s": 10.869074474413985,
+      "motor": "first_hil",
+      "roll_offset_counts": 3,
+      "reason": "time",
+      "tail_max": [
+        4.409512022061311,
+        0.0
+      ],
+      "end_xy_mm": [
+        4.2997193065258825,
+        0.9778599888490265
+      ],
+      "radius_mm": 4.409512022061311,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2091.0,
+        2344.0
+      ]
+    },
+    {
+      "source": "nov30-continuous-restart-hil",
+      "trigger_radius_mm": 7.0,
+      "receipt_s": 0.6344300070777535,
+      "observed_mm": [
+        6.723272856459558,
+        -0.17474938831657116
+      ],
+      "estimated_speed_mm_s": 20.480416163867567,
+      "true_speed_mm_s": 10.869074474413985,
+      "motor": "first_hil",
+      "roll_offset_counts": 4,
+      "reason": "time",
+      "tail_max": [
+        4.076126743157294,
+        0.0
+      ],
+      "end_xy_mm": [
+        3.9301986481774382,
+        1.0809013887243955
+      ],
+      "radius_mm": 4.076126743157294,
+      "end_speed_mm_s": 0.0,
+      "final_encoder": [
+        2093.9999999999995,
+        2344.0
+      ]
+    }
+  ],
+  "assumptions": "Start at the first measured disk entry of each HIL replay with that run's virtual true ball state and real encoder/goal. Predict a bounded two-wrist return to the measured launch pose. Motor response is simulated after the branch. Endpoints measure capture feasibility and are not real-ball scores."
+}

@@ -1,0 +1,266 @@
+"""Estimate a rolling ball from delayed frames and replan bounded wrist goals at each tick."""
+
+from collections import deque
+import json
+import numpy as np
+
+from rest_angle_pulse import MiddleRightPulse
+from servo_brake_transfer import ROOT, step
+
+# Planar acceleration per encoder count, in mm/s². Positive pitch lowers the tip.
+ACCEL = 102.73 * (360 / 4095) * np.array([-1.0, 1.0])
+
+
+def settings():
+    config = json.loads((ROOT / "nov30-continuous-catch.json").read_text())
+    motors = [
+        json.loads((ROOT / "nov30-rebound-screen.json").read_text())[
+            "empty_fit_parameters"
+        ],
+        json.loads((ROOT / "servo-brake-transfer.json").read_text())["pitch"][
+            "parameter"
+        ],
+    ]
+    return config, motors
+
+
+def neutral_target(enc, start, hold):
+    error = start - enc
+    up = np.array([13, 3])
+    down = np.array([14, 37])
+    return np.clip(
+        np.where(error > 1, start + up, np.where(error < -1, start - down, hold)),
+        [2076, start[1] - 37],
+        [2106, start[1] + 2],
+    )
+
+
+class RollingState:
+    def __init__(self, initial, encoder, window=0.40, ridge=0.025):
+        self.window, self.ridge = window, ridge
+        self.start = np.asarray(encoder)
+        self.t = deque([-1.0])
+        self.input = deque([np.zeros(2)])
+        self.integral = deque([np.zeros(2)])
+        self.previous_accel = np.zeros(2)
+        self.frames = deque()
+        self.last_frame = -np.inf
+        self.initial = np.asarray(initial)
+
+    def update(self, now, frame, xy, encoder):
+        dt = now - self.t[-1]
+        accel = ACCEL * (encoder - self.start)
+        midpoint = (accel + self.previous_accel) / 2
+        self.integral.append(
+            self.integral[-1] + dt * self.input[-1] + 0.5 * dt * dt * midpoint
+        )
+        self.input.append(self.input[-1] + dt * midpoint)
+        self.t.append(now)
+        self.previous_accel = accel
+        if frame > self.last_frame:
+            clock = np.array(self.t)
+            i = np.clip(np.searchsorted(clock, frame) - 1, 0, len(clock) - 2)
+            frac = np.clip((frame - clock[i]) / (clock[i + 1] - clock[i]), 0, 1)
+            at_frame = self.integral[i] + frac * (
+                self.integral[i + 1] - self.integral[i]
+            )
+            self.frames.append((frame, np.asarray(xy) - at_frame))
+            self.last_frame = frame
+        while len(self.t) > 2 and self.t[1] < now - 1.0:
+            self.t.popleft()
+            self.integral.popleft()
+            self.input.popleft()
+        while (
+            len(self.frames) > 1 and self.frames[0][0] < self.last_frame - self.window
+        ):
+            self.frames.popleft()
+        if len(self.frames) < 3 or self.last_frame - self.frames[0][0] < 0.12:
+            return np.asarray(xy), np.zeros(2), np.zeros(2)
+        stamps, residual = zip(*self.frames, strict=True)
+        times = np.array(stamps) - now
+        design = np.column_stack([np.ones(len(times)), times, 0.5 * times**2])
+        # The ridge limits extrapolated acceleration when only a few frames span the window.
+        coef = np.linalg.lstsq(
+            np.vstack([design, [0, 0, self.ridge]]),
+            np.vstack([residual, [0, 0]]),
+            rcond=None,
+        )[0]
+        return (
+            self.integral[-1] + coef[0],
+            self.input[-1] + coef[1],
+            np.clip(coef[2], -100, 100),
+        )
+
+
+class ContinuousCatch:
+    """After confirmed motion, choose roll and pitch from measured position and speed."""
+
+    def __init__(
+        self,
+        initial,
+        start,
+        hold,
+        motors,
+        *,
+        horizon=15,
+        damping=0.16,
+        aim=2.0,
+        window=0.4,
+        ridge=0.025,
+        recover=True,
+        capture=False,
+        compensate_capture=True,
+    ):
+        self.start = np.asarray(start)
+        self.hold = np.asarray(hold)
+        self.launch = MiddleRightPulse(hold[1], initial)
+        self.state = RollingState(initial, start, window, ridge)
+        self.motors = np.array(motors).T
+        self.horizon, self.damping, self.aim = horizon, damping, np.array([aim, 0.0])
+        self.initial = np.asarray(initial)
+        self.left_frames = 0
+        self.active = False
+        self.phase = "raise"
+        self.choices = np.column_stack(
+            [
+                np.arange(2076, 2107, 2),
+                np.rint(np.linspace(start[1] - 37, start[1] + 2, 16)).astype(int),
+            ]
+        )
+        self.choices = np.vstack([self.choices, hold])
+        self.cache = {}
+        self.capture = capture
+        self.compensate_capture = compensate_capture
+        self.capturing = False
+        self.capture_armed = True
+        self.capture_hold = np.zeros(2, dtype=bool)
+        self.capture_previous = np.asarray(start).copy()
+        self.capture_entered = 0.0
+        self.recover = recover
+        self.recent = deque()
+        self.restart_at = -np.inf
+        self.restart_xy = None
+        self.restart_goal = None
+
+    def moments(self, axis, encoder, current):
+        key = (axis, int(encoder), int(current))
+        if key not in self.cache:
+            choices = self.choices[:, axis]
+            pos = rest = np.full(len(choices), float(encoder))
+            cmd = np.full(len(choices), current)
+            displacement = np.zeros(len(choices))
+            speed = np.zeros_like(displacement)
+            for _ in range(self.horizon):
+                cmd += np.clip(choices - cmd, -2, 2)
+                new, rest = step(pos, rest, cmd, 1 / 30, self.motors[:, axis])
+                delta_v = ACCEL[axis] * ((new + pos) / 2 - self.start[axis]) / 30
+                displacement += (speed + 0.5 * delta_v) / 30
+                speed += delta_v
+                pos = new
+            self.cache[key] = displacement, speed
+        return self.cache[key]
+
+    def command(self, now, frame, xy, encoder, goal):
+        fresh = frame > self.state.last_frame
+        if fresh:
+            if frame - self.state.last_frame > 0.15:
+                self.left_frames = 0
+            self.recent.append((frame, np.array(xy)))
+            while self.recent and self.recent[0][0] < frame - 0.45:
+                self.recent.popleft()
+            self.left_frames = (
+                self.left_frames + 1 if self.initial[0] - xy[0] >= 0.98 else 0
+            )
+        p, v, b = self.state.update(now, frame, xy, encoder)
+        launch = self.launch.targets(now, xy, frame, encoder)
+        if self.left_frames >= 2 and self.launch.phase != "raise":
+            self.active = True
+        quiet = False
+        quiet_radius = np.inf
+        if len(self.recent) >= 5 and self.recent[-1][0] - self.recent[0][0] >= 0.34:
+            points = np.array([point for _, point in self.recent])
+            median = np.median(points, axis=0)
+            quiet_radius = np.linalg.norm(median)
+            quiet = (
+                np.max(np.linalg.norm(points - median, axis=1))
+                < 0.60
+            )
+        if self.capture and self.active:
+            radius = np.linalg.norm(xy)
+            if self.capturing and (
+                radius > 8
+                or (quiet and quiet_radius > 6 and now - self.capture_entered > 1.5)
+            ):
+                self.capturing = False
+                self.capture_armed = False
+            if fresh and radius > 7.25:
+                self.capture_armed = True
+            if (
+                not self.capturing
+                and self.capture_armed
+                and fresh
+                and (radius <= 7 or (self.compensate_capture and radius <= 8 and np.linalg.norm(p) <= 7))
+                and xy[0] > 0
+                and v[0] < -1
+            ):
+                self.capturing = True
+                self.capture_entered = now
+                self.capture_hold[:] = False
+                self.capture_previous = encoder.copy()
+                self.restart_goal = None
+            if self.capturing:
+                self.phase = "capture"
+                shift = np.array([2, 0])
+                reference = self.start + shift
+                self.capture_hold |= (abs(encoder - reference) <= 1) | (
+                    (encoder - reference) * (self.capture_previous - reference) < 0
+                )
+                self.capture_previous = encoder.copy()
+                return np.where(
+                    self.capture_hold,
+                    self.hold + shift,
+                    neutral_target(encoder, reference, self.hold + shift),
+                )
+        if self.restart_goal is not None:
+            if (
+                np.linalg.norm(xy - self.restart_xy) < 0.90
+                and now - self.restart_at < 0.40
+            ):
+                self.phase = "restart"
+                return self.restart_goal
+            self.restart_goal = None
+            self.active = True
+        if self.recover and quiet and now > 1.20 and now - self.restart_at > 1.0:
+            if np.linalg.norm(xy) <= 5.25:
+                self.phase = "settled"
+                return goal.copy()
+            if np.linalg.norm(xy) > 5.50:
+                self.restart_at = now
+                self.restart_xy = np.array(xy)
+                self.restart_goal = goal.copy()
+                axis = np.argmax(abs(xy))
+                if axis == 0:
+                    self.restart_goal[0] = 2106 if xy[0] > 0 else 2076
+                else:
+                    self.restart_goal[1] = (
+                        self.start[1] - 37 if xy[1] > 0 else self.start[1] + 2
+                    )
+                self.phase = "restart"
+                return self.restart_goal
+        if not self.active:
+            self.phase = self.launch.phase
+            return launch
+        self.phase = "feedback"
+        h = self.horizon / 30
+        target = goal.copy()
+        for axis in (0, 1):
+            dp, dv = self.moments(axis, encoder[axis], goal[axis])
+            x = p[axis] - self.aim[axis] + v[axis] * h + 0.5 * b[axis] * h * h + dp
+            speed = v[axis] + h * b[axis] + dv
+            cost = (
+                x * x
+                + self.damping * speed * speed
+                + 0.002 * (self.choices[:, axis] - goal[axis]) ** 2
+            )
+            target[axis] = self.choices[np.argmin(cost), axis]
+        return target

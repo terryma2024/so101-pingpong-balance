@@ -1,0 +1,856 @@
+{
+  "fitted": {
+    "nov30-direct-extended-real": {
+      "contact": [
+        1.05,
+        0.3,
+        -2.220446049250313e-16,
+        0.19999999999999973
+      ],
+      "rest_grade_deg": 0.38115028033773013,
+      "replay_rmse_mm": 1.1540107744818309
+    },
+    "nov30-countergrade-real": {
+      "contact": [
+        1.15,
+        0.9564,
+        0.9999999999999996,
+        0.5999999999999996
+      ],
+      "rest_grade_deg": 0.46713227553286446,
+      "replay_rmse_mm": 0.9761230556505165
+    },
+    "nov30-middle-real": {
+      "contact": [
+        0.7500000000000001,
+        0.6268,
+        0.3999999999999997,
+        0.19999999999999973
+      ],
+      "rest_grade_deg": 0.38115028033773013,
+      "replay_rmse_mm": 4.158989378323059
+    },
+    "nov30-middle-visual-real": {
+      "contact": [
+        0.35,
+        0.3,
+        -0.20000000000000018,
+        0.19999999999999973
+      ],
+      "rest_grade_deg": 0.28296120716382855,
+      "replay_rmse_mm": 1.6908446698708326
+    }
+  },
+  "train_releases": [
+    "nov30-direct-extended-real",
+    "nov30-countergrade-real",
+    "nov30-middle-real"
+  ],
+  "heldout_release": "nov30-middle-visual-real",
+  "training": [
+    {
+      "config": {
+        "horizon": 9,
+        "damping": 0.06,
+        "recover": false
+      },
+      "train_success": 1,
+      "train_complete": 3,
+      "train_mean_final_radius_mm": 8.783424473698881,
+      "cases": [
+        {
+          "start_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 11.181653579744903,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "wrist_tail_radius_mm": 11.280845190752641,
+          "wrist_tail_speed_mm_s": 0.6892027380845266,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 10.29645224957318,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "wrist_tail_radius_mm": 10.381295111327013,
+          "wrist_tail_speed_mm_s": 0.6892027380845269,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.310372752231444,
+            1.317980590214006
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": 0.6,
+          "tail_radius_mm": 4.8721675917785605,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            4.071508410140067,
+            2.675973899075998
+          ],
+          "wrist_tail_radius_mm": 5.0123340569930335,
+          "wrist_tail_speed_mm_s": 0.6892027380845251,
+          "success": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "horizon": 9,
+        "damping": 0.18,
+        "recover": false
+      },
+      "train_success": 1,
+      "train_complete": 3,
+      "train_mean_final_radius_mm": 8.788961416305064,
+      "cases": [
+        {
+          "start_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 11.181653579744903,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "wrist_tail_radius_mm": 11.280845190752641,
+          "wrist_tail_speed_mm_s": 0.6892027380845266,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 10.29645224957318,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "wrist_tail_radius_mm": 10.381295111327013,
+          "wrist_tail_speed_mm_s": 0.6892027380845269,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.310372752231444,
+            1.317980590214006
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": 0.6,
+          "tail_radius_mm": 4.888778419597109,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            4.047245640099286,
+            2.742254029920593
+          ],
+          "wrist_tail_radius_mm": 5.030062394006269,
+          "wrist_tail_speed_mm_s": 0.6892027380845254,
+          "success": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "horizon": 9,
+        "damping": 0.4,
+        "recover": false
+      },
+      "train_success": 1,
+      "train_complete": 3,
+      "train_mean_final_radius_mm": 8.788961416305064,
+      "cases": [
+        {
+          "start_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 11.181653579744903,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "wrist_tail_radius_mm": 11.280845190752641,
+          "wrist_tail_speed_mm_s": 0.6892027380845266,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 10.29645224957318,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "wrist_tail_radius_mm": 10.381295111327013,
+          "wrist_tail_speed_mm_s": 0.6892027380845269,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.310372752231444,
+            1.317980590214006
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": 0.6,
+          "tail_radius_mm": 4.888778419597109,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            4.047245640099286,
+            2.742254029920593
+          ],
+          "wrist_tail_radius_mm": 5.030062394006269,
+          "wrist_tail_speed_mm_s": 0.6892027380845254,
+          "success": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "horizon": 15,
+        "damping": 0.06,
+        "recover": false
+      },
+      "train_success": 1,
+      "train_complete": 3,
+      "train_mean_final_radius_mm": 8.694795805579263,
+      "cases": [
+        {
+          "start_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 11.181653579744903,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "wrist_tail_radius_mm": 11.280845190752641,
+          "wrist_tail_speed_mm_s": 0.6892027380845266,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 10.29645224957318,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "wrist_tail_radius_mm": 10.381295111327013,
+          "wrist_tail_speed_mm_s": 0.6892027380845269,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.310372752231444,
+            1.317980590214006
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": 0.6,
+          "tail_radius_mm": 4.606281587419704,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            3.6212671840934463,
+            2.8467971554028426
+          ],
+          "wrist_tail_radius_mm": 4.752811853484761,
+          "wrist_tail_speed_mm_s": 0.6892027380845263,
+          "success": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "horizon": 15,
+        "damping": 0.18,
+        "recover": false
+      },
+      "train_success": 1,
+      "train_complete": 3,
+      "train_mean_final_radius_mm": 8.694795805579263,
+      "cases": [
+        {
+          "start_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 11.181653579744903,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "wrist_tail_radius_mm": 11.280845190752641,
+          "wrist_tail_speed_mm_s": 0.6892027380845266,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 10.29645224957318,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "wrist_tail_radius_mm": 10.381295111327013,
+          "wrist_tail_speed_mm_s": 0.6892027380845269,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.310372752231444,
+            1.317980590214006
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": 0.6,
+          "tail_radius_mm": 4.606281587419704,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            3.6212671840934463,
+            2.8467971554028426
+          ],
+          "wrist_tail_radius_mm": 4.752811853484761,
+          "wrist_tail_speed_mm_s": 0.6892027380845263,
+          "success": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "horizon": 15,
+        "damping": 0.4,
+        "recover": false
+      },
+      "train_success": 1,
+      "train_complete": 3,
+      "train_mean_final_radius_mm": 8.694795805579263,
+      "cases": [
+        {
+          "start_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 11.181653579744903,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "wrist_tail_radius_mm": 11.280845190752641,
+          "wrist_tail_speed_mm_s": 0.6892027380845266,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 10.29645224957318,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "wrist_tail_radius_mm": 10.381295111327013,
+          "wrist_tail_speed_mm_s": 0.6892027380845269,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.310372752231444,
+            1.317980590214006
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": 0.6,
+          "tail_radius_mm": 4.606281587419704,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            3.6212671840934463,
+            2.8467971554028426
+          ],
+          "wrist_tail_radius_mm": 4.752811853484761,
+          "wrist_tail_speed_mm_s": 0.6892027380845263,
+          "success": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "horizon": 21,
+        "damping": 0.06,
+        "recover": false
+      },
+      "train_success": 1,
+      "train_complete": 3,
+      "train_mean_final_radius_mm": 8.694795805579263,
+      "cases": [
+        {
+          "start_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 11.181653579744903,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "wrist_tail_radius_mm": 11.280845190752641,
+          "wrist_tail_speed_mm_s": 0.6892027380845266,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 10.29645224957318,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "wrist_tail_radius_mm": 10.381295111327013,
+          "wrist_tail_speed_mm_s": 0.6892027380845269,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.310372752231444,
+            1.317980590214006
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": 0.6,
+          "tail_radius_mm": 4.606281587419704,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            3.6212671840934463,
+            2.8467971554028426
+          ],
+          "wrist_tail_radius_mm": 4.752811853484761,
+          "wrist_tail_speed_mm_s": 0.6892027380845263,
+          "success": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "horizon": 21,
+        "damping": 0.18,
+        "recover": false
+      },
+      "train_success": 1,
+      "train_complete": 3,
+      "train_mean_final_radius_mm": 8.694219267228876,
+      "cases": [
+        {
+          "start_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 11.181653579744903,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "wrist_tail_radius_mm": 11.280845190752641,
+          "wrist_tail_speed_mm_s": 0.6892027380845266,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 10.29645224957318,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "wrist_tail_radius_mm": 10.381295111327013,
+          "wrist_tail_speed_mm_s": 0.6892027380845269,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.310372752231444,
+            1.317980590214006
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": 0.6,
+          "tail_radius_mm": 4.604551972368549,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            3.617091821918436,
+            2.8493061643238464
+          ],
+          "wrist_tail_radius_mm": 4.751150240489502,
+          "wrist_tail_speed_mm_s": 0.6892027380845276,
+          "success": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "horizon": 21,
+        "damping": 0.4,
+        "recover": false
+      },
+      "train_success": 1,
+      "train_complete": 3,
+      "train_mean_final_radius_mm": 8.694219267228876,
+      "cases": [
+        {
+          "start_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 11.181653579744903,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.960905656541598,
+            2.2108649813628176
+          ],
+          "wrist_tail_radius_mm": 11.280845190752641,
+          "wrist_tail_speed_mm_s": 0.6892027380845266,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": null,
+          "tail_radius_mm": 10.29645224957318,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            10.25423342776395,
+            0.9314642970447267
+          ],
+          "wrist_tail_radius_mm": 10.381295111327013,
+          "wrist_tail_speed_mm_s": 0.6892027380845269,
+          "success": false
+        },
+        {
+          "start_mm": [
+            10.310372752231444,
+            1.317980590214006
+          ],
+          "reason": "time",
+          "end_s": 10.4,
+          "handoff_s": 0.6,
+          "tail_radius_mm": 4.604551972368549,
+          "tail_speed_mm_s": 0.0,
+          "last_xy_mm": [
+            3.617091821918436,
+            2.8493061643238464
+          ],
+          "wrist_tail_radius_mm": 4.751150240489502,
+          "wrist_tail_speed_mm_s": 0.6892027380845276,
+          "success": true
+        }
+      ]
+    }
+  ],
+  "selected": {
+    "horizon": 21,
+    "damping": 0.18,
+    "recover": true
+  },
+  "training_with_recovery": [
+    {
+      "start_mm": [
+        10.960905656541598,
+        2.2108649813628176
+      ],
+      "reason": "time",
+      "end_s": 10.4,
+      "handoff_s": 1.6666666666666667,
+      "tail_radius_mm": 8.554743239177531,
+      "tail_speed_mm_s": 0.0,
+      "last_xy_mm": [
+        -4.947632503497925,
+        6.978865559572309
+      ],
+      "wrist_tail_radius_mm": 8.63389043578883,
+      "wrist_tail_speed_mm_s": 0.6892027380845123,
+      "success": false
+    },
+    {
+      "start_mm": [
+        10.25423342776395,
+        0.9314642970447267
+      ],
+      "reason": "position",
+      "end_s": 3.8,
+      "handoff_s": 1.6666666666666667,
+      "tail_radius_mm": null,
+      "tail_speed_mm_s": null,
+      "last_xy_mm": [
+        -20.183773401414246,
+        -2.121431617552561
+      ],
+      "wrist_tail_radius_mm": null,
+      "wrist_tail_speed_mm_s": null,
+      "success": false
+    },
+    {
+      "start_mm": [
+        10.310372752231444,
+        1.317980590214006
+      ],
+      "reason": "time",
+      "end_s": 10.4,
+      "handoff_s": 0.6,
+      "tail_radius_mm": 4.604551972368549,
+      "tail_speed_mm_s": 0.0,
+      "last_xy_mm": [
+        3.617091821918436,
+        2.8493061643238464
+      ],
+      "wrist_tail_radius_mm": 4.751150240489502,
+      "wrist_tail_speed_mm_s": 0.6892027380845276,
+      "success": true
+    }
+  ],
+  "heldout": [
+    {
+      "start_mm": [
+        10.42657563009493,
+        1.023496297243355
+      ],
+      "reason": "time",
+      "end_s": 10.4,
+      "handoff_s": 0.6333333333333333,
+      "tail_radius_mm": 4.88578925263686,
+      "tail_speed_mm_s": 0.0,
+      "last_xy_mm": [
+        0.5403724005791046,
+        4.855814482645957
+      ],
+      "wrist_tail_radius_mm": 5.33332537468447,
+      "wrist_tail_speed_mm_s": 1.906655742570136,
+      "success": true
+    },
+    {
+      "start_mm": [
+        7,
+        -2
+      ],
+      "reason": "time",
+      "end_s": 10.4,
+      "handoff_s": 0.6333333333333333,
+      "tail_radius_mm": 1.9564578846368696,
+      "tail_speed_mm_s": 0.0,
+      "last_xy_mm": [
+        1.6864271385153635,
+        -0.991811958405754
+      ],
+      "wrist_tail_radius_mm": 2.0060641228476643,
+      "wrist_tail_speed_mm_s": 1.9066557425701367,
+      "success": true
+    },
+    {
+      "start_mm": [
+        9,
+        0
+      ],
+      "reason": "time",
+      "end_s": 10.4,
+      "handoff_s": 0.6333333333333333,
+      "tail_radius_mm": 3.8218043088044387,
+      "tail_speed_mm_s": 0.0,
+      "last_xy_mm": [
+        3.686427138515358,
+        1.0081880415942461
+      ],
+      "wrist_tail_radius_mm": 4.1458260056550795,
+      "wrist_tail_speed_mm_s": 1.9066557425701318,
+      "success": true
+    },
+    {
+      "start_mm": [
+        11,
+        2
+      ],
+      "reason": "time",
+      "end_s": 10.4,
+      "handoff_s": 0.6333333333333333,
+      "tail_radius_mm": 6.061759736198379,
+      "tail_speed_mm_s": 0.0,
+      "last_xy_mm": [
+        -1.205286475553618,
+        5.940725175535675
+      ],
+      "wrist_tail_radius_mm": 6.444395970784943,
+      "wrist_tail_speed_mm_s": 1.906655742570124,
+      "success": false
+    }
+  ],
+  "original_pulse_control": [
+    {
+      "start_mm": [
+        10.42657563009493,
+        1.023496297243355
+      ],
+      "reason": "position",
+      "end_s": 2.1,
+      "handoff_s": 0.6666666666666666,
+      "tail_radius_mm": null,
+      "tail_speed_mm_s": null,
+      "last_xy_mm": [
+        20.18814386636515,
+        -3.7953155784529335
+      ],
+      "wrist_tail_radius_mm": null,
+      "wrist_tail_speed_mm_s": null,
+      "success": false
+    },
+    {
+      "start_mm": [
+        7,
+        -2
+      ],
+      "reason": "position",
+      "end_s": 2.3666666666666667,
+      "handoff_s": 0.6666666666666666,
+      "tail_radius_mm": null,
+      "tail_speed_mm_s": null,
+      "last_xy_mm": [
+        19.613712765651503,
+        -7.75854656849828
+      ],
+      "wrist_tail_radius_mm": null,
+      "wrist_tail_speed_mm_s": null,
+      "success": false
+    },
+    {
+      "start_mm": [
+        9,
+        0
+      ],
+      "reason": "position",
+      "end_s": 2.2333333333333334,
+      "handoff_s": 0.6666666666666666,
+      "tail_radius_mm": null,
+      "tail_speed_mm_s": null,
+      "last_xy_mm": [
+        20.265712029230222,
+        -5.523436586042949
+      ],
+      "wrist_tail_radius_mm": null,
+      "wrist_tail_speed_mm_s": null,
+      "success": false
+    },
+    {
+      "start_mm": [
+        11,
+        2
+      ],
+      "reason": "position",
+      "end_s": 2.066666666666667,
+      "handoff_s": 0.6666666666666666,
+      "tail_radius_mm": null,
+      "tail_speed_mm_s": null,
+      "last_xy_mm": [
+        20.367243643522905,
+        -2.5538055903595227
+      ],
+      "wrist_tail_radius_mm": null,
+      "wrist_tail_speed_mm_s": null,
+      "success": false
+    }
+  ],
+  "assumptions": "Release-specific contact fits use measured wrist positions, calibrated launch grade and all active observed ball positions. Each 10.4 s closed-loop case starts from rest and simulates both servos, dry friction and camera delay/noise. Controller gets delayed ball positions, current goals and rounded encoders only. Select settings on three earlier dynamics, test on the separately fitted rebound dynamics with a different camera-noise trace. The hardware trajectory beyond the guard and the fitted contact at rest are unobserved."
+}

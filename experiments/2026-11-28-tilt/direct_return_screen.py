@@ -5,20 +5,11 @@ from pathlib import Path
 import numpy as np
 
 from kinematic_replay import prescribed_motion
-from rolling_bias_transfer import DT, simulate as simulate_breakaway
+from rolling_bias_transfer import DT, DEG, tray_grade, simulate as simulate_breakaway
 from sim.env import BalanceEnv, follower_angles
 from sim.fan_tray import edge_radius
 
 ROOT = Path(__file__).resolve().parent
-DEG = 360 / 4095
-
-
-def tray_grade(q):
-    with np.load(ROOT / "nov30-height-correction.npz") as z:
-        handle, tip, left, right = z["height_handle_tip_left_right_mm"]
-        delta = q - z["base_deg"]
-        return (np.degrees(np.arctan2([right-left, tip-handle], z["span_mm"]))
-                + np.array([delta[4], -sum(delta[1:4])]))
 
 
 def run_path(env, pose, grade, times, roll_delta, xy):

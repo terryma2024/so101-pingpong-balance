@@ -14,6 +14,7 @@ import numpy as np
 from center_predictive_control import CenterPredictiveCatch, CenterRoundTrip, TipDriftRoundTrip
 from center_step_control import CenterBrakeProbe, CenterStep
 import matched_center_trial as matched
+from continuous_wrist_catch import ContinuousCatch, settings as continuous_settings
 from rest_angle_pulse import CountergradeReturn, DirectRightPulse, MiddleRightPulse, MiddleVisualBrake, RestAnglePulse, RightReturn, match_empty_start
 from left_paired_control import LeftPairedControl, limited_goals
 from wrist_silhouette import SessionBallObserver
@@ -190,13 +191,14 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
     center_step = center_step or early_brake_probe or predictive or roundtrip or rest_pulse
     with np.load(ref) as archive:
         pulse_profile = str(archive.get("rest_pulse_profile", "original"))
-        visual = pulse_profile == "middle-visual-brake"
+        continuous = pulse_profile == "continuous-capture"
+        visual = continuous or pulse_profile == "middle-visual-brake"
         middle = pulse_profile == "direct-middle"
         countergrade = pulse_profile == "direct-countergrade"
         extended = pulse_profile == "direct-extended" or countergrade
-        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake")):
+        if direct_right != (pulse_profile in ("direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture")):
             raise ValueError("直接抬缘需要对应的空载实测配置")
-        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake"):
+        if rest_pulse and pulse_profile not in ("original", "short", "direct", "direct-middle", "direct-extended", "direct-countergrade", "middle-visual-brake", "continuous-capture"):
             raise ValueError("未知的空扇面滚转配置")
         short_pulse = pulse_profile == "short"
         samples = None
@@ -228,7 +230,7 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         if countergrade:
             low, high = (2076, origin[1]-37), (2107, origin[1]+2)
         if visual:
-            low, high = (2075, origin[1]-37), (2106, origin[1]+2)
+            low, high = (2076 if continuous else 2075, origin[1]-37), (2106, origin[1]+2)
         launch_window = (origin[0], origin[0])
     elif center_step:
         preload_ok = abs(preload[0] - 2073) <= 1
@@ -282,14 +284,18 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
         if right_return:
             with np.load(ROOT / "nov30-short-boost-real.npz") as z:
                 center = np.median(z["xy_mm"][z["phase"] == "baseline"], axis=0)
+            target_right = 8.0 if continuous else 9.0
+
             def on_right(xy):
                 x, y = xy - center
+                if continuous:
+                    return 7.0 <= x <= 9.0 and abs(y) <= 2.0
                 # On a placed retry allow the observed sub-mm localization jitter.
                 # The separate scorer retains the originally declared 7--11 mm range.
                 allowance = .5 if already_placed else 0.
                 return 7.-allowance <= x <= 11.+allowance and abs(y) <= 3.5
             if not already_placed:
-                wait_for_placement(streams, observer, health, center + [9., 0.], on_right,
+                wait_for_placement(streams, observer, health, center + [target_right, 0.], on_right,
                                    "SO101 右侧放球 · 直接抬缘" if direct_right else "SO101 右侧回中", radius_mm=2.)
             initial = baseline_and_review(sample, streams["side"], out, health, on_right)
         elif rest_pulse:
@@ -345,7 +351,13 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
                 pitch_cal = bus.calibration[AXES[1]]
                 if not pitch_cal.range_min <= launch[1]-37 < launch[1]+2 <= pitch_cal.range_max:
                     raise ValueError("实测俯仰起点超出校准范围")
-                policy = MiddleVisualBrake(initial, launch[1], preload[1])
+                if continuous:
+                    cfg, motors = continuous_settings()
+                    policy = ContinuousCatch(
+                        initial - center, launch, preload, motors, capture=True, **cfg["selected"]
+                    )
+                else:
+                    policy = MiddleVisualBrake(initial, launch[1], preload[1])
             elif countergrade:
                 policy = CountergradeReturn(initial, origin[1], preload[1])
             elif middle:
@@ -383,7 +395,13 @@ def run(bus, streams, observer, ref, out, *, center_step=False, early_brake_prob
             elapsed = time.monotonic() - trial.marked
             if elapsed >= 10.4:
                 break
-            goals = limited_goals(policy, elapsed, row.xy, row.frame_s, row.encoder, row.goal)
+            if continuous:
+                target = policy.command(
+                    elapsed, row.frame_s - trial.marked - 0.04, row.xy - center, row.encoder, row.goal
+                )
+                goals = row.goal + np.clip(target - row.goal, -2, 2)
+            else:
+                goals = limited_goals(policy, elapsed, row.xy, row.frame_s, row.encoder, row.goal)
             if direct_right:
                 lower = 2078 if (countergrade or visual) else (2080 if middle else 2081)
                 if not lower <= row.encoder[0] <= (2104 if extended or middle or visual else 2102):

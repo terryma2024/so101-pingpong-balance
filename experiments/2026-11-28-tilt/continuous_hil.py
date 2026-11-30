@@ -1,0 +1,217 @@
+"""Drive the simulated rolling ball with real empty-fan wrist encoders and delayed observations."""
+
+import argparse
+from contextlib import ExitStack
+import json
+from pathlib import Path
+import time
+
+import numpy as np
+from continuous_wrist_catch import ContinuousCatch, settings
+from right_return_score import score
+from rolling_bias_transfer import ROOT, ball_interval, tray_grade
+from run_left_paired import Sample, read_pair, write_step
+from hardware.init_tray import check_arm
+from hardware.release_trial import CAMERAS
+from hardware.run_real import held_reference
+from hardware.temperature import SOFollower, SOFollowerRobotConfig
+from hardware.wrist_response import start_camera
+
+
+def run(bus, side, out, initial, capture=False):
+    q, bias, limits = held_reference(bus)
+    start = read_pair(bus, "Present_Position")
+    hold = read_pair(bus, "Goal_Position")
+    with np.load(ROOT / "nov30-middle-visual-real.npz") as z:
+        ref = z["launch_q_deg"]
+    if (
+        max(abs(q - ref)) > 0.65
+        or abs(sum((q - ref)[1:4])) > 0.19
+        or start[0] not in (2089, 2090)
+        or abs(start[1] - 2344) > 1
+        or not np.array_equal(hold, [2093, 2319])
+    ):
+        raise RuntimeError(f"空测起始姿态不符 {q}, {start}, {hold}")
+    for axis, lo, hi in (
+        ("wrist_roll", 2076, 2106),
+        ("wrist_flex", start[1] - 37, start[1] + 2),
+    ):
+        cal = bus.calibration[axis]
+        if not cal.range_min <= lo < hi <= cal.range_max:
+            raise RuntimeError("舵机校准范围不足")
+    cfg, motors = settings()
+    policy = ContinuousCatch(
+        initial, start, hold, motors, capture=capture, **cfg["selected"]
+    )
+    contact = cfg["fitted"][cfg["heldout_release"]]["contact"]
+    grade = tray_grade(q)
+    with np.load(ROOT / "nov30-right-return-real.npz") as z:
+        active = ~np.isin(z["phase"], ["observe", "baseline"])
+        receipt = z["host_s"][active] - z["action_start_host_s"]
+        frame = z["frame_host_s"][active] - z["action_start_host_s"] - 0.04
+        noise = z["xy_mm"][active] - np.median(z["xy_mm"][active], axis=0)
+    center = np.array(
+        json.loads((ROOT / "nov30-middle-real.json").read_text())["center_mm"]
+    )
+    rows = []
+    positions = [initial.copy()]
+    clocks = [0.0]
+    speed = np.zeros(2)
+    previous = start.copy()
+    expected = hold.copy()
+    reason = "time"
+    began = time.monotonic()
+    try:
+        while True:
+            now = time.monotonic()
+            elapsed = now - began
+            if not side or now - side[-1][0] > 0.35:
+                raise RuntimeError("侧视中断")
+            enc = read_pair(bus, "Present_Position")
+            goal = read_pair(bus, "Goal_Position")
+            if not np.array_equal(goal, expected):
+                raise RuntimeError("双腕持位指令变化")
+            if not 2078 <= enc[0] <= 2104 or abs(enc[1] - start[1]) > 12:
+                raise RuntimeError("双腕编码器超限")
+            dt = elapsed - clocks[-1]
+            if dt > 0.10:
+                raise RuntimeError("控制周期超时")
+            pos, speed = ball_interval(
+                positions[-1], speed, previous, enc, start, grade, contact, dt=dt / 4
+            )
+            clocks.append(elapsed)
+            positions.append(pos)
+            i = max(0, np.searchsorted(receipt, elapsed, side="right") - 1)
+            j = int(np.clip(np.searchsorted(clocks, frame[i]) - 1, 0, len(clocks) - 2))
+            alpha = np.clip(
+                (frame[i] - clocks[j]) / max(1e-9, clocks[j + 1] - clocks[j]), 0, 1
+            )
+            obs = positions[j] + alpha * (positions[j + 1] - positions[j]) + noise[i]
+            check_arm(bus, limits)
+            if max(np.linalg.norm(obs + center), np.linalg.norm(pos + center)) >= 20:
+                reason = "virtual_position"
+            target = goal
+            if reason == "time" and elapsed < 10.4:
+                desired = policy.command(elapsed, frame[i], obs, enc, goal)
+                target = goal + np.clip(desired - goal, -2, 2)
+                write_step(
+                    bus,
+                    Sample(now, policy.phase, goal, enc, now, obs),
+                    target,
+                    start[1],
+                    lambda: check_arm(bus, limits),
+                    direct_roll_min=2076,
+                    direct_roll_max=2106,
+                    countergrade=True,
+                )
+            rows.append(
+                (
+                    elapsed,
+                    frame[i] + 0.04,
+                    policy.phase,
+                    *obs,
+                    *pos,
+                    *speed,
+                    *enc,
+                    *goal,
+                    *target,
+                )
+            )
+            previous, expected = enc, target
+            if reason != "time" or elapsed >= 10.4:
+                break
+            time.sleep(max(0, now + 1 / 30 - time.monotonic()))
+    except BaseException as exc:
+        reason = str(exc) or type(exc).__name__
+        raise
+    finally:
+        if rows:
+            fields = list(zip(*rows, strict=True))
+            t, ft, phase = map(np.asarray, fields[:3])
+            seen, truth, velocity, enc, goal, written = [
+                np.array(fields[i : i + 2]).T for i in range(3, 15, 2)
+            ]
+            result = score(
+                dict(
+                    host_s=np.r_[-1.0, t],
+                    frame_host_s=np.r_[-1.0, ft],
+                    phase=np.concatenate([["baseline"], phase]),
+                    xy_mm=np.vstack([initial + center, seen + center]),
+                    present=np.r_[start[0], enc[:, 0]],
+                    reason=reason,
+                ),
+                0,
+                center,
+            )
+            tail = t >= 8.4
+            if tail.any():
+                tr = float(np.linalg.norm(truth[tail], axis=1).max())
+                tv = float(np.linalg.norm(velocity[tail], axis=1).max())
+            else:
+                tr = tv = None
+            result.update(
+                reason=reason,
+                virtual_tail_radius_mm=tr,
+                virtual_tail_speed_mm_s=tv,
+                success=bool(
+                    result["success"] and tr is not None and tr <= 6 and tv < 3
+                ),
+                enc_min=enc.min(axis=0).tolist(),
+                enc_max=enc.max(axis=0).tolist(),
+                end_counts=enc[-1].tolist(),
+            )
+            np.savez_compressed(
+                out / "response.npz",
+                t=t,
+                frame_s=ft,
+                phase=phase,
+                seen_mm=seen,
+                true_mm=truth,
+                velocity_mm_s=velocity,
+                encoder=enc,
+                goal=goal,
+                written=written,
+                launch_q_deg=q,
+                launch_hold_goal_deg=q + bias,
+                start=start,
+                hold=hold,
+                center=center,
+                initial_mm=initial,
+                capture=capture,
+                contact=contact,
+                reason=reason,
+            )
+            (out / "result.json").write_text(
+                json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+            )
+            print(json.dumps(result, ensure_ascii=False), flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("output", type=Path)
+    ap.add_argument("--capture", action="store_true")
+    ap.add_argument("--right-mm", type=float, default=9.0)
+    args = ap.parse_args()
+    if not 7 <= args.right_mm <= 11:
+        ap.error("--right-mm must be within the scored release region [7, 11]")
+    args.output.mkdir(parents=True, exist_ok=False)
+    cfg = json.loads((ROOT.parents[1] / "hardware/my_follower_park.json").read_text())
+    bus = SOFollower(
+        SOFollowerRobotConfig(
+            id=cfg["robot_id"],
+            port=cfg["port_by_id"],
+            use_degrees=True,
+            disable_torque_on_disconnect=False,
+        )
+    ).bus
+    with ExitStack() as stack:
+        bus.connect()
+        stack.callback(bus.disconnect, False)
+        side = start_camera(stack, CAMERAS["side"])
+        time.sleep(0.8)
+        run(bus, side, args.output, np.array([args.right_mm, 0.0]), args.capture)
+
+
+if __name__ == "__main__":
+    main()

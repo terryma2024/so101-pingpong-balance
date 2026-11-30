@@ -7,7 +7,7 @@ import numpy as np
 from direct_return_screen import DEG, ROOT, tray_grade
 from intermediate_release import HOLDOUT, load_roll, paths
 from right_return_score import score as observed_score
-from rolling_bias_transfer import DT, GAIN, score
+from rolling_bias_transfer import ball_interval, score
 from servo_brake_transfer import step
 
 HZ = 30
@@ -30,24 +30,6 @@ def advance(state, target, start, neutral_grade, contact, motors):
     end, rest = (np.stack(values, axis=-1) for values in zip(*axes, strict=True))
     pos, vel = ball_interval(pos, vel, enc, end, start, neutral_grade, contact)
     return end, rest, cmd, pos, vel
-
-
-def ball_interval(pos, vel, enc, end, start, neutral_grade, contact):
-    threshold, drag, bx, by = np.asarray(contact).T
-    for frac in (0.125, 0.375, 0.625, 0.875):
-        grade = neutral_grade + DEG * (enc + frac * (end - enc) - start) * [1, -1]
-        free = vel - GAIN * DT * (grade + np.stack((bx, by), axis=-1))
-        factor = np.maximum(
-            0.0, 1 - GAIN * DT * drag / np.maximum(1e-10, np.linalg.norm(free, axis=-1))
-        )
-        next_v = free * factor[..., None]
-        stuck = (np.linalg.norm(vel, axis=-1) < 0.02) & (
-            np.linalg.norm(grade, axis=-1) <= threshold
-        )
-        next_v = np.where(stuck[..., None], 0.0, next_v)
-        pos = pos + DT * (vel + next_v) / 2
-        vel = next_v
-    return pos, vel
 
 
 def camera_trace(name):

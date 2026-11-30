@@ -10,6 +10,35 @@ DT = 1 / 120
 GAIN = 102.73
 
 
+DEG = 360 / 4095
+
+
+def tray_grade(q):
+    with np.load(ROOT / "nov30-height-correction.npz") as z:
+        handle, tip, left, right = z["height_handle_tip_left_right_mm"]
+        delta = q - z["base_deg"]
+        return (np.degrees(np.arctan2([right-left, tip-handle], z["span_mm"]))
+                + np.array([delta[4], -sum(delta[1:4])]))
+
+
+def ball_interval(pos, vel, enc, end, start, neutral_grade, contact, dt=DT):
+    threshold, drag, bx, by = np.asarray(contact).T
+    for frac in (0.125, 0.375, 0.625, 0.875):
+        grade = neutral_grade + DEG * (enc + frac * (end - enc) - start) * [1, -1]
+        free = vel - GAIN * dt * (grade + np.stack((bx, by), axis=-1))
+        factor = np.maximum(
+            0.0, 1 - GAIN * dt * drag / np.maximum(1e-10, np.linalg.norm(free, axis=-1))
+        )
+        next_v = free * factor[..., None]
+        stuck = (np.linalg.norm(vel, axis=-1) < 0.02) & (
+            np.linalg.norm(grade, axis=-1) <= threshold
+        )
+        next_v = np.where(stuck[..., None], 0.0, next_v)
+        pos = pos + dt * (vel + next_v) / 2
+        vel = next_v
+    return pos, vel
+
+
 def track(z, detections, time_origin):
     det = z[detections]
     uv = np.c_[det[:, :2], np.ones(len(det))] @ z["centroid_homography"].T
