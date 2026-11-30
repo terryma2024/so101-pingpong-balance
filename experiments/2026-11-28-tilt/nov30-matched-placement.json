@@ -1,0 +1,100 @@
+{
+  "operator": "Could not establish a stable placement; Esc. No closed-loop commands.",
+  "timestamp": "seconds since first saved side frame; wrist/side receipt clocks",
+  "side_hand_separation_bracket_s": [
+    52.74,
+    52.84
+  ],
+  "side_hand_return_bracket_s": [
+    53.39,
+    53.49
+  ],
+  "measured_preplacement_q_deg": [
+    0.6593406593406593,
+    -36.967032967032964,
+    15.340659340659341,
+    25.054945054945055,
+    2.857142857142857
+  ],
+  "hand_clear_fits": [
+    {
+      "first_s": 52.862322755972855,
+      "last_s": 53.394348019966856,
+      "frames": 9,
+      "first_xy_mm": [
+        -5.517933056133245,
+        1.237820500721341
+      ],
+      "delta_right_tip_mm": [
+        18.270042175998014,
+        5.315069521650344
+      ],
+      "velocity_mm_s": [
+        2.502526178164967,
+        -2.743823226723394
+      ],
+      "acceleration_mm_s2": [
+        118.887313567845,
+        47.686110614972115
+      ],
+      "rmse_mm": 0.18095377824959671
+    },
+    {
+      "first_s": 52.906284915981814,
+      "last_s": 53.394348019966856,
+      "frames": 8,
+      "first_xy_mm": [
+        -5.194654836543975,
+        1.2757757413733088
+      ],
+      "delta_right_tip_mm": [
+        17.946763956408745,
+        5.277114280998376
+      ],
+      "velocity_mm_s": [
+        6.980525574208379,
+        -1.485157882136499
+      ],
+      "acceleration_mm_s2": [
+        121.54348321159384,
+        50.65871458388427
+      ],
+      "rmse_mm": 0.17741637054841086
+    },
+    {
+      "first_s": 52.862322755972855,
+      "last_s": 53.306279912008904,
+      "frames": 8,
+      "first_xy_mm": [
+        -5.517933056133245,
+        1.237820500721341
+      ],
+      "delta_right_tip_mm": [
+        13.003166600145448,
+        3.795496679405005
+      ],
+      "velocity_mm_s": [
+        2.7104362638736426,
+        -3.5778865809864175
+      ],
+      "acceleration_mm_s2": [
+        117.76505310810974,
+        52.188231424614045
+      ],
+      "rmse_mm": 0.1832758412566578
+    }
+  ],
+  "preregistered_next_roll_change_deg": 0.7912087912087912,
+  "prior_shell_gain_mm_s2_per_degree": 102.73,
+  "rolling_prediction": {
+    "acceleration_mm_s2": [
+      37.60643444696588,
+      47.686110614972115
+    ],
+    "travel_from_rest_at_half_second_mm": [
+      4.700804305870735,
+      5.960763826871514
+    ]
+  },
+  "hypotheses": "If the ball rolls on a locally uniform grade from rest, changing roll by nine counts reduces the lateral acceleration by the shell gain times the roll change. Alternatively this new angle may retain a stationary ball as in the earlier 2089-count hold. Initial spin, exact release speed and local grade are unresolved."
+}

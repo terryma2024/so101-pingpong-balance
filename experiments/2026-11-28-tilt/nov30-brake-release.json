@@ -1,0 +1,114 @@
+{
+  "time_reference": "Host receipt time relative to Enter, without camera lag calibration.",
+  "final_separation_side_bracket_s": [
+    -16.85,
+    -16.7
+  ],
+  "home_deg": [
+    0.6593406593406593,
+    -37.142857142857146,
+    15.340659340659341,
+    25.23076923076923,
+    3.6483516483516483
+  ],
+  "hold_goal_deg": [
+    0.8351648351648352,
+    -37.142857142857146,
+    15.076923076923077,
+    22.417582417582416,
+    4.0
+  ],
+  "hand_clear": {
+    "frames": 358,
+    "detected": 358,
+    "span_s": 21.557224143994972,
+    "median_mm": [
+      -7.655205396030169,
+      0.3360121336894508
+    ],
+    "max_radius_from_median_mm": 0.5129587094077622
+  },
+  "after_enter": {
+    "frames": 84,
+    "detected": 84,
+    "span_s": 4.956013518967666,
+    "median_mm": [
+      -7.65612561622325,
+      0.3607005327397701
+    ],
+    "max_radius_from_median_mm": 0.49320713405910976
+  },
+  "half_second": {
+    "frame_s": [
+      -16.6839097130578,
+      -16.195879540988244
+    ],
+    "displacement_right_tip_mm": [
+      -0.2539413892530433,
+      -0.2480424936139798
+    ],
+    "measured_distance_mm": 0.3549807147071611,
+    "predicted_free_rolling_right_tip_mm": [
+      4.700804305870735,
+      5.960763826871514
+    ],
+    "predicted_distance_mm": 7.591328376630323
+  },
+  "past_empty_departures": [
+    {
+      "source": "center-brake-empty",
+      "sequence": 1,
+      "three_counts_s": 0.2999775679782033,
+      "nine_counts_s": 0.39937925402773544
+    },
+    {
+      "source": "center-brake-empty",
+      "sequence": 2,
+      "three_counts_s": 0.3000119979842566,
+      "nine_counts_s": 0.39946963696274906
+    },
+    {
+      "source": "center-brake-empty",
+      "sequence": 3,
+      "three_counts_s": 0.2998303669737652,
+      "nine_counts_s": 0.3993890489800833
+    },
+    {
+      "source": "center-short-empty",
+      "sequence": 1,
+      "three_counts_s": 0.299533438985236,
+      "nine_counts_s": 0.398920267005451
+    },
+    {
+      "source": "center-short-empty",
+      "sequence": 2,
+      "three_counts_s": 0.2998843570239842,
+      "nine_counts_s": 0.39925352798309177
+    },
+    {
+      "source": "center-short-empty",
+      "sequence": 3,
+      "three_counts_s": 0.33275136904558167,
+      "nine_counts_s": 0.39943346404470503
+    },
+    {
+      "source": "center-short-empty",
+      "sequence": 4,
+      "three_counts_s": 0.3325538309873082,
+      "nine_counts_s": 0.3993010660051368
+    },
+    {
+      "source": "center-short-empty",
+      "sequence": 5,
+      "three_counts_s": 0.2999546170467511,
+      "nine_counts_s": 0.39943734102416784
+    },
+    {
+      "source": "center-short-empty",
+      "sequence": 6,
+      "three_counts_s": 0.33274719800101593,
+      "nine_counts_s": 0.3994343960075639
+    }
+  ],
+  "limitation": "Different releases, contact points and joint holding goals. Zero is from a previous session. This test measures static retention; it does not identify a universal angle or stopping distance."
+}
