@@ -1,0 +1,385 @@
+{
+  "assumptions": "Align camera host receipt times to the first encoder decrease after the peak. No intercamera exposure delay correction. Side positions use the ball silhouette and an affine registration of visible fan print to the pre-action frame. Side slopes are pixels/s, wrist slopes are mm/s. The two independent releases differ in position and motion at reversal.",
+  "launch_excursion": {
+    "nov30-direct-right-real": {
+      "start_count": 2089,
+      "peak_count": 2095,
+      "positive_count_seconds_first_070": 2.549938019993715
+    },
+    "nov30-direct-extended-real": {
+      "start_count": 2090,
+      "peak_count": 2101,
+      "positive_count_seconds_first_070": 5.06616248508646
+    },
+    "nov30-countergrade-real": {
+      "start_count": 2090,
+      "peak_count": 2101,
+      "positive_count_seconds_first_070": 5.1497820058552435
+    }
+  },
+  "results": {
+    "roll": {
+      "reversal_s": 0.7000593000557274,
+      "intervals": [
+        {
+          "relative_seconds": [
+            -0.3,
+            0.0
+          ],
+          "wrist_mm": {
+            "frames": 3,
+            "velocity": [
+              -12.442319624083806,
+              -0.7433986357133688
+            ],
+            "delta": [
+              -2.1892744476417647,
+              -0.13076558950194794
+            ]
+          },
+          "side_pixels": {
+            "frames": 3,
+            "velocity": [
+              6.8359239638980265,
+              -5.189636050790219
+            ],
+            "delta": [
+              1.36680718590668,
+              -1.037594230547512
+            ]
+          }
+        },
+        {
+          "relative_seconds": [
+            0.0,
+            0.25
+          ],
+          "wrist_mm": {
+            "frames": 5,
+            "velocity": [
+              -28.150457460286173,
+              6.5134948140070525
+            ],
+            "delta": [
+              -6.208338205909172,
+              1.4178975683050794
+            ]
+          },
+          "side_pixels": {
+            "frames": 3,
+            "velocity": [
+              17.490037787926205,
+              12.523832590735111
+            ],
+            "delta": [
+              3.499297650254846,
+              2.5056736086930442
+            ]
+          }
+        },
+        {
+          "relative_seconds": [
+            0.2,
+            0.5
+          ],
+          "wrist_mm": {
+            "frames": 6,
+            "velocity": [
+              -29.785916805599797,
+              9.590605233244132
+            ],
+            "delta": [
+              -7.9997096143274575,
+              2.538242739300017
+            ]
+          },
+          "side_pixels": {
+            "frames": 3,
+            "velocity": [
+              32.38721181081468,
+              0.5139070571301503
+            ],
+            "delta": [
+              6.475277498563571,
+              0.10275734427655436
+            ]
+          }
+        }
+      ],
+      "braking_windows": [
+        {
+          "host_s": 0.5333949089981616,
+          "position_mm": [
+            9.647229478934662,
+            1.5420233591844408
+          ],
+          "velocity_mm_s": [
+            -5.841353135554044,
+            -3.1771853351068313
+          ],
+          "distance_to_far_boundary_mm": 14.251931956789253,
+          "available_at_constant_velocity_s": 2.143307290236581,
+          "immediate_min_deceleration_mm_s2": 1.5512252388632004
+        },
+        {
+          "host_s": 0.633391133043915,
+          "position_mm": [
+            8.312139711939949,
+            1.7489134149808478
+          ],
+          "velocity_mm_s": [
+            -10.949458565797292,
+            -1.3373440461058757
+          ],
+          "distance_to_far_boundary_mm": 14.41849636146162,
+          "available_at_constant_velocity_s": 1.307109348331307,
+          "immediate_min_deceleration_mm_s2": 4.219549977034906
+        },
+        {
+          "host_s": 0.8667412840295583,
+          "position_mm": [
+            2.2664272548187228,
+            2.3965575378947506
+          ],
+          "velocity_mm_s": [
+            -27.95060882006652,
+            2.361054208575864
+          ],
+          "distance_to_far_boundary_mm": 7.474193097615506,
+          "available_at_constant_velocity_s": 0.26645818898265883,
+          "immediate_min_deceleration_mm_s2": 52.63518751202927
+        },
+        {
+          "host_s": 0.90006696106866,
+          "position_mm": [
+            0.9957564938371206,
+            2.4891601359692004
+          ],
+          "velocity_mm_s": [
+            -28.73514499100331,
+            5.46454431314913
+          ],
+          "distance_to_far_boundary_mm": 5.905406567793059,
+          "available_at_constant_velocity_s": 0.20189338005833643,
+          "immediate_min_deceleration_mm_s2": 72.43953421179032
+        },
+        {
+          "host_s": 0.9333964220713824,
+          "position_mm": [
+            -0.1342247210069445,
+            3.0263005200951056
+          ],
+          "velocity_mm_s": [
+            -28.150457460286187,
+            6.5134948140070605
+          ],
+          "distance_to_far_boundary_mm": 4.429582371728518,
+          "available_at_constant_velocity_s": 0.15330359803095617,
+          "immediate_min_deceleration_mm_s2": 94.23844054058009
+        },
+        {
+          "host_s": 1.0000619100173935,
+          "position_mm": [
+            -1.49997010067068,
+            3.2488869539989764
+          ],
+          "velocity_mm_s": [
+            -27.462341196786713,
+            8.357974883460834
+          ],
+          "distance_to_far_boundary_mm": 2.9915647018418796,
+          "available_at_constant_velocity_s": 0.1042138226601881,
+          "immediate_min_deceleration_mm_s2": 137.7265762719321
+        },
+        {
+          "host_s": 1.0333967980695888,
+          "position_mm": [
+            -2.759766501395518,
+            3.7553573357615733
+          ],
+          "velocity_mm_s": [
+            -27.87792089097489,
+            8.600686942190205
+          ],
+          "distance_to_far_boundary_mm": 1.575574542479941,
+          "available_at_constant_velocity_s": 0.05400523118499082,
+          "immediate_min_deceleration_mm_s2": 270.10790861767543
+        }
+      ],
+      "minimum_side_inliers": 23
+    },
+    "paired": {
+      "reversal_s": 0.666743695968762,
+      "intervals": [
+        {
+          "relative_seconds": [
+            -0.3,
+            0.0
+          ],
+          "wrist_mm": {
+            "frames": 6,
+            "velocity": [
+              -16.377855287008266,
+              -1.8613609241089901
+            ],
+            "delta": [
+              -3.6843544387392058,
+              -0.426680235124536
+            ]
+          },
+          "side_pixels": {
+            "frames": 2,
+            "velocity": null,
+            "delta": [
+              -1.525840544222092,
+              -0.47210206107236274
+            ]
+          }
+        },
+        {
+          "relative_seconds": [
+            0.0,
+            0.25
+          ],
+          "wrist_mm": {
+            "frames": 3,
+            "velocity": [
+              -42.22739131443323,
+              1.4597801670363542
+            ],
+            "delta": [
+              -7.430703052812532,
+              0.25680525475081595
+            ]
+          },
+          "side_pixels": {
+            "frames": 3,
+            "velocity": [
+              44.866612492864945,
+              -3.3265428897820977
+            ],
+            "delta": [
+              8.971477711728937,
+              -0.66510402359674
+            ]
+          }
+        },
+        {
+          "relative_seconds": [
+            0.2,
+            0.5
+          ],
+          "wrist_mm": {
+            "frames": 6,
+            "velocity": [
+              -46.17844050557451,
+              -16.063455502874934
+            ],
+            "delta": [
+              -12.181559846217226,
+              -4.139486530836962
+            ]
+          },
+          "side_pixels": {
+            "frames": 3,
+            "velocity": [
+              7.5555666670141095,
+              -10.37121050102934
+            ],
+            "delta": [
+              1.511181740086613,
+              -2.07487695772501
+            ]
+          }
+        }
+      ],
+      "braking_windows": [
+        {
+          "host_s": 0.5000678539508954,
+          "position_mm": [
+            8.830727966091047,
+            1.3120296375143425
+          ],
+          "velocity_mm_s": [
+            -7.2052966544053705,
+            2.1572447077875676
+          ],
+          "distance_to_far_boundary_mm": 12.735064284809692,
+          "available_at_constant_velocity_s": 1.6931991216345754,
+          "immediate_min_deceleration_mm_s2": 2.2210333352906213
+        },
+        {
+          "host_s": 0.5334051579702646,
+          "position_mm": [
+            8.03476660381159,
+            1.0051912724526346
+          ],
+          "velocity_mm_s": [
+            -9.196322792774536,
+            0.775996362875779
+          ],
+          "distance_to_far_boundary_mm": 13.682607049819975,
+          "available_at_constant_velocity_s": 1.4825658730396483,
+          "immediate_min_deceleration_mm_s2": 3.1125107574152517
+        },
+        {
+          "host_s": 0.5667253079591319,
+          "position_mm": [
+            7.2120230538524766,
+            1.0270526726412754
+          ],
+          "velocity_mm_s": [
+            -12.668828899270904,
+            -0.46905244991714473
+          ],
+          "distance_to_far_boundary_mm": 13.196818915256369,
+          "available_at_constant_velocity_s": 1.040963083233014,
+          "immediate_min_deceleration_mm_s2": 6.089317316234945
+        },
+        {
+          "host_s": 0.6333982610376552,
+          "position_mm": [
+            6.1271805561946735,
+            0.8738480153074306
+          ],
+          "velocity_mm_s": [
+            -16.377855287008277,
+            -1.8613609241089935
+          ],
+          "distance_to_far_boundary_mm": 12.184075036493265,
+          "available_at_constant_velocity_s": 0.7391774308571982,
+          "immediate_min_deceleration_mm_s2": 11.149751108648102
+        },
+        {
+          "host_s": 0.7000700030475855,
+          "position_mm": [
+            3.1695597436827256,
+            0.3121414455596323
+          ],
+          "velocity_mm_s": [
+            -25.137898060515248,
+            -4.088851260832839
+          ],
+          "distance_to_far_boundary_mm": 9.175198221766808,
+          "available_at_constant_velocity_s": 0.3602600139594895,
+          "immediate_min_deceleration_mm_s2": 35.3470632381154
+        },
+        {
+          "host_s": 0.8000685819424689,
+          "position_mm": [
+            -0.28448412601699147,
+            0.8969454441394191
+          ],
+          "velocity_mm_s": [
+            -33.829682916685805,
+            -1.0866526923132227
+          ],
+          "distance_to_far_boundary_mm": 5.675719870670637,
+          "available_at_constant_velocity_s": 0.16768688347102131,
+          "immediate_min_deceleration_mm_s2": 100.92360849566107
+        }
+      ],
+      "minimum_side_inliers": 22
+    }
+  }
+}

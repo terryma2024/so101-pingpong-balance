@@ -11,7 +11,7 @@ from sim.env import BalanceEnv, follower_angles
 from sim.fan_tray import edge_radius
 
 
-def prescribed_motion(env, t, q, init, initial_grade_deg=None):
+def prescribed_motion(env, t, q, init, initial_grade_deg=None, *, rolling_velocity=None):
     """Prescribe measured angles in radians with initial ball coordinates in meters and optional initial tray grade."""
     env.reset(seed=0, options={"initial_q": q[0], "hold_target": q[0]})
     m, d = env.m, env.d
@@ -33,6 +33,18 @@ def prescribed_motion(env, t, q, init, initial_grade_deg=None):
     grid = np.arange(int(np.ceil(t[-1] / dt)) + 2) * dt
     angle = np.stack([np.interp(grid, t, col) for col in q.T], axis=1)
     vel = np.diff(angle, axis=0) / dt
+    if rolling_velocity is not None:
+        # The measured velocity is relative to the moving face. Include the
+        # tray point velocity at ball-centre height and assume rolling contact.
+        jac_pos = np.zeros((3, m.nv))
+        jac_rot = np.zeros_like(jac_pos)
+        ball_xyz = d.qpos[env.ball_qadr:env.ball_qadr+3].copy()
+        mujoco.mj_jac(m, d, jac_pos, jac_rot, ball_xyz, env.grip_body)
+        relative = u * rolling_velocity[0] + w * rolling_velocity[1]
+        ball_v = env.ball_vadr
+        d.qvel[ball_v:ball_v+3] = jac_pos[:, env.v_adr] @ vel[0] + relative
+        # reset() sets the ball quaternion to identity.
+        d.qvel[ball_v+3:ball_v+6] = jac_rot[:, env.v_adr] @ vel[0] + np.cross(n, relative)/env.ball_radius
     pred = []
     edge = None
     for k in range(len(vel)):
