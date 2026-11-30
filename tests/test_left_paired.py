@@ -90,6 +90,28 @@ class RecordedWristSteps(unittest.TestCase):
                 self.assertEqual(result["pulses"], pulses)
                 self.assertGreater(result["stop_s"], 10.3)
 
+    def test_direct_pulse_matches_measured_phase_commands_and_latches_braking(self):
+        from rest_angle_pulse import DirectRightPulse
+
+        with np.load(EXPERIMENT / "nov30-direct-empty.npz") as bench:
+            for seq in np.unique(bench["sequence"]):
+                # The bench logger took its saved encoder sample after the policy
+                # read. The logged phase is the decision at the earlier sample.
+                m = bench["sequence"] == seq
+                phases = bench["phase"][m]
+                runs = phases[np.r_[True, phases[1:] != phases[:-1]]]
+                self.assertEqual(runs.tolist(), ["raise", "brake", "hold"])
+                targets = np.select([phases == "raise", phases == "brake"], [2102, 2082], 2093)
+                current = bench["goal"][m]
+                np.testing.assert_array_equal(current + np.clip(targets-current, -2, 2), bench["written"][m])
+                self.assertEqual(bench["present"][m].max(), 2095)
+                self.assertIn(bench["present"][m][-1], (2089, 2090))
+        policy = DirectRightPulse(2344, [9., 0.])
+        self.assertEqual(policy.targets(0., [9., 0.], 0., [2089, 2344])[0], 2102)
+        self.assertEqual(policy.targets(.1, [7., 0.], .1, [2092, 2344])[0], 2082)
+        self.assertEqual(policy.targets(.9, [9., 0.], .9, [2095, 2344])[0], 2093)
+        self.assertEqual(policy.targets(2., [12., 0.], 2., [2090, 2344])[0], 2093)
+
     def test_short_pulse_boosts_a_stalled_return_only_once(self):
         from rest_angle_pulse import RestAnglePulse
 
