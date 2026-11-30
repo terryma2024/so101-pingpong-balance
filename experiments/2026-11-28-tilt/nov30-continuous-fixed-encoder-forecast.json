@@ -1,0 +1,173 @@
+{
+  "assumptions": "Recorded empty-wrist trajectory held fixed when replacing contact. Forecast applies only while a real controller produces comparable wrist motion. No observations from the next real release.",
+  "rows": [
+    {
+      "encoder_trace": "right8",
+      "contact_release": "nov30-direct-extended-real",
+      "initial_mm": [
+        8.0,
+        0.0
+      ],
+      "first_left_1mm_s": null,
+      "first_inside_6mm_s": null,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 8.0,
+      "tail_radius_mm": 8.0,
+      "tail_speed_mm_s": 0.0
+    },
+    {
+      "encoder_trace": "right8",
+      "contact_release": "nov30-countergrade-real",
+      "initial_mm": [
+        8.0,
+        0.0
+      ],
+      "first_left_1mm_s": null,
+      "first_inside_6mm_s": null,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 8.0,
+      "tail_radius_mm": 8.0,
+      "tail_speed_mm_s": 0.0
+    },
+    {
+      "encoder_trace": "right8",
+      "contact_release": "nov30-middle-real",
+      "initial_mm": [
+        8.0,
+        0.0
+      ],
+      "first_left_1mm_s": 0.43408077594358474,
+      "first_inside_6mm_s": 0.5008652289398015,
+      "first_guard_s": 2.0369742999318987,
+      "last_eligible_radius_mm": 19.52515983151831,
+      "tail_radius_mm": null,
+      "tail_speed_mm_s": null
+    },
+    {
+      "encoder_trace": "right8",
+      "contact_release": "nov30-middle-visual-real",
+      "initial_mm": [
+        8.0,
+        0.0
+      ],
+      "first_left_1mm_s": 0.5008652289398015,
+      "first_inside_6mm_s": 0.601045531919226,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 3.071122985457922,
+      "tail_radius_mm": 3.071122985457922,
+      "tail_speed_mm_s": 0.0
+    },
+    {
+      "encoder_trace": "right8p5",
+      "contact_release": "nov30-direct-extended-real",
+      "initial_mm": [
+        8.5,
+        0.0
+      ],
+      "first_left_1mm_s": null,
+      "first_inside_6mm_s": null,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 8.5,
+      "tail_radius_mm": 8.5,
+      "tail_speed_mm_s": 0.0
+    },
+    {
+      "encoder_trace": "right8p5",
+      "contact_release": "nov30-countergrade-real",
+      "initial_mm": [
+        8.5,
+        0.0
+      ],
+      "first_left_1mm_s": null,
+      "first_inside_6mm_s": null,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 8.5,
+      "tail_radius_mm": 8.5,
+      "tail_speed_mm_s": 0.0
+    },
+    {
+      "encoder_trace": "right8p5",
+      "contact_release": "nov30-middle-real",
+      "initial_mm": [
+        8.5,
+        0.0
+      ],
+      "first_left_1mm_s": 0.46750407002400607,
+      "first_inside_6mm_s": 0.5676751660648733,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 14.22023360477396,
+      "tail_radius_mm": 14.22023360477396,
+      "tail_speed_mm_s": 0.0
+    },
+    {
+      "encoder_trace": "right8p5",
+      "contact_release": "nov30-middle-visual-real",
+      "initial_mm": [
+        8.5,
+        0.0
+      ],
+      "first_left_1mm_s": 0.5342863100813702,
+      "first_inside_6mm_s": 0.734626368037425,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 5.153269156449679,
+      "tail_radius_mm": 5.153269156449679,
+      "tail_speed_mm_s": 0.0
+    },
+    {
+      "encoder_trace": "compensated",
+      "contact_release": "nov30-direct-extended-real",
+      "initial_mm": [
+        9.0,
+        0.0
+      ],
+      "first_left_1mm_s": null,
+      "first_inside_6mm_s": null,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 9.0,
+      "tail_radius_mm": 9.0,
+      "tail_speed_mm_s": 0.0
+    },
+    {
+      "encoder_trace": "compensated",
+      "contact_release": "nov30-countergrade-real",
+      "initial_mm": [
+        9.0,
+        0.0
+      ],
+      "first_left_1mm_s": null,
+      "first_inside_6mm_s": null,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 9.0,
+      "tail_radius_mm": 9.0,
+      "tail_speed_mm_s": 0.0
+    },
+    {
+      "encoder_trace": "compensated",
+      "contact_release": "nov30-middle-real",
+      "initial_mm": [
+        9.0,
+        0.0
+      ],
+      "first_left_1mm_s": 0.5008725799852982,
+      "first_inside_6mm_s": 0.6344339810311794,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 10.480744906968004,
+      "tail_radius_mm": 10.480744906968004,
+      "tail_speed_mm_s": 0.0
+    },
+    {
+      "encoder_trace": "compensated",
+      "contact_release": "nov30-middle-visual-real",
+      "initial_mm": [
+        9.0,
+        0.0
+      ],
+      "first_left_1mm_s": 0.5676530690398067,
+      "first_inside_6mm_s": 0.8348271329887211,
+      "first_guard_s": null,
+      "last_eligible_radius_mm": 5.834570328542494,
+      "tail_radius_mm": 5.834570328542494,
+      "tail_speed_mm_s": 0.0
+    }
+  ]
+}
