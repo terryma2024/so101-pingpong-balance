@@ -15,7 +15,13 @@ import numpy as np
 from sim.retention_contact import Contact
 from sim.retention_env import DATA, GROUPS, RetentionEnv
 from sim.retention_feedback import INITIAL, Feedback
-from sim.retention_pulse import START, LaunchPulseController, PulseController, PulseEnv
+from sim.retention_pulse import (
+    START,
+    LaunchPulseController,
+    PulseController,
+    PulseEnv,
+    RobustPulseController,
+)
 from sim.retention_residual import residual_increment
 
 SPLITS = {
@@ -224,6 +230,9 @@ def init_worker(controllers, single_pulse=False):
             config = json.loads(Path(path).read_text())
             if config["kind"] == "one-loaded-pulse-v1" and single_pulse:
                 PULSES[label] = (PulseController, config["gains"])
+                continue
+            if config["kind"] == "robust-launch-pulse-v1" and single_pulse:
+                PULSES[label] = (RobustPulseController, config["gains"])
                 continue
             if config["kind"] == "launch-roll-pulse-v1" and single_pulse:
                 PULSES[label] = (LaunchPulseController, config["gains"])

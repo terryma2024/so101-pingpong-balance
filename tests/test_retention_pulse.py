@@ -70,3 +70,30 @@ class LoadedPulseTest(unittest.TestCase):
         self.assertIsNone(self.env.pulse_start)
         self.assertFalse(self.env.latched_low)
         self.assertEqual(self.env.low_ticks, 0)
+
+
+class RobustStartTest(unittest.TestCase):
+    def test_high_start_count_vetoes_pulse(self):
+        from sim.retention_pulse import ROBUST_START, RobustPulseController
+
+        policy = RobustPulseController(ROBUST_START)
+        obs = np.zeros(48, dtype=np.float32)
+        obs[3] = 1.0
+        obs[7] = (2315 - 2354) / 32
+        obs[9] = 1.0
+        obs[11] = (2354 - 2344) / 3
+        for _ in range(14):
+            self.assertEqual(policy.step(obs)[1], 0.0)
+        self.assertIsNone(policy.started)
+
+    def test_in_range_count_allows_observed_trigger(self):
+        from sim.retention_pulse import ROBUST_START, RobustPulseController
+
+        policy = RobustPulseController(ROBUST_START)
+        obs = np.zeros(48, dtype=np.float32)
+        obs[3] = 0.2
+        obs[7] = (2315 - 2344) / 32
+        obs[9] = 1.0
+        for _ in range(14):
+            policy.step(obs)
+        self.assertIsNotNone(policy.started)

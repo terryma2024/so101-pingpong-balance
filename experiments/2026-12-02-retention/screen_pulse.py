@@ -18,10 +18,46 @@ RUNS = DIRECTORY.parents[1] / "outputs/retention-training"
 def summarize(version=4):
     screen = RUNS / f"pulse-v{version}-dev"
     training = RUNS / f"pulse-v{version}"
-    frozen = DIRECTORY / ("pulse-policy" if version == 4 else "launch-pulse-policy")
+    frozen = (
+        DIRECTORY
+        / {4: "pulse-policy", 5: "launch-pulse-policy", 6: "robust-pulse-policy"}[
+            version
+        ]
+    )
     stages = (4, 8) if version == 4 else (4, 8, 12)
     per_cell = 32 if version == 4 else 54
-    baselines = ("fixed", "rule", "pulse-rule") + (("v4",) if version == 5 else ())
+    baselines = (
+        ("fixed", "rule", "pulse-rule")
+        + (("v4",) if version >= 5 else ())
+        + (("v5",) if version == 6 else ())
+    )
+    if version == 6:
+        # Reuse previously verified releases and frozen baseline weights on open dev5.
+        source = DIRECTORY / "launch-pulse-policy"
+        dataset = json.loads(
+            gzip.decompress((source / "dev.manifest.json.gz").read_bytes())
+        )
+        old_rows = [
+            json.loads(l)
+            for l in gzip.decompress(
+                (source / "dev.jsonl.gz").read_bytes()
+            ).splitlines()
+        ]
+        chosen = json.loads((source / "selection.json").read_text())["primary"]
+        old_rows = [
+            dict(r, policy="v5" if r["policy"] == chosen else r["policy"])
+            for r in old_rows
+            if r["policy"] in (*baselines[:-1], chosen)
+        ]
+        dataset["labels"] = list(baselines)
+        dataset["controllers"] = {
+            "v4": dataset["controllers"]["v4"],
+            "v5": dataset["controllers"][chosen],
+        }
+        (screen / "baselines.manifest.json").write_text(json.dumps(dataset) + "\n")
+        (screen / "baselines.jsonl").write_text(
+            "\n".join(map(json.dumps, old_rows)) + "\n"
+        )
     frozen.mkdir(exist_ok=True)
     rows = []
     models = {}
@@ -79,7 +115,7 @@ def summarize(version=4):
         for p in winners
     )
     result = {
-        "split": f"dev{version}",
+        "split": "dev4" if version == 4 else "dev5",
         "per_cell": per_cell,
         "primary": primary,
         "winners": winners,
@@ -93,6 +129,8 @@ def summarize(version=4):
             if p == "v4"
             else training / (p + ".json")
         )
+        if p == "v5":
+            source = DIRECTORY / "launch-pulse-policy/s1-12.json"
         data = source.read_bytes()
         if hashlib.sha256(data).hexdigest() != sha:
             raise ValueError("checkpoint changed")
@@ -120,5 +158,5 @@ def summarize(version=4):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", choices=(4, 5), type=int, default=4)
+    parser.add_argument("--version", choices=(4, 5, 6), type=int, default=4)
     summarize(parser.parse_args().version)

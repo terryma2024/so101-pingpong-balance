@@ -164,3 +164,56 @@ class LaunchPulseController(PulseController):
             goal = round(2089 + obs[10] * 3 + obs[6] * 32)
             action[0] = np.clip(np.rint(target) - goal, -2, 2) / 2
         return action
+
+
+ROBUST_NAMES = (
+    "roll_drift_mm",
+    "roll_x_gain_per_s",
+    "roll_y_cross_gain_per_s",
+    "quiet_speed_mm_s",
+    "early_release_radius_mm",
+)
+ROBUST_START = np.r_[LAUNCH_START, [0.0, 0.36, 0.0, 5.0, 10.0]]
+ROBUST_LOW = np.r_[LAUNCH_LOW, [-32.0, -1.0, -1.5, 1.0, 4.0]]
+ROBUST_HIGH = np.r_[LAUNCH_HIGH, [32.0, 2.0, 1.5, 12.0, 16.0]]
+
+
+class RobustPulseController(LaunchPulseController):
+    def __init__(self, parameters):
+        values = np.asarray(parameters, dtype=float)
+        if values.shape != ROBUST_START.shape or not np.isfinite(values).all():
+            raise ValueError("invalid robust pulse policy")
+        super().__init__(values[: len(LAUNCH_START)].copy())
+        self.robust = values[len(LAUNCH_START) :]
+        self.brake.p[0] = self.robust[3]
+
+    def step(self, obs):
+        now = self.tick / 30
+        age = float(obs[8])
+        pos = obs[:2] * 40
+        start_pitch = round(2344 + obs[11] * 3)
+        measured_pitch = start_pitch + round(obs[5] * 12)
+        # Frozen pitch model's negative residual is 29 counts. Reserve two counts
+        # on both the encoder window and the tracking limit before using the waveform.
+        count_ok = (
+            abs(min(LOADED_PULSE) + 29 - start_pitch) + 2 <= 12
+            and abs(min(LOADED_PULSE) - measured_pitch) + 2 <= 42
+        )
+        limited = not count_ok or (
+            now - age < 0.15 and np.linalg.norm(pos) > self.robust[4]
+        )
+        margin = self.p[3]
+        if limited:
+            self.p[3] = 41.0
+        # Allow the velocity brake to seek a stationary point away from the centre.
+        # The cross-axis term can respond to an offset on the handle-tip transect.
+        self.brake.p[10] = self.p[7] + self.brake.p[1] * (
+            self.robust[1] * (pos[0] - self.robust[0])
+            + self.robust[2] * pos[1]
+            - self.brake.p[3] * pos[0]
+        )
+        action = super().step(obs)
+        self.p[3] = margin
+        if not count_ok and self.started is None:
+            action[1] = 0.0
+        return action
