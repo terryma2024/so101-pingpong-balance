@@ -97,6 +97,86 @@ def paired_stats(rows, manifest, labels, horizon):
     return counts
 
 
+def report(result):
+    gates = result["gates"]
+    failed = [k for k, passed in gates.items() if not passed]
+    lines = [
+        "# 空扇抬尖、带球普通双腕反馈的独立仿真验收",
+        "",
+        "**未通过全部正式门槛。**" if failed else "**通过全部正式门槛。**",
+        "",
+        "相同的 2,000 个独立释放覆盖十种工况，每格 200 次。主策略与三种基线均从空扇抬尖后的姿态出发。原姿态对照使用同一主网络且同样禁止带球短脉冲。五者均运行到实际掉球或 300 秒。两个独立训练种子及第四版历史基线在同一批释放上运行到 60 秒。",
+        "",
+        "| 300 秒对照 | 合规留满次数 | 平均留存，秒 | 主策略相对该项的增益，秒（95% 配对区间） |",
+        "|---|---:|---:|---|",
+    ]
+    names = {
+        "primary": "主策略，空扇抬尖",
+        "original": "同一网络，原姿态",
+        "fixed": "固定腕，空扇抬尖",
+        "rule": "速度规则，空扇抬尖",
+        "pulse-rule": "单脉冲规则，空扇抬尖",
+    }
+    for k, title in names.items():
+        a = result["paired300"][k]
+        d = a.get("primary_minus_this_s")
+        diff = (
+            "—"
+            if d is None
+            else f"{d['estimate']:+.2f}（{d['ci95'][0]:+.2f} 至 {d['ci95'][1]:+.2f}）"
+        )
+        lines.append(f"| {title} | {a['held']}/{a['n']} | {a['mean_s']:.2f} | {diff} |")
+    lines += [
+        "",
+        "## 各工况留满 60 秒的次数",
+        "",
+        "| 工况 | 固定腕 | 速度规则 | 主种子 | 种子 2 | 种子 3 |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    groups = {
+        "nominal": "常规",
+        "repeatability": "重复就位",
+        "warp": "曲面变形",
+        "slippery": "低摩擦",
+        "combined": "联合困难",
+    }
+    for group, title in groups.items():
+        for m, release in (("rest", "静放"), ("moving", "带速")):
+            cell = result["metrics60"][f"{group}/{m}"]
+            numbers = [
+                str(cell[k]["survived"])
+                for k in ("fixed", "rule", "primary", "replica2", "replica3")
+            ]
+            lines.append(f"| {title}，{release} | " + " | ".join(numbers) + " |")
+    lines += [
+        "",
+        "三个训练种子的低位锁存均为零。其余门槛包括常规静放、困难工况逐种子留满率、带速释放相对基线的收益、最差一成留存和 300 秒均值。",
+    ]
+    if failed:
+        lines += [
+            "",
+            "本次未达到的预注册判据为 " + "、".join(f"`{k}`" for k in failed) + "。",
+        ]
+    lines += [
+        "",
+        "## 独立压力复核",
+        "",
+        "| 工况（各 240 次） | 策略 | 合规留满 60 秒 | 平均留存，秒 |",
+        "|---|---|---:|---:|",
+    ]
+    for s, title in (("stress5", "滑区或中途轻推"), ("mobile5", "易起滚")):
+        for k in ("primary", "fixed", "rule", "pulse-rule"):
+            a = result[s][k]
+            lines.append(
+                f"| {title} | {names[k]} | {a['held']}/240 | {a['mean_s']:.2f} |"
+            )
+    lines += [
+        "",
+        "所有结果来自双精度 CPU MuJoCo。当前实录对空扇抬尖后长时间保持的实际角度仍缺直接测量。[冻结清单](freeze.json) · [各项门槛、配对区间和逐组统计](acceptance.json) · [300 秒逐次结果](formal300.jsonl.gz) · [独立种子和历史基线](formal60.jsonl.gz) · [滑区与轻推](stress5.jsonl.gz) · [易起滚](mobile5.jsonl.gz)",
+    ]
+    (DEST / "README.md").write_text("\n".join(lines) + "\n")
+
+
 def main():
     stages = ["preposition", "preposition-ordinary", "preposition-network"]
     passed = [
@@ -154,6 +234,7 @@ def main():
                 counter["held"] += int(r["censored"] and not r["latched_low"])
             result["stress_push_states"] = states
     write(DEST / "acceptance.json", result)
+    report(result)
     print(
         "formal gates:",
         result["passed"],
