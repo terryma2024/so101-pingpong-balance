@@ -197,7 +197,11 @@ class WarpRelease:
             source.m,
             batch_sizes={"geom_friction": size, "body_quat": size, "geom_dataid": size},
         )
-        self.data = mjw.put_data(source.m, source.d, nworld=size, nconmax=64, njmax=384)
+        # Dense tessellations can put hundreds of candidate facets under one sphere.
+        capacity = getattr(source, "warp_contact_capacity", 64)
+        self.data = mjw.put_data(
+            source.m, source.d, nworld=size, nconmax=capacity, njmax=384
+        )
         # The default single-precision tolerance leaves measurable drift for this 2.75 g ball.
         self.model.opt.tolerance.fill_(1e-10)
         self.model.body_quat.assign(

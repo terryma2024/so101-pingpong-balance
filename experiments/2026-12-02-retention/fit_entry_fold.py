@@ -42,22 +42,26 @@ def fold_height(x, y, pars):
 
 
 class FoldEnv(RimEnv):
-    def __init__(self, terrain, *, right_surface=None):
+    def __init__(self, terrain, *, right_surface=None, outer_surface=None):
         self.fold = None
         self.grid = np.meshgrid(*([np.linspace(-HALF * 1000, HALF * 1000, GRID)] * 2))
         super().__init__(
             0,
             None,
             right_surface=right_surface
-            if right_surface is not None
+            if right_surface is not None or outer_surface is not None
             else partial(height, coef=terrain),
+            outer_surface=outer_surface,
         )
+
+    def central_delta(self):
+        return None if self.fold is None else fold_height(*self.grid, self.fold)
 
     def reset(self, *, seed=None, options=None):
         result = super().reset(seed=seed, options=options)
-        if self.fold is None:
+        delta = self.central_delta()
+        if delta is None:
             return result
-        delta = fold_height(*self.grid, self.fold)
         heights = self.m.hfield_data.copy() + delta.ravel() / (2 * RELIEF)
         if heights.min() <= 0 or heights.max() >= 1:
             raise ValueError("fold outside available height field")

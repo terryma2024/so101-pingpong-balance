@@ -8,6 +8,46 @@ from sim.retention_pulse import LOADED_PULSE
 
 
 class EdgePulseTest(unittest.TestCase):
+    def test_axis_hold_uses_first_visible_prediction_and_releases_on_schedule(self):
+        cfg = {
+            "parameters": INITIAL.tolist(),
+            "enabled": True,
+            "pulse_gate": [10, 0.35, 4, -2],
+            "lateral_stroke": [4, 5, 0.2, 8, 16, 2354, 5, 0, 2330],
+        }
+        rule = {
+            "axis": "pitch",
+            "ticks": 2,
+            "coordinate": "right",
+            "min_mm": 11,
+            "max_mm": 15,
+        }
+        obs = self.obs()
+        obs[9] = 1
+        actor = EdgePulseFeedback(dict(cfg, ordinary_axis_hold=rule))
+        ref = EdgePulseFeedback(cfg)
+        for tick in range(3):
+            expected = ref.step(obs)
+            actual = actor.step(obs)
+            self.assertNotEqual(expected[1], 0)
+            if tick < 2:
+                np.testing.assert_array_equal(actual, [expected[0], 0])
+            else:
+                np.testing.assert_array_equal(actual, expected)
+        gated = dict(rule, settled_roll_only=True)
+        for enc, goal, expected in ((1, 6, 1), (1, 7, None), (2, 2, None)):
+            actor = EdgePulseFeedback(dict(cfg, ordinary_axis_hold=gated))
+            reading = obs.copy()
+            reading[4], reading[6] = enc / 12, goal / 32
+            actor.step(reading)
+            self.assertEqual(actor.hold_axis, expected)
+        stale = obs.copy()
+        stale[8] = 0.22
+        actor = EdgePulseFeedback(dict(cfg, ordinary_axis_hold=rule))
+        actor.step(stale)
+        actor.step(obs)
+        self.assertIsNone(actor.hold_axis)
+
     def test_first_return_stroke_uses_visible_prediction_and_encoder_lead_once(self):
         cfg = {
             "parameters": INITIAL.tolist(),

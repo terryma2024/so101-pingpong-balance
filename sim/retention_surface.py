@@ -36,9 +36,17 @@ def right_lobe_height(point, fraction, profile):
 
 
 def fan_spec(
-    rim_rise_m=0.0, rim_width_m=None, right_profile=None, *, right_surface=None
+    rim_rise_m=0.0,
+    rim_width_m=None,
+    right_profile=None,
+    *,
+    right_surface=None,
+    outer_surface=None,
 ):
-    """Compile an optional continuous rise from the core boundary to each lobe tip."""
+    """Build the fan, optionally sampling outer_surface at lobe vertices in metres.
+
+    With a custom surface, the inner lobe edges share the heightfield boundary knots.
+    """
     if not np.isfinite(rim_rise_m) or abs(rim_rise_m) >= RELIEF:
         raise ValueError("outer fan rise exceeds the height-field range")
     if rim_width_m is not None and not (
@@ -60,6 +68,13 @@ def fan_spec(
         right_profile is not None or rim_rise_m or rim_width_m is not None
     ):
         raise ValueError("overlapping right lobe surface models")
+    if outer_surface is not None and (
+        right_profile is not None
+        or right_surface is not None
+        or rim_rise_m
+        or rim_width_m is not None
+    ):
+        raise ValueError("overlapping outer fan surface models")
     tree = fan_tray.build()
     frame = tree.find(".//frame")
     asset = tree.find("asset")
@@ -89,28 +104,69 @@ def fan_spec(
         **common,
     )
     rays = np.arange(fan_tray.SAMPLES) * (2 * np.pi / fan_tray.SAMPLES)
+    if outer_surface is not None:
+        # Every vertex on the height-field boundary must also belong to the outer mesh.
+        axis = np.linspace(-HALF, HALF, GRID)
+        points = np.asarray(
+            [(a, b) for u in axis for v in (-HALF, HALF) for a, b in ((u, v), (v, u))]
+        )
+        rays = np.unique(
+            np.round(
+                np.mod(np.r_[rays, np.arctan2(points[:, 1], points[:, 0])], 2 * np.pi),
+                12,
+            )
+        )
     dirs = np.stack((np.cos(rays), np.sin(rays)), axis=1)
     outer = dirs * np.array([fan_tray.edge_radius(a) for a in rays])[:, None]
     inner = dirs * (HALF / np.max(abs(dirs), axis=1))[:, None]
     if rim_width_m is not None:
         widths = np.minimum(rim_width_m, 0.85 * np.linalg.norm(outer - inner, axis=1))
         band = outer - dirs * widths[:, None]
+    if outer_surface is not None:
+        fractions = np.linspace(0, 1, 7)
+        vertices = (
+            inner[:, None, :] + fractions[None, :, None] * (outer - inner)[:, None, :]
+        )
+        elevations = np.array([[outer_surface(v) for v in ray] for ray in vertices])
+        # Angular outline samples between two height-field vertices lie on their linear edge.
+        for i, point in enumerate(inner):
+            j = int(np.argmin(abs(point)))
+            f = np.interp(point[j], axis, np.arange(GRID))
+            k = min(int(np.floor(f)), GRID - 2)
+            left, right = point.copy(), point.copy()
+            left[j], right[j] = axis[k : k + 2]
+            elevations[i, 0] = (1 - (f - k)) * outer_surface(left) + (
+                f - k
+            ) * outer_surface(right)
+        if not np.isfinite(elevations).all() or np.max(abs(elevations)) >= RELIEF:
+            raise ValueError("outer surface height exceeds the model range")
     for i in range(len(rays)):
         j = (i + 1) % len(rays)
         name = f"rim_{i}"
-        if (right_profile is not None or right_surface is not None) and (
-            dirs[i, 0] + dirs[j, 0]
-        ) > abs(dirs[i, 1] + dirs[j, 1]):
+        if (
+            outer_surface is not None
+            or (right_profile is not None or right_surface is not None)
+            and (dirs[i, 0] + dirs[j, 0]) > abs(dirs[i, 1] + dirs[j, 1])
+        ):
             for k in range(6):
                 lo, hi = k / 6, (k + 1) / 6
                 corners = [(i, lo), (i, hi), (j, hi), (j, lo)]
                 polygon = [inner[a] + t * (outer[a] - inner[a]) for a, t in corners]
-                z = [
-                    right_surface(point)
-                    if right_surface is not None
-                    else right_lobe_height(point, t, right_profile)
-                    for point, (_, t) in zip(polygon, corners, strict=True)
-                ]
+                z = (
+                    [
+                        elevations[i, k],
+                        elevations[i, k + 1],
+                        elevations[j, k + 1],
+                        elevations[j, k],
+                    ]
+                    if outer_surface is not None
+                    else [
+                        right_surface(point)
+                        if right_surface is not None
+                        else right_lobe_height(point, t, right_profile)
+                        for point, (_, t) in zip(polygon, corners, strict=True)
+                    ]
+                )
                 if not np.isfinite(z).all() or np.max(np.abs(z)) >= RELIEF:
                     raise ValueError("right surface height exceeds the model range")
                 for h, ids in enumerate(((0, 1, 2), (0, 2, 3))):

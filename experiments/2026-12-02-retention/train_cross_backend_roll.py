@@ -28,6 +28,19 @@ def paired(cases, policies, horizon, workers, *, initialize=init_worker):
     ]
     with ProcessPoolExecutor(workers, initializer=initialize) as pool:
         cpu = list(pool.map(simulate, tasks))
+    worlds, actors = gpu_rollouts(cases, policies, horizon, initialize)
+    rows = []
+    for r, w, actor in zip(cpu, worlds, actors, strict=True):
+        result = outcome(w)
+        if "lateral_tick" in r:
+            result["lateral_tick"] = actor.lateral.started
+        if "decision" in r:
+            result["decision"] = actor.lateral.decision_values
+        rows.append({"cpu": r, "gpu": result})
+    return rows
+
+
+def gpu_rollouts(cases, policies, horizon, initialize, run_batch=finish_batch):
     initialize()
     actors, sources = [], []
     for case in cases:
@@ -45,16 +58,8 @@ def paired(cases, policies, horizon, workers, *, initialize=init_worker):
                 sources.append(src)
             actors.append(a if a is not None else FixedWrist())
     batch = WarpRelease(sources[0], len(policies), sources[1:])
-    finish_batch(batch, actors)
-    rows = []
-    for r, w, actor in zip(cpu, batch.worlds, actors, strict=True):
-        result = outcome(w)
-        if "lateral_tick" in r:
-            result["lateral_tick"] = actor.lateral.started
-        if "decision" in r:
-            result["decision"] = actor.lateral.decision_values
-        rows.append({"cpu": r, "gpu": result})
-    return rows
+    run_batch(batch, actors)
+    return batch.worlds, actors
 
 
 def main(out, workers):

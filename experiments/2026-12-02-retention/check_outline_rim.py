@@ -19,7 +19,11 @@ from sim.retention_surface import HALF, fan_spec
 
 
 class RimEnv(PulseEnv):
-    def __init__(self, rise, width, right_profile=None, *, right_surface=None):
+    def __init__(
+        self, rise, width, right_profile=None, *, right_surface=None, outer_surface=None
+    ):
+        self.warp_contact_capacity = 512 if outer_surface is not None else 64
+        self.outer_surface = outer_surface
         self.right_surface = right_surface
         self.width = width
         self.right_profile = right_profile
@@ -36,6 +40,7 @@ class RimEnv(PulseEnv):
                 self.width,
                 self.right_profile,
                 right_surface=self.right_surface,
+                outer_surface=self.outer_surface,
             ),
         )
 

@@ -196,6 +196,20 @@ class EdgePulseFeedback:
             if "recorded_approach" in config
             else None
         )
+        self.axis_hold = config.get("ordinary_axis_hold")
+        self.hold_axis = None
+        if self.axis_hold is not None:
+            rule = self.axis_hold
+            if (
+                rule["axis"] not in ("roll", "pitch")
+                or not isinstance(rule["ticks"], int)
+                or not 1 <= rule["ticks"] <= 30
+                or rule["coordinate"] not in ("right", "tip")
+                or not np.isfinite([rule["min_mm"], rule["max_mm"]]).all()
+                or not isinstance(rule.get("settled_roll_only", False), bool)
+                or rule["min_mm"] > rule["max_mm"]
+            ):
+                raise ValueError("invalid ordinary wrist hold")
         self.return_strokes = None
         if "return_first_strokes" in config:
             choices = config["return_first_strokes"]
@@ -306,13 +320,45 @@ class EdgePulseFeedback:
         self.brake.step(obs)
 
     def step(self, obs):
+        if self.axis_hold is None:
+            return self._step(obs)
+        tick = self.tick
+        if tick == 0 and obs[9] > 0 and 0 <= obs[8] <= 0.20:
+            j = 0 if self.axis_hold["coordinate"] == "right" else 1
+            position = self.projected_position(obs)[j]
+            if self.axis_hold["min_mm"] <= position <= self.axis_hold["max_mm"] and (
+                not self.axis_hold.get("settled_roll_only", False)
+                or self.roll_at_rest_target(obs)
+            ):
+                self.hold_axis = 0 if self.axis_hold["axis"] == "roll" else 1
+        action = self._step(obs)
+        if (
+            self.started is None
+            and self.hold_axis is not None
+            and tick < self.axis_hold["ticks"]
+        ):
+            action[self.hold_axis] = 0
+        return action
+
+    @staticmethod
+    def projected_position(obs):
+        return obs[:2] * 40 + (obs[8] + 0.12) * obs[2:4] * 80
+
+    @staticmethod
+    def roll_at_rest_target(obs):
+        encoder = round(obs[4] * 12)
+        tracking = round(obs[6] * 32) - encoder
+        return abs(encoder) <= 1 and abs(tracking) <= 5
+
+    def _step(self, obs):
         self.observe(obs)
-        if self.tick == 0 and self.settled_first is not None:
-            encoder = round(obs[4] * 12)
-            tracking = round(obs[6] * 32) - encoder
-            if abs(encoder) <= 1 and abs(tracking) <= 5:
-                self.lateral = self.settled_first
-                self.approach = None
+        if (
+            self.tick == 0
+            and self.settled_first is not None
+            and self.roll_at_rest_target(obs)
+        ):
+            self.lateral = self.settled_first
+            self.approach = None
         if (
             self.tick == 0
             and self.return_strokes is not None
