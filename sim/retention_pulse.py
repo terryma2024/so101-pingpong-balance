@@ -114,3 +114,50 @@ class PulseController:
         act[1] = np.clip(request - pitch, -2, 2) / 2
         self.tick += 1
         return act
+
+
+# Release-stage roll commands use the existing actuator range on every tick.
+LAUNCH_NAMES = (
+    "launch_roll_offset",
+    "launch_duration_s",
+    "launch_roll_per_mm_s",
+    "initial_unknown_clearance_mm",
+    "roll_release_offset",
+    "release_duration_s",
+)
+LAUNCH_START = np.r_[START, [10.0, 0.28, 0.16, 10.0, 3.0, 0.21]]
+LAUNCH_LOW = np.r_[LOW, [-13.0, 0.06, -0.4, 3.0, -12.0, 0.03]]
+LAUNCH_HIGH = np.r_[HIGH, [13.0, 0.55, 0.7, 18.0, 13.0, 0.50]]
+
+
+class LaunchPulseController(PulseController):
+    def __init__(self, parameters):
+        v = np.asarray(parameters, dtype=float)
+        if v.shape != LAUNCH_START.shape or not np.isfinite(v).all():
+            raise ValueError("invalid release-stage policy")
+        super().__init__(v[: len(START)].copy())
+        self.launch = v[len(START) :]
+        self.initial_goal = None
+
+    def step(self, obs):
+        tick = self.tick
+        now = tick / 30
+        age = float(obs[8])
+        if self.initial_goal is None:
+            self.initial_goal = round(2089 + obs[10] * 3 + obs[6] * 32)
+        # Early frames can predate release. Reserve extra radial travel while the
+        # velocity fit still includes the pre-release stationary observation.
+        margin = self.p[3]
+        if now - age < 0.18:
+            self.p[3] += self.launch[3]
+        action = super().step(obs)
+        self.p[3] = margin
+        if now < self.launch[1] + self.launch[5]:
+            base = self.launch[0] if now < self.launch[1] else self.launch[4]
+            normal_v = obs[2] * 80
+            target = np.clip(
+                self.initial_goal + base + self.launch[2] * normal_v, 2076, 2106
+            )
+            goal = round(2089 + obs[10] * 3 + obs[6] * 32)
+            action[0] = np.clip(np.rint(target) - goal, -2, 2) / 2
+        return action

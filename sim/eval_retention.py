@@ -15,7 +15,7 @@ import numpy as np
 from sim.retention_contact import Contact
 from sim.retention_env import DATA, GROUPS, RetentionEnv
 from sim.retention_feedback import INITIAL, Feedback
-from sim.retention_pulse import START, PulseController, PulseEnv
+from sim.retention_pulse import START, LaunchPulseController, PulseController, PulseEnv
 from sim.retention_residual import residual_increment
 
 SPLITS = {
@@ -32,7 +32,22 @@ SPLITS = {
     "test4": 903157,
     "stress4": 760391,
     "mobile4": 864251,
+    "dev5": 186719,
+    "test5": 712697,
+    "stress5": 418721,
+    "mobile5": 693749,
 }
+PULSE_SPLITS = {
+    "dev4",
+    "test4",
+    "stress4",
+    "mobile4",
+    "dev5",
+    "test5",
+    "stress5",
+    "mobile5",
+}
+LAUNCH_SPLITS = {"dev5", "test5", "stress5", "mobile5"}
 DIRECTIONS = np.arange(8) * np.pi / 4
 
 
@@ -97,8 +112,15 @@ def cases(split, per_cell, horizon, measured_domain=False):
                         "nov30-paired-hold-real",
                         "nov30-counter-dwell-hil",
                     ]
-                    with np.load(DATA / (names[k % 3] + ".npz")) as z:
-                        key = "hold_launch_q_deg" if k % 3 == 2 else "launch_q_deg"
+                    # Cross placement and topography, including the three-profile development split.
+                    n_profiles = 3 if split == "dev5" else 4
+                    placement = (
+                        (k // n_profiles + cell) % 3
+                        if split in LAUNCH_SPLITS
+                        else k % 3
+                    )
+                    with np.load(DATA / (names[placement] + ".npz")) as z:
+                        key = "hold_launch_q_deg" if placement == 2 else "launch_q_deg"
                         opt["joints_deg"] = z[key].tolist()
                         opt["start_counts"] = [
                             round(2047.5 + z[key][4] * 4095 / 360),
@@ -121,6 +143,9 @@ def cases(split, per_cell, horizon, measured_domain=False):
                                 "test4",
                                 "stress4",
                                 "mobile4",
+                                "test5",
+                                "stress5",
+                                "mobile5",
                             )
                             else ["tip-low", "right-low", None]
                         )
@@ -137,7 +162,7 @@ def cases(split, per_cell, horizon, measured_domain=False):
                         if group in ("repeatability", "combined")
                         else [1.0, 1.0]
                     )
-                if split in ("stress", "stress2", "stress4"):
+                if split in ("stress", "stress2", "stress4", "stress5"):
                     opt["slip_patch"] = [
                         float(xy[0] + r.uniform(-12, 12)),
                         float(xy[1] + r.uniform(-12, 12)),
@@ -156,7 +181,9 @@ def cases(split, per_cell, horizon, measured_domain=False):
                         if group in ("warp", "combined"):
                             opt["profile_scale"] = 1.25
                 threshold = 0.0008
-                if split in ("mobile3", "mobile4") or (split == "dev3" and k % 2 == 0):
+                if split in ("mobile3", "mobile4", "mobile5") or (
+                    split == "dev3" and k % 2 == 0
+                ):
                     drag, threshold, offset = (
                         (0.00020, 0.00035, 0.0),
                         (0.00030, 0.00045, 0.35),
@@ -165,6 +192,11 @@ def cases(split, per_cell, horizon, measured_domain=False):
                     opt["lateral_grade_offset"] = offset
                 if split in ("dev4", "test4", "stress4", "mobile4"):
                     opt["pitch_delay_ticks"] = (k // 3 + k % 3 + cell) % 3
+                if split in LAUNCH_SPLITS:
+                    n_profiles = 3 if split == "dev5" else 4
+                    opt["pitch_delay_ticks"] = (
+                        k // (3 * n_profiles) + cell + k % n_profiles
+                    ) % 3
                 yield {
                     "id": f"{split}-{cell:02d}-{k:04d}",
                     "seed": seed,
@@ -183,7 +215,7 @@ def init_worker(controllers, single_pulse=False):
 
     BRAKE = brake_target
     ENV = PulseEnv() if single_pulse else RetentionEnv()
-    PULSES = {"pulse-rule": START} if single_pulse else {}
+    PULSES = {"pulse-rule": (PulseController, START)} if single_pulse else {}
     POLICIES = {}
     RESIDUALS = set()
     checkpoints = []
@@ -191,7 +223,10 @@ def init_worker(controllers, single_pulse=False):
         if Path(path).suffix == ".json":
             config = json.loads(Path(path).read_text())
             if config["kind"] == "one-loaded-pulse-v1" and single_pulse:
-                PULSES[label] = config["gains"]
+                PULSES[label] = (PulseController, config["gains"])
+                continue
+            if config["kind"] == "launch-roll-pulse-v1" and single_pulse:
+                PULSES[label] = (LaunchPulseController, config["gains"])
                 continue
             if config["kind"] != "retention-feedback-v1":
                 raise ValueError(f"unrecognized policy: {path}")
@@ -227,7 +262,10 @@ def run_one(task, trace=None):
     policy = POLICIES.get(label)
     feedback = Feedback(policy) if isinstance(policy, np.ndarray) else None
     residual_brake = Feedback(INITIAL) if label in RESIDUALS else None
-    pulse_policy = PulseController(PULSES[label]) if label in PULSES else None
+    pulse_policy = None
+    if label in PULSES:
+        controller_type, gains = PULSES[label]
+        pulse_policy = controller_type(gains)
     started = False
     writes = 0
     while True:
@@ -324,7 +362,7 @@ def main():
     p.add_argument("--measured-domain", action="store_true")
     p.add_argument("--skip-baselines", action="store_true")
     a = p.parse_args()
-    single_pulse = a.split in ("dev4", "test4", "stress4", "mobile4")
+    single_pulse = a.split in PULSE_SPLITS
     controllers = [v.split("=", 1) for v in a.policy]
     labels = (
         []

@@ -9,16 +9,29 @@ import numpy as np
 
 from sim.retention_contact import Contact
 from sim.retention_env import GROUPS
-from sim.retention_pulse import HIGH, LOW, PARAMETERS, START, PulseController, PulseEnv
+from sim.retention_pulse import (
+    HIGH,
+    LAUNCH_HIGH,
+    LAUNCH_LOW,
+    LAUNCH_NAMES,
+    LAUNCH_START,
+    LOW,
+    PARAMETERS,
+    START,
+    LaunchPulseController,
+    PulseController,
+    PulseEnv,
+)
 
 
-def init():
-    global env
+def init(launch=False):
+    global env, controller_type
+    controller_type = LaunchPulseController if launch else PulseController
     env = PulseEnv(measured_domain=True, mirrored_profiles=True)
 
 
 def rollout(case, gains):
-    controller = PulseController(gains)
+    controller = controller_type(gains)
     obs, _ = env.reset(seed=case["seed"], options=case["options"])
     while True:
         tick = env.tick
@@ -79,20 +92,28 @@ def training_cases(rng, horizon):
                 yield {"seed": int(rng.integers(2**31)), "options": opt}
 
 
-def train(out, workers):
+def train(out, workers, launch=False):
+    start, low, high = (
+        (LAUNCH_START, LAUNCH_LOW, LAUNCH_HIGH) if launch else (START, LOW, HIGH)
+    )
+    generations = (
+        (6, 6, 8, 8, 12, 12, 24, 24)
+        if not launch
+        else (6, 6, 8, 8, 12, 12, 18, 18, 30, 30, 45, 45)
+    )
     out.mkdir(parents=True, exist_ok=False)
-    rngs = [np.random.default_rng(190781 + s) for s in range(3)]
-    means = np.tile(START, (3, 1))
-    scales = np.tile((HIGH - LOW) * 0.25, (3, 1))
+    rngs = [np.random.default_rng((652137 if launch else 190781) + s) for s in range(3)]
+    means = np.tile(start, (3, 1))
+    scales = np.tile((high - low) * 0.25, (3, 1))
     with (
-        ProcessPoolExecutor(workers, initializer=init) as pool,
+        ProcessPoolExecutor(workers, initializer=init, initargs=(launch,)) as pool,
         (out / "curve.jsonl").open("w") as curve,
     ):
-        for gen, horizon in enumerate((6, 6, 8, 8, 12, 12, 24, 24), 1):
+        for gen, horizon in enumerate(generations, 1):
             jobs, pops = [], []
             for i, rng in enumerate(rngs):
                 candidates = np.clip(
-                    rng.normal(means[i], scales[i], (14, len(START))), LOW, HIGH
+                    rng.normal(means[i], scales[i], (14, len(start))), low, high
                 )
                 candidates[0] = means[i]
                 releases = list(training_cases(rng, horizon))
@@ -107,17 +128,17 @@ def train(out, workers):
                 elite = np.lexsort((-survival, violations))[:4]
                 means[i] = 0.25 * means[i] + 0.75 * population[elite].mean(0)
                 scales[i] = np.maximum(
-                    (HIGH - LOW) * 0.05,
+                    (high - low) * 0.05,
                     0.25 * scales[i] + 0.75 * population[elite].std(0),
                 )
                 checkpoint = {
-                    "kind": "one-loaded-pulse-v1",
+                    "kind": "launch-roll-pulse-v1" if launch else "one-loaded-pulse-v1",
                     "seed": i + 1,
                     "generation": gen,
-                    "names": PARAMETERS,
+                    "names": PARAMETERS + LAUNCH_NAMES if launch else PARAMETERS,
                     "gains": means[i].tolist(),
                 }
-                if gen in (4, 8):
+                if gen in (4, 8, 12):
                     (out / f"s{i + 1}-{gen}.json").write_text(
                         json.dumps(checkpoint, indent=2) + "\n"
                     )
@@ -134,12 +155,13 @@ def train(out, workers):
                     file=curve,
                     flush=True,
                 )
-            print(f"generation {gen}/8 complete", flush=True)
+            print(f"generation {gen}/{len(generations)} complete", flush=True)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--workers", type=int, default=18)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--launch-roll", action="store_true")
     args = p.parse_args()
-    train(args.out, args.workers)
+    train(args.out, args.workers, args.launch_roll)

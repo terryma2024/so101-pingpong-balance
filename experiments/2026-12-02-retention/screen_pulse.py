@@ -1,5 +1,6 @@
-"""Audit matched fourth-generation development runs before unsealing its independent tests."""
+"""Audit matched single-pulse development runs before unsealing its independent tests."""
 
+import argparse
 import gzip
 import hashlib
 import json
@@ -14,20 +15,23 @@ DIRECTORY = Path(__file__).resolve().parent
 RUNS = DIRECTORY.parents[1] / "outputs/retention-training"
 
 
-def summarize():
-    screen = RUNS / "pulse-v4-dev"
-    training = RUNS / "pulse-v4"
-    frozen = DIRECTORY / "pulse-policy"
+def summarize(version=4):
+    screen = RUNS / f"pulse-v{version}-dev"
+    training = RUNS / f"pulse-v{version}"
+    frozen = DIRECTORY / ("pulse-policy" if version == 4 else "launch-pulse-policy")
+    stages = (4, 8) if version == 4 else (4, 8, 12)
+    per_cell = 32 if version == 4 else 54
+    baselines = ("fixed", "rule", "pulse-rule") + (("v4",) if version == 5 else ())
     frozen.mkdir(exist_ok=True)
     rows = []
     models = {}
     cases = None
-    for name in ("baselines", "gen4", "gen8"):
+    for name in ("baselines", *(f"gen{g}" for g in stages)):
         path = screen / (name + ".jsonl")
         manifest = json.loads(path.with_suffix(".manifest.json").read_text())
         if cases is None:
             cases = manifest["cases"]
-        if len(cases) != 320 or cases != manifest["cases"]:
+        if len(cases) != 10 * per_cell or cases != manifest["cases"]:
             raise ValueError("incomplete or different scenes")
         models.update(manifest["controllers"])
         batch = [json.loads(line) for line in path.read_text().splitlines()]
@@ -41,6 +45,10 @@ def summarize():
         cells[(r["group"] + ("/moving" if r["moving"] else "/rest"))][
             r["policy"]
         ].append(r)
+    if len(cells) != 10 or any(
+        len(v) != per_cell for cell in cells.values() for v in cell.values()
+    ):
+        raise ValueError("unbalanced development cells")
     metrics = {}
     for p in ("fixed", "rule", "pulse-rule", *models):
         rs = [r for r in rows if r["policy"] == p]
@@ -55,26 +63,24 @@ def summarize():
                 key: mean(r["time_s"] for r in g[p]) for key, g in cells.items()
             },
             "vs": {
-                b: comparison(cells.values(), b, p, 60)
-                for b in ("fixed", "rule", "pulse-rule")
-                if b != p
+                b: comparison(cells.values(), b, p, 60) for b in baselines if b != p
             },
         }
 
     def rank(p):
         return (-metrics[p]["guarded_low"], *metrics[p]["score"])
 
-    winners = [max((f"s{seed}-4", f"s{seed}-8"), key=rank) for seed in (1, 2, 3)]
+    winners = [max((f"s{seed}-{g}" for g in stages), key=rank) for seed in (1, 2, 3)]
     primary = max(winners, key=rank)
     rates = ("slippery/rest", "slippery/moving", "combined/rest", "combined/moving")
-    ready = metrics[primary]["full60"]["nominal/rest"] >= 31 and all(
+    ready = metrics[primary]["full60"]["nominal/rest"] >= 0.95 * per_cell and all(
         metrics[p]["guarded_low"] == 0
-        and all(metrics[p]["full60"][g] >= 26 for g in rates)
+        and all(metrics[p]["full60"][g] >= 0.8 * per_cell for g in rates)
         for p in winners
     )
     result = {
-        "split": "dev4",
-        "per_cell": 32,
+        "split": f"dev{version}",
+        "per_cell": per_cell,
         "primary": primary,
         "winners": winners,
         "open_final": ready,
@@ -82,7 +88,12 @@ def summarize():
         "models": models,
     }
     for p, sha in models.items():
-        data = (training / (p + ".json")).read_bytes()
+        source = (
+            DIRECTORY / "pulse-policy/s3-8.json"
+            if p == "v4"
+            else training / (p + ".json")
+        )
+        data = source.read_bytes()
         if hashlib.sha256(data).hexdigest() != sha:
             raise ValueError("checkpoint changed")
         (frozen / (p + ".json")).write_bytes(data)
@@ -108,4 +119,6 @@ def summarize():
 
 
 if __name__ == "__main__":
-    summarize()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", choices=(4, 5), type=int, default=4)
+    summarize(parser.parse_args().version)
