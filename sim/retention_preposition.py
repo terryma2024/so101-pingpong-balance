@@ -16,6 +16,8 @@ def prepare_release(
     align_high_pitch=False,
     release_pitch=None,
     stepped_pitch=False,
+    pitch_waypoint=None,
+    pitch_ready_gap=None,
 ):
     """Move from the original hold, preserve its guards, and release in tray coordinates."""
     if len(directions) != 2 or any(x not in (-1, 0, 1) for x in directions):
@@ -23,6 +25,16 @@ def prepare_release(
     if not 0 <= pitch_retained <= 1:
         raise ValueError("settled pitch fraction must lie between zero and one")
     roll, pitch = directions
+    if pitch_ready_gap is not None and (
+        not isinstance(pitch_ready_gap, (int, np.integer))
+        or not 0 <= pitch_ready_gap <= 16
+    ):
+        raise ValueError("pitch readiness gap must be zero to sixteen counts")
+    if pitch_waypoint is not None and (
+        not isinstance(pitch_waypoint, (int, np.integer))
+        or not RetentionEnv.goal_low[1] <= pitch_waypoint <= env.goal_high[1]
+    ):
+        raise ValueError("pitch waypoint must be an ordinary register count")
     hold = env.goal.copy()
     release_hold = hold.copy()
     if release_roll is not None:
@@ -44,8 +56,11 @@ def prepare_release(
         raise ValueError("stepped pitch requires an initially high ordinary hold")
     if env.tick or env.hold_reason or env.pulse_start is not None:
         raise ValueError("preparation requires a fresh admissible release")
-    if not (roll or pitch or align_high_pitch or stepped_pitch) and np.array_equal(
-        release_hold, hold
+    if (
+        pitch_ready_gap is None
+        and pitch_waypoint is None
+        and not (roll or pitch or align_high_pitch or stepped_pitch)
+        and np.array_equal(release_hold, hold)
     ):
         return {"encoder": before.tolist(), "initial": before.tolist(), "ticks": 0}
 
@@ -103,9 +118,27 @@ def prepare_release(
                     command(np.array([r, level]))
                 for _ in range(dwell - 1):
                     command(np.array([r, level]))
+        if pitch_waypoint is not None:
+            waypoint = np.array([r, pitch_waypoint])
+            while env.goal[1] != pitch_waypoint:
+                command(waypoint)
+            # Let even a two-tick-delayed pitch command reach the motor before reversing.
+            for _ in range(2):
+                command(waypoint)
         # Settle at the release registers, retaining the original guard references.
         for _ in range(80):
             command(release_hold)
+        if pitch_ready_gap is not None:
+            # The final target uses only the settled readback of the empty wrist.
+            release_hold[1] = np.clip(
+                round(env.enc[1]) - pitch_ready_gap,
+                RetentionEnv.goal_low[1],
+                env.goal_high[1],
+            )
+            while env.goal[1] != release_hold[1]:
+                command(release_hold)
+            for _ in range(8):
+                command(release_hold)
     finally:
         env.pars = loaded
     if (

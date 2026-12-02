@@ -1,0 +1,556 @@
+{
+  "train": {
+    "214943": {
+      "base": {
+        "count": 72,
+        "full": 53,
+        "mean": 6.241579861111115,
+        "latches": 0,
+        "rises": 1,
+        "uninterrupted": 38
+      },
+      "None-1": {
+        "count": 72,
+        "full": 53,
+        "mean": 6.241579861111115,
+        "latches": 0,
+        "rises": 3,
+        "uninterrupted": 39
+      },
+      "None-2": {
+        "count": 72,
+        "full": 52,
+        "mean": 6.198119212962965,
+        "latches": 0,
+        "rises": 3,
+        "uninterrupted": 39
+      },
+      "None-3": {
+        "count": 72,
+        "full": 52,
+        "mean": 6.1681712962963,
+        "latches": 0,
+        "rises": 3,
+        "uninterrupted": 39
+      },
+      "0-0": {
+        "count": 72,
+        "full": 53,
+        "mean": 6.245891203703707,
+        "latches": 0,
+        "rises": 8,
+        "uninterrupted": 37
+      },
+      "0-1": {
+        "count": 72,
+        "full": 53,
+        "mean": 6.244531250000003,
+        "latches": 0,
+        "rises": 15,
+        "uninterrupted": 38
+      },
+      "0-2": {
+        "count": 72,
+        "full": 52,
+        "mean": 6.180353009259261,
+        "latches": 0,
+        "rises": 21,
+        "uninterrupted": 38
+      },
+      "0-3": {
+        "count": 72,
+        "full": 50,
+        "mean": 6.02291666666667,
+        "latches": 0,
+        "rises": 23,
+        "uninterrupted": 37
+      },
+      "4-0": {
+        "count": 72,
+        "full": 53,
+        "mean": 6.245891203703707,
+        "latches": 0,
+        "rises": 1,
+        "uninterrupted": 38
+      },
+      "4-1": {
+        "count": 72,
+        "full": 53,
+        "mean": 6.245891203703707,
+        "latches": 0,
+        "rises": 7,
+        "uninterrupted": 39
+      },
+      "4-2": {
+        "count": 72,
+        "full": 52,
+        "mean": 6.178790509259262,
+        "latches": 0,
+        "rises": 10,
+        "uninterrupted": 38
+      },
+      "4-3": {
+        "count": 72,
+        "full": 52,
+        "mean": 6.165653935185188,
+        "latches": 0,
+        "rises": 11,
+        "uninterrupted": 38
+      },
+      "10-0": {
+        "count": 72,
+        "full": 53,
+        "mean": 6.245891203703707,
+        "latches": 0,
+        "rises": 1,
+        "uninterrupted": 38
+      },
+      "10-1": {
+        "count": 72,
+        "full": 53,
+        "mean": 6.245891203703707,
+        "latches": 0,
+        "rises": 6,
+        "uninterrupted": 39
+      },
+      "10-2": {
+        "count": 72,
+        "full": 52,
+        "mean": 6.185445601851854,
+        "latches": 0,
+        "rises": 8,
+        "uninterrupted": 39
+      },
+      "10-3": {
+        "count": 72,
+        "full": 52,
+        "mean": 6.1687789351851885,
+        "latches": 0,
+        "rises": 8,
+        "uninterrupted": 39
+      }
+    },
+    "781117": {
+      "base": {
+        "count": 72,
+        "full": 46,
+        "mean": 5.726099537037041,
+        "latches": 0,
+        "rises": 1,
+        "uninterrupted": 30
+      },
+      "None-1": {
+        "count": 72,
+        "full": 46,
+        "mean": 5.726099537037041,
+        "latches": 0,
+        "rises": 6,
+        "uninterrupted": 31
+      },
+      "None-2": {
+        "count": 72,
+        "full": 46,
+        "mean": 5.726099537037041,
+        "latches": 0,
+        "rises": 6,
+        "uninterrupted": 31
+      },
+      "None-3": {
+        "count": 72,
+        "full": 46,
+        "mean": 5.726099537037041,
+        "latches": 0,
+        "rises": 6,
+        "uninterrupted": 31
+      },
+      "0-0": {
+        "count": 72,
+        "full": 45,
+        "mean": 5.645486111111115,
+        "latches": 0,
+        "rises": 12,
+        "uninterrupted": 31
+      },
+      "0-1": {
+        "count": 72,
+        "full": 45,
+        "mean": 5.632725694444449,
+        "latches": 0,
+        "rises": 21,
+        "uninterrupted": 31
+      },
+      "0-2": {
+        "count": 72,
+        "full": 44,
+        "mean": 5.546325231481486,
+        "latches": 0,
+        "rises": 27,
+        "uninterrupted": 31
+      },
+      "0-3": {
+        "count": 72,
+        "full": 42,
+        "mean": 5.413975694444448,
+        "latches": 0,
+        "rises": 27,
+        "uninterrupted": 31
+      },
+      "4-0": {
+        "count": 72,
+        "full": 45,
+        "mean": 5.646267361111116,
+        "latches": 0,
+        "rises": 2,
+        "uninterrupted": 30
+      },
+      "4-1": {
+        "count": 72,
+        "full": 45,
+        "mean": 5.635908564814819,
+        "latches": 0,
+        "rises": 10,
+        "uninterrupted": 31
+      },
+      "4-2": {
+        "count": 72,
+        "full": 45,
+        "mean": 5.631944444444448,
+        "latches": 0,
+        "rises": 13,
+        "uninterrupted": 32
+      },
+      "4-3": {
+        "count": 72,
+        "full": 45,
+        "mean": 5.631134259259263,
+        "latches": 0,
+        "rises": 14,
+        "uninterrupted": 32
+      },
+      "10-0": {
+        "count": 72,
+        "full": 46,
+        "mean": 5.725549768518523,
+        "latches": 0,
+        "rises": 2,
+        "uninterrupted": 30
+      },
+      "10-1": {
+        "count": 72,
+        "full": 46,
+        "mean": 5.720891203703707,
+        "latches": 0,
+        "rises": 8,
+        "uninterrupted": 31
+      },
+      "10-2": {
+        "count": 72,
+        "full": 46,
+        "mean": 5.720891203703707,
+        "latches": 0,
+        "rises": 9,
+        "uninterrupted": 31
+      },
+      "10-3": {
+        "count": 72,
+        "full": 46,
+        "mean": 5.720891203703707,
+        "latches": 0,
+        "rises": 9,
+        "uninterrupted": 32
+      }
+    },
+    "601247": {
+      "base": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.433391203703708,
+        "latches": 0,
+        "rises": 0,
+        "uninterrupted": 40
+      },
+      "None-1": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.433391203703708,
+        "latches": 0,
+        "rises": 0,
+        "uninterrupted": 40
+      },
+      "None-2": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.4350983796296335,
+        "latches": 0,
+        "rises": 1,
+        "uninterrupted": 40
+      },
+      "None-3": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.4350983796296335,
+        "latches": 0,
+        "rises": 1,
+        "uninterrupted": 40
+      },
+      "0-0": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.431857638888894,
+        "latches": 0,
+        "rises": 9,
+        "uninterrupted": 40
+      },
+      "0-1": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.431539351851857,
+        "latches": 0,
+        "rises": 15,
+        "uninterrupted": 40
+      },
+      "0-2": {
+        "count": 72,
+        "full": 52,
+        "mean": 6.27280092592593,
+        "latches": 0,
+        "rises": 22,
+        "uninterrupted": 39
+      },
+      "0-3": {
+        "count": 72,
+        "full": 52,
+        "mean": 6.271440972222226,
+        "latches": 0,
+        "rises": 23,
+        "uninterrupted": 36
+      },
+      "4-0": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.435271990740745,
+        "latches": 0,
+        "rises": 0,
+        "uninterrupted": 40
+      },
+      "4-1": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.435271990740745,
+        "latches": 0,
+        "rises": 6,
+        "uninterrupted": 40
+      },
+      "4-2": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.430381944444448,
+        "latches": 0,
+        "rises": 11,
+        "uninterrupted": 40
+      },
+      "4-3": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.42922453703704,
+        "latches": 0,
+        "rises": 12,
+        "uninterrupted": 39
+      },
+      "10-0": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.435069444444448,
+        "latches": 0,
+        "rises": 0,
+        "uninterrupted": 40
+      },
+      "10-1": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.435069444444448,
+        "latches": 0,
+        "rises": 1,
+        "uninterrupted": 40
+      },
+      "10-2": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.432725694444447,
+        "latches": 0,
+        "rises": 5,
+        "uninterrupted": 40
+      },
+      "10-3": {
+        "count": 72,
+        "full": 54,
+        "mean": 6.432725694444447,
+        "latches": 0,
+        "rises": 6,
+        "uninterrupted": 40
+      }
+    }
+  },
+  "shortlist": {
+    "214943": [
+      "base",
+      "0-0",
+      "4-0",
+      "4-1",
+      "10-0"
+    ],
+    "781117": [
+      "base",
+      "None-1",
+      "None-2",
+      "None-3",
+      "10-0"
+    ],
+    "601247": [
+      "base",
+      "4-0",
+      "4-1",
+      "None-2",
+      "None-3"
+    ]
+  },
+  "validation": {
+    "279479": {
+      "base": {
+        "count": 72,
+        "full": 56,
+        "mean": 9.686834490740743,
+        "latches": 0,
+        "rises": 0,
+        "uninterrupted": 43
+      },
+      "0-0": {
+        "count": 72,
+        "full": 56,
+        "mean": 9.688715277777781,
+        "latches": 0,
+        "rises": 9,
+        "uninterrupted": 43
+      },
+      "4-0": {
+        "count": 72,
+        "full": 56,
+        "mean": 9.68368055555556,
+        "latches": 0,
+        "rises": 2,
+        "uninterrupted": 43
+      },
+      "4-1": {
+        "count": 72,
+        "full": 56,
+        "mean": 9.683217592592596,
+        "latches": 0,
+        "rises": 8,
+        "uninterrupted": 43
+      },
+      "10-0": {
+        "count": 72,
+        "full": 56,
+        "mean": 9.692910879629633,
+        "latches": 0,
+        "rises": 2,
+        "uninterrupted": 43
+      },
+      "None-1": {
+        "count": 72,
+        "full": 56,
+        "mean": 9.68668981481482,
+        "latches": 0,
+        "rises": 1,
+        "uninterrupted": 43
+      },
+      "None-2": {
+        "count": 72,
+        "full": 56,
+        "mean": 9.691377314814819,
+        "latches": 0,
+        "rises": 2,
+        "uninterrupted": 43
+      },
+      "None-3": {
+        "count": 72,
+        "full": 56,
+        "mean": 9.691377314814819,
+        "latches": 0,
+        "rises": 2,
+        "uninterrupted": 43
+      }
+    },
+    "384821": {
+      "base": {
+        "count": 72,
+        "full": 55,
+        "mean": 9.538020833333336,
+        "latches": 0,
+        "rises": 0,
+        "uninterrupted": 41
+      },
+      "0-0": {
+        "count": 72,
+        "full": 55,
+        "mean": 9.528645833333336,
+        "latches": 0,
+        "rises": 17,
+        "uninterrupted": 41
+      },
+      "4-0": {
+        "count": 72,
+        "full": 55,
+        "mean": 9.53012152777778,
+        "latches": 0,
+        "rises": 0,
+        "uninterrupted": 41
+      },
+      "4-1": {
+        "count": 72,
+        "full": 54,
+        "mean": 9.397164351851854,
+        "latches": 0,
+        "rises": 10,
+        "uninterrupted": 41
+      },
+      "10-0": {
+        "count": 72,
+        "full": 55,
+        "mean": 9.53012152777778,
+        "latches": 0,
+        "rises": 0,
+        "uninterrupted": 41
+      },
+      "None-1": {
+        "count": 72,
+        "full": 54,
+        "mean": 9.415885416666669,
+        "latches": 0,
+        "rises": 5,
+        "uninterrupted": 41
+      },
+      "None-2": {
+        "count": 72,
+        "full": 54,
+        "mean": 9.415885416666669,
+        "latches": 0,
+        "rises": 6,
+        "uninterrupted": 41
+      },
+      "None-3": {
+        "count": 72,
+        "full": 54,
+        "mean": 9.415885416666669,
+        "latches": 0,
+        "rises": 6,
+        "uninterrupted": 41
+      }
+    }
+  },
+  "winners": {
+    "214943": "base",
+    "781117": "base",
+    "601247": "base"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "334897": {
+    "base": {
+      "count": 72,
+      "full": 54,
+      "mean": 45.40590277777778,
+      "latches": 0,
+      "rises": 1,
+      "uninterrupted": 37
+    }
+  },
+  "705403": {
+    "base": {
+      "count": 72,
+      "full": 60,
+      "mean": 50.23411458333333,
+      "latches": 0,
+      "rises": 0,
+      "uninterrupted": 37
+    }
+  },
+  "982939": {
+    "base": {
+      "count": 72,
+      "full": 51,
+      "mean": 43.05277777777778,
+      "latches": 0,
+      "rises": 1,
+      "uninterrupted": 36
+    }
+  },
+  "dev": {
+    "base": {
+      "count": 72,
+      "full": 49,
+      "mean": 41.36846064814816,
+      "latches": 0,
+      "rises": 0,
+      "uninterrupted": 36
+    }
+  }
+}

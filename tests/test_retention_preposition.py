@@ -132,6 +132,34 @@ class EmptyWristPreparationTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "ordinary register count"):
                 e.reset(seed=42, options=dict(options, empty_release_pitch=bad))
 
+    def test_intermediate_pitch_and_readback_staging_preserve_local_release(self):
+        env = self.env
+        options = dict(self.options, empty_wrist_directions=[0, -1])
+        env.reset(seed=42, options=options)
+        local = self.ball_state()
+        original = np.rint(env.enc).astype(int)
+        for gap in (0, 4, 10):
+            env.reset(seed=42, options=dict(options, empty_pitch_ready_gap=gap))
+            np.testing.assert_array_equal(np.rint(env.enc), original)
+            np.testing.assert_allclose(self.ball_state(), local, atol=1e-12)
+            self.assertEqual(env.goal[1], original[1] - gap)
+            self.assertEqual(list(env.pitch_queue), [original[1] - gap] * 2)
+        env.reset(
+            seed=42,
+            options=dict(options, empty_pitch_waypoint=2343, empty_release_pitch=2315),
+        )
+        self.assertGreater(round(env.enc[1]), original[1])
+        self.assertEqual(env.goal[1], 2315)
+        np.testing.assert_allclose(self.ball_state(), local, atol=1e-12)
+        self.assertEqual(env.low_ticks, 0)
+        self.assertIsNone(env.pulse_start)
+        for key, value in (
+            ("empty_pitch_waypoint", 2313),
+            ("empty_pitch_ready_gap", -1),
+        ):
+            with self.assertRaises(ValueError):
+                env.reset(seed=42, options=dict(options, **{key: value}))
+
     def test_contact_update_interval_resets_to_the_default(self):
         e = self.env
         e.reset(seed=42, options=dict(self.options, contact_update_substeps=1))
@@ -321,6 +349,21 @@ class EmptyWristPreparationTest(unittest.TestCase):
                 )
             )
             sources.append(("shifted", str(shifted_path)))
+            staged = Path(tmp) / "ready.json"
+            staged.write_text(
+                json.dumps(
+                    dict(
+                        json.loads(gain_path.read_bytes()),
+                        kind="prepared-edge-pulse-v1",
+                        enabled=True,
+                        pulse_gate=[10, 0.35, 4, -2],
+                        empty_pitch_waypoint=2343,
+                        empty_release_pitch=2315,
+                        empty_pitch_ready_gap=4,
+                    )
+                )
+            )
+            sources.append(("ready", str(staged)))
             eval_retention.init_worker(sources, True, baseline_preparation=[0, -1])
             self.addCleanup(eval_retention.ENV.close)
             ordinary = eval_retention.run_one((c, "ordinary"))
@@ -341,6 +384,12 @@ class EmptyWristPreparationTest(unittest.TestCase):
             loaded = eval_retention.run_one((c, "loaded"))
             self.assertIsNotNone(loaded["pulse_tick"])
             self.assertGreater(loaded["low_ticks"], 0)
+            eval_retention.run_one(
+                (dict(c, options=dict(c["options"], horizon=1 / 30)), "ready")
+            )
+            ready = eval_retention.ENV
+            self.assertGreater(ready.preparation["encoder"][1], expected["encoder"][1])
+            self.assertEqual(ready.goal[1], round(ready.preparation["encoder"][1]) - 4)
 
     def test_prepared_actor_waits_for_a_frame_captured_after_release(self):
         from sim.retention_pulse import LAUNCH_START

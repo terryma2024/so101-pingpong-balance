@@ -23,8 +23,9 @@ from sim.retention_pulse import PulseEnv
 CAMERA_DELAY = 0.04
 
 
-def records(out):
-    clips = json.loads((out / "recordings.json").read_bytes())
+def records(out, *, clips=None, radii=(3.0, 20.0)):
+    if clips is None:
+        clips = json.loads((out / "recordings.json").read_bytes())
     result = []
     for name, c in clips.items():
         with np.load(DATA / (name + ".npz")) as z:
@@ -34,12 +35,19 @@ def records(out):
             enc = np.column_stack([z["present"], z["pitch_present"]])
             goal = np.column_stack([z["goal"], z["pitch_goal"]])
         meta = json.loads((DATA / (name + ".json")).read_bytes())
-        limit = min(5.0, meta.get("end_control_s", meta.get("guard_time_s", 5.0)))
+        limit = min(
+            [5.0]
+            + [
+                meta[key]
+                for key in ("end_control_s", "guard_time_s", "active_end_s", "stop_s")
+                if isinstance(meta.get(key), (int, float))
+            ]
+        )
         seen = np.flatnonzero(
             np.isfinite(xy).all(axis=1) & np.r_[True, np.diff(frame) > 0]
         )
         initial = np.array(c["enc"][0])
-        for radius in (3.0, 20.0):
+        for radius in radii:
             for j, i in enumerate(seen):
                 if (
                     not 0 < frame[i] <= t[i] <= limit
@@ -332,6 +340,8 @@ def replay(
                 )
         if getattr(actor, "wrist_response", None) is not None:
             row["response_views"] = actor.wrist_response.readings
+        if getattr(actor, "prefer_ready_pulse", False):
+            row["pulse_entry"] = actor.pulse_entry
         if getattr(actor, "guard_approach", None) is not None:
             row.update(actor.guard_approach.report())
         if cfg and cfg.get("report_lateral"):

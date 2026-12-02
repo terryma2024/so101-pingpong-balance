@@ -297,6 +297,32 @@ class EdgePulseFeedback:
             if "wrist_response" in config
             else None
         )
+        self.rightward_response = (
+            WristResponse(config["rightward_wrist_response"])
+            if "rightward_wrist_response" in config
+            else None
+        )
+        self.prefer_ready_pulse = config.get("prefer_ready_pulse", False)
+        if not isinstance(self.prefer_ready_pulse, bool):
+            raise TypeError("pulse entry preference must be a boolean")
+        self.pulse_entry = False
+        self.leftward_entry_brake = config.get("leftward_entry_brake", False)
+        if not isinstance(self.leftward_entry_brake, bool):
+            raise TypeError("leftward entry preference must be a boolean")
+        self.entry_brake = False
+        self.pitch_intercept = config.get("pitch_intercept")
+        self.entry_pitch = None
+        if self.pitch_intercept is not None:
+            params = self.pitch_intercept
+            if (
+                len(params) != 3
+                or not np.isfinite(params).all()
+                or not 0 < params[0] < 1
+                or not 0 <= params[1] < 40
+                or not isinstance(params[2], int)
+                or not 1 <= params[2] <= 20
+            ):
+                raise ValueError("invalid pitch interception parameters")
         self.axis_hold = config.get("ordinary_axis_hold")
         self.hold_axis = None
         if self.axis_hold is not None:
@@ -422,12 +448,76 @@ class EdgePulseFeedback:
 
     def step(self, obs):
         tick = self.tick
+        if tick == 0 and self.prefer_ready_pulse:
+            self.pulse_entry = self.ready_pulse_entry(obs)
+        if tick == 0:
+            self.entry_brake = self.pulse_entry or bool(
+                self.leftward_entry_brake
+                and obs[9] > 0
+                and 0 <= obs[8] <= 0.20
+                and obs[2] * 80 < -self.brake.p[0]
+            )
+        if self.entry_brake:
+            # Let the original brake stage and recheck the guarded waveform on
+            # every tick without an opening stroke or a stationary pitch hold.
+            return self._step(obs)
+        if (
+            tick == 0
+            and self.rightward_response is not None
+            and obs[9] > 0
+            and 0 <= obs[8] <= 0.20
+            and obs[2] * 80 > self.rightward_response.entry_speed
+        ):
+            self.wrist_response = self.rightward_response
         action = self._ordinary_step(obs)
         if self.guard_approach is not None and self.started is None:
             action = self.guard_approach.apply(tick, obs, action)
         if self.wrist_response is not None and self.started is None:
             action = self.wrist_response.apply(tick, obs, action)
+        if self.pitch_intercept is not None and self.started is None and tick < 24:
+            self.intercept_handleward(tick, obs, action)
         return action
+
+    def ready_pulse_entry(self, obs):
+        if not self.enabled or obs[9] <= 0 or not 0 <= obs[8] <= 0.20:
+            return False
+        start = 2344 + round(obs[11] * 3)
+        pitch = start + round(obs[5] * 12)
+        goal = start + round(obs[7] * 32)
+        velocity = obs[2:4] * 80
+        position = obs[:2] * 40
+        low = min(LOADED_PULSE)
+        return bool(
+            2314 <= goal <= 2317
+            and low + 34 <= pitch <= low + 42
+            and abs(low + 29 - start) <= 12
+            and velocity[0] > self.brake.p[0]
+            and velocity[1] > self.trigger
+            and max(
+                np.linalg.norm(position),
+                np.linalg.norm(position + (obs[8] + self.lead) * velocity),
+            )
+            < 40 - self.clearance
+        )
+
+    def intercept_handleward(self, tick, obs, action):
+        if obs[9] <= 0 or not 0 <= obs[8] <= 0.20:
+            return
+        start = 2344 + round(obs[11] * 3)
+        if tick == 0:
+            self.entry_pitch = start + round(obs[5] * 12)
+        if self.entry_pitch is None or len(self.frames) < 2:
+            return
+        (t0, p0), (t1, p1) = self.frames[-2], self.frames[-1]
+        if not 0.04 <= t1 - t0 <= 0.16 or p1[1] - p0[1] >= -1:
+            return
+        speed = (p1[1] - p0[1]) / (t1 - t0)
+        lead, boundary, travel = self.pitch_intercept
+        if speed < -self.brake.p[0] and p1[1] + (lead + obs[8]) * speed < -boundary:
+            goal = start + round(obs[7] * 32)
+            target = min(self.entry_pitch + travel, 2354)
+            if goal < target:
+                action[1] = min(target - goal, 2) / 2
 
     def _ordinary_step(self, obs):
         if self.axis_hold is None:
@@ -491,12 +581,22 @@ class EdgePulseFeedback:
         if self.tick == 0 and self.prepared_bias is not None:
             self.brake.p[10:12] += self.prepared_bias * np.rint(obs[4:6] * 12)
         action = np.array(self.brake.step(obs), dtype=float)
-        if self.enabled and self.started is None and self.approach is not None:
+        if (
+            self.enabled
+            and not self.entry_brake
+            and self.started is None
+            and self.approach is not None
+        ):
             correction = self.approach.action(obs)
             if correction is not None:
                 self.tick += 1
                 return correction
-        if self.enabled and self.started is None and self.lateral is not None:
+        if (
+            self.enabled
+            and not self.entry_brake
+            and self.started is None
+            and self.lateral is not None
+        ):
             stroke = self.lateral.action(self.tick, obs)
             if stroke is not None:
                 self.tick += 1

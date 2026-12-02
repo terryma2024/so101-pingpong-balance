@@ -9,6 +9,165 @@ from sim.retention_wrist_response import STROKES, WristResponse
 
 
 class EdgePulseTest(unittest.TestCase):
+    def test_leftward_entry_keeps_original_brake_on_each_tick(self):
+        base = {
+            "enabled": True,
+            "pulse_gate": [10, 0.35, 4, -2],
+            "parameters": INITIAL.tolist(),
+        }
+        config = dict(
+            base,
+            leftward_entry_brake=True,
+            wrist_response={
+                "ticks": [1, 5],
+                "first": {"action": 1},
+                "second": [{"action": 1} for _ in STROKES],
+            },
+        )
+        for vx, age, admit in (
+            (-20, 0.05, True),
+            (-1, 0.05, False),
+            (-20, 0.22, False),
+            (20, 0.05, False),
+        ):
+            actor = EdgePulseFeedback(config)
+            old = EdgePulseFeedback(base)
+            obs = self.obs()
+            obs[2] = vx / 80
+            obs[8:10] = [age, 1]
+            for tick in range(3):
+                if tick:
+                    obs[2], obs[8] = 25 / 80, 0.05
+                a, b = actor.step(obs), old.step(obs)
+                self.assertEqual(actor.entry_brake, admit)
+                if admit:
+                    np.testing.assert_array_equal(a, b)
+                    self.assertEqual(actor.started, old.started)
+        with self.assertRaisesRegex(TypeError, "leftward entry"):
+            EdgePulseFeedback(dict(config, leftward_entry_brake=1))
+
+    def test_ready_entry_releases_pitch_hold_but_waits_for_guarded_motion_frames(self):
+        cfg = {
+            "enabled": True,
+            "pulse_gate": [10, 0.32, 8, 0],
+            "parameters": INITIAL.tolist(),
+            "prefer_ready_pulse": True,
+            "require_motion_frames": True,
+            "ordinary_axis_hold": {
+                "axis": "pitch",
+                "ticks": 22,
+                "coordinate": "right",
+                "min_mm": -100,
+                "max_mm": 100,
+            },
+        }
+        obs = self.obs()
+        obs[:4] = [0, 0, 20 / 80, 15 / 80]
+        obs[8:10] = [0, 1]
+        actor = EdgePulseFeedback(cfg)
+        self.assertTrue(actor.ready_pulse_entry(obs))
+        actor.step(obs)
+        self.assertTrue(actor.pulse_entry)
+        self.assertIsNone(actor.started)
+        for j, value in (
+            (2, -0.4),
+            (3, 0),
+            (0, 1),
+            (8, 0.22),
+            (5, -10 / 12),
+            (7, -25 / 32),
+        ):
+            changed = obs.copy()
+            changed[j] = value
+            self.assertFalse(actor.ready_pulse_entry(changed))
+        fresh = EdgePulseFeedback(cfg)
+        obs[2] = 0
+        fresh.step(obs)
+        obs[2] = 20 / 80
+        fresh.step(obs)
+        self.assertFalse(fresh.pulse_entry)
+        with self.assertRaisesRegex(TypeError, "pulse entry preference"):
+            EdgePulseFeedback(dict(cfg, prefer_ready_pulse="false"))
+
+    def test_directional_entry_is_decided_only_from_first_fresh_rightward_velocity(
+        self,
+    ):
+        old = {
+            "ticks": [1, 3],
+            "first": {"action": 2},
+            "second": [{"action": 2} for _ in STROKES],
+        }
+        right = dict(
+            old,
+            first={"action": 1},
+            second=[{"action": 1} for _ in STROKES],
+            entry_speed_mm_s=5,
+        )
+        cfg = {
+            "enabled": True,
+            "pulse_gate": [10, 0.35, 4, -2],
+            "parameters": INITIAL.tolist(),
+            "wrist_response": old,
+            "rightward_wrist_response": right,
+        }
+        for vx, age, expected in (
+            (20, 0.05, 1),
+            (-20, 0.05, -1),
+            (0, 0.05, -1),
+            (20, 0.21, -1),
+        ):
+            actor = EdgePulseFeedback(cfg)
+            obs = np.zeros(48, dtype=np.float32)
+            obs[2] = vx / 80
+            obs[8:10] = [age, 1]
+            actor.step(obs)
+            obs[2], obs[8] = 25 / 80, 0.05
+            self.assertEqual(actor.step(obs)[0], expected)
+
+    def test_roll_stage_targets_measured_travel_with_directional_slack(self):
+        for direction, encoder_delta, expected in ((1, 1, 10), (2, -1, -12)):
+            cfg = {
+                "ticks": [2, 12],
+                "first": {"action": 0},
+                "second": [{"action": direction} for _ in STROKES],
+                "roll_travel_counts": 4,
+            }
+            actor = WristResponse(cfg)
+            obs = np.zeros(48, dtype=np.float32)
+            obs[9] = 1
+            actor.apply(0, obs, np.zeros(2))
+            obs[4] = encoder_delta / 12
+            action = actor.apply(2, obs, np.zeros(2))
+            self.assertEqual(action[0], np.sign(expected))
+            obs[6] = expected / 32
+            self.assertEqual(actor.apply(3, obs, np.ones(2))[0], 0)
+            self.assertEqual(actor.apply(12, obs, np.ones(2))[0], 1)
+        with self.assertRaisesRegex(ValueError, "stage roll travel"):
+            WristResponse(dict(cfg, roll_travel_counts=-1))
+
+    def test_pitch_interception_needs_two_distinct_frames_and_an_approaching_ball(self):
+        cfg = {
+            "enabled": True,
+            "parameters": INITIAL.tolist(),
+            "pulse_gate": [10, 0.35, 4, -2],
+            "pitch_intercept": [0.4, 8, 6],
+        }
+        for y, expected in ((-4, 1), (4, 0), (-0.8, 0)):
+            actor = EdgePulseFeedback(cfg)
+            obs = np.zeros(48, dtype=np.float32)
+            obs[9] = 1
+            obs[7] = -10 / 32
+            self.assertEqual(actor.step(obs)[1], 0)
+            obs[8] = 1 / 30
+            self.assertEqual(actor.step(obs)[1], 0)
+            obs[8] = 0
+            obs[1] = y / 40
+            self.assertEqual(actor.step(obs)[1], expected)
+            obs[8] = 0.23
+            self.assertEqual(actor.step(obs)[1], 0)
+        with self.assertRaisesRegex(ValueError, "interception"):
+            EdgePulseFeedback(dict(cfg, pitch_intercept=[0, 0, 20]))
+
     def test_two_wrist_decisions_use_the_observed_encoder_response(self):
         second = [{"action": 0} for _ in STROKES]
         second[1] = {

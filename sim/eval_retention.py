@@ -261,6 +261,13 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
                             "step_high_empty_pitch", False
                         ),
                     }
+                for key in (
+                    "empty_pitch_waypoint",
+                    "empty_release_pitch",
+                    "empty_pitch_ready_gap",
+                ):
+                    if key in config:
+                        LEVEL_POLICIES.setdefault(label, {})[key] = config[key]
                 continue
             if config["kind"] == "prepared-forecast-feedback-v1" and single_pulse:
                 from sim.retention_forecast import ForecastFeedback
@@ -420,6 +427,16 @@ def run_one(task, trace=None):
                 "stop": env.hold_reason,
                 "writes": writes,
                 "end_mm": env.truth[-1].tolist(),
+                **(
+                    {"entry_brake": pulse_policy.entry_brake}
+                    if getattr(pulse_policy, "leftward_entry_brake", False)
+                    else {}
+                ),
+                **(
+                    {"pulse_entry": pulse_policy.pulse_entry}
+                    if getattr(pulse_policy, "prefer_ready_pulse", False)
+                    else {}
+                ),
                 **(
                     {"response_views": pulse_policy.wrist_response.readings}
                     if getattr(pulse_policy, "wrist_response", None) is not None

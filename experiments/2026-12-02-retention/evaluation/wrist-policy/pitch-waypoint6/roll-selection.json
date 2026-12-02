@@ -1,0 +1,1809 @@
+{
+  "training": [
+    {
+      "incumbent": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.173611111111111,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "timed": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-10-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 4.455208333333333,
+          "full": 2,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-20-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 5.302777777777778,
+          "full": 3,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-10-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.1902777777777755,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.039236111111111,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-20-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.039236111111111,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-10-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 6.210416666666667,
+          "full": 4,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.631597222222195,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-20-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 6.212847222222223,
+          "full": 4,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.618055555555529,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.305902777777778,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ]
+    },
+    {
+      "incumbent": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "timed": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-10-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 5.434722222222221,
+          "full": 3,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.11527777777778,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 4
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-20-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 6.187152777777778,
+          "full": 4,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 4
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-10-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.090277777777779,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-20-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.090625,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.636458333333305,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-10-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.090625,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 7.216666666666666,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-20-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.090277777777779,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 7.216666666666666,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ]
+    },
+    {
+      "incumbent": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.137152777777778,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "timed": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-10-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.1888888888888856,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 4.530902777777778,
+          "full": 2,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-20-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.1888888888888856,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 5.2913194444444445,
+          "full": 3,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 4
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-10-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.1888888888888856,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.022916666666667,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.211805555555556,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-20-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.1888888888888856,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.022916666666667,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-10-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.1888888888888856,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 6.159027777777777,
+          "full": 4,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 7.272222222222222,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-20-5": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.1888888888888856,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 6.161111111111111,
+          "full": 4,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "9-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 7.607986111111084,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 8.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 7.280555555555555,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 7.276041666666667,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ]
+    }
+  ],
+  "order": [
+    "timed",
+    "2-20-11",
+    "6-10-11",
+    "incumbent",
+    "6-20-11",
+    "2-10-11",
+    "9-10-11",
+    "9-20-11",
+    "6-20-5",
+    "6-10-5",
+    "9-20-5",
+    "9-10-5",
+    "2-20-5",
+    "2-10-5"
+  ],
+  "validation": [
+    {
+      "incumbent": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 10.478472222222223,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "timed": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 11.15312499999996,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ]
+    },
+    {
+      "incumbent": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 10.546527777777778,
+          "full": 5,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "timed": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "2-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-10-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 0
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ],
+      "6-20-11": [
+        {
+          "backend": "cpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 2
+        },
+        {
+          "backend": "cpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        },
+        {
+          "backend": "gpu",
+          "record": "center-early-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 1
+        },
+        {
+          "backend": "gpu",
+          "record": "center-step-real",
+          "mean": 12.0,
+          "full": 6,
+          "latches": 0,
+          "uninterrupted": 3
+        }
+      ]
+    }
+  ],
+  "order2": [
+    "timed",
+    "2-20-11",
+    "6-10-11",
+    "incumbent",
+    "6-20-11"
+  ],
+  "winner": "timed",
+  "challenger": "2-20-11"
+}

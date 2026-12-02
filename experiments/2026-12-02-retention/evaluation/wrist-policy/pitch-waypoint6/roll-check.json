@@ -1,0 +1,314 @@
+[
+  {
+    "incumbent": [
+      {
+        "backend": "cpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 1
+      },
+      {
+        "backend": "cpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      },
+      {
+        "backend": "gpu",
+        "record": "center-early-real",
+        "mean": 50.47847222222222,
+        "full": 5,
+        "latches": 0,
+        "uninterrupted": 1
+      },
+      {
+        "backend": "gpu",
+        "record": "center-step-real",
+        "mean": 50.671527777777776,
+        "full": 5,
+        "latches": 0,
+        "uninterrupted": 3
+      }
+    ],
+    "timed": [
+      {
+        "backend": "cpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 2
+      },
+      {
+        "backend": "cpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      },
+      {
+        "backend": "gpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 1
+      },
+      {
+        "backend": "gpu",
+        "record": "center-step-real",
+        "mean": 50.671527777777776,
+        "full": 5,
+        "latches": 0,
+        "uninterrupted": 3
+      }
+    ],
+    "2-20-11": [
+      {
+        "backend": "cpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 2
+      },
+      {
+        "backend": "cpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      },
+      {
+        "backend": "gpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 2
+      },
+      {
+        "backend": "gpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      }
+    ]
+  },
+  {
+    "incumbent": [
+      {
+        "backend": "cpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 1
+      },
+      {
+        "backend": "cpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      },
+      {
+        "backend": "gpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 1
+      },
+      {
+        "backend": "gpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      }
+    ],
+    "timed": [
+      {
+        "backend": "cpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 2
+      },
+      {
+        "backend": "cpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      },
+      {
+        "backend": "gpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 2
+      },
+      {
+        "backend": "gpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      }
+    ],
+    "2-20-11": [
+      {
+        "backend": "cpu",
+        "record": "center-early-real",
+        "mean": 51.09409722222219,
+        "full": 5,
+        "latches": 0,
+        "uninterrupted": 1
+      },
+      {
+        "backend": "cpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      },
+      {
+        "backend": "gpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 1
+      },
+      {
+        "backend": "gpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      }
+    ]
+  },
+  {
+    "incumbent": [
+      {
+        "backend": "cpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 2
+      },
+      {
+        "backend": "cpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      },
+      {
+        "backend": "gpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 1
+      },
+      {
+        "backend": "gpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      }
+    ],
+    "timed": [
+      {
+        "backend": "cpu",
+        "record": "center-early-real",
+        "mean": 54.284809027775594,
+        "full": 5,
+        "latches": 0,
+        "uninterrupted": 2
+      },
+      {
+        "backend": "cpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      },
+      {
+        "backend": "gpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 2
+      },
+      {
+        "backend": "gpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      }
+    ],
+    "2-20-11": [
+      {
+        "backend": "cpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 2
+      },
+      {
+        "backend": "cpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      },
+      {
+        "backend": "gpu",
+        "record": "center-early-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 1
+      },
+      {
+        "backend": "gpu",
+        "record": "center-step-real",
+        "mean": 60.0,
+        "full": 6,
+        "latches": 0,
+        "uninterrupted": 3
+      }
+    ]
+  }
+]

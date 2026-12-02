@@ -1,0 +1,116 @@
+{
+  "169859": {
+    "original": {
+      "original": {
+        "count": 72,
+        "full": 57,
+        "mean": 47.82022569444445,
+        "latches": 0,
+        "pulses": 2,
+        "moved_pitch": 0
+      },
+      "fixed": {
+        "count": 72,
+        "full": 47,
+        "mean": 39.717071759259255,
+        "latches": 0,
+        "pulses": 0,
+        "moved_pitch": 0
+      }
+    },
+    "2341-2315": {
+      "original": {
+        "count": 72,
+        "full": 44,
+        "mean": 37.29618055555556,
+        "latches": 0,
+        "pulses": 26,
+        "moved_pitch": 0
+      },
+      "fixed": {
+        "count": 72,
+        "full": 36,
+        "mean": 30.75150462962964,
+        "latches": 0,
+        "pulses": 0,
+        "moved_pitch": 0
+      }
+    }
+  },
+  "970997": {
+    "original": {
+      "original": {
+        "count": 72,
+        "full": 55,
+        "mean": 46.17965856481482,
+        "latches": 0,
+        "pulses": 0,
+        "moved_pitch": 0
+      },
+      "fixed": {
+        "count": 72,
+        "full": 47,
+        "mean": 39.632928240740746,
+        "latches": 0,
+        "pulses": 0,
+        "moved_pitch": 0
+      }
+    },
+    "2341-2315": {
+      "original": {
+        "count": 72,
+        "full": 41,
+        "mean": 34.80572916666667,
+        "latches": 0,
+        "pulses": 27,
+        "moved_pitch": 0
+      },
+      "fixed": {
+        "count": 72,
+        "full": 35,
+        "mean": 29.853211805555564,
+        "latches": 0,
+        "pulses": 0,
+        "moved_pitch": 0
+      }
+    }
+  },
+  "441281": {
+    "original": {
+      "original": {
+        "count": 72,
+        "full": 54,
+        "mean": 45.37708333333333,
+        "latches": 0,
+        "pulses": 2,
+        "moved_pitch": 0
+      },
+      "fixed": {
+        "count": 72,
+        "full": 47,
+        "mean": 39.68547453703704,
+        "latches": 0,
+        "pulses": 0,
+        "moved_pitch": 0
+      }
+    },
+    "2341-2315": {
+      "original": {
+        "count": 72,
+        "full": 46,
+        "mean": 39.33437500000012,
+        "latches": 0,
+        "pulses": 33,
+        "moved_pitch": 0
+      },
+      "fixed": {
+        "count": 72,
+        "full": 35,
+        "mean": 30.51255787037049,
+        "latches": 0,
+        "pulses": 0,
+        "moved_pitch": 0
+      }
+    }
+  }
+}

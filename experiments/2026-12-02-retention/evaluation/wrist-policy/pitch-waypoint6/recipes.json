@@ -1,0 +1,38 @@
+{
+  "original": {},
+  "ready": {
+    "empty_release_pitch": 2315
+  },
+  "2339-2315": {
+    "empty_pitch_waypoint": 2339,
+    "empty_release_pitch": 2315
+  },
+  "2339-2319": {
+    "empty_pitch_waypoint": 2339,
+    "empty_release_pitch": 2319
+  },
+  "2341-2315": {
+    "empty_pitch_waypoint": 2341,
+    "empty_release_pitch": 2315
+  },
+  "2341-2319": {
+    "empty_pitch_waypoint": 2341,
+    "empty_release_pitch": 2319
+  },
+  "2343-2315": {
+    "empty_pitch_waypoint": 2343,
+    "empty_release_pitch": 2315
+  },
+  "2343-2319": {
+    "empty_pitch_waypoint": 2343,
+    "empty_release_pitch": 2319
+  },
+  "2345-2315": {
+    "empty_pitch_waypoint": 2345,
+    "empty_release_pitch": 2315
+  },
+  "2345-2319": {
+    "empty_pitch_waypoint": 2345,
+    "empty_release_pitch": 2319
+  }
+}

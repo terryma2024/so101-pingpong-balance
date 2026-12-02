@@ -1,0 +1,377 @@
+{
+  "cells": {
+    "387593": {
+      "original": {
+        "original": {
+          "count": 48,
+          "full": 36,
+          "mean": 6.319878472222226,
+          "latches": 0,
+          "pulses": 1,
+          "moved_pitch": 0
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 36,
+          "mean": 6.319878472222226,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "ready": {
+        "original": {
+          "count": 48,
+          "full": 35,
+          "mean": 6.172873263888892,
+          "latches": 0,
+          "pulses": 19,
+          "moved_pitch": 0
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 36,
+          "mean": 6.319878472222226,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2339-2315": {
+        "original": {
+          "count": 48,
+          "full": 33,
+          "mean": 5.931727430555559,
+          "latches": 0,
+          "pulses": 19,
+          "moved_pitch": 0
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 34,
+          "mean": 6.077734375000003,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2339-2319": {
+        "original": {
+          "count": 48,
+          "full": 34,
+          "mean": 6.077734375000003,
+          "latches": 1,
+          "pulses": 3,
+          "moved_pitch": 0
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 34,
+          "mean": 6.077734375000003,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2341-2315": {
+        "original": {
+          "count": 48,
+          "full": 29,
+          "mean": 5.431857638888892,
+          "latches": 0,
+          "pulses": 17,
+          "moved_pitch": 11
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 30,
+          "mean": 5.524869791666672,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2341-2319": {
+        "original": {
+          "count": 48,
+          "full": 30,
+          "mean": 5.530251736111116,
+          "latches": 0,
+          "pulses": 4,
+          "moved_pitch": 2
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 30,
+          "mean": 5.524869791666672,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2343-2315": {
+        "original": {
+          "count": 48,
+          "full": 28,
+          "mean": 5.226475694444449,
+          "latches": 0,
+          "pulses": 15,
+          "moved_pitch": 13
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 27,
+          "mean": 5.107638888888894,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2343-2319": {
+        "original": {
+          "count": 48,
+          "full": 27,
+          "mean": 5.111805555555561,
+          "latches": 0,
+          "pulses": 3,
+          "moved_pitch": 3
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 27,
+          "mean": 5.107638888888894,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2345-2315": {
+        "original": {
+          "count": 48,
+          "full": 25,
+          "mean": 4.849609375000002,
+          "latches": 0,
+          "pulses": 17,
+          "moved_pitch": 17
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 18,
+          "mean": 3.9687500000000067,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2345-2319": {
+        "original": {
+          "count": 48,
+          "full": 19,
+          "mean": 4.083854166666673,
+          "latches": 0,
+          "pulses": 3,
+          "moved_pitch": 3
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 18,
+          "mean": 3.9687500000000067,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      }
+    },
+    "649897": {
+      "original": {
+        "original": {
+          "count": 48,
+          "full": 35,
+          "mean": 6.199565972222225,
+          "latches": 0,
+          "pulses": 4,
+          "moved_pitch": 0
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 35,
+          "mean": 6.199565972222225,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "ready": {
+        "original": {
+          "count": 48,
+          "full": 34,
+          "mean": 6.060286458333337,
+          "latches": 0,
+          "pulses": 18,
+          "moved_pitch": 0
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 35,
+          "mean": 6.199565972222225,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2339-2315": {
+        "original": {
+          "count": 48,
+          "full": 31,
+          "mean": 5.6980468750000055,
+          "latches": 0,
+          "pulses": 18,
+          "moved_pitch": 0
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 31,
+          "mean": 5.717013888888894,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2339-2319": {
+        "original": {
+          "count": 48,
+          "full": 31,
+          "mean": 5.717013888888894,
+          "latches": 0,
+          "pulses": 4,
+          "moved_pitch": 0
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 31,
+          "mean": 5.717013888888894,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2341-2315": {
+        "original": {
+          "count": 48,
+          "full": 29,
+          "mean": 5.373350694444451,
+          "latches": 0,
+          "pulses": 18,
+          "moved_pitch": 13
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 26,
+          "mean": 4.989670138888897,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2341-2319": {
+        "original": {
+          "count": 48,
+          "full": 26,
+          "mean": 5.012369791666674,
+          "latches": 0,
+          "pulses": 3,
+          "moved_pitch": 3
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 26,
+          "mean": 4.989670138888897,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2343-2315": {
+        "original": {
+          "count": 48,
+          "full": 26,
+          "mean": 4.954123263888895,
+          "latches": 0,
+          "pulses": 17,
+          "moved_pitch": 14
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 23,
+          "mean": 4.564236111111118,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2343-2319": {
+        "original": {
+          "count": 48,
+          "full": 23,
+          "mean": 4.570269097222229,
+          "latches": 0,
+          "pulses": 2,
+          "moved_pitch": 2
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 23,
+          "mean": 4.564236111111118,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2345-2315": {
+        "original": {
+          "count": 48,
+          "full": 22,
+          "mean": 4.441015625000006,
+          "latches": 0,
+          "pulses": 16,
+          "moved_pitch": 16
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 18,
+          "mean": 3.9055989583333406,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      },
+      "2345-2319": {
+        "original": {
+          "count": 48,
+          "full": 18,
+          "mean": 3.9055989583333406,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        },
+        "ordinary": {
+          "count": 48,
+          "full": 18,
+          "mean": 3.9055989583333406,
+          "latches": 0,
+          "pulses": 0,
+          "moved_pitch": 0
+        }
+      }
+    }
+  },
+  "eligible": [
+    "2341-2315",
+    "2341-2319",
+    "2343-2315",
+    "2343-2319",
+    "2345-2315",
+    "2345-2319"
+  ],
+  "challenger": "2341-2315"
+}

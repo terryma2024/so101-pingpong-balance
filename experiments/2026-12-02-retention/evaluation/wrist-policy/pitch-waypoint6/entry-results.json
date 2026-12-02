@@ -1,0 +1,1466 @@
+{
+  "check-side": {
+    "incumbent": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 10,
+        "mean": 50.574999999999996,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "timed": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 55.33576388888889,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "2-20-11": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      }
+    }
+  },
+  "check-wrist": {
+    "incumbent": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "timed": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "2-20-11": {
+      "cpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 55.54704861111109,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    }
+  },
+  "check-fine": {
+    "incumbent": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "timed": {
+      "cpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 57.14240451388779,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "2-20-11": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    }
+  },
+  "previous-837169": {
+    "incumbent": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "selected": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 6,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "rightward": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 6,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    }
+  },
+  "previous-116527": {
+    "incumbent": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 10,
+        "mean": 50.6734375,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "selected": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 6,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 55.39965277777778,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "rightward": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 6,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 55.400173611111114,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      }
+    }
+  },
+  "direction-long": {
+    "incumbent": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 300.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 300.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "selected": {
+      "cpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 282.8279513888852,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 300.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "rightward": {
+      "cpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 282.8279513888852,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 300.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      }
+    }
+  },
+  "priority-right": {
+    "rightward": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "pulse-ready": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      }
+    }
+  },
+  "actual_priority": {
+    "nov30-direct-extended-real": 0,
+    "nov30-finish-real": 0,
+    "nov30-lifted-pulse-real": 8,
+    "nov30-middle-real": 0
+  },
+  "transfer": {
+    "nov30-direct-extended-real": {
+      "incumbent": {
+        "cpu": {
+          "count": 16,
+          "full": 5,
+          "mean": 19.911848958333344,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 0,
+          "mean": 1.5359375,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "selected": {
+        "cpu": {
+          "count": 16,
+          "full": 0,
+          "mean": 1.5450520833333576,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 0,
+          "mean": 1.4057291666666667,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "rightward": {
+        "cpu": {
+          "count": 16,
+          "full": 5,
+          "mean": 19.911848958333344,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 0,
+          "mean": 1.5354166666666667,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      }
+    },
+    "nov30-finish-real": {
+      "incumbent": {
+        "cpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 8,
+          "pulses": 7,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 8,
+          "pulses": 7,
+          "latches": 0
+        }
+      },
+      "selected": {
+        "cpu": {
+          "count": 8,
+          "full": 5,
+          "mean": 38.28567708333335,
+          "uninterrupted": 1,
+          "pulses": 3,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 4,
+          "mean": 30.948697916666667,
+          "uninterrupted": 1,
+          "pulses": 3,
+          "latches": 0
+        }
+      },
+      "rightward": {
+        "cpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 8,
+          "pulses": 7,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 8,
+          "pulses": 7,
+          "latches": 0
+        }
+      }
+    },
+    "nov30-lifted-pulse-real": {
+      "incumbent": {
+        "cpu": {
+          "count": 8,
+          "full": 0,
+          "mean": 1.5932291666666933,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 0,
+          "mean": 1.44765625,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "selected": {
+        "cpu": {
+          "count": 8,
+          "full": 0,
+          "mean": 1.5932291666666933,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 0,
+          "mean": 1.44765625,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "rightward": {
+        "cpu": {
+          "count": 8,
+          "full": 0,
+          "mean": 1.5932291666666933,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 0,
+          "mean": 1.44765625,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      }
+    },
+    "nov30-middle-real": {
+      "incumbent": {
+        "cpu": {
+          "count": 16,
+          "full": 14,
+          "mean": 52.974999999999994,
+          "uninterrupted": 8,
+          "pulses": 13,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 13,
+          "mean": 49.11731770833333,
+          "uninterrupted": 0,
+          "pulses": 11,
+          "latches": 0
+        }
+      },
+      "selected": {
+        "cpu": {
+          "count": 16,
+          "full": 1,
+          "mean": 5.644270833333351,
+          "uninterrupted": 0,
+          "pulses": 1,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 1,
+          "mean": 5.341536458333334,
+          "uninterrupted": 0,
+          "pulses": 3,
+          "latches": 0
+        }
+      },
+      "rightward": {
+        "cpu": {
+          "count": 16,
+          "full": 14,
+          "mean": 52.974999999999994,
+          "uninterrupted": 8,
+          "pulses": 13,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 13,
+          "mean": 49.11731770833333,
+          "uninterrupted": 0,
+          "pulses": 11,
+          "latches": 0
+        }
+      }
+    }
+  },
+  "priority_transfer": {
+    "nov30-direct-extended-real": {
+      "fixed": {
+        "cpu": {
+          "count": 16,
+          "full": 8,
+          "mean": 31.327864583333337,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 0,
+          "mean": 1.8572916666666666,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "rightward": {
+        "cpu": {
+          "count": 16,
+          "full": 3,
+          "mean": 12.803385416666673,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 0,
+          "mean": 1.5471354166666667,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "original-pulse": {
+        "cpu": {
+          "count": 16,
+          "full": 16,
+          "mean": 60.0,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 16,
+          "mean": 60.0,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "pulse-ready": {
+        "cpu": {
+          "count": 16,
+          "full": 3,
+          "mean": 12.803385416666673,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 0,
+          "mean": 1.5471354166666667,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      }
+    },
+    "nov30-finish-real": {
+      "fixed": {
+        "cpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 2,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 6,
+          "mean": 45.65546875,
+          "uninterrupted": 2,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "rightward": {
+        "cpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 8,
+          "pulses": 6,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 7,
+          "pulses": 6,
+          "latches": 0
+        }
+      },
+      "original-pulse": {
+        "cpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 8,
+          "pulses": 6,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 8,
+          "pulses": 6,
+          "latches": 0
+        }
+      },
+      "pulse-ready": {
+        "cpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 8,
+          "pulses": 6,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 7,
+          "pulses": 6,
+          "latches": 0
+        }
+      }
+    },
+    "nov30-lifted-pulse-real": {
+      "fixed": {
+        "cpu": {
+          "count": 8,
+          "full": 0,
+          "mean": 2.3682291666666924,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 0,
+          "mean": 1.9838541666666667,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "rightward": {
+        "cpu": {
+          "count": 8,
+          "full": 0,
+          "mean": 1.5929687500000267,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 0,
+          "mean": 1.4497395833333333,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "original-pulse": {
+        "cpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 7,
+          "pulses": 8,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 5,
+          "mean": 38.79895833333333,
+          "uninterrupted": 5,
+          "pulses": 8,
+          "latches": 0
+        }
+      },
+      "pulse-ready": {
+        "cpu": {
+          "count": 8,
+          "full": 8,
+          "mean": 60.0,
+          "uninterrupted": 7,
+          "pulses": 8,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 8,
+          "full": 5,
+          "mean": 38.798177083333336,
+          "uninterrupted": 5,
+          "pulses": 8,
+          "latches": 0
+        }
+      }
+    },
+    "nov30-middle-real": {
+      "fixed": {
+        "cpu": {
+          "count": 16,
+          "full": 8,
+          "mean": 31.404947916666668,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 0,
+          "mean": 2.1359375,
+          "uninterrupted": 0,
+          "pulses": 0,
+          "latches": 0
+        }
+      },
+      "rightward": {
+        "cpu": {
+          "count": 16,
+          "full": 15,
+          "mean": 56.38463541666667,
+          "uninterrupted": 10,
+          "pulses": 14,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 14,
+          "mean": 52.691015625,
+          "uninterrupted": 1,
+          "pulses": 12,
+          "latches": 0
+        }
+      },
+      "original-pulse": {
+        "cpu": {
+          "count": 16,
+          "full": 16,
+          "mean": 60.0,
+          "uninterrupted": 11,
+          "pulses": 14,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 16,
+          "mean": 60.0,
+          "uninterrupted": 3,
+          "pulses": 13,
+          "latches": 0
+        }
+      },
+      "pulse-ready": {
+        "cpu": {
+          "count": 16,
+          "full": 15,
+          "mean": 56.38463541666667,
+          "uninterrupted": 10,
+          "pulses": 14,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 16,
+          "full": 14,
+          "mean": 52.691015625,
+          "uninterrupted": 1,
+          "pulses": 12,
+          "latches": 0
+        }
+      }
+    }
+  },
+  "lifted_long": {
+    "fixed": {
+      "cpu": {
+        "count": 8,
+        "full": 0,
+        "mean": 2.3682291666666924,
+        "uninterrupted": 0,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 8,
+        "full": 0,
+        "mean": 1.9838541666666667,
+        "uninterrupted": 0,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "rightward": {
+      "cpu": {
+        "count": 8,
+        "full": 0,
+        "mean": 1.5929687500000267,
+        "uninterrupted": 0,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 8,
+        "full": 0,
+        "mean": 1.4497395833333333,
+        "uninterrupted": 0,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "original-pulse": {
+      "cpu": {
+        "count": 8,
+        "full": 8,
+        "mean": 300.0,
+        "uninterrupted": 7,
+        "pulses": 8,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 8,
+        "full": 5,
+        "mean": 188.7984375,
+        "uninterrupted": 5,
+        "pulses": 8,
+        "latches": 0
+      }
+    },
+    "pulse-ready": {
+      "cpu": {
+        "count": 8,
+        "full": 8,
+        "mean": 300.0,
+        "uninterrupted": 7,
+        "pulses": 8,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 8,
+        "full": 5,
+        "mean": 188.79713541666666,
+        "uninterrupted": 5,
+        "pulses": 8,
+        "latches": 0
+      }
+    }
+  },
+  "development": {
+    "nominal/static": {
+      "full": 72,
+      "count": 72,
+      "latches": 0
+    },
+    "nominal/moving": {
+      "full": 72,
+      "count": 72,
+      "latches": 0
+    },
+    "repeatability/static": {
+      "full": 72,
+      "count": 72,
+      "latches": 0
+    },
+    "repeatability/moving": {
+      "full": 72,
+      "count": 72,
+      "latches": 0
+    },
+    "warp/static": {
+      "full": 62,
+      "count": 72,
+      "latches": 0
+    },
+    "warp/moving": {
+      "full": 59,
+      "count": 72,
+      "latches": 0
+    },
+    "slippery/static": {
+      "full": 72,
+      "count": 72,
+      "latches": 0
+    },
+    "slippery/moving": {
+      "full": 71,
+      "count": 72,
+      "latches": 0
+    },
+    "combined/static": {
+      "full": 65,
+      "count": 72,
+      "latches": 0
+    },
+    "combined/moving": {
+      "full": 49,
+      "count": 72,
+      "latches": 0
+    }
+  },
+  "leftward": {
+    "new-time": {
+      "pulse-ready": {
+        "cpu": {
+          "count": 24,
+          "full": 15,
+          "mean": 38.14713541666668,
+          "uninterrupted": 2,
+          "pulses": 1,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 11,
+          "mean": 28.427690972222223,
+          "uninterrupted": 2,
+          "pulses": 2,
+          "latches": 0
+        }
+      },
+      "leftward": {
+        "cpu": {
+          "count": 24,
+          "full": 20,
+          "mean": 50.27916666666667,
+          "uninterrupted": 10,
+          "pulses": 9,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 20,
+          "mean": 50.25043402777778,
+          "uninterrupted": 5,
+          "pulses": 9,
+          "latches": 0
+        }
+      },
+      "original-brake": {
+        "cpu": {
+          "count": 24,
+          "full": 21,
+          "mean": 52.825954861111114,
+          "uninterrupted": 10,
+          "pulses": 9,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 21,
+          "mean": 52.74583333333334,
+          "uninterrupted": 5,
+          "pulses": 9,
+          "latches": 0
+        }
+      }
+    },
+    "original-time": {
+      "pulse-ready": {
+        "cpu": {
+          "count": 24,
+          "full": 17,
+          "mean": 42.99618055555556,
+          "uninterrupted": 11,
+          "pulses": 14,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 13,
+          "mean": 33.43472222222222,
+          "uninterrupted": 6,
+          "pulses": 14,
+          "latches": 0
+        }
+      },
+      "leftward": {
+        "cpu": {
+          "count": 24,
+          "full": 24,
+          "mean": 60.0,
+          "uninterrupted": 12,
+          "pulses": 14,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 22,
+          "mean": 55.364236111111104,
+          "uninterrupted": 6,
+          "pulses": 14,
+          "latches": 0
+        }
+      },
+      "original-brake": {
+        "cpu": {
+          "count": 24,
+          "full": 24,
+          "mean": 60.0,
+          "uninterrupted": 12,
+          "pulses": 14,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 22,
+          "mean": 55.364236111111104,
+          "uninterrupted": 6,
+          "pulses": 14,
+          "latches": 0
+        }
+      }
+    },
+    "all": {
+      "pulse-ready": {
+        "cpu": {
+          "count": 48,
+          "full": 32,
+          "mean": 40.57165798611112,
+          "uninterrupted": 13,
+          "pulses": 15,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 48,
+          "full": 24,
+          "mean": 30.931206597222225,
+          "uninterrupted": 8,
+          "pulses": 16,
+          "latches": 0
+        }
+      },
+      "leftward": {
+        "cpu": {
+          "count": 48,
+          "full": 44,
+          "mean": 55.13958333333334,
+          "uninterrupted": 22,
+          "pulses": 23,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 48,
+          "full": 42,
+          "mean": 52.80733506944444,
+          "uninterrupted": 11,
+          "pulses": 23,
+          "latches": 0
+        }
+      },
+      "original-brake": {
+        "cpu": {
+          "count": 48,
+          "full": 45,
+          "mean": 56.41297743055555,
+          "uninterrupted": 22,
+          "pulses": 23,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 48,
+          "full": 43,
+          "mean": 54.055034722222224,
+          "uninterrupted": 11,
+          "pulses": 23,
+          "latches": 0
+        }
+      }
+    }
+  },
+  "conservative": {
+    "new-time": {
+      "incumbent": {
+        "cpu": {
+          "count": 24,
+          "full": 16,
+          "mean": 40.61050347222223,
+          "uninterrupted": 2,
+          "pulses": 0,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 12,
+          "mean": 30.847222222222225,
+          "uninterrupted": 2,
+          "pulses": 1,
+          "latches": 0
+        }
+      },
+      "entry-brake": {
+        "cpu": {
+          "count": 24,
+          "full": 20,
+          "mean": 50.257291666666674,
+          "uninterrupted": 10,
+          "pulses": 8,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 20,
+          "mean": 50.237934027777776,
+          "uninterrupted": 5,
+          "pulses": 7,
+          "latches": 0
+        }
+      },
+      "original-brake": {
+        "cpu": {
+          "count": 24,
+          "full": 21,
+          "mean": 52.842447916666664,
+          "uninterrupted": 10,
+          "pulses": 9,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 21,
+          "mean": 52.78845486111111,
+          "uninterrupted": 5,
+          "pulses": 9,
+          "latches": 0
+        }
+      }
+    },
+    "original-time": {
+      "incumbent": {
+        "cpu": {
+          "count": 24,
+          "full": 14,
+          "mean": 35.65651041666668,
+          "uninterrupted": 9,
+          "pulses": 11,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 11,
+          "mean": 28.32456597222222,
+          "uninterrupted": 3,
+          "pulses": 11,
+          "latches": 0
+        }
+      },
+      "entry-brake": {
+        "cpu": {
+          "count": 24,
+          "full": 24,
+          "mean": 60.0,
+          "uninterrupted": 12,
+          "pulses": 15,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 21,
+          "mean": 52.983420138888896,
+          "uninterrupted": 4,
+          "pulses": 15,
+          "latches": 0
+        }
+      },
+      "original-brake": {
+        "cpu": {
+          "count": 24,
+          "full": 24,
+          "mean": 60.0,
+          "uninterrupted": 12,
+          "pulses": 15,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 24,
+          "full": 21,
+          "mean": 52.98350694444445,
+          "uninterrupted": 5,
+          "pulses": 15,
+          "latches": 0
+        }
+      }
+    },
+    "all": {
+      "incumbent": {
+        "cpu": {
+          "count": 48,
+          "full": 30,
+          "mean": 38.133506944444456,
+          "uninterrupted": 11,
+          "pulses": 11,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 48,
+          "full": 23,
+          "mean": 29.585894097222223,
+          "uninterrupted": 5,
+          "pulses": 12,
+          "latches": 0
+        }
+      },
+      "entry-brake": {
+        "cpu": {
+          "count": 48,
+          "full": 44,
+          "mean": 55.12864583333334,
+          "uninterrupted": 22,
+          "pulses": 23,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 48,
+          "full": 41,
+          "mean": 51.610677083333336,
+          "uninterrupted": 9,
+          "pulses": 22,
+          "latches": 0
+        }
+      },
+      "original-brake": {
+        "cpu": {
+          "count": 48,
+          "full": 45,
+          "mean": 56.421223958333336,
+          "uninterrupted": 22,
+          "pulses": 24,
+          "latches": 0
+        },
+        "gpu": {
+          "count": 48,
+          "full": 42,
+          "mean": 52.88598090277778,
+          "uninterrupted": 10,
+          "pulses": 24,
+          "latches": 0
+        }
+      }
+    }
+  },
+  "conservative_right": {
+    "incumbent": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 55.39965277777778,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "entry-brake": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 55.39965277777778,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    }
+  },
+  "simple_brake_right": {
+    "original-brake": {
+      "cpu": {
+        "count": 12,
+        "full": 9,
+        "mean": 46.03958333333332,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 55.20989583333333,
+        "uninterrupted": 3,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "incumbent": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 55.27361111111111,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    },
+    "entry-brake": {
+      "cpu": {
+        "count": 12,
+        "full": 12,
+        "mean": 60.0,
+        "uninterrupted": 5,
+        "pulses": 0,
+        "latches": 0
+      },
+      "gpu": {
+        "count": 12,
+        "full": 11,
+        "mean": 55.273090277777776,
+        "uninterrupted": 4,
+        "pulses": 0,
+        "latches": 0
+      }
+    }
+  }
+}

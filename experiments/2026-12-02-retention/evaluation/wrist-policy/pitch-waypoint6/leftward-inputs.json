@@ -1,0 +1,928 @@
+{
+  "checked_files": [
+    "advanced-preload-real",
+    "daylight-paired-real",
+    "daylight-roundtrip-real",
+    "launch-feedback-dwell",
+    "launch-feedback-first",
+    "launch-feedback-stall",
+    "left-catch-real",
+    "near-threshold-active",
+    "paired-brake-real",
+    "stable-hold-active"
+  ],
+  "cases": [
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.1334034010069445,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        -7.914936031554272,
+        6.770246518765961
+      ],
+      "velocity": [
+        -30.07947771586292,
+        8.600627739952694
+      ],
+      "window": 3,
+      "seed": 319220196
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.1334034010069445,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        -7.914936031554272,
+        6.770246518765961
+      ],
+      "velocity": [
+        -30.07947771586292,
+        8.600627739952694
+      ],
+      "window": 3,
+      "seed": 721186215
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.1334034010069445,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        -7.8594963209405595,
+        6.811946850138694
+      ],
+      "velocity": [
+        -29.279583188852854,
+        9.202287930280333
+      ],
+      "window": 6,
+      "seed": 349336648
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.1334034010069445,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        -7.88322731195681,
+        6.840612002368689
+      ],
+      "velocity": [
+        -29.621978371372602,
+        9.615874114819539
+      ],
+      "window": 4,
+      "seed": 49546073
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.3000720969866961,
+      "radius": 20.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        -12.59158083735076,
+        8.527597359717126
+      ],
+      "velocity": [
+        -28.652786189386827,
+        9.973165917194558
+      ],
+      "window": 3,
+      "seed": 437534334
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.3000720969866961,
+      "radius": 20.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        -12.6261381200039,
+        8.5067303190682
+      ],
+      "velocity": [
+        -29.22921564828191,
+        9.625095234938287
+      ],
+      "window": 5,
+      "seed": 1035452596
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.3000720969866961,
+      "radius": 20.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        -12.627395355263543,
+        8.516214068055868
+      ],
+      "velocity": [
+        -29.250186841176152,
+        9.783288005826238
+      ],
+      "window": 6,
+      "seed": 606988282
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.3000720969866961,
+      "radius": 20.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        -12.614912302783804,
+        8.507473907871535
+      ],
+      "velocity": [
+        -29.041964474317062,
+        9.637498597084809
+      ],
+      "window": 4,
+      "seed": 535455387
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.4667277010157704,
+      "radius": 26.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        -16.22376321271699,
+        10.19368659004415
+      ],
+      "velocity": [
+        -25.901734379913208,
+        9.706709441857283
+      ],
+      "window": 5,
+      "seed": 207332340
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.4667277010157704,
+      "radius": 26.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        -16.07438106073139,
+        10.212196150033805
+      ],
+      "velocity": [
+        -22.949788399069657,
+        10.072477510481097
+      ],
+      "window": 3,
+      "seed": 876377411
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.4667277010157704,
+      "radius": 26.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        -16.22376321271699,
+        10.19368659004415
+      ],
+      "velocity": [
+        -25.901734379913208,
+        9.706709441857283
+      ],
+      "window": 5,
+      "seed": 473641008
+    },
+    {
+      "source": "nov30-direct-extended-real",
+      "time": 1.4667277010157704,
+      "radius": 26.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        -16.22376321271699,
+        10.19368659004415
+      ],
+      "velocity": [
+        -25.901734379913208,
+        9.706709441857283
+      ],
+      "window": 5,
+      "seed": 1071686124
+    },
+    {
+      "source": "nov30-finish-real",
+      "time": 2.8334084000671282,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        -3.120401306804828,
+        -2.595207470462501
+      ],
+      "velocity": [
+        -10.119678280535544,
+        -5.2225438291350645
+      ],
+      "window": 5,
+      "seed": 613013266
+    },
+    {
+      "source": "nov30-finish-real",
+      "time": 2.8334084000671282,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        -3.2479793776924635,
+        -2.5767685164925402
+      ],
+      "velocity": [
+        -11.91696834907405,
+        -4.962780151773634
+      ],
+      "window": 6,
+      "seed": 1247652
+    },
+    {
+      "source": "nov30-finish-real",
+      "time": 2.8334084000671282,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        -2.744094805384384,
+        -2.7329230202173798
+      ],
+      "velocity": [
+        -4.818360169799131,
+        -7.162648332484729
+      ],
+      "window": 3,
+      "seed": 915605394
+    },
+    {
+      "source": "nov30-finish-real",
+      "time": 2.8334084000671282,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        -2.9224068321939756,
+        -2.5885832455224618
+      ],
+      "velocity": [
+        -7.330378361139496,
+        -5.129223295177596
+      ],
+      "window": 4,
+      "seed": 251824491
+    },
+    {
+      "source": "nov30-finish-real",
+      "time": 4.100063762976788,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        -4.802894016314857,
+        -8.365400965075306
+      ],
+      "velocity": [
+        -9.000034030497718,
+        2.4155729051487094
+      ],
+      "window": 3,
+      "seed": 583294458
+    },
+    {
+      "source": "nov30-finish-real",
+      "time": 4.100063762976788,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        -4.85000641198919,
+        -8.260317150460041
+      ],
+      "velocity": [
+        -9.876138492668803,
+        4.369716768322063
+      ],
+      "window": 6,
+      "seed": 343148540
+    },
+    {
+      "source": "nov30-finish-real",
+      "time": 4.100063762976788,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        -4.858095800283191,
+        -8.25816581723555
+      ],
+      "velocity": [
+        -10.026569161268188,
+        4.409723068375723
+      ],
+      "window": 5,
+      "seed": 548470114
+    },
+    {
+      "source": "nov30-finish-real",
+      "time": 4.100063762976788,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        -4.802894016314857,
+        -8.365400965075306
+      ],
+      "velocity": [
+        -9.000034030497718,
+        2.4155729051487094
+      ],
+      "window": 3,
+      "seed": 738360872
+    },
+    {
+      "source": "nov30-lifted-pulse-real",
+      "time": 0.9667249680496752,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        9.64901047839156,
+        7.4236671800831
+      ],
+      "velocity": [
+        23.894305535220017,
+        17.900855512452406
+      ],
+      "window": 5,
+      "seed": 689423357
+    },
+    {
+      "source": "nov30-lifted-pulse-real",
+      "time": 0.9667249680496752,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        9.485196440616905,
+        7.352617204986515
+      ],
+      "velocity": [
+        20.532737085124957,
+        16.4428647449379
+      ],
+      "window": 6,
+      "seed": 466761007
+    },
+    {
+      "source": "nov30-lifted-pulse-real",
+      "time": 0.9667249680496752,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        9.64901047839156,
+        7.4236671800831
+      ],
+      "velocity": [
+        23.894305535220017,
+        17.900855512452406
+      ],
+      "window": 5,
+      "seed": 712364996
+    },
+    {
+      "source": "nov30-lifted-pulse-real",
+      "time": 0.9667249680496752,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        9.485196440616905,
+        7.352617204986515
+      ],
+      "velocity": [
+        20.532737085124957,
+        16.4428647449379
+      ],
+      "window": 6,
+      "seed": 75338640
+    },
+    {
+      "source": "nov30-lifted-pulse-real",
+      "time": 1.1000552410259843,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        13.744768847509782,
+        11.308832671212059
+      ],
+      "velocity": [
+        28.621534667962464,
+        25.520003017085113
+      ],
+      "window": 4,
+      "seed": 235116679
+    },
+    {
+      "source": "nov30-lifted-pulse-real",
+      "time": 1.1000552410259843,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        13.7102282999717,
+        11.195554153885734
+      ],
+      "velocity": [
+        27.931918161481033,
+        23.258349947114297
+      ],
+      "window": 5,
+      "seed": 591371604
+    },
+    {
+      "source": "nov30-lifted-pulse-real",
+      "time": 1.1000552410259843,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        13.744768847509782,
+        11.308832671212059
+      ],
+      "velocity": [
+        28.621534667962464,
+        25.520003017085113
+      ],
+      "window": 4,
+      "seed": 645998241
+    },
+    {
+      "source": "nov30-lifted-pulse-real",
+      "time": 1.1000552410259843,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        13.712519781448277,
+        11.300764666399719
+      ],
+      "velocity": [
+        27.97766854945048,
+        25.3589219199535
+      ],
+      "window": 3,
+      "seed": 354614172
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 0.9667327989591286,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        4.813556942444102,
+        2.50288451799789
+      ],
+      "velocity": [
+        -12.665756726698465,
+        -0.9006644912729641
+      ],
+      "window": 3,
+      "seed": 891379073
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 0.9667327989591286,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        5.00223406970588,
+        2.466821244420717
+      ],
+      "velocity": [
+        -10.044518300311253,
+        -1.401681439398553
+      ],
+      "window": 5,
+      "seed": 16757863
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 0.9667327989591286,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        4.989970793043858,
+        2.547693304294483
+      ],
+      "velocity": [
+        -10.21488856451031,
+        -0.2781485870667149
+      ],
+      "window": 4,
+      "seed": 643632745
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 0.9667327989591286,
+      "radius": 3.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        5.00223406970588,
+        2.466821244420717
+      ],
+      "velocity": [
+        -10.044518300311253,
+        -1.401681439398553
+      ],
+      "window": 5,
+      "seed": 874806852
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.2667359309270978,
+      "radius": 7.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        2.496349929958334,
+        4.487822494170994
+      ],
+      "velocity": [
+        -7.295917636589583,
+        7.4573992745416735
+      ],
+      "window": 5,
+      "seed": 715113771
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.2667359309270978,
+      "radius": 7.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        2.4286798078320357,
+        4.392091345353371
+      ],
+      "velocity": [
+        -8.424752081476747,
+        5.860466760776401
+      ],
+      "window": 6,
+      "seed": 142453661
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.2667359309270978,
+      "radius": 7.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        2.5238463307620047,
+        4.4981413931017515
+      ],
+      "velocity": [
+        -6.837238335262531,
+        7.629533270762453
+      ],
+      "window": 3,
+      "seed": 374172816
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.2667359309270978,
+      "radius": 7.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        2.496349929958334,
+        4.487822494170994
+      ],
+      "velocity": [
+        -7.295917636589583,
+        7.4573992745416735
+      ],
+      "window": 5,
+      "seed": 343230280
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.6667237099027261,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        -4.647110677133049,
+        8.188041806962934
+      ],
+      "velocity": [
+        -18.513584123049096,
+        9.63992671043208
+      ],
+      "window": 6,
+      "seed": 153136166
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.6667237099027261,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        -4.767762042595174,
+        8.312870515737433
+      ],
+      "velocity": [
+        -20.399606411734954,
+        11.591249234755168
+      ],
+      "window": 5,
+      "seed": 204767632
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.6667237099027261,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        -4.851848154598813,
+        8.508443386161813
+      ],
+      "velocity": [
+        -21.714040614782434,
+        14.648444578295981
+      ],
+      "window": 4,
+      "seed": 869940124
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.6667237099027261,
+      "radius": 14.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        -4.8294405195888,
+        8.773466405556952
+      ],
+      "velocity": [
+        -21.363764437602423,
+        18.791284733312413
+      ],
+      "window": 3,
+      "seed": 723370492
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.8333897439297289,
+      "radius": 20.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        -9.7529929391239,
+        11.922329757283494
+      ],
+      "velocity": [
+        -27.056521973222395,
+        19.48770174381307
+      ],
+      "window": 5,
+      "seed": 942579207
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.8333897439297289,
+      "radius": 20.0,
+      "set": "original-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        -9.707208098444537,
+        11.910285955411457
+      ],
+      "velocity": [
+        -26.15258890801148,
+        19.24992018595584
+      ],
+      "window": 6,
+      "seed": 153419803
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.8333897439297289,
+      "radius": 20.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        -9.753231495226096,
+        11.998575133052187
+      ],
+      "velocity": [
+        -27.061231801748264,
+        20.993019119697728
+      ],
+      "window": 4,
+      "seed": 666473083
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 1.8333897439297289,
+      "radius": 20.0,
+      "set": "original-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        -9.707208098444537,
+        11.910285955411457
+      ],
+      "velocity": [
+        -26.15258890801148,
+        19.24992018595584
+      ],
+      "window": 6,
+      "seed": 58846588
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 2.0000566059025005,
+      "radius": 26.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 0,
+      "delay": 1,
+      "position": [
+        -15.894300765802077,
+        16.01275157130694
+      ],
+      "velocity": [
+        -34.565504785489175,
+        23.364224910456727
+      ],
+      "window": 3,
+      "seed": 948301678
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 2.0000566059025005,
+      "radius": 26.0,
+      "set": "new-time",
+      "model": 1317,
+      "spin": 1,
+      "delay": 2,
+      "position": [
+        -15.80423358949562,
+        15.957570233813593
+      ],
+      "velocity": [
+        -32.38475206932498,
+        22.028146035165513
+      ],
+      "window": 5,
+      "seed": 830399704
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 2.0000566059025005,
+      "radius": 26.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 0,
+      "delay": 2,
+      "position": [
+        -15.85228883916815,
+        15.96351376164982
+      ],
+      "velocity": [
+        -33.54829044753216,
+        22.172053782737663
+      ],
+      "window": 4,
+      "seed": 100904108
+    },
+    {
+      "source": "nov30-middle-real",
+      "time": 2.0000566059025005,
+      "radius": 26.0,
+      "set": "new-time",
+      "model": 1318,
+      "spin": 1,
+      "delay": 0,
+      "position": [
+        -15.80423358949562,
+        15.957570233813593
+      ],
+      "velocity": [
+        -32.38475206932498,
+        22.028146035165513
+      ],
+      "window": 5,
+      "seed": 843257897
+    }
+  ]
+}

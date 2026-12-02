@@ -66,6 +66,8 @@ class PulseEnv(RetentionEnv):
             "empty_wrist_directions" in options
             or "empty_release_roll" in options
             or "empty_release_pitch" in options
+            or "empty_pitch_waypoint" in options
+            or "empty_pitch_ready_gap" in options
             or options.get("empty_stepped_pitch")
             or shift_lift
         ):
@@ -83,6 +85,8 @@ class PulseEnv(RetentionEnv):
                 shift_lift,
                 options.get("empty_release_pitch"),
                 options.get("empty_stepped_pitch", False),
+                options.get("empty_pitch_waypoint"),
+                options.get("empty_pitch_ready_gap"),
             )
             info["preparation"] = self.preparation
         return self.obs(), info

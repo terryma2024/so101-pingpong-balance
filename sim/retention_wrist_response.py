@@ -74,6 +74,12 @@ class WristResponse:
             raise ValueError("invalid entry speed")
         self.admitted = True
         self.initial = None
+        self.roll_travel = config.get("roll_travel_counts")
+        if self.roll_travel is not None and (
+            not isinstance(self.roll_travel, int) or not 1 <= self.roll_travel <= 24
+        ):
+            raise ValueError("invalid stage roll travel")
+        self.roll_target = None
         self.stroke = 0
         self.readings = [None, None]
 
@@ -88,6 +94,7 @@ class WristResponse:
             return action
         if tick in (0, self.change):
             stage = int(tick != 0)
+            self.roll_target = None
             if not 0 <= obs[8] <= 0.20:
                 self.stroke = 0
                 return action
@@ -106,7 +113,16 @@ class WristResponse:
             self.readings[stage] = values
             tree = self.second[self.stroke] if stage else self.first
             self.stroke = select(tree, values)
+            direction = STROKES[self.stroke][0]
+            if self.roll_travel is not None and direction is not None:
+                measured = 2089 + round(obs[10] * 3) + enc[0]
+                # The calibrated roll plateaus trail the target by 5 or 7 counts.
+                offset = self.roll_travel + (5 if direction > 0 else 7)
+                self.roll_target = np.clip(measured + direction * offset, 2076, 2106)
         for j, u in enumerate(STROKES[self.stroke]):
             if u is not None:
                 action[j] = u
+        if self.roll_target is not None:
+            goal = 2089 + round(obs[10] * 3) + round(obs[6] * 32)
+            action[0] = np.clip(self.roll_target - goal, -2, 2) / 2
         return action
