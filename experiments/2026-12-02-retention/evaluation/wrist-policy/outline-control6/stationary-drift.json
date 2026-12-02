@@ -1,0 +1,207 @@
+{
+  "real_max_mm": {
+    "center-brake-release": 0.8743286928136174,
+    "nov30-brake-release": 0.5930962075205729,
+    "pitch-passive-push": 0.29991084556888786
+  },
+  "max_mm": [
+    {
+      "model": "opt-5-37",
+      "record": "center-brake-release",
+      "cpu": 0.0573307660200867,
+      "gpu": 0.10179705039259937
+    },
+    {
+      "model": "opt-5-37",
+      "record": "nov30-brake-release",
+      "cpu": 0.14231648302765657,
+      "gpu": 0.19519171792881693
+    },
+    {
+      "model": "opt-5-37",
+      "record": "pitch-passive-push",
+      "cpu": 0.04894491006648752,
+      "gpu": 0.162211453709461
+    },
+    {
+      "model": "opt-6-70",
+      "record": "center-brake-release",
+      "cpu": 0.05627033743383228,
+      "gpu": 0.10179673984216829
+    },
+    {
+      "model": "opt-6-70",
+      "record": "nov30-brake-release",
+      "cpu": 0.13955930167142697,
+      "gpu": 0.19279001643822466
+    },
+    {
+      "model": "opt-6-70",
+      "record": "pitch-passive-push",
+      "cpu": 0.04785770805832872,
+      "gpu": 0.15116604503297962
+    },
+    {
+      "model": "opt-6-125",
+      "record": "center-brake-release",
+      "cpu": 0.06346490728124493,
+      "gpu": 0.11339502590809215
+    },
+    {
+      "model": "opt-6-125",
+      "record": "nov30-brake-release",
+      "cpu": 0.15812436011128442,
+      "gpu": 0.21574014492211202
+    },
+    {
+      "model": "opt-6-125",
+      "record": "pitch-passive-push",
+      "cpu": 0.054085163295753746,
+      "gpu": 0.18478205970984216
+    },
+    {
+      "model": "opt-6-32",
+      "record": "center-brake-release",
+      "cpu": 0.06497941837504809,
+      "gpu": 0.1172253975034892
+    },
+    {
+      "model": "opt-6-32",
+      "record": "nov30-brake-release",
+      "cpu": 0.16105415311614404,
+      "gpu": 0.2240881441089726
+    },
+    {
+      "model": "opt-6-32",
+      "record": "pitch-passive-push",
+      "cpu": 0.05368161304573135,
+      "gpu": 0.18559344709769746
+    },
+    {
+      "model": "opt-4-58",
+      "record": "center-brake-release",
+      "cpu": 0.05320668584794065,
+      "gpu": 0.09667523544979736
+    },
+    {
+      "model": "opt-4-58",
+      "record": "nov30-brake-release",
+      "cpu": 0.13190980975740935,
+      "gpu": 0.18177625983637244
+    },
+    {
+      "model": "opt-4-58",
+      "record": "pitch-passive-push",
+      "cpu": 0.04532375492512112,
+      "gpu": 0.026463100584438026
+    },
+    {
+      "model": "opt-5-9",
+      "record": "center-brake-release",
+      "cpu": 0.0507063798087839,
+      "gpu": 0.09149825027161747
+    },
+    {
+      "model": "opt-5-9",
+      "record": "nov30-brake-release",
+      "cpu": 0.12594862329013803,
+      "gpu": 0.17344364468622056
+    },
+    {
+      "model": "opt-5-9",
+      "record": "pitch-passive-push",
+      "cpu": 0.042972140346969404,
+      "gpu": 0.02284525587607537
+    },
+    {
+      "model": "opt-4-84",
+      "record": "center-brake-release",
+      "cpu": 0.0741260687546187,
+      "gpu": 0.1328696653765718
+    },
+    {
+      "model": "opt-4-84",
+      "record": "nov30-brake-release",
+      "cpu": 0.18406913665773472,
+      "gpu": 0.2500487640107614
+    },
+    {
+      "model": "opt-4-84",
+      "record": "pitch-passive-push",
+      "cpu": 0.06301592551385465,
+      "gpu": 0.1847738136336466
+    },
+    {
+      "model": "opt-6-94",
+      "record": "center-brake-release",
+      "cpu": 0.0609717772924487,
+      "gpu": 0.10907686622883386
+    },
+    {
+      "model": "opt-6-94",
+      "record": "nov30-brake-release",
+      "cpu": 0.15075621761628769,
+      "gpu": 0.21183295232684063
+    },
+    {
+      "model": "opt-6-94",
+      "record": "pitch-passive-push",
+      "cpu": 0.05067864044880428,
+      "gpu": 0.18412652668270557
+    },
+    {
+      "model": "opt-6-69",
+      "record": "center-brake-release",
+      "cpu": 0.06419870628234962,
+      "gpu": 0.11734218909640058
+    },
+    {
+      "model": "opt-6-69",
+      "record": "nov30-brake-release",
+      "cpu": 0.158260465642319,
+      "gpu": 0.22112415808173735
+    },
+    {
+      "model": "opt-6-69",
+      "record": "pitch-passive-push",
+      "cpu": 0.052966263020748236,
+      "gpu": 0.18542989028567533
+    },
+    {
+      "model": "opt-6-77",
+      "record": "center-brake-release",
+      "cpu": 0.0657130887128453,
+      "gpu": 0.11739647778697937
+    },
+    {
+      "model": "opt-6-77",
+      "record": "nov30-brake-release",
+      "cpu": 0.1636946637350881,
+      "gpu": 0.22243333527722486
+    },
+    {
+      "model": "opt-6-77",
+      "record": "pitch-passive-push",
+      "cpu": 0.05627050914485416,
+      "gpu": 0.18474057846515127
+    },
+    {
+      "model": "opt-6-43",
+      "record": "center-brake-release",
+      "cpu": 0.05262271808815808,
+      "gpu": 0.09402247994490721
+    },
+    {
+      "model": "opt-6-43",
+      "record": "nov30-brake-release",
+      "cpu": 0.13087505111301995,
+      "gpu": 0.1801266675866398
+    },
+    {
+      "model": "opt-6-43",
+      "record": "pitch-passive-push",
+      "cpu": 0.04520699897319173,
+      "gpu": 0.026187994402006212
+    }
+  ]
+}

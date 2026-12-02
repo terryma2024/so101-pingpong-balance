@@ -17,22 +17,36 @@ from sim.train_retention_pulse import finish_batch, outcome
 
 
 class MaskedWrist:
-    def __init__(self, actor, mask):
+    def __init__(self, actor, mask, frames=1):
         self.actor = actor
         self.mask = np.asarray(mask)
+        self.remaining = frames if frames > 1 else 0
+        self.waited = 0
+        self.latest = -np.inf
 
     @property
     def started(self):
-        return self.actor.started if self.mask[1] else None
+        if not self.mask[1] or self.actor.started is None:
+            return None
+        return self.waited + self.actor.started
 
     def step(self, obs):
+        if self.remaining:
+            stamp = self.waited / 30 - float(obs[8])
+            if stamp > self.latest + 1e-5:
+                self.remaining -= 1
+                self.latest = stamp
+            if self.remaining:
+                self.actor.warm(obs)
+                self.waited += 1
+                return np.zeros(2)
         return np.asarray(self.actor.step(obs)) * self.mask
 
 
 def prepare(job):
     task, mask = job
     e, actor, obs, _ = prepare_takeover(task, condition_deadband=True, horizon=300)
-    return e, MaskedWrist(actor, mask), obs
+    return e, MaskedWrist(actor, mask[:2], mask[2] if len(mask) > 2 else 1), obs
 
 
 def cpu(job):
@@ -44,10 +58,12 @@ def cpu(job):
             return outcome(e)
 
 
-def paired_axes(cases, cfg, workers, reference=None):
+def paired_axes(cases, cfg, workers, reference=None, *, wait_frames=None):
     masks = {"fixed": (0, 0), "roll": (1, 0), "pitch": (0, 1), "both": (1, 1)}
     if reference is not None:
         masks["reference"] = (1, 1)
+    if wait_frames:
+        masks["wait"] = (1, 1, wait_frames)
     jobs = [
         (
             (

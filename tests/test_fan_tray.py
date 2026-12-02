@@ -12,6 +12,27 @@ from sim.env import ARM_JOINTS, BalanceEnv
 
 
 class FanTrayTest(unittest.TestCase):
+    def test_optional_rim_rise_joins_at_the_core_and_preserves_thickness(self):
+        from sim.retention_surface import fan_spec
+
+        for rise in (-0.0012, 0, 0.0012):
+            spec = fan_spec(rise)
+            for i in (0, 12, 24, 48, 72):
+                vertices = np.array(spec.mesh(f"rim_{i}").uservert).reshape(-1, 3)
+                lower, upper = vertices[:4], vertices[4:8]
+                np.testing.assert_allclose(upper[:, 2] - lower[:, 2], 0.00171, atol=1e-8)
+                np.testing.assert_allclose(upper[[0, 3], 2], 0.00171 / 2, atol=1e-8)
+                if i % 24 == 0:
+                    self.assertAlmostEqual(upper[1, 2], 0.00171 / 2 + rise, places=8)
+
+        spec = fan_spec(0.0006, rim_width_m=0.008)
+        for i in (0, 12):
+            base = np.array(spec.mesh(f"rim_{i}").uservert).reshape(-1, 3)[4:8]
+            band = np.array(spec.mesh(f"rim_{i}_edge").uservert).reshape(-1, 3)[4:8]
+            np.testing.assert_allclose(base[[1, 2]], band[[0, 3]], atol=1e-8)
+            np.testing.assert_allclose(base[:, 2], 0.00171 / 2, atol=1e-8)
+            np.testing.assert_allclose(band[[1, 2], 2], 0.00171 / 2 + 0.0006, atol=1e-8)
+
     def test_measured_mount_recovers_laser_span_and_camera_after_reset(self):
         env = BalanceEnv(tray="fan", measured_mount=True, domain_rand=True, cam_rand=0)
         self.addCleanup(env.close)

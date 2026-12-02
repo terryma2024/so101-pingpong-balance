@@ -8,6 +8,28 @@ from sim.retention_pulse import LOADED_PULSE
 
 
 class EdgePulseTest(unittest.TestCase):
+    def test_first_look_brake_uses_fresh_initial_position_only(self):
+        cfg = {
+            "parameters": INITIAL.tolist(),
+            "pulse_gate": [10, 0.35, 4, -2],
+            "enabled": True,
+            "lateral_first_look": True,
+            "lateral_stroke": [18, 12, 0.8, 8, -24, 2320, 8, 0, 2354],
+        }
+        obs = self.obs()
+        obs[:4] = [0.65, 0.15, 0, 0]
+        obs[9] = 1
+        actor = EdgePulseFeedback(cfg)
+        actor.step(obs)
+        self.assertEqual(actor.lateral.started, 0)
+        for initial in ([0.65, 0.15, -0.5, 0], [0.3, 0.65, 0, 0]):
+            actor = EdgePulseFeedback(cfg)
+            obs[:4] = initial
+            actor.step(obs)
+            obs[:4] = [0.65, 0.15, 0.5, 0]
+            actor.step(obs)
+            self.assertIsNone(actor.lateral.started)
+
     def actor(self, enabled=True):
         return EdgePulseFeedback(
             {

@@ -1,0 +1,3198 @@
+{
+  "modes": {
+    "axes": {
+      "passed": {
+        "mix-4-56": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-123": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-2-88": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-107": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-109": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-58": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-108": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-106": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-127": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-96": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-19": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-74": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-101": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-148": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-69": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-141": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-82": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-104": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-91": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-33": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-136": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-112": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-128": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-118": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-123": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-67": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-73": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-66": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-129": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-124": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-88": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-54": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-36": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": true,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-4": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-1-144": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-118": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-129": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-2-79": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-76": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-4": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-113": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-134": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-21": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-2-58": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-58": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-92": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-47": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-16": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-8": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        },
+        "mix-3-93": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": true,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": false,
+          "center-grade-release/gpu": false
+        }
+      },
+      "accepted": []
+    },
+    "grade": {
+      "passed": {
+        "mix-4-56": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-123": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-2-88": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-107": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-109": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-58": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-108": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-106": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-127": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-96": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-19": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-74": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-101": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-148": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-69": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-141": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-82": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-104": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-91": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-33": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-136": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-112": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-128": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-118": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-123": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-67": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-73": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-66": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-129": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-124": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-88": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-54": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-36": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-4": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-1-144": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-118": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-129": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-2-79": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-76": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-4": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-113": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-134": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-21": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-2-58": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-58": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-92": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-47": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-16": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-8": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-93": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        }
+      },
+      "accepted": []
+    },
+    "both": {
+      "passed": {
+        "mix-4-56": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-123": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-2-88": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-107": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-109": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-58": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-108": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-106": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-127": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-96": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-19": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-74": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-101": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-148": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-69": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-141": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-82": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-104": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-91": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-33": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-136": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-112": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-128": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-118": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-123": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-67": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-73": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-66": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-129": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-124": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-88": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-54": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-36": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-4-4": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-1-144": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-118": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-129": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-2-79": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-76": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-4": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-113": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-134": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-21": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-2-58": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-58": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-92": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-47": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-16": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-8": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        },
+        "mix-3-93": {
+          "center-brake-push/cpu": true,
+          "center-brake-push/gpu": true,
+          "nov30-lifted-pulse-real/cpu": true,
+          "nov30-lifted-pulse-real/gpu": true,
+          "advanced-preload-push/cpu": true,
+          "advanced-preload-push/gpu": true,
+          "static-right-onset/cpu": true,
+          "static-right-onset/gpu": true,
+          "quiet": true,
+          "center-early-real/cpu": false,
+          "center-early-real/gpu": false,
+          "center-grade-release/cpu": true,
+          "center-grade-release/gpu": true
+        }
+      },
+      "accepted": []
+    }
+  },
+  "scenarios": {
+    "axes/center-early-real": {
+      "record": {
+        "q": [
+          1.010989010989011,
+          -37.142857142857146,
+          15.428571428571429,
+          25.054945054945055,
+          3.6483516483516483
+        ],
+        "pos": [
+          35.72143538856631,
+          12.01720225448091
+        ],
+        "v": [
+          66.97862758486355,
+          17.430334168782004
+        ],
+        "times": [
+          0.06000400198623538,
+          0.16002215798012911,
+          0.25994170798454436,
+          0.359982854956761,
+          0.4600698159565218,
+          0.5603180259722285,
+          0.6603073199884966,
+          0.7600381139572709,
+          0.8640882280096411,
+          0.9640552729624323,
+          1.1640819769608788,
+          1.2640359399747103,
+          1.364040625959169,
+          1.464096026008483,
+          1.5640869079879485,
+          1.6640711909648962,
+          1.7640296139661222,
+          1.8640696449810639,
+          1.9640880229789763,
+          2.0641006979648955,
+          2.164094120999798,
+          2.26408523400547,
+          2.3681118219764903,
+          2.468112017996609,
+          2.5681316879717633,
+          2.6680735609633848,
+          2.7682133649731986,
+          2.868081493980717,
+          2.968080818981398,
+          3.068518157969229,
+          3.16851521496661,
+          3.2684884859854355,
+          3.368508908993099,
+          3.4685011789924465,
+          3.5684365809801966
+        ],
+        "xy": [
+          [
+            38.815758106195595,
+            12.534004817046892
+          ],
+          [
+            43.48129571555944,
+            12.321150977309546
+          ],
+          [
+            47.19812810046642,
+            11.68728533702848
+          ],
+          [
+            53.45281639225354,
+            13.483960078703898
+          ],
+          [
+            58.4909609394067,
+            14.81018013290764
+          ],
+          [
+            62.75662988939534,
+            16.898032043183576
+          ],
+          [
+            65.87624019858585,
+            17.443365236095303
+          ],
+          [
+            70.11248738741209,
+            19.32847444322765
+          ],
+          [
+            73.05417546138843,
+            21.809595002573076
+          ],
+          [
+            75.04816286781163,
+            24.41309820157433
+          ],
+          [
+            78.46321394378998,
+            29.438391892035206
+          ],
+          [
+            79.16172373503805,
+            32.600217265458504
+          ],
+          [
+            79.58603639001893,
+            35.61558863821947
+          ],
+          [
+            79.02022224909587,
+            38.13995599346296
+          ],
+          [
+            78.60206692009251,
+            41.60518252885119
+          ],
+          [
+            75.06502373513203,
+            43.101868456555955
+          ],
+          [
+            74.26876543442874,
+            46.40377359026991
+          ],
+          [
+            72.02899586017313,
+            49.174414290775914
+          ],
+          [
+            71.83401450683323,
+            54.47217946449839
+          ],
+          [
+            68.18751264539597,
+            55.58290215387985
+          ],
+          [
+            65.39092685127854,
+            56.68277299728639
+          ],
+          [
+            63.41832369324594,
+            58.3625785531747
+          ],
+          [
+            62.742338290453326,
+            61.39856654112144
+          ],
+          [
+            60.173232684591866,
+            62.14243974407189
+          ],
+          [
+            59.58353536145998,
+            66.18486507011228
+          ],
+          [
+            58.64617264395428,
+            69.79623039957696
+          ],
+          [
+            56.58674745941137,
+            71.77692036037062
+          ],
+          [
+            53.945705630084404,
+            73.93585067762002
+          ],
+          [
+            51.22233149939429,
+            76.16785828879055
+          ],
+          [
+            47.149059996029344,
+            78.2557072429744
+          ],
+          [
+            45.52592807441685,
+            81.6838412425551
+          ],
+          [
+            42.45818409721211,
+            85.02661098035604
+          ],
+          [
+            39.08511709784359,
+            88.6682116389763
+          ],
+          [
+            34.02157214100749,
+            91.90646244826135
+          ],
+          [
+            29.351995959578588,
+            96.24440300404416
+          ]
+        ],
+        "bounds": [
+          3.5684365809801966,
+          3.8721946299565024
+        ],
+        "horizon": 5.372194629956502,
+        "prefix_frames": [
+          155,
+          156,
+          157
+        ]
+      },
+      "delta_deg": [
+        -0.0,
+        -0.0
+      ]
+    },
+    "axes/center-grade-release": {
+      "record": {
+        "q": [
+          1.010989010989011,
+          -36.967032967032964,
+          15.340659340659341,
+          25.054945054945055,
+          2.32967032967033
+        ],
+        "pos": [
+          7.081944101883157,
+          6.066741867840918
+        ],
+        "v": [
+          13.33340314184051,
+          10.196047350574611
+        ],
+        "times": [
+          0.05985599899664521,
+          0.15984388898592441,
+          0.2598433010070585,
+          0.35981734001776206,
+          0.4598903719824739,
+          0.5599108940013684,
+          0.6118589599872939,
+          0.8118398359883576,
+          0.9118609200022183,
+          1.011843388006091,
+          1.1118297379952855,
+          1.211869385014288
+        ],
+        "xy": [
+          [
+            8.989954578327978,
+            6.751758581646523
+          ],
+          [
+            11.735306270002997,
+            7.519118005495181
+          ],
+          [
+            16.585682992399366,
+            9.721394171130637
+          ],
+          [
+            20.56508692626429,
+            10.758669397972023
+          ],
+          [
+            26.006011479310555,
+            12.659868714852209
+          ],
+          [
+            32.2416070673471,
+            15.466958545839887
+          ],
+          [
+            35.1079700999464,
+            16.667921722304072
+          ],
+          [
+            52.16808481559734,
+            25.286821018810855
+          ],
+          [
+            61.57219555701139,
+            30.102037759889726
+          ],
+          [
+            71.80869954752316,
+            35.278033355918765
+          ],
+          [
+            82.07433978374965,
+            40.314941513389336
+          ],
+          [
+            89.7037601709526,
+            41.26218493197106
+          ]
+        ],
+        "bounds": [
+          1.211869385014288,
+          1.4638711960078217
+        ],
+        "horizon": 2.9638711960078217,
+        "prefix_frames": [
+          472,
+          473,
+          474
+        ]
+      },
+      "delta_deg": [
+        -0.0,
+        -0.0
+      ]
+    },
+    "grade/center-early-real": {
+      "record": {
+        "q": [
+          1.010989010989011,
+          -37.142857142857146,
+          15.428571428571429,
+          25.054945054945055,
+          3.6483516483516483
+        ],
+        "pos": [
+          36.4457221751633,
+          12.085574796972436
+        ],
+        "v": [
+          67.45702004151049,
+          17.174840679050515
+        ],
+        "times": [
+          0.06000400198623538,
+          0.16002215798012911,
+          0.25994170798454436,
+          0.359982854956761,
+          0.4600698159565218,
+          0.5603180259722285,
+          0.6603073199884966,
+          0.7600381139572709,
+          0.8640882280096411,
+          0.9640552729624323,
+          1.1640819769608788,
+          1.2640359399747103,
+          1.364040625959169,
+          1.464096026008483,
+          1.5640869079879485,
+          1.6640711909648962,
+          1.7640296139661222,
+          1.8640696449810639,
+          1.9640880229789763,
+          2.0641006979648955,
+          2.164094120999798,
+          2.26408523400547,
+          2.3681118219764903,
+          2.468112017996609,
+          2.5681316879717633,
+          2.6680735609633848,
+          2.7682133649731986,
+          2.868081493980717,
+          2.968080818981398,
+          3.068518157969229,
+          3.16851521496661,
+          3.2684884859854355,
+          3.368508908993099,
+          3.4685011789924465,
+          3.5684365809801966
+        ],
+        "xy": [
+          [
+            39.554703852988574,
+            12.591054310771622
+          ],
+          [
+            44.23339005987864,
+            12.367279260119487
+          ],
+          [
+            47.9547003649044,
+            11.727525754984423
+          ],
+          [
+            54.243607592823054,
+            13.49707809834695
+          ],
+          [
+            59.30576896967121,
+            14.801581180553839
+          ],
+          [
+            63.5999949242548,
+            16.8643229725047
+          ],
+          [
+            66.72954739008219,
+            17.397392060678733
+          ],
+          [
+            70.98969114491214,
+            19.25780817428341
+          ],
+          [
+            73.95905083923225,
+            21.713250619168875
+          ],
+          [
+            75.98077836896206,
+            24.292523324106384
+          ],
+          [
+            79.44834221051715,
+            29.27127298854451
+          ],
+          [
+            80.1792020251471,
+            32.40800975358973
+          ],
+          [
+            80.63429170639147,
+            35.400129433919915
+          ],
+          [
+            80.09408080369522,
+            37.90826974226161
+          ],
+          [
+            79.71112133801734,
+            41.35005511540022
+          ],
+          [
+            76.18799651390832,
+            42.849437567069856
+          ],
+          [
+            75.4249353088965,
+            46.131164145773866
+          ],
+          [
+            73.21189225631248,
+            48.8914050959234
+          ],
+          [
+            73.07073829326481,
+            54.15320158903238
+          ],
+          [
+            69.43220446852109,
+            55.27195565603099
+          ],
+          [
+            66.64353120639052,
+            56.37655428881691
+          ],
+          [
+            64.68534645183698,
+            58.053874851466226
+          ],
+          [
+            64.03931451559234,
+            61.07288352247634
+          ],
+          [
+            61.47366329258912,
+            61.8236444657973
+          ],
+          [
+            60.924165931334535,
+            65.8426760443825
+          ],
+          [
+            60.021951644426444,
+            69.43530301631847
+          ],
+          [
+            57.97878799048808,
+            71.41351902725941
+          ],
+          [
+            55.354216465209305,
+            73.57213450902373
+          ],
+          [
+            52.64730047814882,
+            75.80426405717233
+          ],
+          [
+            48.584773671781434,
+            77.90067371629337
+          ],
+          [
+            46.992052250724534,
+            81.31708595325917
+          ],
+          [
+            43.94919841474253,
+            84.65704899869193
+          ],
+          [
+            40.60228687834257,
+            88.29670638296136
+          ],
+          [
+            35.55353749512061,
+            91.54603804137354
+          ],
+          [
+            30.90959085855467,
+            95.88826373529139
+          ]
+        ],
+        "bounds": [
+          3.5684365809801966,
+          3.8721946299565024
+        ],
+        "horizon": 5.372194629956502,
+        "prefix_frames": [
+          155,
+          156,
+          157
+        ]
+      },
+      "delta_deg": [
+        -0.09825612391773503,
+        -0.10950033956856212
+      ]
+    },
+    "grade/center-grade-release": {
+      "record": {
+        "q": [
+          1.010989010989011,
+          -36.967032967032964,
+          15.340659340659341,
+          25.054945054945055,
+          2.32967032967033
+        ],
+        "pos": [
+          7.424697313347813,
+          6.433418214382766
+        ],
+        "v": [
+          13.497206402710512,
+          10.015978709035377
+        ],
+        "times": [
+          0.05985599899664521,
+          0.15984388898592441,
+          0.2598433010070585,
+          0.35981734001776206,
+          0.4598903719824739,
+          0.5599108940013684,
+          0.6118589599872939,
+          0.8118398359883576,
+          0.9118609200022183,
+          1.011843388006091,
+          1.1118297379952855,
+          1.211869385014288
+        ],
+        "xy": [
+          [
+            9.347471412268192,
+            7.097767133956452
+          ],
+          [
+            12.111375150304397,
+            7.8368050449245334
+          ],
+          [
+            17.002834125294978,
+            9.982856317571075
+          ],
+          [
+            21.00653116453403,
+            10.979050325226474
+          ],
+          [
+            26.484618801039154,
+            12.820249986418128
+          ],
+          [
+            32.76790855542913,
+            15.553326400266036
+          ],
+          [
+            35.65452434665057,
+            16.720639117685717
+          ],
+          [
+            52.84329749590283,
+            25.124405777498456
+          ],
+          [
+            62.31291991396445,
+            29.817538117394392
+          ],
+          [
+            72.61500406326414,
+            34.8587246834273
+          ],
+          [
+            82.93936263843968,
+            39.75916706209505
+          ],
+          [
+            90.57543910867261,
+            40.626834557872655
+          ]
+        ],
+        "bounds": [
+          1.211869385014288,
+          1.4638711960078217
+        ],
+        "horizon": 2.9638711960078217,
+        "prefix_frames": [
+          472,
+          473,
+          474
+        ]
+      },
+      "delta_deg": [
+        -0.08851694429007262,
+        -0.059415237553820444
+      ]
+    },
+    "both/center-early-real": {
+      "record": {
+        "q": [
+          1.010989010989011,
+          -37.142857142857146,
+          15.428571428571429,
+          25.054945054945055,
+          3.6483516483516483
+        ],
+        "pos": [
+          35.72143538856631,
+          12.01720225448091
+        ],
+        "v": [
+          66.97862758486355,
+          17.430334168782004
+        ],
+        "times": [
+          0.06000400198623538,
+          0.16002215798012911,
+          0.25994170798454436,
+          0.359982854956761,
+          0.4600698159565218,
+          0.5603180259722285,
+          0.6603073199884966,
+          0.7600381139572709,
+          0.8640882280096411,
+          0.9640552729624323,
+          1.1640819769608788,
+          1.2640359399747103,
+          1.364040625959169,
+          1.464096026008483,
+          1.5640869079879485,
+          1.6640711909648962,
+          1.7640296139661222,
+          1.8640696449810639,
+          1.9640880229789763,
+          2.0641006979648955,
+          2.164094120999798,
+          2.26408523400547,
+          2.3681118219764903,
+          2.468112017996609,
+          2.5681316879717633,
+          2.6680735609633848,
+          2.7682133649731986,
+          2.868081493980717,
+          2.968080818981398,
+          3.068518157969229,
+          3.16851521496661,
+          3.2684884859854355,
+          3.368508908993099,
+          3.4685011789924465,
+          3.5684365809801966
+        ],
+        "xy": [
+          [
+            38.815758106195595,
+            12.534004817046892
+          ],
+          [
+            43.48129571555944,
+            12.321150977309546
+          ],
+          [
+            47.19812810046642,
+            11.68728533702848
+          ],
+          [
+            53.45281639225354,
+            13.483960078703898
+          ],
+          [
+            58.4909609394067,
+            14.81018013290764
+          ],
+          [
+            62.75662988939534,
+            16.898032043183576
+          ],
+          [
+            65.87624019858585,
+            17.443365236095303
+          ],
+          [
+            70.11248738741209,
+            19.32847444322765
+          ],
+          [
+            73.05417546138843,
+            21.809595002573076
+          ],
+          [
+            75.04816286781163,
+            24.41309820157433
+          ],
+          [
+            78.46321394378998,
+            29.438391892035206
+          ],
+          [
+            79.16172373503805,
+            32.600217265458504
+          ],
+          [
+            79.58603639001893,
+            35.61558863821947
+          ],
+          [
+            79.02022224909587,
+            38.13995599346296
+          ],
+          [
+            78.60206692009251,
+            41.60518252885119
+          ],
+          [
+            75.06502373513203,
+            43.101868456555955
+          ],
+          [
+            74.26876543442874,
+            46.40377359026991
+          ],
+          [
+            72.02899586017313,
+            49.174414290775914
+          ],
+          [
+            71.83401450683323,
+            54.47217946449839
+          ],
+          [
+            68.18751264539597,
+            55.58290215387985
+          ],
+          [
+            65.39092685127854,
+            56.68277299728639
+          ],
+          [
+            63.41832369324594,
+            58.3625785531747
+          ],
+          [
+            62.742338290453326,
+            61.39856654112144
+          ],
+          [
+            60.173232684591866,
+            62.14243974407189
+          ],
+          [
+            59.58353536145998,
+            66.18486507011228
+          ],
+          [
+            58.64617264395428,
+            69.79623039957696
+          ],
+          [
+            56.58674745941137,
+            71.77692036037062
+          ],
+          [
+            53.945705630084404,
+            73.93585067762002
+          ],
+          [
+            51.22233149939429,
+            76.16785828879055
+          ],
+          [
+            47.149059996029344,
+            78.2557072429744
+          ],
+          [
+            45.52592807441685,
+            81.6838412425551
+          ],
+          [
+            42.45818409721211,
+            85.02661098035604
+          ],
+          [
+            39.08511709784359,
+            88.6682116389763
+          ],
+          [
+            34.02157214100749,
+            91.90646244826135
+          ],
+          [
+            29.351995959578588,
+            96.24440300404416
+          ]
+        ],
+        "bounds": [
+          3.5684365809801966,
+          3.8721946299565024
+        ],
+        "horizon": 5.372194629956502,
+        "prefix_frames": [
+          155,
+          156,
+          157
+        ]
+      },
+      "delta_deg": [
+        -0.09825612391773503,
+        -0.10950033956856212
+      ]
+    },
+    "both/center-grade-release": {
+      "record": {
+        "q": [
+          1.010989010989011,
+          -36.967032967032964,
+          15.340659340659341,
+          25.054945054945055,
+          2.32967032967033
+        ],
+        "pos": [
+          7.081944101883157,
+          6.066741867840918
+        ],
+        "v": [
+          13.33340314184051,
+          10.196047350574611
+        ],
+        "times": [
+          0.05985599899664521,
+          0.15984388898592441,
+          0.2598433010070585,
+          0.35981734001776206,
+          0.4598903719824739,
+          0.5599108940013684,
+          0.6118589599872939,
+          0.8118398359883576,
+          0.9118609200022183,
+          1.011843388006091,
+          1.1118297379952855,
+          1.211869385014288
+        ],
+        "xy": [
+          [
+            8.989954578327978,
+            6.751758581646523
+          ],
+          [
+            11.735306270002997,
+            7.519118005495181
+          ],
+          [
+            16.585682992399366,
+            9.721394171130637
+          ],
+          [
+            20.56508692626429,
+            10.758669397972023
+          ],
+          [
+            26.006011479310555,
+            12.659868714852209
+          ],
+          [
+            32.2416070673471,
+            15.466958545839887
+          ],
+          [
+            35.1079700999464,
+            16.667921722304072
+          ],
+          [
+            52.16808481559734,
+            25.286821018810855
+          ],
+          [
+            61.57219555701139,
+            30.102037759889726
+          ],
+          [
+            71.80869954752316,
+            35.278033355918765
+          ],
+          [
+            82.07433978374965,
+            40.314941513389336
+          ],
+          [
+            89.7037601709526,
+            41.26218493197106
+          ]
+        ],
+        "bounds": [
+          1.211869385014288,
+          1.4638711960078217
+        ],
+        "horizon": 2.9638711960078217,
+        "prefix_frames": [
+          472,
+          473,
+          474
+        ]
+      },
+      "delta_deg": [
+        -0.08851694429007262,
+        -0.059415237553820444
+      ]
+    }
+  }
+}

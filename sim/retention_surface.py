@@ -12,7 +12,28 @@ RELIEF = 0.004
 GRID = 25
 
 
-def fan_spec():
+def rim_height(xy, rise, width=None):
+    """Height of the optional annulus or narrow edge band, in metres."""
+    xy = np.asarray(xy)
+    radial = np.linalg.norm(xy)
+    extent = np.max(np.abs(xy))
+    if extent <= HALF:
+        return 0.0
+    if width is None:
+        return rise * (extent - HALF) / (fan_tray.OUTER_RADIUS - HALF)
+    outer = fan_tray.edge_radius(np.arctan2(xy[1], xy[0]))
+    band = min(width, 0.85 * (outer - HALF * radial / extent))
+    return rise * np.clip((radial - outer + band) / band, 0.0, 1.0)
+
+
+def fan_spec(rim_rise_m=0.0, rim_width_m=None):
+    """Compile an optional continuous rise from the core boundary to each lobe tip."""
+    if not np.isfinite(rim_rise_m) or abs(rim_rise_m) >= RELIEF:
+        raise ValueError("outer fan rise exceeds the height-field range")
+    if rim_width_m is not None and not (
+        0 < rim_width_m <= fan_tray.OUTER_RADIUS - HALF
+    ):
+        raise ValueError("invalid edge band width")
     tree = fan_tray.build()
     frame = tree.find(".//frame")
     asset = tree.find("asset")
@@ -45,11 +66,26 @@ def fan_spec():
     dirs = np.stack((np.cos(rays), np.sin(rays)), axis=1)
     outer = dirs * np.array([fan_tray.edge_radius(a) for a in rays])[:, None]
     inner = dirs * (HALF / np.max(abs(dirs), axis=1))[:, None]
+    if rim_width_m is not None:
+        widths = np.minimum(rim_width_m, 0.85 * np.linalg.norm(outer - inner, axis=1))
+        band = outer - dirs * widths[:, None]
     for i in range(len(rays)):
         j = (i + 1) % len(rays)
         name = f"rim_{i}"
-        fan_tray.add_prism(asset, name, [inner[i], outer[i], outer[j], inner[j]])
-        ET.SubElement(frame, "geom", name=name, type="mesh", mesh=name, **common)
+        rings = (
+            [(name, inner, outer)]
+            if rim_width_m is None
+            else [(name, inner, band), (name + "_edge", band, outer)]
+        )
+        for part, start, end in rings:
+            polygon = [start[i], end[i], end[j], start[j]]
+            heights = (
+                [rim_height(point, rim_rise_m, rim_width_m) for point in polygon]
+                if rim_rise_m
+                else None
+            )
+            fan_tray.add_prism(asset, part, polygon, elevations=heights)
+            ET.SubElement(frame, "geom", name=part, type="mesh", mesh=part, **common)
     return mujoco.MjSpec.from_string(
         ET.tostring(tree, encoding="unicode"),
         assets={

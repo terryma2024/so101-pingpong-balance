@@ -56,7 +56,10 @@ def reset(r, physics, spin):
             "center_offset_m": physics[9],
             "interior_tilt_m": physics[10:12],
             "local_relief_m": physics[12:] if len(physics) > 12 else None,
-            "grade_deg": ENV.base_grade + [dq[4], -sum(dq[1:4])] + physics[4:6],
+            "grade_deg": ENV.base_grade
+            + [dq[4], -sum(dq[1:4])]
+            + physics[4:6]
+            + np.asarray(r.get("observed_grade_delta", [0.0, 0.0])),
             "start_counts": [2089, 2344],
             "hold_counts": [2089, 2344],
             "contact": Contact(*physics[:4]),

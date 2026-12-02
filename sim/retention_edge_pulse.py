@@ -12,7 +12,7 @@ from sim.retention_pulse import LOADED_PULSE
 class LateralStroke:
     """Two ordinary wrist targets after the camera sees an outward lateral roll."""
 
-    def __init__(self, params, decision=None):
+    def __init__(self, params, decision=None, first_look=False):
         values = np.asarray(params, dtype=float)
         if values.shape != (9,) or not np.isfinite(values).all():
             raise ValueError("invalid lateral stroke")
@@ -29,6 +29,7 @@ class LateralStroke:
             ):
                 raise ValueError("invalid lateral stroke target")
         self.decision = decision
+        self.first_look = first_look
         self.decision_values = None
         self.admitted = decision is None
         self.initial_speed = None
@@ -80,8 +81,13 @@ class LateralStroke:
             if not self.admitted:
                 return None
         if self.started is None:
-            if abs(x) < self.radius or outward < max(
-                self.speed, self.ratio * abs(vy)
+            if self.first_look and tick != 0:
+                return None
+            position_only = (
+                self.first_look and tick == 0 and vx == vy == 0 and abs(x) >= abs(y)
+            )
+            if abs(x) < self.radius or (
+                not position_only and outward < max(self.speed, self.ratio * abs(vy))
             ):
                 return None
             self.started = tick
@@ -109,7 +115,11 @@ class EdgePulseFeedback:
         ):
             raise ValueError("invalid pitch pulse gate")
         self.lateral = (
-            LateralStroke(config["lateral_stroke"], config.get("lateral_decision"))
+            LateralStroke(
+                config["lateral_stroke"],
+                config.get("lateral_decision"),
+                config.get("lateral_first_look", False),
+            )
             if "lateral_stroke" in config
             else None
         )

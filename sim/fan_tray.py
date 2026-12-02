@@ -30,16 +30,19 @@ def numbers(seq):
     return " ".join(f"{v:.9g}" for v in seq)
 
 
-def add_prism(asset, name, polygon, thickness=THICKNESS, textured=False):
+def add_prism(asset, name, polygon, thickness=THICKNESS, textured=False, elevations=None):
     """Closed prism with CCW footprint. MuJoCo takes a convex hull only for contact."""
     count = len(polygon)
-    vertices = [(x, y, z) for z in (-thickness / 2, thickness / 2) for x, y in polygon]
+    heights = [0.] * count if elevations is None else elevations
+    vertices = [(x, y, z + h) for z in (-thickness / 2, thickness / 2)
+                for (x, y), h in zip(polygon, heights, strict=True)]
     faces = []
     # A face fan about the centre is valid for the star-shaped visual outline.
     # In a convex strip, the mean of its vertices lies inside the strip as well.
     cx = sum(x for x, _ in polygon) / count
     cy = sum(y for _, y in polygon) / count
-    vertices.extend([(cx, cy, -thickness / 2), (cx, cy, thickness / 2)])
+    cz = sum(heights) / count
+    vertices.extend([(cx, cy, cz - thickness / 2), (cx, cy, cz + thickness / 2)])
     for i in range(count):
         j = (i + 1) % count
         faces.extend([(2*count, j, i), (2*count+1, count+i, count+j),
