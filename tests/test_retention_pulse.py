@@ -38,6 +38,16 @@ class LoadedPulseTest(unittest.TestCase):
             self.assertGreaterEqual(self.env.goal[1], 2314)
         self.assertFalse(self.env.latched_low)
 
+    def test_low_entry_is_reserved_for_waveform_after_launch(self):
+        obs, _ = self.env.reset(
+            seed=4, options=dict(self.options, hold_counts=[2093, 2312])
+        )
+        self.assertEqual(self.env.hold_reason, "launch_window")
+        self.assertEqual(obs[9], 0)
+        self.env.step([1, 1], start_pulse=True)
+        self.assertIsNone(self.env.pulse_start)
+        self.assertEqual(list(self.env.goal), [2093, 2312])
+
     def test_dropout_mid_pulse_latches_and_is_scored(self):
         self.env.reset(seed=4, options=dict(self.options, occlusion=(0.10, 0.25)))
         for tick in range(15):

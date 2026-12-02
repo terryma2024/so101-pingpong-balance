@@ -31,7 +31,10 @@ class PulseEnv(RetentionEnv):
     goal_low = (2076, 2307)
 
     def reset(self, *, seed=None, options=None):
-        state = super().reset(seed=seed, options=options)
+        _, info = super().reset(seed=seed, options=options)
+        if self.goal[1] < RetentionEnv.goal_low[1]:
+            self.hold_reason = "launch_window"
+            self.stop_time = 0.0
         delay = int((options or {}).get("pitch_delay_ticks", 0))
         if delay not in (0, 1, 2):
             raise ValueError("expected pitch lag of zero, one or two ticks")
@@ -39,7 +42,7 @@ class PulseEnv(RetentionEnv):
         self.low_ticks = 0
         self.latched_low = False
         self.pitch_queue = deque([int(self.goal[1])] * delay)
-        return state
+        return self.obs(), info
 
     def step(self, action, *, start_pulse=False):
         action = np.asarray(action, dtype=float).copy()
