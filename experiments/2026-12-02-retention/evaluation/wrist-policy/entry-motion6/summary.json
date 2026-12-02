@@ -1,0 +1,378 @@
+{
+  "stroke-300": {
+    "fixed": {
+      "cpu": {
+        "n": 48,
+        "full": 20,
+        "gained_vs_joint": 6,
+        "lost_vs_joint": 16,
+        "mean_capped_s": 131.162
+      },
+      "gpu": {
+        "n": 48,
+        "full": 4,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 20,
+        "mean_capped_s": 28.732
+      }
+    },
+    "joint": {
+      "cpu": {
+        "n": 48,
+        "full": 30,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 188.9
+      },
+      "gpu": {
+        "n": 48,
+        "full": 24,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 152.803
+      }
+    },
+    "entry": {
+      "cpu": {
+        "n": 48,
+        "full": 30,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 188.907
+      },
+      "gpu": {
+        "n": 48,
+        "full": 24,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 152.825
+      }
+    }
+  },
+  "entry-surface-control": {
+    "fixed": {
+      "cpu": {
+        "n": 36,
+        "full": 16,
+        "gained_vs_joint": 5,
+        "lost_vs_joint": 12,
+        "mean_capped_s": 28.132
+      },
+      "gpu": {
+        "n": 36,
+        "full": 14,
+        "gained_vs_joint": 5,
+        "lost_vs_joint": 9,
+        "mean_capped_s": 24.69
+      }
+    },
+    "joint": {
+      "cpu": {
+        "n": 36,
+        "full": 23,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 39.505
+      },
+      "gpu": {
+        "n": 36,
+        "full": 18,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 31.431
+      }
+    },
+    "entry": {
+      "cpu": {
+        "n": 36,
+        "full": 24,
+        "gained_vs_joint": 1,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 41.079
+      },
+      "gpu": {
+        "n": 36,
+        "full": 17,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 1,
+        "mean_capped_s": 29.838
+      }
+    }
+  },
+  "tail-long": {
+    "joint": {
+      "cpu": {
+        "n": 24,
+        "full": 12,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 151.826
+      },
+      "gpu": {
+        "n": 24,
+        "full": 8,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 102.007
+      }
+    },
+    "tail": {
+      "cpu": {
+        "n": 24,
+        "full": 12,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 151.942
+      },
+      "gpu": {
+        "n": 24,
+        "full": 8,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 102.074
+      }
+    }
+  },
+  "tail-surface": {
+    "joint": {
+      "cpu": {
+        "n": 24,
+        "full": 15,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 38.751
+      },
+      "gpu": {
+        "n": 24,
+        "full": 14,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 36.325
+      }
+    },
+    "tail": {
+      "cpu": {
+        "n": 24,
+        "full": 15,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 38.783
+      },
+      "gpu": {
+        "n": 24,
+        "full": 14,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 36.359
+      }
+    }
+  },
+  "region-original": {
+    "joint": {
+      "cpu": {
+        "n": 48,
+        "full": 29,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 188.108
+      },
+      "gpu": {
+        "n": 48,
+        "full": 20,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 126.815
+      }
+    },
+    "region": {
+      "cpu": {
+        "n": 48,
+        "full": 26,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 3,
+        "mean_capped_s": 163.927
+      },
+      "gpu": {
+        "n": 48,
+        "full": 18,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 2,
+        "mean_capped_s": 114.361
+      }
+    }
+  },
+  "region-surface": {
+    "joint": {
+      "cpu": {
+        "n": 32,
+        "full": 22,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 42.431
+      },
+      "gpu": {
+        "n": 32,
+        "full": 16,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 31.713
+      }
+    },
+    "region": {
+      "cpu": {
+        "n": 32,
+        "full": 17,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 5,
+        "mean_capped_s": 33.514
+      },
+      "gpu": {
+        "n": 32,
+        "full": 12,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 4,
+        "mean_capped_s": 24.45
+      }
+    }
+  },
+  "corridor-control": {
+    "fixed": {
+      "cpu": {
+        "n": 24,
+        "full": 16,
+        "gained_vs_joint": 2,
+        "lost_vs_joint": 8,
+        "mean_capped_s": 40.549
+      },
+      "gpu": {
+        "n": 24,
+        "full": 16,
+        "gained_vs_joint": 1,
+        "lost_vs_joint": 6,
+        "mean_capped_s": 40.502
+      }
+    },
+    "joint": {
+      "cpu": {
+        "n": 24,
+        "full": 22,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 55.245
+      },
+      "gpu": {
+        "n": 24,
+        "full": 21,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 52.83
+      }
+    }
+  },
+  "corridor-long": {
+    "fixed": {
+      "cpu": {
+        "n": 24,
+        "full": 16,
+        "gained_vs_joint": 2,
+        "lost_vs_joint": 8,
+        "mean_capped_s": 200.549
+      },
+      "gpu": {
+        "n": 24,
+        "full": 16,
+        "gained_vs_joint": 1,
+        "lost_vs_joint": 6,
+        "mean_capped_s": 200.502
+      }
+    },
+    "joint": {
+      "cpu": {
+        "n": 24,
+        "full": 22,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 275.245
+      },
+      "gpu": {
+        "n": 24,
+        "full": 21,
+        "gained_vs_joint": 0,
+        "lost_vs_joint": 0,
+        "mean_capped_s": 262.83
+      }
+    }
+  },
+  "stroke-dev6": {
+    "entry": {
+      "n": 72,
+      "full": 49,
+      "latched_low": 0
+    },
+    "joint": {
+      "n": 72,
+      "full": 49,
+      "latched_low": 0
+    }
+  },
+  "stroke-fresh": {
+    "entry": {
+      "n": 72,
+      "full": 56,
+      "latched_low": 1
+    },
+    "joint": {
+      "n": 72,
+      "full": 56,
+      "latched_low": 1
+    }
+  },
+  "tail-dev6": {
+    "joint": {
+      "n": 72,
+      "full": 49,
+      "latched_low": 0
+    },
+    "tail": {
+      "n": 72,
+      "full": 49,
+      "latched_low": 0
+    }
+  },
+  "tail-fresh": {
+    "joint": {
+      "n": 72,
+      "full": 55,
+      "latched_low": 0
+    },
+    "tail": {
+      "n": 72,
+      "full": 55,
+      "latched_low": 0
+    }
+  },
+  "region-dev6": {
+    "joint": {
+      "n": 72,
+      "full": 49,
+      "latched_low": 0
+    },
+    "region": {
+      "n": 72,
+      "full": 49,
+      "latched_low": 0
+    }
+  },
+  "region-fresh": {
+    "joint": {
+      "n": 72,
+      "full": 47,
+      "latched_low": 0
+    },
+    "region": {
+      "n": 72,
+      "full": 47,
+      "latched_low": 0
+    }
+  }
+}

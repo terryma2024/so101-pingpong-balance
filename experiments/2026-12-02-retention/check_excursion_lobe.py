@@ -32,6 +32,12 @@ def archive(out, core, profile):
         "all_pairs_omega_local"
     ]
     still.ENV = RimEnv(0, None, profile)
+    gates, rows = archive_rows(rec, core, spin)
+    write_rows(out / "lobe-archive.jsonl.gz", rows)
+    return gates
+
+
+def archive_rows(rec, core, spin):
     full = []
     quiet = []
     for group in ("roll", "quiet"):
@@ -61,8 +67,7 @@ def archive(out, core, profile):
                 all(r["fell"] for r in rs)
                 and lo - 0.5 <= np.mean([r["duration"] for r in rs]) <= hi + 0.5
             )
-    write_rows(out / "lobe-archive.jsonl.gz", full + quiet)
-    return {k: bool(v) for k, v in gates.items()}
+    return {k: bool(v) for k, v in gates.items()}, full + quiet
 
 
 def main(out, workers):

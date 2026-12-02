@@ -8,6 +8,46 @@ from sim.retention_pulse import LOADED_PULSE
 
 
 class EdgePulseTest(unittest.TestCase):
+    def test_first_return_stroke_uses_visible_prediction_and_encoder_lead_once(self):
+        cfg = {
+            "parameters": INITIAL.tolist(),
+            "enabled": True,
+            "pulse_gate": [10, 0.35, 4, -2],
+            "lateral_stroke": [10, 15, 0.6, 5, 1, 2330, 5, 0, 2354],
+            "return_first_strokes": {
+                "split_mm": 22,
+                "min_lead_counts": 6,
+                "max_lead_counts": 8,
+                "projected_range_mm": [16, 24],
+                "strokes": [None, [0.1, 0.1, 0.05, 8, 16, 2338, 4, -9, 2314]],
+            },
+        }
+        obs = self.obs()
+        obs[:4] = [20 / 40, 8 / 40, 40 / 80, 0]
+        obs[8:10] = [0.10, 1]
+        obs[4] = 0
+        obs[6] = 6 / 32
+        actor = EdgePulseFeedback(cfg)
+        actor.step(obs)
+        self.assertIs(actor.lateral, actor.return_strokes[1])
+        self.assertEqual(actor.lateral.started, 0)
+        for idx, value in (
+            (0, 15 / 40),
+            (2, -0.5),
+            (6, 5 / 32),
+            (6, 9 / 32),
+            (0, 21 / 40),
+            (8, 0.21),
+            (9, 0),
+        ):
+            other = obs.copy()
+            other[idx] = value
+            actor = EdgePulseFeedback(cfg)
+            initial = actor.lateral
+            actor.step(other)
+            actor.step(obs)
+            self.assertIs(actor.lateral, initial)
+
     def test_recorded_approach_uses_visible_outward_motion_and_bounded_wrist_targets(
         self,
     ):

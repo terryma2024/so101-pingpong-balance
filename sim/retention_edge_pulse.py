@@ -196,6 +196,39 @@ class EdgePulseFeedback:
             if "recorded_approach" in config
             else None
         )
+        self.return_strokes = None
+        if "return_first_strokes" in config:
+            choices = config["return_first_strokes"]
+            self.return_min_lead = choices.get("min_lead_counts", 3)
+            if (
+                not isinstance(self.return_min_lead, int)
+                or not 1 <= self.return_min_lead <= 32
+            ):
+                raise ValueError("invalid minimum roll register lead")
+            self.return_max_lead = choices.get("max_lead_counts", 32)
+            self.return_range = np.asarray(
+                choices.get("projected_range_mm", [0, np.inf]), dtype=float
+            )
+            if (
+                not isinstance(self.return_max_lead, int)
+                or not self.return_min_lead <= self.return_max_lead <= 32
+                or self.return_range.shape != (2,)
+                or (
+                    "projected_range_mm" in choices
+                    and not np.isfinite(self.return_range).all()
+                )
+                or not 0 <= self.return_range[0] <= self.return_range[1]
+            ):
+                raise ValueError("invalid first-look return region")
+            self.return_split = float(choices["split_mm"])
+            if not np.isfinite(self.return_split) or not 0 <= self.return_split <= 60:
+                raise ValueError("invalid projected wrist-camera position threshold")
+            if len(choices["strokes"]) != 2:
+                raise ValueError("expected two first-look return strokes")
+            self.return_strokes = [
+                LateralStroke(v, first_look=True) if v is not None else None
+                for v in choices["strokes"]
+            ]
         self.tick = 0
         self.started = None
         self.require_motion_frames = config.get("require_motion_frames", False)
@@ -280,6 +313,25 @@ class EdgePulseFeedback:
             if abs(encoder) <= 1 and abs(tracking) <= 5:
                 self.lateral = self.settled_first
                 self.approach = None
+        if (
+            self.tick == 0
+            and self.return_strokes is not None
+            and obs[9] > 0
+            and 0 <= obs[8] <= 0.20
+        ):
+            # A rightward ball and a roll goal ahead of the encoder identify the observed return.
+            x, vx = obs[0] * 40, obs[2] * 80
+            lead = round(obs[6] * 32) - round(obs[4] * 12)
+            projected = x + obs[8] * vx
+            if (
+                x > 0
+                and vx > 0
+                and self.return_min_lead <= lead <= self.return_max_lead
+                and self.return_range[0] <= projected <= self.return_range[1]
+            ):
+                stroke = self.return_strokes[int(projected >= self.return_split)]
+                if stroke is not None:
+                    self.lateral = stroke
         if self.tick == 0 and self.prepared_bias is not None:
             self.brake.p[10:12] += self.prepared_bias * np.rint(obs[4:6] * 12)
         action = np.array(self.brake.step(obs), dtype=float)

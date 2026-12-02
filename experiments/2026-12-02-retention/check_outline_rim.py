@@ -19,7 +19,8 @@ from sim.retention_surface import HALF, fan_spec
 
 
 class RimEnv(PulseEnv):
-    def __init__(self, rise, width, right_profile=None):
+    def __init__(self, rise, width, right_profile=None, *, right_surface=None):
+        self.right_surface = right_surface
         self.width = width
         self.right_profile = right_profile
         self.rise = rise
@@ -30,7 +31,12 @@ class RimEnv(PulseEnv):
             light,
             grip_rot_deg,
             tray,
-            fan_spec=fan_spec(self.rise, self.width, self.right_profile),
+            fan_spec=fan_spec(
+                self.rise,
+                self.width,
+                self.right_profile,
+                right_surface=self.right_surface,
+            ),
         )
 
     def reset(self, *, seed=None, options=None):
