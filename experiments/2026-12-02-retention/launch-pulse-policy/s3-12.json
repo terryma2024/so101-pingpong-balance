@@ -1,0 +1,39 @@
+{
+  "kind": "launch-roll-pulse-v1",
+  "seed": 3,
+  "generation": 12,
+  "names": [
+    "trigger_mm_s",
+    "position_per_s",
+    "wait_s",
+    "clearance_mm",
+    "lead_s",
+    "early_velocity_fraction",
+    "roll_gain_scale",
+    "roll_bias_counts",
+    "pitch_bias_counts",
+    "launch_roll_offset",
+    "launch_duration_s",
+    "launch_roll_per_mm_s",
+    "initial_unknown_clearance_mm",
+    "roll_release_offset",
+    "release_duration_s"
+  ],
+  "gains": [
+    -8.367770683629322,
+    0.24382723495831118,
+    0.05724189331515894,
+    8.178789760458951,
+    0.271920248929995,
+    0.16898553968893118,
+    1.09646792234021,
+    -1.2801347873905313,
+    -1.1218188307339605,
+    1.471816134734054,
+    0.10485692258678753,
+    0.20431567316567245,
+    11.234393918790216,
+    3.129096455427006,
+    0.21035876158768888
+  ]
+}
