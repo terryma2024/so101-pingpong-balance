@@ -13,16 +13,24 @@ from sim.eval_retention import init_worker, run_one
 from sim.retention_contact import Contact
 from sim.retention_mjwarp import WarpRelease
 from sim.retention_pulse import LaunchPulseController, PulseEnv
-from sim.retention_sequence import SequencePolicy
+from sim.retention_sequence import PreparedSequencePolicy, SequencePolicy
 from sim.train_retention_pulse import finish_batch, outcome
 
 
 def compare(policy, out):
     paths = {"v5": ROOT / "launch-pulse-policy/s1-12.json", "sequence": policy}
     configs = {k: json.loads(p.read_bytes()) for k, p in paths.items()}
+    actor_config = configs["sequence"]
+    actor_class = {
+        "sequence-pulse-v1": SequencePolicy,
+        "prepared-wrist-sequence-v1": PreparedSequencePolicy,
+    }[actor_config["kind"]]
+    preparation = {}
+    if "empty_wrist_directions" in actor_config:
+        preparation["empty_wrist_directions"] = actor_config["empty_wrist_directions"]
     manifest = ROOT / "mjwarp-robust-policy/dev.manifest.json.gz"
     cases = [
-        dict(c, options=dict(c["options"], horizon=9.0))
+        dict(c, options=dict(c["options"], horizon=9.0, **preparation))
         for c in json.loads(gzip.decompress(manifest.read_bytes()))["cases"]
         if c["group"] == "combined"
     ]
@@ -50,7 +58,7 @@ def compare(policy, out):
                     controllers.extend(
                         [
                             LaunchPulseController(configs["v5"]["gains"]),
-                            SequencePolicy(configs["sequence"]),
+                            actor_class(actor_config),
                         ]
                     )
                 finish_batch(batch, controllers)
@@ -82,6 +90,7 @@ def compare(policy, out):
         raise ValueError("incomplete paired cohort")
     result = {
         "horizon_s": 9,
+        **preparation,
         "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
         "policy_sha256": {
             k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in paths.items()

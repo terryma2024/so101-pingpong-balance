@@ -17,6 +17,7 @@ class SequencePolicy(LaunchPulseController):
             for w, b in config["layers"]
         ]
         self.decisions = tuple(config.get("decision_ticks", DECISIONS))
+        self.require_release_frame = config.get("require_release_frame", False)
         if (
             not self.decisions
             or self.decisions[0] != 0
@@ -82,6 +83,13 @@ class SequencePolicy(LaunchPulseController):
             action[1] = np.clip(2314 - goal[1], -2, 2) / 2
         if not feasible and self.started is None:
             action[1] = 0.0
+        if (
+            self.require_release_frame
+            and self.started == tick
+            and tick / 30 <= float(obs[8]) + 1e-6
+        ):
+            self.started = None
+            action[1] = 0.0
         return action
 
 
@@ -117,3 +125,19 @@ class OpeningPolicy(SequencePolicy):
                 if tree_action(self.trees[1], self.opening_inputs[1]):
                     choice = (1, 2)
         return super().step(obs, choice=choice)
+
+
+class PreparedSequencePolicy(SequencePolicy):
+    """Apply the frozen actor after the prescribed empty-tray movement."""
+
+    def __init__(self, config):
+        super().__init__(config["parent"])
+        self.allow_loaded_pulse = config["allow_loaded_pulse"]
+
+    def step(self, obs):
+        tick = self.tick
+        action = super().step(obs)
+        if not self.allow_loaded_pulse and self.started == tick:
+            self.started = None
+            action[1] = 0.0
+        return action

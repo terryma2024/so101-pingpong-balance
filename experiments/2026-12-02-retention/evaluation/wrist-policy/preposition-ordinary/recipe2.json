@@ -1,0 +1,60 @@
+{
+  "policy": "fine2-8",
+  "policy_sha256": "9b2fde6b6ace34463b67ec4e5841dfaf38aeaf971fe7a3db431d936e82654b36",
+  "release_seed": 967438,
+  "allow_loaded_pulse": false,
+  "mode": [
+    1,
+    -1
+  ],
+  "candidates": [
+    {
+      "mode": [
+        0,
+        0
+      ],
+      "locks": 0,
+      "combined_rates": [
+        0.3055555555555556,
+        0.4166666666666667
+      ],
+      "mean_s": 6.442206790123457
+    },
+    {
+      "mode": [
+        -1,
+        -1
+      ],
+      "locks": 0,
+      "combined_rates": [
+        0.5,
+        0.75
+      ],
+      "mean_s": 7.676089891975309
+    },
+    {
+      "mode": [
+        0,
+        -1
+      ],
+      "locks": 0,
+      "combined_rates": [
+        0.6388888888888888,
+        0.7222222222222222
+      ],
+      "mean_s": 7.844087577160494
+    },
+    {
+      "mode": [
+        1,
+        -1
+      ],
+      "locks": 0,
+      "combined_rates": [
+        0.8611111111111112,
+        0.6666666666666666
+      ],
+      "mean_s": 7.968933256172839
+    }
+  ]
+}

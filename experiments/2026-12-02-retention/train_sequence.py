@@ -1,6 +1,7 @@
 """Train a categorical two-wrist actor with matched-release policy gradients on MJWarp."""
 
 import argparse
+import gzip
 import hashlib
 import json
 from copy import copy
@@ -8,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from roll_authority_policy import GAINS
+from roll_authority_policy import GAINS, ROOT
 
 from sim.eval_retention import cases
 from sim.ppo import mlp
@@ -107,6 +108,16 @@ def collect(env, releases, actor, model, rng):
                         "relief": case.get("relief"),
                         "seconds": [r["time_s"] for r in rows],
                         "locked": constraints.tolist(),
+                        **(
+                            {
+                                "pitch_retained": case["options"][
+                                    "empty_pitch_retained"
+                                ],
+                                "pose_index": case.get("pose_index"),
+                            }
+                            if "empty_pitch_retained" in case["options"]
+                            else {}
+                        ),
                     }
                 )
     return transitions, episodes
@@ -173,6 +184,30 @@ def draws(seed, index, horizon, env):
     return releases
 
 
+def prepare_batch(batch, seed, idx, poses):
+    rng = np.random.default_rng([seed, idx, 275])
+    fractions = rng.permutation([1.0] * 14 + [0.75] * 7 + [0.5] * 4 + [0.0] * 3)
+    eligible = [
+        i
+        for i, c in enumerate(batch)
+        if c["group"] in ("repeatability", "combined")
+        and "grade_deg" not in c["options"]
+    ]
+    placements = {
+        i: int(rng.integers(len(poses))) for i in rng.choice(eligible, 4, replace=False)
+    }
+    prepared = []
+    for i, (c, f) in enumerate(zip(batch, fractions, strict=True)):
+        opt = dict(
+            c["options"], empty_wrist_directions=[0, -1], empty_pitch_retained=float(f)
+        )
+        if i in placements:
+            p = poses[placements[i]]
+            opt.update(joints_deg=p["joints"], start_counts=p["counts"])
+        prepared.append(dict(c, options=opt, pose_index=placements.get(i)))
+    return prepared
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, required=True)
@@ -183,7 +218,14 @@ if __name__ == "__main__":
         type=Path,
         help="continue a frozen sequence actor on the finer early decision schedule",
     )
+    parser.add_argument(
+        "--prepared",
+        action="store_true",
+        help="train feedback after an empty-tray tip lift",
+    )
     args = parser.parse_args()
+    if args.prepared and not args.refine:
+        parser.error("prepared feedback requires a frozen parent")
     args.out.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(1)
     torch.manual_seed(args.seed)
@@ -207,6 +249,11 @@ if __name__ == "__main__":
                 layer.weight.copy_(torch.tensor(weights))
                 layer.bias.copy_(torch.tensor(bias))
     optimizer = torch.optim.Adam(actor.parameters(), lr=0.003 if args.refine else 0.004)
+    if args.prepared:
+        metadata.update(empty_wrist_directions=[0, -1], require_release_frame=True)
+        poses = json.loads(
+            gzip.decompress((ROOT / "evaluation/poses.manifest.json.gz").read_bytes())
+        )["poses"]
     replay = {}
     replay_rng = np.random.default_rng([args.seed, 671])
     env = PulseEnv()
@@ -216,8 +263,12 @@ if __name__ == "__main__":
                 horizon = 4 if idx < 8 else 6 if idx < 16 else 9
                 if args.refine:
                     horizon = 6 if idx < 8 else 9
+                if args.prepared:
+                    horizon = 6 if idx < 4 else 9
                 model = config(actor, args.seed, idx, metadata)
                 batch = draws(args.seed, idx, horizon, env)
+                if args.prepared:
+                    batch = prepare_batch(batch, args.seed, idx, poses)
                 if args.refine and replay:
                     # Revisit only independent training releases with an observed
                     # compliant rescue. Preserve 28 fresh releases at every update.

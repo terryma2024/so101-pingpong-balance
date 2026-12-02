@@ -1,0 +1,389 @@
+{
+  "primary": "fine1-16",
+  "development_gate": false,
+  "results": {
+    "fine1-16": {
+      "mean_s": 56.698603395061774,
+      "low_latches": 0,
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 54,
+        "repeatability/rest": 54,
+        "repeatability/moving": 53,
+        "warp/rest": 48,
+        "warp/moving": 49,
+        "slippery/rest": 54,
+        "slippery/moving": 51,
+        "combined/rest": 46,
+        "combined/moving": 45
+      },
+      "paired_vs_original": {
+        "estimate": 1.0794714506173209,
+        "ci95": [
+          0.23765760030867839,
+          1.9751322337963506
+        ]
+      },
+      "paired_vs_unchanged": {
+        "estimate": 1.0794714506173209,
+        "ci95": [
+          0.23765760030867839,
+          1.9751322337963506
+        ]
+      },
+      "worst_decile_s": 26.986033950617713,
+      "right_low_moving": [
+        8,
+        9
+      ],
+      "median_encoder_change": [
+        0.0,
+        -6.0
+      ],
+      "range_encoder_change": [
+        [
+          0.0,
+          -8.0
+        ],
+        [
+          0.0,
+          -5.999999999999545
+        ]
+      ]
+    },
+    "fine2-8": {
+      "mean_s": 56.60335648148153,
+      "low_latches": 0,
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 53,
+        "repeatability/rest": 54,
+        "repeatability/moving": 52,
+        "warp/rest": 48,
+        "warp/moving": 48,
+        "slippery/rest": 54,
+        "slippery/moving": 51,
+        "combined/rest": 48,
+        "combined/moving": 43
+      },
+      "paired_vs_original": {
+        "estimate": 1.56575617283954,
+        "ci95": [
+          0.46345823688279236,
+          2.679698302469162
+        ]
+      },
+      "paired_vs_unchanged": {
+        "estimate": 1.56575617283954,
+        "ci95": [
+          0.46345823688279236,
+          2.679698302469162
+        ]
+      },
+      "worst_decile_s": 26.033564814815346,
+      "right_low_moving": [
+        7,
+        8
+      ],
+      "median_encoder_change": [
+        10.999999999999545,
+        -6.0
+      ],
+      "range_encoder_change": [
+        [
+          5.999999999999545,
+          -8.0
+        ],
+        [
+          10.999999999999545,
+          -5.999999999999545
+        ]
+      ]
+    },
+    "fine3-16": {
+      "mean_s": 31.26284722222231,
+      "low_latches": 0,
+      "full60": {
+        "nominal/rest": 49,
+        "nominal/moving": 14,
+        "repeatability/rest": 52,
+        "repeatability/moving": 14,
+        "warp/rest": 30,
+        "warp/moving": 24,
+        "slippery/rest": 38,
+        "slippery/moving": 5,
+        "combined/rest": 24,
+        "combined/moving": 19
+      },
+      "paired_vs_original": {
+        "estimate": -24.151797839506095,
+        "ci95": [
+          -26.233311342592547,
+          -22.031858314043163
+        ]
+      },
+      "paired_vs_unchanged": {
+        "estimate": -24.151797839506095,
+        "ci95": [
+          -26.233311342592547,
+          -22.031858314043163
+        ]
+      },
+      "worst_decile_s": 1.0315972222222225,
+      "right_low_moving": [
+        8,
+        2
+      ],
+      "median_encoder_change": [
+        10.999999999999545,
+        7.0
+      ],
+      "range_encoder_change": [
+        [
+          5.999999999999545,
+          4.0
+        ],
+        [
+          10.999999999999545,
+          8.0
+        ]
+      ]
+    }
+  },
+  "combined_by_mode_for_previous_primary": {
+    "(-1, -1)": {
+      "rest": 44,
+      "moving": 45
+    },
+    "(-1, 0)": {
+      "rest": 42,
+      "moving": 42
+    },
+    "(-1, 1)": {
+      "rest": 20,
+      "moving": 17
+    },
+    "(0, -1)": {
+      "rest": 46,
+      "moving": 45
+    },
+    "(0, 0)": {
+      "rest": 43,
+      "moving": 43
+    },
+    "(0, 1)": {
+      "rest": 21,
+      "moving": 16
+    },
+    "(1, -1)": {
+      "rest": 48,
+      "moving": 43
+    },
+    "(1, 0)": {
+      "rest": 45,
+      "moving": 44
+    },
+    "(1, 1)": {
+      "rest": 24,
+      "moving": 19
+    }
+  },
+  "training_trajectories": 5832,
+  "unchanged_reproduced": 540,
+  "combined_alternate_empty_fit": {
+    "(-1, -1)": {
+      "rest": 46,
+      "moving": 47
+    },
+    "(-1, 0)": {
+      "rest": 42,
+      "moving": 42
+    },
+    "(-1, 1)": {
+      "rest": 26,
+      "moving": 22
+    },
+    "(0, -1)": {
+      "rest": 46,
+      "moving": 46
+    },
+    "(0, 0)": {
+      "rest": 43,
+      "moving": 43
+    },
+    "(0, 1)": {
+      "rest": 25,
+      "moving": 26
+    },
+    "(1, -1)": {
+      "rest": 49,
+      "moving": 43
+    },
+    "(1, 0)": {
+      "rest": 45,
+      "moving": 44
+    },
+    "(1, 1)": {
+      "rest": 29,
+      "moving": 25
+    }
+  },
+  "fraction_of_pitch_retained": {
+    "0.0": {
+      "rest": 43,
+      "moving": 43
+    },
+    "0.5": {
+      "rest": 45,
+      "moving": 45
+    },
+    "0.75": {
+      "rest": 43,
+      "moving": 43
+    },
+    "1.0": {
+      "rest": 46,
+      "moving": 45
+    }
+  },
+  "fresh_confirmation": {
+    "mean_s": 56.0646990740741,
+    "low_latches": 2,
+    "full60": {
+      "nominal/rest": 54,
+      "nominal/moving": 54,
+      "repeatability/rest": 54,
+      "repeatability/moving": 53,
+      "warp/rest": 46,
+      "warp/moving": 45,
+      "slippery/rest": 54,
+      "slippery/moving": 52,
+      "combined/rest": 47,
+      "combined/moving": 42
+    },
+    "paired_vs_unchanged": {
+      "estimate": 0.9326813271605221,
+      "ci95": [
+        0.3379339313272372,
+        1.5817298418210106
+      ]
+    },
+    "unchanged_full60": {
+      "nominal/rest": 54,
+      "nominal/moving": 53,
+      "repeatability/rest": 54,
+      "repeatability/moving": 53,
+      "warp/rest": 47,
+      "warp/moving": 45,
+      "slippery/rest": 54,
+      "slippery/moving": 51,
+      "combined/rest": 44,
+      "combined/moving": 39
+    },
+    "unchanged_mean_s": 55.132017746913576,
+    "unchanged_low_latches": 2
+  },
+  "poses": {
+    "fine1-16": {
+      "prepared": {
+        "mean_s": 50.74605902777778,
+        "held": 202,
+        "low_latches": 0,
+        "held_all_five": 39
+      },
+      "unchanged": {
+        "mean_s": 50.97160590277778,
+        "held": 203,
+        "low_latches": 4,
+        "held_all_five": 39
+      }
+    },
+    "fine2-8": {
+      "prepared": {
+        "mean_s": 49.52480902777778,
+        "held": 197,
+        "low_latches": 0,
+        "held_all_five": 38
+      },
+      "unchanged": {
+        "mean_s": 48.067734375,
+        "held": 191,
+        "low_latches": 4,
+        "held_all_five": 36
+      }
+    },
+    "fine3-16": {
+      "prepared": {
+        "mean_s": 30.037039930555636,
+        "held": 114,
+        "low_latches": 0,
+        "held_all_five": 21
+      },
+      "unchanged": {
+        "mean_s": 49.523350694444446,
+        "held": 197,
+        "low_latches": 4,
+        "held_all_five": 37
+      }
+    }
+  },
+  "long": {
+    "fine1-16": {
+      "prepared": {
+        "mean_s": 286.170833333333,
+        "held": 57,
+        "low_latches": 0
+      },
+      "unchanged": {
+        "mean_s": 280.1069097222222,
+        "held": 56,
+        "low_latches": 0
+      },
+      "paired_difference": {
+        "estimate": 6.063923611110776,
+        "ci95": [
+          0.0010416666666667185,
+          15.999974826388552
+        ]
+      }
+    },
+    "fine2-8": {
+      "prepared": {
+        "mean_s": 284.38166666666416,
+        "held": 56,
+        "low_latches": 0
+      },
+      "unchanged": {
+        "mean_s": 280.1045833333333,
+        "held": 56,
+        "low_latches": 0
+      },
+      "paired_difference": {
+        "estimate": 4.2770833333308484,
+        "ci95": [
+          -14.20516927083342,
+          23.524305555552914
+        ]
+      }
+    },
+    "fine3-16": {
+      "prepared": {
+        "mean_s": 122.9889583333326,
+        "held": 24,
+        "low_latches": 0
+      },
+      "unchanged": {
+        "mean_s": 275.17850694444445,
+        "held": 55,
+        "low_latches": 0
+      },
+      "paired_difference": {
+        "estimate": -152.18954861111183,
+        "ci95": [
+          -186.43401649305636,
+          -119.12495312500002
+        ]
+      }
+    }
+  }
+}

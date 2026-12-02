@@ -1,0 +1,192 @@
+import itertools
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+from sim.retention_env import COUNT
+from sim.retention_pulse import LOADED_PULSE, PulseEnv
+
+
+class EmptyWristPreparationTest(unittest.TestCase):
+    def setUp(self):
+        self.env = PulseEnv()
+        self.addCleanup(self.env.close)
+        self.options = {
+            "group": "combined",
+            "profile": "right-low",
+            "pitch_delay_ticks": 2,
+            "start_mm": [4.5, -7.5],
+            "velocity_mm_s": [24, -38],
+            "spin_ratio": 0.65,
+            "start_counts": [2089, 2344],
+        }
+
+    def ball_state(self):
+        e = self.env
+        c, n, u, w = e.blade_frame()
+        basis = np.stack([u, w, n])
+        j, v = e.ball_qadr, e.ball_vadr
+        return np.concatenate(
+            [
+                basis @ (e.d.qpos[j : j + 3] - c),
+                basis @ e.d.qvel[v : v + 3],
+                basis @ e.d.qvel[v + 3 : v + 6],
+            ]
+        )
+
+    def test_preparation_moves_the_actual_wrist_and_preserves_local_release(self):
+        e = self.env
+        obs, _ = e.reset(seed=42, options=self.options)
+        reference = self.ball_state()
+        original_pose = e.d.qpos[e.q_adr].copy()
+        original_quat = e.m.body_quat[e.base].copy()
+        original_cam = (e.frame, e.next_frame)
+        for mode in itertools.product((-1, 0, 1), repeat=2):
+            with self.subTest(mode=mode):
+                prepared, _ = e.reset(
+                    seed=42, options=dict(self.options, empty_wrist_directions=mode)
+                )
+                np.testing.assert_allclose(
+                    self.ball_state(), reference, rtol=0, atol=2e-12
+                )
+                np.testing.assert_array_equal(e.m.body_quat[e.base], original_quat)
+                np.testing.assert_array_equal(e.start, [2089, 2344])
+                np.testing.assert_array_equal(e.goal, [2093, 2319])
+                np.testing.assert_allclose(
+                    e.d.qpos[e.q_adr[[4, 3]]] - original_pose[[4, 3]],
+                    COUNT * (e.enc - e.start),
+                    rtol=0,
+                    atol=1e-12,
+                )
+                np.testing.assert_array_equal(np.sign(np.rint(e.enc) - e.start), mode)
+                np.testing.assert_array_equal(obs[:4], prepared[:4])
+                self.assertEqual((e.frame, e.next_frame), original_cam)
+                self.assertEqual(e.tick, 0)
+                self.assertEqual(e.d.time, 0)
+                np.testing.assert_array_equal(e.d.qacc_warmstart, 0)
+                np.testing.assert_array_equal(e.d.qvel[: e.ball_vadr], 0)
+                self.assertEqual(e.low_ticks, 0)
+                self.assertIsNone(e.pulse_start)
+                self.assertEqual(list(e.pitch_queue), [2319] * 2)
+                self.assertFalse(np.any(e.actions))
+                if mode == (0, 0):
+                    np.testing.assert_array_equal(obs, prepared)
+                obs_next, *_ = e.step([0, 0])
+                self.assertTrue(np.isfinite(obs_next).all())
+        e.reset(seed=42, options=self.options)
+        self.assertIsNone(e.preparation)
+        np.testing.assert_array_equal(e.enc, e.start)
+
+    def test_only_the_recorded_waveform_enters_the_low_window_before_release(self):
+        e = self.env
+        history = []
+        command = e._command_wrist
+
+        def record(action):
+            movement = command(action)
+            history.append(e.goal.copy())
+            return movement
+
+        e._command_wrist = record
+        e.reset(seed=42, options=dict(self.options, empty_wrist_directions=(1, -1)))
+        trace = np.stack(history)
+        np.testing.assert_array_equal(
+            trace[trace[:, 1] < 2314, 1], np.asarray(LOADED_PULSE)[:-1]
+        )
+        self.assertLessEqual(np.abs(np.diff(trace, axis=0)).max(), 2)
+        self.assertIsNone(e.hold_reason)
+
+    def test_alternative_empty_fit_preserves_the_loaded_parameters(self):
+        e = self.env
+        e.reset(seed=42, options=self.options)
+        original = e.pars.copy()
+        options = dict(self.options, empty_wrist_directions=(0, 1))
+        e.reset(seed=42, options=options)
+        before = e.enc.copy()
+        e.reset(seed=42, options=dict(options, empty_pitch_fit=[3, 32, 0, 29, 0.4]))
+        np.testing.assert_array_equal(e.pars, original)
+        self.assertGreater(abs(e.enc[1] - before[1]), 0.5)
+
+    def test_frozen_recipe_is_applied_by_standard_evaluator(self):
+        from sim import eval_retention
+        from sim.retention_pulse import LAUNCH_START
+        from sim.retention_sequence import FEATURES
+
+        parent = {
+            "base_gains": LAUNCH_START.tolist(),
+            "layers": [
+                [np.zeros((1, FEATURES)).tolist(), [0]],
+                [np.zeros((8, 1)).tolist(), [0, 0, 0, 0, 0, 0, 5, 0]],
+            ],
+        }
+        c = {
+            "id": "sample",
+            "group": "nominal",
+            "moving": False,
+            "family": 0,
+            "seed": 47,
+            "contact": [0.08, 0.00035, 0.0008],
+            "options": {
+                "group": "nominal",
+                "grade_deg": [0, 0],
+                "start_mm": [0, 0],
+                "velocity_mm_s": [0, 0],
+                "horizon": 0.8,
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            sources = []
+            for label, allowed in (("ordinary", False), ("loaded", True)):
+                p = Path(tmp) / (label + ".json")
+                p.write_text(
+                    json.dumps(
+                        {
+                            "kind": "prepared-wrist-sequence-v1",
+                            "parent": parent,
+                            "empty_wrist_directions": [0, -1],
+                            "allow_loaded_pulse": allowed,
+                        }
+                    )
+                )
+                sources.append((label, str(p)))
+            eval_retention.init_worker(sources, True, baseline_preparation=[0, -1])
+            self.addCleanup(eval_retention.ENV.close)
+            ordinary = eval_retention.run_one((c, "ordinary"))
+            self.assertLess(
+                eval_retention.ENV.preparation["encoder"][1],
+                eval_retention.ENV.start[1] - 5,
+            )
+            self.assertEqual(ordinary["low_ticks"], 0)
+            expected = eval_retention.ENV.preparation
+            for label in ("fixed", "rule", "pulse-rule"):
+                eval_retention.run_one((c, label))
+                self.assertEqual(eval_retention.ENV.preparation, expected)
+            loaded = eval_retention.run_one((c, "loaded"))
+            self.assertIsNotNone(loaded["pulse_tick"])
+            self.assertGreater(loaded["low_ticks"], 0)
+
+    def test_prepared_actor_waits_for_a_frame_captured_after_release(self):
+        from sim.retention_pulse import LAUNCH_START
+        from sim.retention_sequence import FEATURES, SequencePolicy
+
+        cfg = {
+            "base_gains": LAUNCH_START,
+            "require_release_frame": True,
+            "layers": [
+                (np.zeros((1, FEATURES)), np.zeros(1)),
+                (np.zeros((8, 1)), [0, 0, 0, 0, 0, 0, 5, 0]),
+            ],
+        }
+        actor = SequencePolicy(cfg)
+        obs = np.zeros(48, dtype=np.float32)
+        obs[7], obs[9] = (2315 - 2344) / 32, 1
+        for tick in range(4):
+            obs[8] = tick / 30 + 0.025
+            actor.step(obs)
+            self.assertIsNone(actor.started)
+        obs[8] = 0.08
+        actor.step(obs)
+        self.assertEqual(actor.started, 4)

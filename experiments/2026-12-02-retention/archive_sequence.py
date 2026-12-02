@@ -117,7 +117,13 @@ def pose_stats(pose_file, label, digest):
 
 
 def followup_cohorts(
-    dest, weight, selected_dev, long_file, pose_file, pose_label="sequence"
+    dest,
+    weight,
+    selected_dev,
+    long_file,
+    pose_file,
+    pose_label="sequence",
+    long_archive="long-dev.jsonl.gz",
 ):
     from development_long_hold import manifest as long_manifest
 
@@ -138,7 +144,7 @@ def followup_cohorts(
         "falls_after60": sum(60 <= r["time_s"] < 300 for r in long.values()),
         **pose_stats(pose_file, pose_label, digest),
     }
-    pack(long_file, dest / "long-dev.jsonl.gz")
+    pack(long_file, dest / long_archive)
     pack(pose_file, dest / "five-poses.jsonl.gz")
     return stats
 

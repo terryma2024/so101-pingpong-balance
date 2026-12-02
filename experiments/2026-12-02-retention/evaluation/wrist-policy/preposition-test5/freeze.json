@@ -1,0 +1,100 @@
+{
+  "primary": "primary",
+  "source": "preposition-ordinary/policy1.json",
+  "models": {
+    "primary": {
+      "sha256": "0fe5a01f900649d520ebf48c3368ef7410ac8446c4f2f67cd1a59f9ea2b1858d",
+      "directions": [
+        0,
+        -1
+      ]
+    },
+    "original": {
+      "sha256": "3a01c0cc7b99d1f13496fd61979bc6b058da6cdad6150c3a4b5033191c64527e",
+      "directions": [
+        0,
+        0
+      ]
+    },
+    "replica2": {
+      "sha256": "380486751521157d6cab216af92c584d18ebf3a4aca4ced8ebbca82455ee4564",
+      "directions": [
+        1,
+        -1
+      ]
+    },
+    "replica3": {
+      "sha256": "6d2ab0c1ec400323b53ce221aaba4cbc02ea7de0c9031124aaf95a73bffc768b",
+      "directions": [
+        1,
+        -1
+      ]
+    },
+    "v4": {
+      "sha256": "17c6a0a5a60e6299251b5fcb2be83c7f479f48da99bc20dccffa1fbb3d5f7e25",
+      "directions": [
+        0,
+        0
+      ]
+    }
+  },
+  "manifests": {
+    "formal300.manifest.json": {
+      "sha256": "f639c4ce39568648b6062e76d630a06cd133e48c0ed2638b95a4b8dfc1a9b980",
+      "n": 2000,
+      "horizon_s": 300.0,
+      "labels": [
+        "fixed",
+        "rule",
+        "pulse-rule",
+        "primary",
+        "original"
+      ],
+      "baseline_preparation": [
+        0,
+        -1
+      ]
+    },
+    "formal60.manifest.json": {
+      "sha256": "c22e54d2a9171840a42f3519ae20cfdc16820fd5ca103204416d4fed4194cc48",
+      "n": 2000,
+      "horizon_s": 60.0,
+      "labels": [
+        "replica2",
+        "replica3",
+        "v4"
+      ],
+      "baseline_preparation": null
+    },
+    "mobile5.manifest.json": {
+      "sha256": "10ea8aba0d8bb282c9b10b0a3ed57df23b95a35c668257257088d262d6a25a14",
+      "n": 240,
+      "horizon_s": 60.0,
+      "labels": [
+        "fixed",
+        "rule",
+        "pulse-rule",
+        "primary"
+      ],
+      "baseline_preparation": [
+        0,
+        -1
+      ]
+    },
+    "stress5.manifest.json": {
+      "sha256": "73c56870319124f21cd3564a64c1b582f0ed4572ca410678687efe104407815e",
+      "n": 240,
+      "horizon_s": 60.0,
+      "labels": [
+        "fixed",
+        "rule",
+        "pulse-rule",
+        "primary"
+      ],
+      "baseline_preparation": [
+        0,
+        -1
+      ]
+    }
+  }
+}

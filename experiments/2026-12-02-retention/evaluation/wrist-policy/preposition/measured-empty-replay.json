@@ -1,0 +1,549 @@
+[
+  {
+    "source": "nov30-countergrade-empty",
+    "sha256": "41ee112b0376ee677ca5ff2aecc24b2c6287c461ccfe97f74809cde803f00aa7",
+    "sequence": "0",
+    "samples": 130,
+    "commands_min": [
+      2076,
+      2306
+    ],
+    "commands_max": [
+      2107,
+      2344
+    ],
+    "encoder_min": [
+      2084,
+      2336
+    ],
+    "encoder_max": [
+      2101,
+      2344
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2089,
+      2344
+    ],
+    "predicted_end": [
+      2089,
+      2344
+    ],
+    "max_transient_error": [
+      3,
+      3
+    ]
+  },
+  {
+    "source": "nov30-countergrade-empty",
+    "sha256": "41ee112b0376ee677ca5ff2aecc24b2c6287c461ccfe97f74809cde803f00aa7",
+    "sequence": "1",
+    "samples": 130,
+    "commands_min": [
+      2076,
+      2306
+    ],
+    "commands_max": [
+      2107,
+      2344
+    ],
+    "encoder_min": [
+      2084,
+      2336
+    ],
+    "encoder_max": [
+      2101,
+      2344
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2089,
+      2344
+    ],
+    "predicted_end": [
+      2089,
+      2344
+    ],
+    "max_transient_error": [
+      3,
+      2
+    ]
+  },
+  {
+    "source": "nov30-countergrade-empty",
+    "sha256": "41ee112b0376ee677ca5ff2aecc24b2c6287c461ccfe97f74809cde803f00aa7",
+    "sequence": "2",
+    "samples": 130,
+    "commands_min": [
+      2076,
+      2306
+    ],
+    "commands_max": [
+      2107,
+      2344
+    ],
+    "encoder_min": [
+      2084,
+      2336
+    ],
+    "encoder_max": [
+      2101,
+      2344
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2089,
+      2344
+    ],
+    "predicted_end": [
+      2089,
+      2344
+    ],
+    "max_transient_error": [
+      3,
+      3
+    ]
+  },
+  {
+    "source": "nov30-middle-visual-empty",
+    "sha256": "e05ef43b6d309685bfe68674ce669929429d357fcae2632ffec8eac0f17c2103",
+    "sequence": "0",
+    "samples": 121,
+    "commands_min": [
+      2075,
+      2307
+    ],
+    "commands_max": [
+      2105,
+      2345
+    ],
+    "encoder_min": [
+      2082,
+      2338
+    ],
+    "encoder_max": [
+      2097,
+      2344
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2089,
+      2344
+    ],
+    "predicted_end": [
+      2088,
+      2345
+    ],
+    "max_transient_error": [
+      3,
+      4
+    ],
+    "first_return_to_2319": {
+      "start_encoder": 2344,
+      "encoder": 2338,
+      "next_write_s": 0.03339400596451014
+    }
+  },
+  {
+    "source": "nov30-middle-visual-empty",
+    "sha256": "e05ef43b6d309685bfe68674ce669929429d357fcae2632ffec8eac0f17c2103",
+    "sequence": "1",
+    "samples": 121,
+    "commands_min": [
+      2075,
+      2307
+    ],
+    "commands_max": [
+      2106,
+      2345
+    ],
+    "encoder_min": [
+      2082,
+      2336
+    ],
+    "encoder_max": [
+      2099,
+      2344
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2089,
+      2344
+    ],
+    "predicted_end": [
+      2088,
+      2345
+    ],
+    "max_transient_error": [
+      3,
+      4
+    ],
+    "first_return_to_2319": {
+      "start_encoder": 2344,
+      "encoder": 2336,
+      "next_write_s": 0.03340506099630147
+    }
+  },
+  {
+    "source": "nov30-middle-visual-empty",
+    "sha256": "e05ef43b6d309685bfe68674ce669929429d357fcae2632ffec8eac0f17c2103",
+    "sequence": "2",
+    "samples": 121,
+    "commands_min": [
+      2075,
+      2307
+    ],
+    "commands_max": [
+      2106,
+      2345
+    ],
+    "encoder_min": [
+      2082,
+      2337
+    ],
+    "encoder_max": [
+      2099,
+      2344
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2089,
+      2344
+    ],
+    "predicted_end": [
+      2088,
+      2345
+    ],
+    "max_transient_error": [
+      2,
+      4
+    ],
+    "first_return_to_2319": {
+      "start_encoder": 2344,
+      "encoder": 2337,
+      "next_write_s": 0.03339212597347796
+    }
+  },
+  {
+    "source": "nov30-pitch-travel-empty",
+    "sha256": "e9cdc6b7a525215c404d48c8c69d18f9e7424d749f9b6bf314fd08179f2f95e5",
+    "sequence": "1",
+    "samples": 121,
+    "commands_min": [
+      2093,
+      2314
+    ],
+    "commands_max": [
+      2093,
+      2354
+    ],
+    "encoder_min": [
+      2089,
+      2342
+    ],
+    "encoder_max": [
+      2090,
+      2354
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2090,
+      2342
+    ],
+    "predicted_end": [
+      2089,
+      2347
+    ],
+    "max_transient_error": [
+      1,
+      5
+    ]
+  },
+  {
+    "source": "nov30-pitch-travel-empty",
+    "sha256": "e9cdc6b7a525215c404d48c8c69d18f9e7424d749f9b6bf314fd08179f2f95e5",
+    "sequence": "2",
+    "samples": 121,
+    "commands_min": [
+      2093,
+      2319
+    ],
+    "commands_max": [
+      2093,
+      2354
+    ],
+    "encoder_min": [
+      2090,
+      2344
+    ],
+    "encoder_max": [
+      2090,
+      2353
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2090,
+      2350
+    ],
+    "predicted_end": [
+      2090,
+      2348
+    ],
+    "max_transient_error": [
+      0,
+      5
+    ]
+  },
+  {
+    "source": "nov30-pitch-travel-empty",
+    "sha256": "e9cdc6b7a525215c404d48c8c69d18f9e7424d749f9b6bf314fd08179f2f95e5",
+    "sequence": "3",
+    "samples": 121,
+    "commands_min": [
+      2093,
+      2316
+    ],
+    "commands_max": [
+      2093,
+      2354
+    ],
+    "encoder_min": [
+      2090,
+      2344
+    ],
+    "encoder_max": [
+      2090,
+      2353
+    ],
+    "end_goal": [
+      2093,
+      2316
+    ],
+    "measured_end": [
+      2090,
+      2348
+    ],
+    "predicted_end": [
+      2090,
+      2347
+    ],
+    "max_transient_error": [
+      0,
+      4
+    ]
+  },
+  {
+    "source": "nov30-pitch-travel-empty",
+    "sha256": "e9cdc6b7a525215c404d48c8c69d18f9e7424d749f9b6bf314fd08179f2f95e5",
+    "sequence": "4",
+    "samples": 121,
+    "commands_min": [
+      2093,
+      2314
+    ],
+    "commands_max": [
+      2093,
+      2354
+    ],
+    "encoder_min": [
+      2090,
+      2344
+    ],
+    "encoder_max": [
+      2090,
+      2354
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2090,
+      2346
+    ],
+    "predicted_end": [
+      2090,
+      2347
+    ],
+    "max_transient_error": [
+      0,
+      3
+    ]
+  },
+  {
+    "source": "nov30-pitch-travel-empty",
+    "sha256": "e9cdc6b7a525215c404d48c8c69d18f9e7424d749f9b6bf314fd08179f2f95e5",
+    "sequence": "5",
+    "samples": 181,
+    "commands_min": [
+      2093,
+      2314
+    ],
+    "commands_max": [
+      2093,
+      2354
+    ],
+    "encoder_min": [
+      2090,
+      2344
+    ],
+    "encoder_max": [
+      2090,
+      2353
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2090,
+      2344
+    ],
+    "predicted_end": [
+      2090,
+      2347
+    ],
+    "max_transient_error": [
+      0,
+      4
+    ]
+  },
+  {
+    "source": "nov30-pitch-travel-empty",
+    "sha256": "e9cdc6b7a525215c404d48c8c69d18f9e7424d749f9b6bf314fd08179f2f95e5",
+    "sequence": "6",
+    "samples": 181,
+    "commands_min": [
+      2093,
+      2314
+    ],
+    "commands_max": [
+      2093,
+      2354
+    ],
+    "encoder_min": [
+      2090,
+      2344
+    ],
+    "encoder_max": [
+      2090,
+      2354
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2090,
+      2344
+    ],
+    "predicted_end": [
+      2090,
+      2347
+    ],
+    "max_transient_error": [
+      0,
+      3
+    ]
+  },
+  {
+    "source": "nov30-pitch-travel-empty",
+    "sha256": "e9cdc6b7a525215c404d48c8c69d18f9e7424d749f9b6bf314fd08179f2f95e5",
+    "sequence": "paired-1",
+    "samples": 181,
+    "commands_min": [
+      2082,
+      2314
+    ],
+    "commands_max": [
+      2106,
+      2354
+    ],
+    "encoder_min": [
+      2090,
+      2344
+    ],
+    "encoder_max": [
+      2099,
+      2354
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2090,
+      2344
+    ],
+    "predicted_end": [
+      2089,
+      2347
+    ],
+    "max_transient_error": [
+      3,
+      3
+    ]
+  },
+  {
+    "source": "nov30-pitch-travel-empty",
+    "sha256": "e9cdc6b7a525215c404d48c8c69d18f9e7424d749f9b6bf314fd08179f2f95e5",
+    "sequence": "paired-2",
+    "samples": 181,
+    "commands_min": [
+      2082,
+      2314
+    ],
+    "commands_max": [
+      2106,
+      2354
+    ],
+    "encoder_min": [
+      2090,
+      2344
+    ],
+    "encoder_max": [
+      2097,
+      2354
+    ],
+    "end_goal": [
+      2093,
+      2319
+    ],
+    "measured_end": [
+      2090,
+      2344
+    ],
+    "predicted_end": [
+      2089,
+      2347
+    ],
+    "max_transient_error": [
+      4,
+      3
+    ]
+  }
+]

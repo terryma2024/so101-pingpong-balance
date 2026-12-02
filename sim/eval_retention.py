@@ -75,9 +75,7 @@ def cases(split, per_cell, horizon, measured_domain=False, *, release_seed=None)
                 speed_bins = (pairs // 8 + directions) % 2
             for k in range(per_cell):
                 seed = int(
-                    np.random.SeedSequence([seed_root, cell, k]).generate_state(1)[
-                        0
-                    ]
+                    np.random.SeedSequence([seed_root, cell, k]).generate_state(1)[0]
                 )
                 r = np.random.default_rng(seed)
                 radius = r.uniform(5.01, 24) if eccentric[k] else r.uniform(0, 5)
@@ -215,8 +213,8 @@ def cases(split, per_cell, horizon, measured_domain=False, *, release_seed=None)
                 }
 
 
-def init_worker(controllers, single_pulse=False):
-    global ENV, POLICIES, BRAKE, RESIDUALS, PULSES
+def init_worker(controllers, single_pulse=False, baseline_preparation=None):
+    global ENV, POLICIES, BRAKE, RESIDUALS, PULSES, PREPARATIONS
     sys.path.insert(0, str(DATA))
     from retention_screen import brake_target
 
@@ -224,11 +222,24 @@ def init_worker(controllers, single_pulse=False):
     ENV = PulseEnv() if single_pulse else RetentionEnv()
     PULSES = {"pulse-rule": (PulseController, START)} if single_pulse else {}
     POLICIES = {}
+    PREPARATIONS = {}
+    if baseline_preparation is not None:
+        if not single_pulse:
+            raise ValueError("empty wrist preparation requires the pulse environment")
+        PREPARATIONS.update(
+            dict.fromkeys(("fixed", "rule", "pulse-rule"), baseline_preparation)
+        )
     RESIDUALS = set()
     checkpoints = []
     for label, path in controllers:
         if Path(path).suffix == ".json":
             config = json.loads(Path(path).read_text())
+            if config["kind"] == "prepared-wrist-sequence-v1" and single_pulse:
+                from sim.retention_sequence import PreparedSequencePolicy
+
+                PULSES[label] = (PreparedSequencePolicy, config)
+                PREPARATIONS[label] = config["empty_wrist_directions"]
+                continue
             if config["kind"] == "opening-pulse-v1" and single_pulse:
                 from sim.retention_sequence import OpeningPolicy
 
@@ -238,6 +249,8 @@ def init_worker(controllers, single_pulse=False):
                 from sim.retention_sequence import SequencePolicy
 
                 PULSES[label] = (SequencePolicy, config)
+                if "empty_wrist_directions" in config:
+                    PREPARATIONS[label] = config["empty_wrist_directions"]
                 continue
             if config["kind"] == "one-loaded-pulse-v1" and single_pulse:
                 PULSES[label] = (PulseController, config["gains"])
@@ -278,6 +291,8 @@ def run_one(task, trace=None):
     case, label = task
     env = ENV
     opt = dict(case["options"], contact=Contact(*case["contact"]))
+    if label in PREPARATIONS:
+        opt.setdefault("empty_wrist_directions", PREPARATIONS[label])
     obs, _ = env.reset(seed=case["seed"], options=opt)
     policy = POLICIES.get(label)
     feedback = Feedback(policy) if isinstance(policy, np.ndarray) else None
@@ -381,8 +396,18 @@ def main():
     p.add_argument("--policy", action="append", default=[], metavar="NAME=CHECKPOINT")
     p.add_argument("--measured-domain", action="store_true")
     p.add_argument("--skip-baselines", action="store_true")
+    p.add_argument(
+        "--baseline-preparation",
+        type=int,
+        nargs=2,
+        metavar=("ROLL", "PITCH"),
+        choices=(-1, 0, 1),
+        help="empty-tray preparation for the built-in baselines",
+    )
     a = p.parse_args()
     single_pulse = a.split in PULSE_SPLITS
+    if a.baseline_preparation is not None and (a.skip_baselines or not single_pulse):
+        p.error("baseline preparation requires built-in baselines in a pulse split")
     controllers = [v.split("=", 1) for v in a.policy]
     labels = (
         []
@@ -403,6 +428,8 @@ def main():
         },
         "labels": labels,
     }
+    if a.baseline_preparation is not None:
+        meta["baseline_preparation"] = a.baseline_preparation
     meta_file = a.out.with_suffix(".manifest.json")
     prior = set()
     if meta_file.exists():
@@ -424,7 +451,9 @@ def main():
     ]
     with (
         concurrent.futures.ProcessPoolExecutor(
-            a.workers, initializer=init_worker, initargs=(controllers, single_pulse)
+            a.workers,
+            initializer=init_worker,
+            initargs=(controllers, single_pulse, a.baseline_preparation),
         ) as pool,
         a.out.open("a") as f,
     ):

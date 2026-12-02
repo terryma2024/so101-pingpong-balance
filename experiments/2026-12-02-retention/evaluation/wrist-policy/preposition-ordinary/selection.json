@@ -1,0 +1,231 @@
+{
+  "primary": "fine1-16",
+  "development_gate": true,
+  "results": {
+    "fine1-16": {
+      "mean_s": 56.88460262345679,
+      "low_latches": 0,
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 53,
+        "repeatability/rest": 54,
+        "repeatability/moving": 53,
+        "warp/rest": 49,
+        "warp/moving": 49,
+        "slippery/rest": 54,
+        "slippery/moving": 51,
+        "combined/rest": 48,
+        "combined/moving": 46
+      },
+      "paired_vs_original": {
+        "estimate": 1.2654706790123404,
+        "ci95": [
+          0.44734770447530836,
+          2.1432057291666657
+        ]
+      },
+      "paired_vs_unchanged": {
+        "estimate": 8.118668981481484,
+        "ci95": [
+          6.509202546296304,
+          9.794736786265426
+        ]
+      },
+      "worst_decile_s": 28.84602623456791,
+      "right_low_moving": [
+        8,
+        11
+      ],
+      "median_encoder_change": [
+        0.0,
+        -6.0
+      ],
+      "range_encoder_change": [
+        [
+          0.0,
+          -8.0
+        ],
+        [
+          0.0,
+          -5.999999999999545
+        ]
+      ]
+    },
+    "fine2-8": {
+      "mean_s": 55.23397762345685,
+      "low_latches": 0,
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 49,
+        "repeatability/rest": 54,
+        "repeatability/moving": 48,
+        "warp/rest": 49,
+        "warp/moving": 46,
+        "slippery/rest": 54,
+        "slippery/moving": 46,
+        "combined/rest": 48,
+        "combined/moving": 44
+      },
+      "paired_vs_original": {
+        "estimate": 0.19637731481485932,
+        "ci95": [
+          -1.1625033757715677,
+          1.514964699074108
+        ]
+      },
+      "paired_vs_unchanged": {
+        "estimate": 6.995300925925991,
+        "ci95": [
+          5.108638695987741,
+          8.87586361882721
+        ]
+      },
+      "worst_decile_s": 12.33977623456854,
+      "right_low_moving": [
+        7,
+        9
+      ],
+      "median_encoder_change": [
+        10.999999999999545,
+        -6.0
+      ],
+      "range_encoder_change": [
+        [
+          5.999999999999545,
+          -8.0
+        ],
+        [
+          10.999999999999545,
+          -5.999999999999545
+        ]
+      ]
+    },
+    "fine3-16": {
+      "mean_s": 56.64720679012352,
+      "low_latches": 0,
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 49,
+        "warp/rest": 50,
+        "warp/moving": 48,
+        "slippery/rest": 54,
+        "slippery/moving": 49,
+        "combined/rest": 49,
+        "combined/moving": 46
+      },
+      "paired_vs_original": {
+        "estimate": 1.2325617283951202,
+        "ci95": [
+          0.2506285686729328,
+          2.2874525462963815
+        ]
+      },
+      "paired_vs_unchanged": {
+        "estimate": 8.098545524691424,
+        "ci95": [
+          6.455452835648184,
+          9.855932388117388
+        ]
+      },
+      "worst_decile_s": 26.47206790123521,
+      "right_low_moving": [
+        8,
+        10
+      ],
+      "median_encoder_change": [
+        10.999999999999545,
+        -6.0
+      ],
+      "range_encoder_change": [
+        [
+          5.999999999999545,
+          -8.0
+        ],
+        [
+          10.999999999999545,
+          -5.999999999999545
+        ]
+      ]
+    }
+  },
+  "combined_by_mode_for_previous_primary": {
+    "(-1, -1)": {
+      "rest": 44,
+      "moving": 45
+    },
+    "(-1, 0)": {
+      "rest": 42,
+      "moving": 42
+    },
+    "(-1, 1)": {
+      "rest": 20,
+      "moving": 17
+    },
+    "(0, -1)": {
+      "rest": 46,
+      "moving": 45
+    },
+    "(0, 0)": {
+      "rest": 43,
+      "moving": 43
+    },
+    "(0, 1)": {
+      "rest": 21,
+      "moving": 16
+    },
+    "(1, -1)": {
+      "rest": 48,
+      "moving": 43
+    },
+    "(1, 0)": {
+      "rest": 45,
+      "moving": 44
+    },
+    "(1, 1)": {
+      "rest": 24,
+      "moving": 19
+    }
+  },
+  "training_trajectories": 2592,
+  "unchanged_reproduced": 540,
+  "combined_alternate_empty_fit": {
+    "(-1, -1)": {
+      "rest": 46,
+      "moving": 47
+    },
+    "(-1, 0)": {
+      "rest": 42,
+      "moving": 42
+    },
+    "(-1, 1)": {
+      "rest": 26,
+      "moving": 22
+    },
+    "(0, -1)": {
+      "rest": 46,
+      "moving": 46
+    },
+    "(0, 0)": {
+      "rest": 43,
+      "moving": 43
+    },
+    "(0, 1)": {
+      "rest": 25,
+      "moving": 26
+    },
+    "(1, -1)": {
+      "rest": 49,
+      "moving": 43
+    },
+    "(1, 0)": {
+      "rest": 45,
+      "moving": 44
+    },
+    "(1, 1)": {
+      "rest": 29,
+      "moving": 25
+    }
+  }
+}
