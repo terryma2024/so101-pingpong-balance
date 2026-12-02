@@ -139,6 +139,79 @@ class EdgePulseTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "post-pulse"):
             EdgePulseFeedback(dict(cfg, return_brake=[5, 0.15, 3, -12, 2307]))
 
+    def test_lateral_stroke_conditions_sequence_and_reflection(self):
+        cfg = {
+            "parameters": INITIAL.tolist(),
+            "enabled": True,
+            "pulse_gate": [10, 0.35, 4, -2],
+            "lateral_stroke": [16, 12, 1.5, 2, 16, 2354, 1, -12, 2314],
+        }
+        for direction in (-1, 1):
+            actor = EdgePulseFeedback(cfg)
+            obs = self.obs()
+            obs[0] = direction * 0.55
+            obs[2:4] = [direction * 0.4, 0.05]
+            obs[7] = (2324 - 2348) / 32
+            obs[9] = 1
+            obs[8] = 0.25
+            actor.step(obs)
+            self.assertIsNone(actor.lateral.started)
+            obs[8] = 0.08
+            for expected in ([direction, 1], [direction, 1], [-direction, -1]):
+                np.testing.assert_equal(actor.step(obs), expected)
+            self.assertIsNone(actor.started)
+            self.assertIsNone(actor.lateral.action(actor.tick, obs))
+        for ix, value in ((9, 0), (0, 0.1), (2, -0.4), (3, 0.9)):
+            actor = EdgePulseFeedback(cfg)
+            obs = self.obs()
+            obs[[0, 2, 3, 9]] = [0.55, 0.4, 0.05, 1]
+            obs[ix] = value
+            actor.step(obs)
+            self.assertIsNone(actor.lateral.started)
+        with self.assertRaisesRegex(ValueError, "lateral stroke"):
+            EdgePulseFeedback(
+                dict(cfg, lateral_stroke=[16, 12, 1.5, 2, 16, 2307, 1, -12, 2314])
+            )
+
+    def test_lateral_decision_uses_only_the_chosen_tick_then_stays_latched(self):
+        cfg = {
+            "parameters": INITIAL.tolist(),
+            "enabled": True,
+            "pulse_gate": [10, 0.35, 4, -2],
+            "lateral_stroke": [16, 12, 1.1, 3, -12, 2314, 2, -12, 2314],
+            "lateral_decision": {
+                "tick": 2,
+                "feature": 3,
+                "threshold": 12,
+                "above": True,
+            },
+        }
+        for vy, admitted in ((8, False), (16, True)):
+            actor = EdgePulseFeedback(cfg)
+            obs = self.obs()
+            obs[[0, 2, 3, 7, 8, 9]] = [0.65, 0.48, 20 / 80, (2324 - 2348) / 32, 0.07, 1]
+            actor.step(obs)
+            actor.step(obs)
+            self.assertIsNone(actor.lateral.started)
+            obs[3] = vy / 80
+            actor.step(obs)
+            self.assertAlmostEqual(actor.lateral.decision_values[3], vy, places=4)
+            obs[3] = (8 if admitted else 16) / 80
+            actor.step(obs)
+            self.assertEqual(actor.lateral.started, 2 if admitted else None)
+        with self.assertRaisesRegex(ValueError, "decision threshold"):
+            EdgePulseFeedback(
+                dict(
+                    cfg,
+                    lateral_decision={
+                        "tick": 2,
+                        "feature": 8,
+                        "threshold": 1,
+                        "above": True,
+                    },
+                )
+            )
+
     def test_disabled_policy_matches_velocity_brake(self):
         actor = self.actor(False)
         base = Feedback(INITIAL)

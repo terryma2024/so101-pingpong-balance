@@ -44,16 +44,25 @@ def cpu(job):
             return outcome(e)
 
 
-def main(out, workers):
-    cohort = json.loads((out / "closest-holdout.json").read_bytes())
-    model = cohort["model"]
-    physics = json.loads((out / "refinement.json").read_bytes())["models"][model]
-    cfg = json.loads(EDGE.read_bytes())
+def paired_axes(cases, cfg, workers, reference=None):
     masks = {"fixed": (0, 0), "roll": (1, 0), "pitch": (0, 1), "both": (1, 1)}
+    if reference is not None:
+        masks["reference"] = (1, 1)
     jobs = [
-        ((c["anchor"], physics, model, c["spin"], c["delay"], "base", cfg), mask)
-        for c in cohort["cases"]
-        for mask in masks.values()
+        (
+            (
+                c,
+                physics,
+                model,
+                spin,
+                delay,
+                "base",
+                reference if name == "reference" else cfg,
+            ),
+            mask,
+        )
+        for c, physics, model, spin, delay in cases
+        for name, mask in masks.items()
     ]
     with ProcessPoolExecutor(workers, initializer=init_worker) as pool:
         a = list(pool.map(cpu, jobs))
@@ -78,6 +87,18 @@ def main(out, workers):
         }
         for i, (x, y) in enumerate(zip(a, b, strict=True))
     ]
+    return rows
+
+
+def main(out, workers):
+    cohort = json.loads((out / "closest-holdout.json").read_bytes())
+    model = cohort["model"]
+    physics = json.loads((out / "refinement.json").read_bytes())["models"][model]
+    cfg = json.loads(EDGE.read_bytes())
+    cases = [
+        (c["anchor"], physics, model, c["spin"], c["delay"]) for c in cohort["cases"]
+    ]
+    rows = paired_axes(cases, cfg, workers)
     with gzip.open(out / "closest-long.jsonl.gz") as f:
         orig = [r for r in map(json.loads, f) if r["cpu"]["policy"] == "base"]
     for old, both in zip(orig, [r for r in rows if r["axes"] == "both"], strict=True):

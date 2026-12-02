@@ -1,0 +1,27 @@
+{
+  "real_max_mm": {
+    "center-brake-release": 0.8743286928136174,
+    "nov30-brake-release": 0.5930962075205729,
+    "pitch-passive-push": 0.29991084556888786
+  },
+  "max_mm": [
+    {
+      "model": "5-155",
+      "record": "center-brake-release",
+      "cpu": 0.05830647484103044,
+      "gpu": 0.14168019039272134
+    },
+    {
+      "model": "5-155",
+      "record": "nov30-brake-release",
+      "cpu": 0.1899551945296456,
+      "gpu": 0.3702660433894658
+    },
+    {
+      "model": "5-155",
+      "record": "pitch-passive-push",
+      "cpu": 0.09199486789698191,
+      "gpu": 0.1827223088966503
+    }
+  ]
+}

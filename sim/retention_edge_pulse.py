@@ -9,6 +9,94 @@ from sim.retention_forecast import fit_velocity
 from sim.retention_pulse import LOADED_PULSE
 
 
+class LateralStroke:
+    """Two ordinary wrist targets after the camera sees an outward lateral roll."""
+
+    def __init__(self, params, decision=None):
+        values = np.asarray(params, dtype=float)
+        if values.shape != (9,) or not np.isfinite(values).all():
+            raise ValueError("invalid lateral stroke")
+        self.radius, self.speed, self.ratio = values[:3]
+        self.stages = values[3:].reshape(2, 3)
+        if not (0 < self.radius < 40 and self.speed > 0 and self.ratio > 0):
+            raise ValueError("invalid lateral stroke trigger")
+        for duration, roll, pitch in self.stages:
+            if not (
+                duration.is_integer()
+                and duration >= 1
+                and abs(roll) <= 30
+                and 2314 <= pitch <= 2354
+            ):
+                raise ValueError("invalid lateral stroke target")
+        self.decision = decision
+        self.decision_values = None
+        self.admitted = decision is None
+        self.initial_speed = None
+        if decision is not None:
+            tick = decision["tick"]
+            if not isinstance(tick, int) or tick < 0:
+                raise ValueError("invalid lateral decision tick")
+            if "feature" in decision and (
+                not isinstance(decision["feature"], int)
+                or not 0 <= decision["feature"] < 8
+                or not np.isfinite(decision["threshold"])
+                or not isinstance(decision["above"], bool)
+            ):
+                raise ValueError("invalid lateral decision threshold")
+        self.started = None
+        self.direction = 0
+
+    def action(self, tick, obs):
+        if obs[9] <= 0 or not 0 <= obs[8] <= 0.20:
+            return None
+        x, y = obs[:2] * 40
+        vx, vy = obs[2:4] * 80
+        outward = np.sign(x) * vx
+        if self.decision is not None:
+            if self.initial_speed is None:
+                self.initial_speed = outward
+            if tick == self.decision["tick"]:
+                self.decision_values = list(
+                    map(
+                        float,
+                        [
+                            abs(x),
+                            y,
+                            outward,
+                            vy,
+                            outward - self.initial_speed,
+                            obs[4] * 12,
+                            obs[5] * 12,
+                            obs[8],
+                        ],
+                    )
+                )
+                self.admitted = True
+                if "feature" in self.decision:
+                    value = self.decision_values[self.decision["feature"]]
+                    self.admitted = (
+                        value > self.decision["threshold"]
+                    ) == self.decision["above"]
+            if not self.admitted:
+                return None
+        if self.started is None:
+            if abs(x) < self.radius or outward < max(
+                self.speed, self.ratio * abs(vy)
+            ):
+                return None
+            self.started = tick
+            self.direction = np.sign(x)
+        phase = tick - self.started
+        for duration, roll, pitch in self.stages:
+            if phase < duration:
+                start = np.array([2089, 2344]) + np.rint(obs[10:12] * 3)
+                goal = start + np.rint(obs[6:8] * 32)
+                target = [np.clip(start[0] + self.direction * roll, 2076, 2106), pitch]
+                return np.clip(np.asarray(target) - goal, -2, 2) / 2
+            phase -= duration
+        return None
+
+
 class EdgePulseFeedback:
     def __init__(self, config):
         self.brake = Feedback(np.array(config["parameters"], dtype=float, copy=True))
@@ -20,6 +108,11 @@ class EdgePulseFeedback:
             or not 0 < self.clearance < 40
         ):
             raise ValueError("invalid pitch pulse gate")
+        self.lateral = (
+            LateralStroke(config["lateral_stroke"], config.get("lateral_decision"))
+            if "lateral_stroke" in config
+            else None
+        )
         self.tick = 0
         self.started = None
         self.require_motion_frames = config.get("require_motion_frames", False)
@@ -101,6 +194,11 @@ class EdgePulseFeedback:
         if self.tick == 0 and self.prepared_bias is not None:
             self.brake.p[10:12] += self.prepared_bias * np.rint(obs[4:6] * 12)
         action = np.array(self.brake.step(obs), dtype=float)
+        if self.enabled and self.started is None and self.lateral is not None:
+            stroke = self.lateral.action(self.tick, obs)
+            if stroke is not None:
+                self.tick += 1
+                return stroke
         if self.enabled and self.started is None:
             pos, velocity = obs[:2] * 40, obs[2:4] * 80
             start = round(2344 + obs[11] * 3)

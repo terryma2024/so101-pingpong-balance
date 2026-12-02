@@ -46,9 +46,15 @@ def paired(cases, policies, horizon, workers):
             actors.append(a if a is not None else FixedWrist())
     batch = WarpRelease(sources[0], len(policies), sources[1:])
     finish_batch(batch, actors)
-    return [
-        {"cpu": r, "gpu": outcome(w)} for r, w in zip(cpu, batch.worlds, strict=True)
-    ]
+    rows = []
+    for r, w, actor in zip(cpu, batch.worlds, actors, strict=True):
+        result = outcome(w)
+        if "lateral_tick" in r:
+            result["lateral_tick"] = actor.lateral.started
+        if "decision" in r:
+            result["decision"] = actor.lateral.decision_values
+        rows.append({"cpu": r, "gpu": result})
+    return rows
 
 
 def main(out, workers):

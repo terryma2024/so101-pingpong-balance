@@ -31,7 +31,7 @@ def run(job):
     return peak(track, r["pos"])
 
 
-def main(out, workers):
+def main(out, workers, fit=None):
     records = {n: r for n, r in replay.records().items() if "quiet_s" in r}
     actual = {}
     for n, r in records.items():
@@ -48,13 +48,17 @@ def main(out, workers):
             xy = z["wrist_mm"] if "wrist_mm" in z else z["wrist_xy_mm"]
             valid = (z["wrist_s"] >= lo) & (z["wrist_s"] <= hi) & np.isfinite(xy).all(1)
             actual[n] = peak(xy[valid], r["pos"])
-    sources = [
-        json.loads((out / i).read_bytes())
-        for i in ("launch.json", "breakaway-fit.json", "refinement.json")
-    ]
-    models = sources[0]["models"].copy()
-    for source in sources[1:]:
-        models.update({i: source["models"][i] for i in source["accepted"]})
+    if fit:
+        source = json.loads(fit.read_bytes())
+        models = {i: source["models"][i] for i in source["accepted"]}
+    else:
+        sources = [
+            json.loads((out / i).read_bytes())
+            for i in ("launch.json", "breakaway-fit.json", "refinement.json")
+        ]
+        models = sources[0]["models"].copy()
+        for source in sources[1:]:
+            models.update({i: source["models"][i] for i in source["accepted"]})
     manifest = [(i, n) for i in models for n in records]
     jobs = [(records[n], models[i]) for i, n in manifest]
     with ProcessPoolExecutor(workers, initializer=replay.init) as pool:
@@ -94,5 +98,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--workers", type=int, default=12)
+    p.add_argument("--fit", type=Path, help="Evaluate accepted models from this fit.")
     a = p.parse_args()
-    main(a.out, a.workers)
+    main(a.out, a.workers, a.fit)

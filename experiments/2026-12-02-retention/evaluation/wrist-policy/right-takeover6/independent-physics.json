@@ -1,0 +1,1010 @@
+{
+  "records": {
+    "center-early-real": {
+      "q": [
+        1.010989010989011,
+        -37.142857142857146,
+        15.428571428571429,
+        25.054945054945055,
+        3.6483516483516483
+      ],
+      "pos": [
+        26.89912530107658,
+        1.655023479912172
+      ],
+      "v": [
+        48.38395513090569,
+        -0.15028384607700854
+      ],
+      "times": [
+        0.08099897797452282,
+        0.18101713396841657,
+        0.2809366839728318,
+        0.38097783094504845,
+        0.4810647919448092,
+        0.5813130019605159,
+        0.681302295976784,
+        0.7810330899455584,
+        0.8850832039979286,
+        0.9850502489507198,
+        1.1850769529491663,
+        1.2850309159629978,
+        1.3850356019474566,
+        1.4850910019967705,
+        1.585081883976236,
+        1.6850661669531837,
+        1.7850245899544097,
+        1.8850646209693513,
+        1.9850829989672638,
+        2.085095673953183,
+        2.1850890969880856,
+        2.2850802099937573,
+        2.3891067979647778,
+        2.4891069939848967,
+        2.5891266639600508,
+        2.6890685369516723,
+        2.789208340961486,
+        2.8890764699690044,
+        2.9890757949696853,
+        3.0895131339575164,
+        3.1895101909548975,
+        3.289483461973723,
+        3.3895038849813863,
+        3.489496154980734,
+        3.589431556968484
+      ],
+      "xy": [
+        [
+          28.86938274525861,
+          -0.02420352106969887
+        ],
+        [
+          32.498407013098316,
+          -0.7879003987156117
+        ],
+        [
+          35.40495073588587,
+          -1.8016372767940523
+        ],
+        [
+          39.99998572158686,
+          -0.9837517886922855
+        ],
+        [
+          43.631946212004586,
+          -0.4438193472462907
+        ],
+        [
+          46.54359115036475,
+          0.8248184413430522
+        ],
+        [
+          48.750027681691634,
+          0.9107350728151047
+        ],
+        [
+          51.56501728844212,
+          1.9797172208543732
+        ],
+        [
+          53.33082965651005,
+          3.669212908279528
+        ],
+        [
+          54.382549653769594,
+          5.5353495890191615
+        ],
+        [
+          56.05795314109317,
+          9.0861375736443
+        ],
+        [
+          56.102177097956165,
+          11.431265934693673
+        ],
+        [
+          55.981665065507634,
+          13.653526342848755
+        ],
+        [
+          55.270298336143625,
+          15.596846164633963
+        ],
+        [
+          54.54626683282523,
+          18.17558086606842
+        ],
+        [
+          52.02635543038595,
+          19.69947890421194
+        ],
+        [
+          51.11276612112534,
+          22.14427228449148
+        ],
+        [
+          49.33289450311971,
+          24.365737742561084
+        ],
+        [
+          48.63211028982516,
+          28.003333003365434
+        ],
+        [
+          46.163637781531925,
+          29.226509226755716
+        ],
+        [
+          44.246880822470416,
+          30.329657408465437
+        ],
+        [
+          42.81507231905287,
+          31.70387821429883
+        ],
+        [
+          42.1108849201427,
+          33.77729309331007
+        ],
+        [
+          40.39459723407518,
+          34.604471540110936
+        ],
+        [
+          39.69010721655034,
+          37.26409877744122
+        ],
+        [
+          38.8136312288331,
+          39.648368929645905
+        ],
+        [
+          37.36457204000283,
+          41.14997680252072
+        ],
+        [
+          35.547192658983334,
+          42.829065263644615
+        ],
+        [
+          33.686666141734136,
+          44.55113990882955
+        ],
+        [
+          30.997106974601046,
+          46.3647152610178
+        ],
+        [
+          29.79743151469941,
+          48.605269987302826
+        ],
+        [
+          27.71878530855201,
+          50.9677008365698
+        ],
+        [
+          25.465058406974826,
+          53.51159193480319
+        ],
+        [
+          22.204211609997202,
+          56.04355872539871
+        ],
+        [
+          19.19390436165176,
+          59.09030040344662
+        ]
+      ],
+      "bounds": [
+        3.589431556968484,
+        3.89318960594479
+      ],
+      "horizon": 5.39318960594479,
+      "wrist_prefix_s": [
+        0.9150179449934512,
+        1.0029208739870228,
+        1.0472573630395345
+      ],
+      "receipt_s": 1.0472573630395345
+    },
+    "center-grade-release": {
+      "q": [
+        1.010989010989011,
+        -36.967032967032964,
+        15.340659340659341,
+        25.054945054945055,
+        2.32967032967033
+      ],
+      "pos": [
+        2.2936501455927623,
+        -1.1077770511684122
+      ],
+      "v": [
+        9.213871007278437,
+        -1.2185797040178403
+      ],
+      "times": [
+        0.06893612098880111,
+        0.16892401097808032,
+        0.2689234229992144,
+        0.36889746200991796,
+        0.4689704939746298,
+        0.5689910159935243,
+        0.6209390819794498,
+        0.8209199579805135,
+        0.9209410419943742,
+        1.020923509998247,
+        1.1209098599874414,
+        1.220949507006444
+      ],
+      "xy": [
+        [
+          5.848947238351876,
+          -0.4802465391919812
+        ],
+        [
+          8.283483634239772,
+          -0.03554646337442837
+        ],
+        [
+          12.501610405086668,
+          1.4963293674828404
+        ],
+        [
+          15.879463732446505,
+          2.0390937667113787
+        ],
+        [
+          20.38123297444642,
+          3.185138808825528
+        ],
+        [
+          25.355009592257524,
+          4.991835077524776
+        ],
+        [
+          27.585194964409194,
+          5.725300535024196
+        ],
+        [
+          40.019296206657636,
+          11.00877592865476
+        ],
+        [
+          46.347669801434954,
+          13.748324799368092
+        ],
+        [
+          52.86566788425005,
+          16.518933111167396
+        ],
+        [
+          59.06116722811809,
+          19.03640680512019
+        ],
+        [
+          63.85775063601531,
+          18.916277395684897
+        ]
+      ],
+      "bounds": [
+        1.220949507006444,
+        1.4729513179999776
+      ],
+      "horizon": 2.9729513179999776,
+      "wrist_prefix_s": [
+        -0.09390201198402792,
+        -0.04989710100926459,
+        -0.005893606983590871
+      ],
+      "receipt_s": -0.005893606983590871
+    }
+  },
+  "scores": {
+    "4-50": {
+      "center-early-real/cpu": {
+        "mean_s": 4.442428136305709,
+        "timing_pass": false,
+        "rmse_mm": 35.20952031530362
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.05,
+        "timing_pass": false,
+        "rmse_mm": 61.36856166272223
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.7114583333333657,
+        "timing_pass": true,
+        "rmse_mm": 29.824485008389527
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.6208333333333333,
+        "timing_pass": true,
+        "rmse_mm": 30.9177699977483
+      }
+    },
+    "parent": {
+      "center-early-real/cpu": {
+        "mean_s": 3.8059698029724123,
+        "timing_pass": false,
+        "rmse_mm": 54.44102291117321
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.685136469639062,
+        "timing_pass": false,
+        "rmse_mm": 58.30520082217761
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.4885416666666882,
+        "timing_pass": true,
+        "rmse_mm": 19.67621528616485
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.4083333333333332,
+        "timing_pass": true,
+        "rmse_mm": 19.209470343870446
+      }
+    },
+    "0-158": {
+      "center-early-real/cpu": {
+        "mean_s": 3.413541666666633,
+        "timing_pass": true,
+        "rmse_mm": 50.30755802596671
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.011458333333333,
+        "timing_pass": false,
+        "rmse_mm": 63.56612954618612
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 35.85133178264098
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.0270833333333336,
+        "timing_pass": false,
+        "rmse_mm": 26.208955847789454
+      }
+    },
+    "4-58": {
+      "center-early-real/cpu": {
+        "mean_s": 4.760136469639025,
+        "timing_pass": false,
+        "rmse_mm": 19.68457022303097
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.1322916666666667,
+        "timing_pass": true,
+        "rmse_mm": 55.298828114752965
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.1270833333333727,
+        "timing_pass": false,
+        "rmse_mm": 31.944208151435642
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.9260416666666667,
+        "timing_pass": true,
+        "rmse_mm": 30.294749849801057
+      }
+    },
+    "4-86": {
+      "center-early-real/cpu": {
+        "mean_s": 4.645553136305698,
+        "timing_pass": false,
+        "rmse_mm": 28.5855406554977
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.80625,
+        "timing_pass": true,
+        "rmse_mm": 43.35213747957545
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.648975659000003,
+        "timing_pass": false,
+        "rmse_mm": 35.86421269320098
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.065625,
+        "timing_pass": false,
+        "rmse_mm": 37.118532861273366
+      }
+    },
+    "3-151": {
+      "center-early-real/cpu": {
+        "mean_s": 4.553886469639036,
+        "timing_pass": false,
+        "rmse_mm": 32.9164382185148
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.158333333333333,
+        "timing_pass": true,
+        "rmse_mm": 60.87621530376926
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.0343750000000447,
+        "timing_pass": false,
+        "rmse_mm": 29.431269806515466
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.8875,
+        "timing_pass": true,
+        "rmse_mm": 29.46320599135032
+      }
+    },
+    "4-106": {
+      "center-early-real/cpu": {
+        "mean_s": 3.3135416666666386,
+        "timing_pass": true,
+        "rmse_mm": 54.648703388247846
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.814583333333333,
+        "timing_pass": false,
+        "rmse_mm": 71.51240838271193
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.025000000000045,
+        "timing_pass": false,
+        "rmse_mm": 36.1362418623626
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.8635416666666667,
+        "timing_pass": true,
+        "rmse_mm": 38.03252725483232
+      }
+    },
+    "4-85": {
+      "center-early-real/cpu": {
+        "mean_s": 4.116386469639061,
+        "timing_pass": false,
+        "rmse_mm": 50.01176897295895
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.671875,
+        "timing_pass": false,
+        "rmse_mm": 74.30476758840292
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.5739583333333589,
+        "timing_pass": true,
+        "rmse_mm": 24.622323687856323
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.4822916666666668,
+        "timing_pass": true,
+        "rmse_mm": 24.202759475908792
+      }
+    },
+    "4-119": {
+      "center-early-real/cpu": {
+        "mean_s": 4.992428136305678,
+        "timing_pass": false,
+        "rmse_mm": 28.37322649596633
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.4604166666666663,
+        "timing_pass": true,
+        "rmse_mm": 55.4233463092429
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 36.49322000506478
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 36.00432063498077
+      }
+    },
+    "2-114": {
+      "center-early-real/cpu": {
+        "mean_s": 4.095553136305729,
+        "timing_pass": false,
+        "rmse_mm": 47.21407742965086
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.7572916666666667,
+        "timing_pass": false,
+        "rmse_mm": 67.60639284731019
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.440625000000019,
+        "timing_pass": true,
+        "rmse_mm": 16.197632962647624
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.353125,
+        "timing_pass": true,
+        "rmse_mm": 19.720615927693487
+      }
+    },
+    "1-31": {
+      "center-early-real/cpu": {
+        "mean_s": 3.5510416666666256,
+        "timing_pass": true,
+        "rmse_mm": 37.57145097617815
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.7427083333333333,
+        "timing_pass": false,
+        "rmse_mm": 67.26432676660096
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.1531250000000046,
+        "timing_pass": true,
+        "rmse_mm": 39.16599399730515
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.1114583333333332,
+        "timing_pass": true,
+        "rmse_mm": 51.70912293796654
+      }
+    },
+    "3-108": {
+      "center-early-real/cpu": {
+        "mean_s": 4.90909480297235,
+        "timing_pass": false,
+        "rmse_mm": 11.188103491391919
+      },
+      "center-early-real/gpu": {
+        "mean_s": 4.0,
+        "timing_pass": true,
+        "rmse_mm": 13.181370748999825
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 36.48398989145233
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 36.052687695742186
+      }
+    },
+    "4-68": {
+      "center-early-real/cpu": {
+        "mean_s": 3.96638646963907,
+        "timing_pass": false,
+        "rmse_mm": 51.09825035424004
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.134375,
+        "timing_pass": true,
+        "rmse_mm": 50.66126891143373
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.600000000000027,
+        "timing_pass": true,
+        "rmse_mm": 13.56790205081716
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.4885416666666667,
+        "timing_pass": true,
+        "rmse_mm": 13.392478082370943
+      }
+    },
+    "4-78": {
+      "center-early-real/cpu": {
+        "mean_s": 3.5895833333332896,
+        "timing_pass": true,
+        "rmse_mm": 44.19526443009046
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.0635416666666666,
+        "timing_pass": false,
+        "rmse_mm": 62.70486817733909
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 44.24817870555722
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 41.85376478031844
+      }
+    },
+    "4-51": {
+      "center-early-real/cpu": {
+        "mean_s": 2.991666666666657,
+        "timing_pass": false,
+        "rmse_mm": 70.38420445073899
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.6010416666666667,
+        "timing_pass": false,
+        "rmse_mm": 79.3231864378306
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 36.230258503390175
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.841666666666667,
+        "timing_pass": false,
+        "rmse_mm": 34.89684021257151
+      }
+    },
+    "3-146": {
+      "center-early-real/cpu": {
+        "mean_s": 3.161458333333314,
+        "timing_pass": true,
+        "rmse_mm": 44.6350552747002
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.665625,
+        "timing_pass": false,
+        "rmse_mm": 67.8292662981001
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 37.95363801554486
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.6208333333333336,
+        "timing_pass": false,
+        "rmse_mm": 38.683292358561346
+      }
+    },
+    "4-151": {
+      "center-early-real/cpu": {
+        "mean_s": 4.777844802972357,
+        "timing_pass": false,
+        "rmse_mm": 19.93164155555924
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.3625,
+        "timing_pass": true,
+        "rmse_mm": 44.38435215434432
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.542708333333349,
+        "timing_pass": false,
+        "rmse_mm": 36.54154421999691
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.046875,
+        "timing_pass": false,
+        "rmse_mm": 33.838221294445475
+      }
+    },
+    "2-75": {
+      "center-early-real/cpu": {
+        "mean_s": 2.946874999999993,
+        "timing_pass": false,
+        "rmse_mm": 57.03078462299668
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.4802083333333336,
+        "timing_pass": false,
+        "rmse_mm": 74.8585463340997
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.2562500000000099,
+        "timing_pass": true,
+        "rmse_mm": 20.851560106300113
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.1729166666666666,
+        "timing_pass": true,
+        "rmse_mm": 40.35353079537792
+      }
+    },
+    "3-60": {
+      "center-early-real/cpu": {
+        "mean_s": 3.2083333333333113,
+        "timing_pass": true,
+        "rmse_mm": 65.57239357247656
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.778125,
+        "timing_pass": false,
+        "rmse_mm": 74.69497709327786
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 45.56639319353275
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 42.617766152064675
+      }
+    },
+    "3-9": {
+      "center-early-real/cpu": {
+        "mean_s": 3.7583333333332805,
+        "timing_pass": true,
+        "rmse_mm": 41.341503356913584
+      },
+      "center-early-real/gpu": {
+        "mean_s": 3.24375,
+        "timing_pass": true,
+        "rmse_mm": 47.729164355372305
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.155208333333371,
+        "timing_pass": false,
+        "rmse_mm": 28.18322816924791
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.9104166666666667,
+        "timing_pass": true,
+        "rmse_mm": 24.49302647904193
+      }
+    },
+    "1-79": {
+      "center-early-real/cpu": {
+        "mean_s": 3.4593749999999637,
+        "timing_pass": true,
+        "rmse_mm": 37.04560017188385
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.9749999999999996,
+        "timing_pass": false,
+        "rmse_mm": 58.49185271794221
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.0156250000000457,
+        "timing_pass": false,
+        "rmse_mm": 35.78784788594157
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.828125,
+        "timing_pass": true,
+        "rmse_mm": 36.467914974747586
+      }
+    },
+    "3-82": {
+      "center-early-real/cpu": {
+        "mean_s": 2.8156250000000003,
+        "timing_pass": false,
+        "rmse_mm": 60.223910108278986
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.5739583333333336,
+        "timing_pass": false,
+        "rmse_mm": 70.15961809268967
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.489583333333352,
+        "timing_pass": false,
+        "rmse_mm": 25.917340742182752
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.921875,
+        "timing_pass": true,
+        "rmse_mm": 19.728480355700654
+      }
+    },
+    "4-46": {
+      "center-early-real/cpu": {
+        "mean_s": 2.9770833333333244,
+        "timing_pass": false,
+        "rmse_mm": 73.95556445882795
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.6885416666666666,
+        "timing_pass": false,
+        "rmse_mm": 80.41252770096592
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 36.34831937232603
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.596875,
+        "timing_pass": false,
+        "rmse_mm": 37.604401078982264
+      }
+    },
+    "3-53": {
+      "center-early-real/cpu": {
+        "mean_s": 3.0010416666666564,
+        "timing_pass": false,
+        "rmse_mm": 57.14317443198537
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.528125,
+        "timing_pass": false,
+        "rmse_mm": 74.39694494944261
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.201041666666674,
+        "timing_pass": true,
+        "rmse_mm": 40.173144778190746
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.1333333333333333,
+        "timing_pass": true,
+        "rmse_mm": 42.78628209651691
+      }
+    },
+    "4-74": {
+      "center-early-real/cpu": {
+        "mean_s": 3.9643031363057366,
+        "timing_pass": false,
+        "rmse_mm": 48.66358306721035
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.5875,
+        "timing_pass": false,
+        "rmse_mm": 72.11121137379153
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.5572916666666914,
+        "timing_pass": true,
+        "rmse_mm": 23.016339463986085
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.4739583333333333,
+        "timing_pass": true,
+        "rmse_mm": 24.322600643748867
+      }
+    },
+    "4-99": {
+      "center-early-real/cpu": {
+        "mean_s": 3.068749999999986,
+        "timing_pass": false,
+        "rmse_mm": 67.70163130136189
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.6489583333333333,
+        "timing_pass": false,
+        "rmse_mm": 79.16792361437587
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.843750000000039,
+        "timing_pass": true,
+        "rmse_mm": 30.525022542168962
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.7229166666666667,
+        "timing_pass": true,
+        "rmse_mm": 31.140005630162413
+      }
+    },
+    "4-138": {
+      "center-early-real/cpu": {
+        "mean_s": 2.9135416666666614,
+        "timing_pass": false,
+        "rmse_mm": 62.439356368543216
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.5072916666666663,
+        "timing_pass": false,
+        "rmse_mm": 75.89726202223848
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.5229166666666898,
+        "timing_pass": true,
+        "rmse_mm": 32.347392000065106
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.4385416666666666,
+        "timing_pass": true,
+        "rmse_mm": 32.27117710452153
+      }
+    },
+    "4-63": {
+      "center-early-real/cpu": {
+        "mean_s": 2.7718750000000028,
+        "timing_pass": false,
+        "rmse_mm": 69.42626122032064
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.471875,
+        "timing_pass": false,
+        "rmse_mm": 77.32098529251084
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.9177083333333762,
+        "timing_pass": true,
+        "rmse_mm": 20.035872714263455
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.8052083333333333,
+        "timing_pass": true,
+        "rmse_mm": 15.993633059783285
+      }
+    },
+    "4-141": {
+      "center-early-real/cpu": {
+        "mean_s": 2.9239583333333274,
+        "timing_pass": false,
+        "rmse_mm": 73.57769279565133
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.5989583333333335,
+        "timing_pass": false,
+        "rmse_mm": 80.6201114055327
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 36.4011337770935
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 35.527955410989165
+      }
+    },
+    "1-65": {
+      "center-early-real/cpu": {
+        "mean_s": 2.8416666666666655,
+        "timing_pass": false,
+        "rmse_mm": 64.37206738576324
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.6291666666666664,
+        "timing_pass": false,
+        "rmse_mm": 71.48410628053466
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 36.287608192147445
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 2.9729513179999776,
+        "timing_pass": false,
+        "rmse_mm": 35.94756496554122
+      }
+    },
+    "3-39": {
+      "center-early-real/cpu": {
+        "mean_s": 2.694791666666674,
+        "timing_pass": false,
+        "rmse_mm": 73.92725584631333
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.380208333333333,
+        "timing_pass": false,
+        "rmse_mm": 82.4558042852996
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.7947916666667032,
+        "timing_pass": true,
+        "rmse_mm": 36.157246416872034
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.65625,
+        "timing_pass": true,
+        "rmse_mm": 35.35222668628144
+      }
+    },
+    "wrist-track": {
+      "center-early-real/cpu": {
+        "mean_s": 2.575000000000014,
+        "timing_pass": false,
+        "rmse_mm": 76.03207101514798
+      },
+      "center-early-real/gpu": {
+        "mean_s": 2.333333333333333,
+        "timing_pass": false,
+        "rmse_mm": 82.21955739543992
+      },
+      "center-grade-release/cpu": {
+        "mean_s": 1.2270833333333417,
+        "timing_pass": true,
+        "rmse_mm": 27.905619186935883
+      },
+      "center-grade-release/gpu": {
+        "mean_s": 1.1822916666666665,
+        "timing_pass": true,
+        "rmse_mm": 38.350483848963016
+      }
+    }
+  },
+  "passed_both": []
+}

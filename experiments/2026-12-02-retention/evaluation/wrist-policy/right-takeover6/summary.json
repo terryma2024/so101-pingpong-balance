@@ -1,0 +1,1062 @@
+{
+  "right-long": {
+    "3-108": {
+      "fixed": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.059201388888875,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 9
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.8282986111111112,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 12
+        }
+      },
+      "base": {
+        "cpu": {
+          "n": 12,
+          "held": 9,
+          "mean_s": 225.79357638888888,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "stroke": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.6152777777777896,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 9
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.1538194444444443,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 12
+        }
+      }
+    },
+    "0-158": {
+      "fixed": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.8140625000000004,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 10
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.5071180555555554,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 6
+        }
+      },
+      "base": {
+        "cpu": {
+          "n": 12,
+          "held": 10,
+          "mean_s": 250.49131944444446,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 6,
+          "mean_s": 151.34444444444443,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "stroke": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 2,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 6,
+          "lost": 0
+        }
+      }
+    },
+    "4-58": {
+      "fixed": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.9315972222222157,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 12
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.5050347222222222,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 12
+        }
+      },
+      "base": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "stroke": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "decision-long": {
+    "4-86": {
+      "base": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 8,
+          "mean_s": 201.10052083333332,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "stroke": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 4,
+          "lost": 0
+        }
+      },
+      "decision": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 11,
+          "mean_s": 275.2963541666667,
+          "latched_low": 0,
+          "gained": 3,
+          "lost": 0
+        }
+      }
+    },
+    "3-9": {
+      "base": {
+        "cpu": {
+          "n": 12,
+          "held": 8,
+          "mean_s": 200.9987847222222,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 2,
+          "mean_s": 52.85989583333333,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "stroke": {
+        "cpu": {
+          "n": 12,
+          "held": 4,
+          "mean_s": 102.5350694444444,
+          "latched_low": 0,
+          "gained": 1,
+          "lost": 5
+        },
+        "gpu": {
+          "n": 12,
+          "held": 3,
+          "mean_s": 77.20590277777778,
+          "latched_low": 0,
+          "gained": 2,
+          "lost": 1
+        }
+      },
+      "decision": {
+        "cpu": {
+          "n": 12,
+          "held": 6,
+          "mean_s": 151.79062499999998,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 2
+        },
+        "gpu": {
+          "n": 12,
+          "held": 3,
+          "mean_s": 77.71128472222222,
+          "latched_low": 0,
+          "gained": 1,
+          "lost": 0
+        }
+      }
+    },
+    "4-68": {
+      "base": {
+        "cpu": {
+          "n": 12,
+          "held": 11,
+          "mean_s": 275.3206597222222,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 5,
+          "mean_s": 126.87847222222223,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "stroke": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 1,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 7,
+          "lost": 0
+        }
+      },
+      "decision": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 1,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 9,
+          "mean_s": 225.84322916666667,
+          "latched_low": 0,
+          "gained": 4,
+          "lost": 0
+        }
+      }
+    },
+    "nine/5-155": {
+      "base": {
+        "cpu": {
+          "n": 12,
+          "held": 8,
+          "mean_s": 201.34496527777776,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 8,
+          "mean_s": 201.128125,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "stroke": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 4,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 4,
+          "lost": 0
+        }
+      },
+      "decision": {
+        "cpu": {
+          "n": 12,
+          "held": 10,
+          "mean_s": 250.7079861111111,
+          "latched_low": 0,
+          "gained": 2,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 9,
+          "mean_s": 225.85763888888889,
+          "latched_low": 0,
+          "gained": 1,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "local-axes": {
+    "center-brake-push": {
+      "fixed": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.059201388888875,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 6
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.829861111111111,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 11
+        }
+      },
+      "roll": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.059201388888875,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 6
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.8295138888888887,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 11
+        }
+      },
+      "pitch": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.5385416666666827,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 6
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.1223958333333335,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 11
+        }
+      },
+      "both": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.5385416666666827,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 6
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.1225694444444443,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 11
+        }
+      },
+      "reference": {
+        "cpu": {
+          "n": 12,
+          "held": 6,
+          "mean_s": 151.60590277777777,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 11,
+          "mean_s": 275.1828125,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "center-early-real": {
+      "fixed": {
+        "cpu": {
+          "n": 12,
+          "held": 1,
+          "mean_s": 29.201041666666576,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 8
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.8739583333333334,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 3
+        }
+      },
+      "roll": {
+        "cpu": {
+          "n": 12,
+          "held": 1,
+          "mean_s": 29.201041666666576,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 8
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.8739583333333334,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 3
+        }
+      },
+      "pitch": {
+        "cpu": {
+          "n": 12,
+          "held": 1,
+          "mean_s": 28.93524305555548,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 8
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.904861111111111,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 3
+        }
+      },
+      "both": {
+        "cpu": {
+          "n": 12,
+          "held": 1,
+          "mean_s": 28.93524305555548,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 8
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.906597222222222,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 3
+        }
+      },
+      "reference": {
+        "cpu": {
+          "n": 12,
+          "held": 9,
+          "mean_s": 225.75885416666665,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 3,
+          "mean_s": 77.0359375,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "nine-axes": {
+    "center-brake-push": {
+      "fixed": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.2203124999999773,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 4
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.7961805555555554,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "roll": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.2203124999999773,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 4
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.796875,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "pitch": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 8,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 11,
+          "lost": 0
+        }
+      },
+      "both": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 8,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 11,
+          "lost": 0
+        }
+      },
+      "reference": {
+        "cpu": {
+          "n": 12,
+          "held": 4,
+          "mean_s": 103.1074652777777,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 1,
+          "mean_s": 28.128645833333334,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "center-early-real": {
+      "fixed": {
+        "cpu": {
+          "n": 12,
+          "held": 4,
+          "mean_s": 102.96128472222216,
+          "latched_low": 0,
+          "gained": 3,
+          "lost": 2
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.551388888888889,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "roll": {
+        "cpu": {
+          "n": 12,
+          "held": 4,
+          "mean_s": 102.96128472222216,
+          "latched_low": 0,
+          "gained": 3,
+          "lost": 2
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.551388888888889,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "pitch": {
+        "cpu": {
+          "n": 12,
+          "held": 9,
+          "mean_s": 226.15381944444442,
+          "latched_low": 0,
+          "gained": 6,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 9,
+          "mean_s": 225.8486111111111,
+          "latched_low": 0,
+          "gained": 9,
+          "lost": 0
+        }
+      },
+      "both": {
+        "cpu": {
+          "n": 12,
+          "held": 9,
+          "mean_s": 226.15381944444442,
+          "latched_low": 0,
+          "gained": 6,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 9,
+          "mean_s": 225.8486111111111,
+          "latched_low": 0,
+          "gained": 9,
+          "lost": 0
+        }
+      },
+      "reference": {
+        "cpu": {
+          "n": 12,
+          "held": 3,
+          "mean_s": 78.37239583333326,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.103298611111111,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "nine-original-axes": {
+    "center-brake-push": {
+      "fixed": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.2203124999999773,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 4
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.7961805555555554,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "roll": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.460416666666687,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 4
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.207986111111111,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "pitch": {
+        "cpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 8,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 12,
+          "mean_s": 300.0,
+          "latched_low": 0,
+          "gained": 11,
+          "lost": 0
+        }
+      },
+      "both": {
+        "cpu": {
+          "n": 12,
+          "held": 4,
+          "mean_s": 103.1074652777777,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 1,
+          "mean_s": 28.128645833333334,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "center-early-real": {
+      "fixed": {
+        "cpu": {
+          "n": 12,
+          "held": 4,
+          "mean_s": 102.96128472222216,
+          "latched_low": 0,
+          "gained": 3,
+          "lost": 2
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.551388888888889,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "roll": {
+        "cpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.97795138888888,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 3
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 2.48125,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "pitch": {
+        "cpu": {
+          "n": 12,
+          "held": 10,
+          "mean_s": 250.6829861111111,
+          "latched_low": 0,
+          "gained": 7,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 9,
+          "mean_s": 225.8486111111111,
+          "latched_low": 0,
+          "gained": 9,
+          "lost": 0
+        }
+      },
+      "both": {
+        "cpu": {
+          "n": 12,
+          "held": 3,
+          "mean_s": 78.37239583333326,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.1041666666666665,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "decision-transfer": {
+    "center-brake-push": {
+      "base": {
+        "cpu": {
+          "n": 12,
+          "held": 4,
+          "mean_s": 103.1074652777777,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 1,
+          "mean_s": 28.128645833333334,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "decision": {
+        "cpu": {
+          "n": 12,
+          "held": 8,
+          "mean_s": 201.67482638888885,
+          "latched_low": 0,
+          "gained": 4,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 4,
+          "mean_s": 102.26909722222223,
+          "latched_low": 0,
+          "gained": 3,
+          "lost": 0
+        }
+      }
+    },
+    "center-early-real": {
+      "base": {
+        "cpu": {
+          "n": 12,
+          "held": 3,
+          "mean_s": 78.37239583333326,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.1039930555555557,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "decision": {
+        "cpu": {
+          "n": 12,
+          "held": 3,
+          "mean_s": 78.37239583333326,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "gpu": {
+          "n": 12,
+          "held": 0,
+          "mean_s": 3.103645833333333,
+          "latched_low": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "gate": {
+    "base": {
+      "n": 72,
+      "held": 49,
+      "mean_s": 41.35075231481482,
+      "latched_low": 0
+    },
+    "813871": {
+      "n": 72,
+      "held": 49,
+      "mean_s": 41.35075231481482,
+      "latched_low": 0
+    },
+    "275119": {
+      "n": 72,
+      "held": 48,
+      "mean_s": 40.48370949074074,
+      "latched_low": 0
+    },
+    "504941": {
+      "n": 72,
+      "held": 48,
+      "mean_s": 40.500810185185195,
+      "latched_low": 0
+    }
+  },
+  "decision-gate-dev6": {
+    "base": {
+      "n": 72,
+      "held": 49,
+      "mean_s": 41.35075231481482,
+      "latched_low": 0
+    },
+    "decision": {
+      "n": 72,
+      "held": 49,
+      "mean_s": 41.34791666666667,
+      "latched_low": 0
+    }
+  },
+  "decision-gate-fresh": {
+    "base": {
+      "n": 72,
+      "held": 50,
+      "mean_s": 42.13495370370371,
+      "latched_low": 0
+    },
+    "decision": {
+      "n": 72,
+      "held": 50,
+      "mean_s": 42.132291666666674,
+      "latched_low": 0
+    }
+  },
+  "decision-dev6": {
+    "n": 720,
+    "held": 665,
+    "mean_s": 55.65263310185186,
+    "latched_low": 0
+  },
+  "reference_time_spread_s": {
+    "cpu": 0.0,
+    "gpu": 0.010416666666666963
+  }
+}

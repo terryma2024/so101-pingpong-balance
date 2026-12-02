@@ -144,6 +144,16 @@ def prepare_takeover(
             "pitch_delay_ticks": delay,
         },
     )
+    if "roll_parameters" in c:
+        pars = np.asarray(c["roll_parameters"], dtype=float)
+        if (
+            pars.shape != (5,)
+            or not np.isfinite(pars).all()
+            or min(pars[:4]) < 0
+            or not 0 < pars[4] <= 1
+        ):
+            raise ValueError("invalid recorded roll response")
+        e.pars[:, 0] = pars
     if pitch_parameters is not None:
         e.pars[:, 1] = pitch_parameters
     if condition_deadband:
@@ -217,7 +227,7 @@ def replay(
     horizon=60,
     pitch_parameters=None,
 ):
-    c, _, model, spin, delay, label, _ = task
+    c, _, model, spin, delay, label, cfg = task
     e, actor, obs, pulse = prepare_takeover(
         task,
         condition_deadband=condition_deadband,
@@ -301,6 +311,10 @@ def replay(
                     low_ticks=e.low_ticks,
                     latched_low=e.latched_low,
                 )
+        if cfg and cfg.get("report_lateral"):
+            row["lateral_tick"] = actor.lateral.started
+        if cfg and cfg.get("lateral_decision") is not None:
+            row["decision"] = actor.lateral.decision_values
         return row
     finally:
         if frozen:
