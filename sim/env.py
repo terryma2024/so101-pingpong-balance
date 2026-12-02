@@ -188,14 +188,14 @@ class BalanceEnv(gym.Env):
         self.t = 0
 
     @staticmethod
-    def _load_model(light: bool, grip_rot_deg: float = 0.0, tray: str = "paddle"):
+    def _load_model(light: bool, grip_rot_deg: float = 0.0, tray: str = "paddle", *, fan_spec=None):
         """light=True drops visual-only geoms, meshes, materials and textures (~15 MB less per env; collision geometry is untouched)."""
         if not light and grip_rot_deg == 0.0 and tray == "paddle":
             return mujoco.MjModel.from_xml_path(str(SCENE))
         spec = mujoco.MjSpec.from_file(str(SCENE))
         if tray == "fan":
             spec.delete(spec.body("paddle"))
-            fan = mujoco.MjSpec.from_file(str(fan_tray.MODEL))
+            fan = fan_spec if fan_spec is not None else mujoco.MjSpec.from_file(str(fan_tray.MODEL))
             spec.attach(fan, frame=spec.body("gripper").add_frame(), prefix="tray_")
             ball = spec.body("ball")
             ball.inertia = np.asarray(ball.inertia) * (fan_tray.BALL_MASS / ball.mass)

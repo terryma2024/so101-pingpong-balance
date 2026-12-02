@@ -1,0 +1,172 @@
+import unittest
+
+import numpy as np
+
+from sim.retention_env import RetentionEnv
+
+
+class MovingFanTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.env = RetentionEnv()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.env.close()
+
+    def run_case(self, options, action):
+        env = self.env
+        obs, _ = env.reset(seed=3, options=options)
+        goal_at_guard = None
+        reward = 0.0
+        for k in range(400):
+            obs, r, terminal, timeout, _ = env.step(action(k))
+            self.assertTrue(np.all(np.isfinite(obs)))
+            reward += r
+            if env.hold_reason and goal_at_guard is None:
+                goal_at_guard = env.goal.copy()
+            if goal_at_guard is not None:
+                np.testing.assert_array_equal(env.goal, goal_at_guard)
+            if terminal or timeout:
+                return reward
+        self.fail("did not end")
+
+    def test_grade_keeps_ball_and_wrist_rotates(self):
+        opt = {
+            "group": "nominal",
+            "start_mm": [5, 0],
+            "velocity_mm_s": [0, 0],
+            "grade_deg": [0, -1.25],
+            "horizon": 8.68,
+        }
+        self.assertAlmostEqual(self.run_case(opt, lambda k: [0, 0]), 8.68)
+        self.assertLess(np.linalg.norm(self.env.truth[-1] - [5, 0]), 1.0)
+        self.run_case(opt, lambda k: [1, 0] if k < 8 else [0, 0])
+        self.assertGreater(self.env.enc[0] - self.env.start[0], 5)
+        angle = np.rad2deg(
+            np.arcsin(self.env.d.site("tray_fan_center").xmat.reshape(3, 3)[2, 0])
+        )
+        self.assertGreater(angle, 0.4)
+
+    def test_latched_guard_keeps_measuring_until_actual_loss(self):
+        opt = {
+            "group": "nominal",
+            "start_mm": [39.0, 0],
+            "velocity_mm_s": [180.0, 5.0],
+            "grade_deg": [-1.0, 0.0],
+            "horizon": 10,
+        }
+        score = self.run_case(opt, lambda k: [1, -1])
+        self.assertEqual(self.env.hold_reason, "position")
+        self.assertGreater(score, self.env.guard_s + 0.1)
+        self.assertAlmostEqual(score, self.env.fall_s)
+
+    def test_shape_changes_trajectory_with_matched_seed(self):
+        opt = {
+            "group": "nominal",
+            "start_mm": [12.0, 11.0],
+            "velocity_mm_s": [25.0, 7.0],
+            "horizon": 1.2,
+        }
+        self.run_case(dict(opt, shape=(0.0, 0.0, 0.0)), lambda k: [0, 0])
+        flat = self.env.truth[-1].copy()
+        self.run_case(dict(opt, shape=(0.0007, 0.3, 1.0)), lambda k: [0, 0])
+        self.assertGreater(np.linalg.norm(self.env.truth[-1] - flat), 1.0)
+
+    def test_measured_profiles_reproduce_transverse_heights(self):
+        from sim.retention_surface import TRANSECTS, measured_profile
+
+        for name, (outer, axis, inner) in TRANSECTS.items():
+            points = np.zeros((3, 2))
+            points[:, axis] = [-0.04, 0, 0.04]
+            grade, height = measured_profile(name, *points.T)
+            estimated = (
+                np.mean(outer)
+                + (1000 * points) @ np.tan(np.deg2rad(grade))
+                + 1000 * height
+            )
+            np.testing.assert_allclose(estimated, inner, atol=1.0e-9)
+
+    def test_missing_frame_latches_while_ball_remains_supported(self):
+        opt = {
+            "group": "nominal",
+            "start_mm": [1, 1],
+            "velocity_mm_s": [0, 0],
+            "horizon": 1.0,
+            "occlusion": (0.2, 0.35),
+            "slip_patch": [0, 0, 8, 0.3, 0.5],
+        }
+        self.assertAlmostEqual(self.run_case(opt, lambda k: [0, 0]), 1.0)
+        self.assertEqual(self.env.hold_reason, "missing")
+        self.assertTrue(self.env.patch_crossed)
+        self.assertIsNone(self.env.fall_s)
+
+    def test_delayed_push_has_post_impulse_motion(self):
+        opt = {
+            "group": "nominal",
+            "start_mm": [0, 0],
+            "velocity_mm_s": [0, 0],
+            "horizon": 1.2,
+            "nudge": (0.4, 55.0, 0.0),
+        }
+        self.run_case(opt, lambda k: [0, 0])
+        self.assertEqual(self.env.nudge_state, "stationary")
+        self.assertGreater(self.env.truth[-1][0], 5.0)
+
+    def test_no_frame_at_release_holds_from_start(self):
+        self.run_case(
+            {"group": "nominal", "horizon": 0.5, "occlusion": (0, 0.4)},
+            lambda k: [1, 1],
+        )
+        self.assertEqual(self.env.hold_reason, "missing")
+        np.testing.assert_array_equal(self.env.goal, [2093, 2319])
+
+    def test_radial_guard_includes_boundary(self):
+        env = self.env
+        env.reset(seed=7, options={"group": "nominal", "start_mm": [24.0, 32.0]})
+        env.camera = (np.array([1 / 30]), np.array([0.0]), np.zeros((1, 2)))
+        env.samples.clear()
+        env.guard_s = env.hold_reason = None
+        env.next_frame = 0.0
+        env._observe()
+        self.assertEqual(env.guard_s, 0.0)
+
+    def test_airborne_at_deadline_lands_back_on_fan(self):
+        env = self.env
+        env.reset(
+            seed=3,
+            options={
+                "group": "nominal",
+                "start_mm": [0.0, 0.0],
+                "velocity_mm_s": [0.0, 0.0],
+                "horizon": 0.1,
+            },
+        )
+        env.step([0.0, 0.0])
+        env.d.qvel[env.ball_vadr : env.ball_vadr + 3] += 0.6 * env.blade_frame()[1]
+        for k in range(12):
+            _, _, fall, timeout, _ = env.step([0.0, 0.0])
+            self.assertFalse(fall)
+            if timeout:
+                self.assertGreater(k, 1)
+                break
+        else:
+            self.fail("ball did not land again")
+
+    def test_curved_face_allows_crossing_core_to_rim(self):
+        for direction in ([1.0, 0.0], [0.0, 1.0], [-1.0, -0.7]):
+            v = np.array(direction)
+            self.run_case(
+                {
+                    "group": "warp",
+                    "grade_deg": [0.0, 0.0],
+                    "shape": (0.0003, 0.2, 0.3),
+                    "start_mm": 53 * v,
+                    "velocity_mm_s": 180 * v,
+                    "spin_ratio": 1.0,
+                    "horizon": 1.5,
+                },
+                lambda k: [0.0, 0.0],
+            )
+            self.assertIsNotNone(self.env.fall_s)
+            self.assertGreater(np.max(abs(self.env.last_contact_xy)), 65.0)

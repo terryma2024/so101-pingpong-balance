@@ -1,0 +1,1399 @@
+{
+  "rule": "Within seed: descending mean 60s retention, worst-decile mean, fewer writes. Choose one recipe by the three-seed mean; then primary by the same within-seed ordering.",
+  "primary": 1,
+  "version": "v3",
+  "winners": {
+    "v2": [
+      {
+        "version": "v2",
+        "seed": 1,
+        "iteration": 175,
+        "metrics": [
+          47.60552083333333,
+          1.1552083333333403,
+          -82.2
+        ],
+        "sha256": "4e15588bd73e82d4c57d085fc5e3a16840f34a0d402422e06a2a89975c7b9cb0"
+      },
+      {
+        "version": "v2",
+        "seed": 2,
+        "iteration": 250,
+        "metrics": [
+          45.428645833333334,
+          1.066927083333336,
+          -597.475
+        ],
+        "sha256": "87690f13213433641ece1ad15eeb7418cceb019ace7a3d99f673a56aa662a04d"
+      },
+      {
+        "version": "v2",
+        "seed": 3,
+        "iteration": 400,
+        "metrics": [
+          44.23851562500008,
+          0.99609375,
+          -1057.4125
+        ],
+        "sha256": "4714c8c0e82db0e6d7459029c27368a55601328c9e73272e2e2e33a3ca79540b"
+      }
+    ],
+    "v3": [
+      {
+        "version": "v3",
+        "seed": 1,
+        "iteration": 450,
+        "metrics": [
+          48.319036458333336,
+          1.1898437500000083,
+          -14.725
+        ],
+        "sha256": "547c2828c019db5b1dc9deeae846864d4984d08331507c617d5115f4c6575b85"
+      },
+      {
+        "version": "v3",
+        "seed": 2,
+        "iteration": 175,
+        "metrics": [
+          46.889921875000006,
+          1.2223958333333433,
+          -21.6
+        ],
+        "sha256": "6b880560dbaadb47b1104821db2b1f3976d1002e043f434c6ee50c854ea72885"
+      },
+      {
+        "version": "v3",
+        "seed": 3,
+        "iteration": 25,
+        "metrics": [
+          45.73609375000008,
+          1.042968750000002,
+          -19.4875
+        ],
+        "sha256": "d6e484cb1ae3843209693022d8b0766588eb683c133b9594058bb09ef626f91a"
+      }
+    ]
+  },
+  "development_scores": [
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 25,
+      "metrics": [
+        44.23851562500008,
+        0.99609375,
+        -0.1875
+      ],
+      "sha256": "3cda309d1011652193f1454c4db378f4e8b36db2a9c984861d9e2baa8344f5aa"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 25,
+      "metrics": [
+        44.23817708333341,
+        0.99609375,
+        -3.1125
+      ],
+      "sha256": "bbb3b18e83342c42b81893d0e91a892ecf50888c07d731782e79545500bedd7b"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 25,
+      "metrics": [
+        42.49200520833334,
+        0.99609375,
+        -12.5625
+      ],
+      "sha256": "ee66195681c71789fe90192e1c2dd37dfd6739218b9d30df676102ee3c84450f"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 50,
+      "metrics": [
+        43.24502604166667,
+        1.0117187500000009,
+        -16.975
+      ],
+      "sha256": "7d1c42e5b69b95c5a0fa0a429d6af93acd09547fe19cd8341cfce8803d21267d"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 50,
+      "metrics": [
+        44.237031250000086,
+        0.99609375,
+        -5.9125
+      ],
+      "sha256": "8fd62ff26e0e47db831fc705e6e3f1cb066ca6015481f3398210c6d2ffdbaba9"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 50,
+      "metrics": [
+        42.49546875,
+        0.99609375,
+        -18.9875
+      ],
+      "sha256": "4c03897d46bd8485ac705b2e3f1b09cc44bafc249da0634bc8ab03347a2a4ce7"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 75,
+      "metrics": [
+        44.66752604166667,
+        1.0031250000000003,
+        -187.5375
+      ],
+      "sha256": "0317b17793d22a5f79cf63fbe71c324ed3de5c5253e19ab927b5da4ff1e08222"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 75,
+      "metrics": [
+        43.949765625000005,
+        1.075520833333337,
+        -20.4875
+      ],
+      "sha256": "8489d3cbfe39d5dd60b071a00723255f95e863903bb2a4c9bdf77117133d7943"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 75,
+      "metrics": [
+        40.335781250000004,
+        0.954166666666665,
+        -36.9
+      ],
+      "sha256": "411c8d571293297b9255bc25ac772dcbc46f0fc29162fa1cbdee8cbe0bdf8786"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 100,
+      "metrics": [
+        43.98828125,
+        1.0351562500000018,
+        -67.025
+      ],
+      "sha256": "139d731f5bc9e59b7a1517ac97ae08ac5ace3d1f186bbffd5cd271baf268d1fb"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 100,
+      "metrics": [
+        44.73221354166667,
+        1.1492187500000062,
+        -267.5875
+      ],
+      "sha256": "1a7b3a830faf2c9d25d7c615541c3a667aa511fee21263ea32cd4b933fb0e7db"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 100,
+      "metrics": [
+        39.55809895833333,
+        0.9572916666666651,
+        -26.05
+      ],
+      "sha256": "5b2aa6b77612f82ff2e0cfde0423e81256a58698c54d17cab6a950fe7021dc79"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 125,
+      "metrics": [
+        45.68541666666675,
+        1.0343750000000016,
+        -22.7375
+      ],
+      "sha256": "4edb13c13fb2f98fb54a68145ad92ef413c74b938b7371b1d4698ad2226cc119"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 125,
+      "metrics": [
+        44.072578125,
+        1.1846354166666748,
+        -689.975
+      ],
+      "sha256": "e02ec18f36609259f329c0bb7f491ba93441f08a02b660b42008bab199c2128a"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 125,
+      "metrics": [
+        40.24981770833334,
+        0.9499999999999984,
+        -24.1875
+      ],
+      "sha256": "0137ee78037599a2efe06b93bd94cd7cce07a6f7ef3705fde9a887555a97fbd6"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 150,
+      "metrics": [
+        46.86890625,
+        1.1302083333333395,
+        -148.0875
+      ],
+      "sha256": "36729e1eba698e0907df94a607f4745671106af3e1494fddabb1359bee5cbcd9"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 150,
+      "metrics": [
+        44.028958333333335,
+        1.1880208333333413,
+        -186.825
+      ],
+      "sha256": "ddc6f8f63b98ba13a98f79209020ab4885e406533a152310159f7d956564e72b"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 150,
+      "metrics": [
+        42.448046875,
+        0.9729166666666655,
+        -39.0625
+      ],
+      "sha256": "221d1665746850990d7461ff4feb6286051ad66423fa2ea3c6ef587bcfabaf15"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 175,
+      "metrics": [
+        47.60552083333333,
+        1.1552083333333403,
+        -82.2
+      ],
+      "sha256": "4e15588bd73e82d4c57d085fc5e3a16840f34a0d402422e06a2a89975c7b9cb0"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 175,
+      "metrics": [
+        44.03369791666667,
+        1.1739583333333405,
+        -58.2875
+      ],
+      "sha256": "6944bb89a382de2da06f9e51e067cb9240d3077516a33bf0e1b6a63068652af7"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 175,
+      "metrics": [
+        42.472187500000004,
+        0.982291666666666,
+        -38.0125
+      ],
+      "sha256": "cd533d8b1ca1287c1f506c9e349383d852788c4a31037162ae0dc1621844ca0c"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 200,
+      "metrics": [
+        44.746953125000005,
+        1.1843750000000082,
+        -22.45
+      ],
+      "sha256": "631d4efc6f821f6a7b2514ba53332e3f92d839022ec08eb7c6775e4b30ba08b9"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 200,
+      "metrics": [
+        43.988359375,
+        1.1437500000000058,
+        -46.2125
+      ],
+      "sha256": "004e055c3fdbf82256caefb8744af53ba24d5e4a8c7bebb41077a6032f299104"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 200,
+      "metrics": [
+        42.489713541666674,
+        0.983854166666666,
+        -383.225
+      ],
+      "sha256": "977144f63b4509ae325aaff000d6ddb37b5ea2df7e87ae8fb5f92be251548643"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 225,
+      "metrics": [
+        44.770807291666664,
+        1.1492187500000066,
+        -48.975
+      ],
+      "sha256": "0b40c7179e7d7405e8245f1b03d40e1262a40d9bd58ec3f14f86d41c64ff2edf"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 225,
+      "metrics": [
+        43.960208333333334,
+        1.08854166666667,
+        -51.7375
+      ],
+      "sha256": "fc0b9ea2ad29d6cda05d7d7bd6931595082476bcdf03f174f24b6213d74a8e82"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 225,
+      "metrics": [
+        39.54690104166667,
+        0.9476562499999984,
+        -568.7125
+      ],
+      "sha256": "8e576a8d37a4ae13e0e0e0dc3cc566b34225c8787490f169b6a7ed0d2e16d447"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 250,
+      "metrics": [
+        46.15580729166667,
+        1.1239583333333387,
+        -167.7875
+      ],
+      "sha256": "39e4e2a18f3a9b1c37b099ebcf82af878b859fc9902f7658c689959bb8d022b8"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 250,
+      "metrics": [
+        45.428645833333334,
+        1.066927083333336,
+        -597.475
+      ],
+      "sha256": "87690f13213433641ece1ad15eeb7418cceb019ace7a3d99f673a56aa662a04d"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 250,
+      "metrics": [
+        39.59671875,
+        0.9440104166666651,
+        -697.0625
+      ],
+      "sha256": "673928e0e8355bf7c82a0272eacdf6e7cb008c41ea32059f8326c12009a2c728"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 275,
+      "metrics": [
+        45.48611979166667,
+        1.1635416666666738,
+        -56.2375
+      ],
+      "sha256": "69cd925d28f95eb4ecde9766473ca875317b7c2d9c9c48eda0139e60361a2aff"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 275,
+      "metrics": [
+        43.989583333333336,
+        1.0799479166666694,
+        -218.65
+      ],
+      "sha256": "cac5bc62588512aa1c18bb3bdfbf7ba3c26d27c854cbfa259aac7989e9aa36b2"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 275,
+      "metrics": [
+        40.28505208333333,
+        0.9591145833333319,
+        -489.8875
+      ],
+      "sha256": "99f86ca9c5999e061474aea8d1e28f92406f24cde0c1fd4ea58bea39bcfaf62c"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 300,
+      "metrics": [
+        46.14914062500001,
+        1.1481770833333398,
+        -40.1375
+      ],
+      "sha256": "a0d28d18a561f1122b24502d01bf9b043bb17b5e918b584e6e21a147fed16724"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 300,
+      "metrics": [
+        44.061770833333334,
+        1.145312500000006,
+        -100.8375
+      ],
+      "sha256": "06e324c597c57a936b6f03e813da2e48591a6272662a048222ae030823bd9dce"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 300,
+      "metrics": [
+        41.01817708333334,
+        0.9796874999999994,
+        -267.75
+      ],
+      "sha256": "43d71ec3141edfdda08d147ce4bf3256ae92852245ce502ba05ebe3eb981ee4d"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 325,
+      "metrics": [
+        46.87752604166667,
+        1.1411458333333397,
+        -69.0625
+      ],
+      "sha256": "04132b5df12e88d33ac2845a2dbc6a940ebe83edd3f48811fcc87d25fea51e11"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 325,
+      "metrics": [
+        44.709609375,
+        1.0505208333333353,
+        -126.9
+      ],
+      "sha256": "01d95ec78ba10b6f3af0f5f74d1abc663f4e460d44fba6e4641eda0a5fb6fbef"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 325,
+      "metrics": [
+        42.56575520833333,
+        0.9867187499999996,
+        -735.2875
+      ],
+      "sha256": "e9b6efc6737d851b9f6bbe4bdbe5b16b422700538afae268da1d3e115cd5dc7a"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 350,
+      "metrics": [
+        46.161406250000006,
+        1.1125000000000052,
+        -73.1375
+      ],
+      "sha256": "22eabc1229f534073cbe4d2ce712540bbb16181912a054f702bdf5c078e8043a"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 350,
+      "metrics": [
+        44.751875000000005,
+        1.0286458333333348,
+        -43.0625
+      ],
+      "sha256": "dbe5cbf012a7a5e0369241fbcf7bdfd592d376103cecd6519730470c39066441"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 350,
+      "metrics": [
+        44.23716145833341,
+        0.989583333333333,
+        -1055.55
+      ],
+      "sha256": "6d2f1dca90f63e3e2f8c20f9d28bf05f21db4b0a9a107e38c3150b6f034d8411"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 375,
+      "metrics": [
+        46.86536458333334,
+        1.1096354166666718,
+        -87.9125
+      ],
+      "sha256": "e5b3f34cd3ad9b4f26fe17c51c8a570472647863a2398d6f011ab1ec28e148b4"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 375,
+      "metrics": [
+        43.97377604166667,
+        1.0666666666666695,
+        -699.6375
+      ],
+      "sha256": "f78ca56c4ab2bf4a9cc75ffea222f08f73f4910c68218c784e4be7286f2d092d"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 375,
+      "metrics": [
+        43.29833333333333,
+        0.99609375,
+        -955.775
+      ],
+      "sha256": "24b97cfb1410bd376aa0b09db1b564e79f79335aaa6b2f9c2841843110d0736e"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 400,
+      "metrics": [
+        46.14885416666667,
+        1.1257812500000055,
+        -188.5875
+      ],
+      "sha256": "9bd666136994de9711a2eaa1e2bf44f0551bccc0a2b63e7f20ed279e49e0bb93"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 400,
+      "metrics": [
+        44.69606770833334,
+        1.1049479166666714,
+        -354.425
+      ],
+      "sha256": "3ada4ff1c73f59ada51ab41c24af3a5b08e5fffa2b9d295abf4aafe46e39482f"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 400,
+      "metrics": [
+        44.23851562500008,
+        0.99609375,
+        -1057.4125
+      ],
+      "sha256": "4714c8c0e82db0e6d7459029c27368a55601328c9e73272e2e2e33a3ca79540b"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 425,
+      "metrics": [
+        46.15427083333334,
+        1.1020833333333382,
+        -119.025
+      ],
+      "sha256": "ca090ad2944d5e91bcf0ce855217116a817a2181b42d9c9b4054537e537a7366"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 425,
+      "metrics": [
+        43.3021875,
+        1.1309895833333385,
+        -76.325
+      ],
+      "sha256": "91a98c7d9bffe26f57cd1c706cd09e6497c15a62fa09d649706cf69878e42644"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 425,
+      "metrics": [
+        44.23817708333341,
+        0.99609375,
+        -1007.625
+      ],
+      "sha256": "fd94cb3ce16a607518890dd4671bb2da6190c898972f2540f09fe94aa378c61f"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 450,
+      "metrics": [
+        46.86479166666667,
+        1.1018229166666713,
+        -322.0875
+      ],
+      "sha256": "6d9aedf2d78282f5452311a06b5a47bb2f8f86f62da0c9ab507d0988e05c4f4c"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 450,
+      "metrics": [
+        43.29890625,
+        1.1216145833333389,
+        -105.1625
+      ],
+      "sha256": "23d27d63eb86b331d25dbc2513b5f83822601fec47dfb7cc15f41fd05ed87729"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 450,
+      "metrics": [
+        43.22101562500001,
+        0.9914062499999997,
+        -836.3625
+      ],
+      "sha256": "1f3e366f878a42c86cfb79b6ef778ba3fb5e77365569f918fad057246999e2dc"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 475,
+      "metrics": [
+        47.566640625000005,
+        1.098177083333338,
+        -429.725
+      ],
+      "sha256": "b4b84de3c58318109cafdce4c7cef6904226cbc626773e79711dce8e4dd48aba"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 475,
+      "metrics": [
+        43.33434895833334,
+        1.170572916666674,
+        -108.0625
+      ],
+      "sha256": "41ea9036ce1bf2730fe7e588ce56fafa0214826b2a3d3aa9077c36c0276b9968"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 475,
+      "metrics": [
+        41.75260416666667,
+        0.9916666666666666,
+        -659.2
+      ],
+      "sha256": "5f8c795d78df1ebb86bdcf4d60f9930552727547a28942daf5e7867aeb9c4f01"
+    },
+    {
+      "version": "v2",
+      "seed": 1,
+      "iteration": 500,
+      "metrics": [
+        47.59153645833334,
+        1.0885416666666707,
+        -528.7
+      ],
+      "sha256": "fbe7dfc73d6fb2cdb553827804f2e3b80f1e569a8c5d0d665054c9a0b33a9819"
+    },
+    {
+      "version": "v2",
+      "seed": 2,
+      "iteration": 500,
+      "metrics": [
+        43.330390625,
+        1.1721354166666742,
+        -104.7
+      ],
+      "sha256": "9f609e25fbea0e11b3831feeb2017b53e80d5cbab70be87ac95defc61b3b2c63"
+    },
+    {
+      "version": "v2",
+      "seed": 3,
+      "iteration": 500,
+      "metrics": [
+        42.484375,
+        0.9835937499999994,
+        -661.5625
+      ],
+      "sha256": "9bed67836b9d0298117630e067a99f710137157ef4faeedd1276350a1feaafad"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 25,
+      "metrics": [
+        44.97617187500009,
+        1.002604166666667,
+        -12.7625
+      ],
+      "sha256": "f655dfb41b003e643b5772f31040c1bf91848eb6e68fd4c8667a32f914d884c8"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 25,
+      "metrics": [
+        46.87557291666667,
+        1.1203125000000052,
+        -16.925
+      ],
+      "sha256": "a0e3bdc9d9ba396857499e158775bf677549a1a169ad6826481d6947cacc93ed"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 25,
+      "metrics": [
+        45.73609375000008,
+        1.042968750000002,
+        -19.4875
+      ],
+      "sha256": "d6e484cb1ae3843209693022d8b0766588eb683c133b9594058bb09ef626f91a"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 50,
+      "metrics": [
+        46.86908854166667,
+        1.0742187500000033,
+        -16.7625
+      ],
+      "sha256": "df86f6e3c6c1f093a47a0cbc5fe8de55c646b470d02a970748d84402707470c8"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 50,
+      "metrics": [
+        46.15434895833334,
+        1.1434895833333396,
+        -15.35
+      ],
+      "sha256": "a4486fe1a602ab2639973fc98a497260af315688b24426cc08f82769ae8c1e93"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 50,
+      "metrics": [
+        45.694114583333416,
+        1.0286458333333348,
+        -15.675
+      ],
+      "sha256": "364690b944961eb9a9172389081302e545b62be760f80ba0218556da627b9669"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 75,
+      "metrics": [
+        45.424296875,
+        1.059375000000003,
+        -16.175
+      ],
+      "sha256": "6a638cd511c136d7fc2058e6113b57cee4536036524be795dc8b1385e2c0a599"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 75,
+      "metrics": [
+        46.87364583333334,
+        1.1440104166666731,
+        -16.125
+      ],
+      "sha256": "8df961b4dea56e46ae069cfb6b23304755ade1cd8585afd2d8582473e3471169"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 75,
+      "metrics": [
+        43.280390625,
+        1.0234375000000013,
+        -18.525
+      ],
+      "sha256": "b492627d7bce23f39b6d195f5a037abbea19db0bcee90ca03ce86b1c5d9c1b75"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 100,
+      "metrics": [
+        43.97567708333334,
+        1.022916666666668,
+        -36.875
+      ],
+      "sha256": "3450922fc6ad3ba4c6ddb367d9f99c70a3920f5ff0f8bd0897e47e039a8f768b"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 100,
+      "metrics": [
+        45.43278645833334,
+        1.096354166666671,
+        -17.3625
+      ],
+      "sha256": "8493a8b2f683d0d225c9c9dffacc0595e28c12a5be5bc9fa160321aee5155a6c"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 100,
+      "metrics": [
+        42.528906250000006,
+        1.014062500000001,
+        -19.0875
+      ],
+      "sha256": "dbf353c07a51f94e2c190588207cafb372783ca7ced5c59928b4bfd31804b794"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 125,
+      "metrics": [
+        43.98268229166668,
+        1.017968750000001,
+        -17.9
+      ],
+      "sha256": "6b7e1f6a5d625fa10c3c229d1b142a257d4e56138b192048e7d732b6a3d68257"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 125,
+      "metrics": [
+        46.138776041666674,
+        1.125520833333339,
+        -15.2625
+      ],
+      "sha256": "563d7939b3d075625b4c51c20d93feeb039cec744b7a37f8e3aaea28c0e02c98"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 125,
+      "metrics": [
+        42.500807291666675,
+        0.99609375,
+        -21.0375
+      ],
+      "sha256": "4d6372f00537c83e2a0cdaf9113385e2d8b71630697d4aad6cb3c59380e3cf08"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 150,
+      "metrics": [
+        43.981458333333336,
+        1.0127604166666675,
+        -20.925
+      ],
+      "sha256": "2432d58c1b5929ef3fbfd939622ea5a490226c1ad9317c6ac258395283c0427a"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 150,
+      "metrics": [
+        46.87171875000001,
+        1.160156250000007,
+        -30.6375
+      ],
+      "sha256": "3b1ef805ebc27ce0a3175c74c2847876e49669a2b18033a92b12f764323843e0"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 150,
+      "metrics": [
+        42.487630208333336,
+        0.99609375,
+        -83.9125
+      ],
+      "sha256": "a813a6393ed28e1320c6162ae64d706b38f9ca5ddb9734ed2a6453300d80c409"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 175,
+      "metrics": [
+        46.15223958333333,
+        1.0773437500000038,
+        -19.7375
+      ],
+      "sha256": "6dbc2c4db62c6a30102b2183eccbc776ae6c764ecd48ef147e38bbeb223da858"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 175,
+      "metrics": [
+        46.889921875000006,
+        1.2223958333333433,
+        -21.6
+      ],
+      "sha256": "6b880560dbaadb47b1104821db2b1f3976d1002e043f434c6ee50c854ea72885"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 175,
+      "metrics": [
+        42.471171875,
+        0.99609375,
+        -17.4125
+      ],
+      "sha256": "8df2cf7e717984543c570213e005380ed8170aaee24012d55380869283865324"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 200,
+      "metrics": [
+        47.599531250000005,
+        1.1325520833333393,
+        -15.675
+      ],
+      "sha256": "5c86b65d28c010f53af36a77c854089bc306b72c9fdf83b8936b03ac1854a967"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 200,
+      "metrics": [
+        46.88729166666667,
+        1.1984375000000087,
+        -282.85
+      ],
+      "sha256": "a4ce011ffcda9ba69e871f0d2767162e19a14727cf3fc8fa585209635c723267"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 200,
+      "metrics": [
+        41.08507812500001,
+        0.9924479166666667,
+        -18.2625
+      ],
+      "sha256": "b5e698b92a264db6544084ebe3f6d43897b688b64f07255bf179ba39a93d5aab"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 225,
+      "metrics": [
+        46.869765625,
+        1.1190104166666721,
+        -19.75
+      ],
+      "sha256": "7a4424bbc52faacf9d36ff6d24c334356e31270bef1c196299b74a3666b2482e"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 225,
+      "metrics": [
+        45.43020833333334,
+        1.211979166666676,
+        -89.7625
+      ],
+      "sha256": "b70b2e202a723e889ee6d1de5b5fd8e5f332499e78e059a08445e6d179c00c5b"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 225,
+      "metrics": [
+        41.75554687500001,
+        0.99609375,
+        -16.65
+      ],
+      "sha256": "547c572c6d56a12443fd99312a82994ff13142c5a52c0e5e0da3c6b6247bab03"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 250,
+      "metrics": [
+        47.62010416666667,
+        1.1794270833333416,
+        -15.275
+      ],
+      "sha256": "77a267243ee988e4310ec85b3261e5e2e1cd2476ca626953046a0da0a6450af3"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 250,
+      "metrics": [
+        45.425130208333336,
+        1.1880208333333413,
+        -83.65
+      ],
+      "sha256": "69a581ad046bae21de771d864dcc9072a01c5af61c4c9bd31ba1ace30b6a2aed"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 250,
+      "metrics": [
+        42.492421875000005,
+        0.99609375,
+        -17.1625
+      ],
+      "sha256": "f4db65f130398bb65734da1ce76f14c2b00cc30c1b2b87e4ab7ddbe1bd1cf42f"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 275,
+      "metrics": [
+        46.90307291666667,
+        1.188541666666675,
+        -14.1625
+      ],
+      "sha256": "a367042ac579206c0e44c01c64394137794b7e3258863f1d007e518ae0e05a8d"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 275,
+      "metrics": [
+        46.147864583333345,
+        1.1976562500000085,
+        -53.8
+      ],
+      "sha256": "afe34cf016d59ef2fff781b84075310e282a387c6d57f243122aee110f89c6a8"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 275,
+      "metrics": [
+        42.50036458333334,
+        0.99609375,
+        -18.8625
+      ],
+      "sha256": "c846a94ee1f73be81ef5bc57a3fc2d4035cd1d836ca2f53bc6e17e82db3b1f41"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 300,
+      "metrics": [
+        46.159114583333334,
+        1.1768229166666744,
+        -13.9
+      ],
+      "sha256": "9a293a52572a4fad5b7c06ae70a669504617185dc48bfab5c8c349425baa2af2"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 300,
+      "metrics": [
+        46.18919270833334,
+        1.1992187500000084,
+        -13.9625
+      ],
+      "sha256": "a1c4faa013a7fcfc8528425fc2a0627f213ea2746dc2629157aae513b4b296bd"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 300,
+      "metrics": [
+        42.493802083333335,
+        0.99609375,
+        -18.0625
+      ],
+      "sha256": "b0db3ae1998a3372eb506073f88424fc624b77f35e518728c1a13c64004f30af"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 325,
+      "metrics": [
+        46.883671875000005,
+        1.1903645833333416,
+        -12.025
+      ],
+      "sha256": "57eb604a7cec6c2ccc1e178e6c1a518e45a212abaee82aa087c7d3eb47278bac"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 325,
+      "metrics": [
+        46.174869791666666,
+        1.2083333333333424,
+        -20.75
+      ],
+      "sha256": "47f6a24c3e5450b79c4a72a0085c0cb51a3e968b169400be15c04d2d7ba1298c"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 325,
+      "metrics": [
+        42.500286458333335,
+        0.99609375,
+        -19.2
+      ],
+      "sha256": "f733d0f6a8c68c833fe078ee05bd4264a7d7ff3b9c2c2baa28816e1cf19a0760"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 350,
+      "metrics": [
+        46.20682291666667,
+        1.1929687500000083,
+        -12.125
+      ],
+      "sha256": "d676647e494afb0875d3e1c00113d999ffa95477a965ae7fa1b422a0c9bf85c2"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 350,
+      "metrics": [
+        46.17026041666667,
+        1.1856770833333414,
+        -24.3625
+      ],
+      "sha256": "c3946027ca8e14d9551fbebb4294d6d9ba6ec928dadd743eafed0674848de5e4"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 350,
+      "metrics": [
+        41.772760416666664,
+        0.99609375,
+        -19.0625
+      ],
+      "sha256": "e04f36d191e3a8b3c41f219d5c2ae6a6e3fe8f706b9a4c9d6e35a8900adce932"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 375,
+      "metrics": [
+        46.19033854166666,
+        1.1921875000000082,
+        -12.8625
+      ],
+      "sha256": "fd18da847ed5c81f95309bfa75bd315dca475b686b097f4579d57d6374237f3c"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 375,
+      "metrics": [
+        45.42825520833334,
+        1.201562500000009,
+        -25.6375
+      ],
+      "sha256": "df28bfe63d377ed15a00a97531f8905146032d8f2310ea6670396be005093c53"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 375,
+      "metrics": [
+        41.776614583333334,
+        0.99609375,
+        -18.075
+      ],
+      "sha256": "3c92b78ebe8028701d33639dbaa5f7cb47c3d621d1d5aa2cc063fb2c2ae9adaa"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 400,
+      "metrics": [
+        46.198567708333336,
+        1.1815104166666743,
+        -12.6625
+      ],
+      "sha256": "8efcc2b8d794268227c00795e76e1e0b943e8a9e3b85a4a4f50fe5ff271f74e9"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 400,
+      "metrics": [
+        44.72606770833333,
+        1.2044270833333424,
+        -24.95
+      ],
+      "sha256": "96aa37ee14a892eaa0967a2fb9e25f8f78312a260043fd1b6542cb68a354d5ee"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 400,
+      "metrics": [
+        41.76604166666667,
+        0.99609375,
+        -17.55
+      ],
+      "sha256": "d98530124213ac386c209f61aec1e5fe4ff1e27c4e3a92f25b76de15af3b8f0a"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 425,
+      "metrics": [
+        46.19963541666667,
+        1.1893229166666748,
+        -13.5625
+      ],
+      "sha256": "6f21b643db733c61f1d86a531fb33460efd613281481ec33a705731bd327b2a6"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 425,
+      "metrics": [
+        44.00315104166667,
+        1.1929687500000083,
+        -19.6125
+      ],
+      "sha256": "717872c952d86fbb12b4549a6397ad40e6d095dc65ebc1b4ca9777aeb2f79ab0"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 425,
+      "metrics": [
+        41.770781250000006,
+        0.99609375,
+        -16.9625
+      ],
+      "sha256": "4cd3f3cc9b12cb82273daebf7a655490caccab29dba2cabb7adcb759c9cd38fd"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 450,
+      "metrics": [
+        48.319036458333336,
+        1.1898437500000083,
+        -14.725
+      ],
+      "sha256": "547c2828c019db5b1dc9deeae846864d4984d08331507c617d5115f4c6575b85"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 450,
+      "metrics": [
+        45.433697916666674,
+        1.1908854166666747,
+        -22.1375
+      ],
+      "sha256": "4a8c7797d1804c51dc1b3131982a67def44c5063e2df86e792ef813f58dd444c"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 450,
+      "metrics": [
+        41.76611979166667,
+        0.99609375,
+        -17.6
+      ],
+      "sha256": "fb45e8585ce7036c0126f6544b4e5a266b31a74cb51f6ea8149cd6092e332d78"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 475,
+      "metrics": [
+        46.88239583333334,
+        1.1864583333333414,
+        -13.3
+      ],
+      "sha256": "2fdcfba406013f12b383dee2b761bc8cd4e1544ed5583a8084a25738a0a2f125"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 475,
+      "metrics": [
+        44.004036458333346,
+        1.190104166666675,
+        -18.45
+      ],
+      "sha256": "38076d62fa2ee29cf465e800475280069f6e72edbe2f927122443729b96ba35a"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 475,
+      "metrics": [
+        41.765625,
+        0.99609375,
+        -17.7
+      ],
+      "sha256": "ae7c6fdec50d32d75e142b8e2a4980b69f2b6806bbb4f323df39815271e558b4"
+    },
+    {
+      "version": "v3",
+      "seed": 1,
+      "iteration": 500,
+      "metrics": [
+        46.17492187500001,
+        1.1942708333333418,
+        -13.25
+      ],
+      "sha256": "7b0efb902bb0d063316af4f45f9d615170cbc397d0d869bedee9d3fc92aafbfa"
+    },
+    {
+      "version": "v3",
+      "seed": 2,
+      "iteration": 500,
+      "metrics": [
+        43.99744791666667,
+        1.190104166666675,
+        -17.8125
+      ],
+      "sha256": "67062e83454a32a5bdaf5115342159b87b0851e8ef4405539f1dd2b18d133d99"
+    },
+    {
+      "version": "v3",
+      "seed": 3,
+      "iteration": 500,
+      "metrics": [
+        42.493750000000006,
+        0.99609375,
+        -17.1375
+      ],
+      "sha256": "26974bf15165ae9d13920516d42c24b3c1155c4547f39e2eb1fc265fff7afc93"
+    }
+  ]
+}

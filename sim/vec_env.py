@@ -13,10 +13,20 @@ import numpy as np
 from sim.ram import check_ram
 
 
-def _worker(conn, env_kwargs, seeds):
+def _worker(conn, env_kwargs, seeds, retention=False):
     from sim.env import BalanceEnv
 
-    envs = [BalanceEnv(obs_mode="controller", **env_kwargs) for _ in seeds]
+    if retention:
+        from sim.retention_env import RetentionEnv
+        envs = [
+            RetentionEnv(
+                measured_domain=env_kwargs.get("measured_domain", False),
+                mirrored_profiles=env_kwargs.get("mirrored_profiles", False),
+            )
+            for _ in seeds
+        ]
+    else:
+        envs = [BalanceEnv(obs_mode="controller", **env_kwargs) for _ in seeds]
     ret = np.zeros(len(envs))
     length = np.zeros(len(envs), int)
     for e, s in zip(envs, seeds):
@@ -25,6 +35,9 @@ def _worker(conn, env_kwargs, seeds):
         cmd, data = conn.recv()
         if cmd == "reset":
             conn.send(np.stack([e.reset()[0] for e in envs]))
+        elif cmd == "curriculum":
+            for e in envs:
+                e.curriculum = data
         elif cmd == "step":
             obs, rew, term, trunc, final, eps = [], [], [], [], [], []
             for i, (e, a) in enumerate(zip(envs, data)):
@@ -45,7 +58,7 @@ def _worker(conn, env_kwargs, seeds):
 
 
 class VecBalanceEnv:
-    def __init__(self, n_workers: int = 6, envs_per_worker: int = 4, seed: int = 0, **env_kwargs):
+    def __init__(self, n_workers: int = 6, envs_per_worker: int = 4, seed: int = 0, retention: bool = False, **env_kwargs):
         # ~135 MB per env (measured): refuse to start rather than run out of RAM
         check_ram(1.5 * 135 * n_workers * envs_per_worker, "Use fewer envs (--workers / --envs-per-worker) and raise --steps to keep the batch size, see the README.")
         ctx = mp.get_context("spawn")  # fork is unsafe with torch/CUDA in the parent
@@ -54,13 +67,21 @@ class VecBalanceEnv:
         for w in range(n_workers):
             parent, child = ctx.Pipe()
             seeds = [seed + w * envs_per_worker + k for k in range(envs_per_worker)]
-            p = ctx.Process(target=_worker, args=(child, env_kwargs, seeds), daemon=True)
+            p = ctx.Process(target=_worker, args=(child, env_kwargs, seeds, retention), daemon=True)
             p.start()
             child.close()
             self.conns.append(parent)
             self.procs.append(p)
         self.per = envs_per_worker
         self.obs_dim, self.act_dim = 14 + 5 * env_kwargs.get("act_hist", 1), 5
+
+        if retention:
+            from sim.retention_env import OBS_DIM
+            self.obs_dim, self.act_dim = OBS_DIM, 2
+
+    def set_curriculum(self, fraction):
+        for c in self.conns:
+            c.send(("curriculum", fraction))
 
     def reset(self):
         for c in self.conns:

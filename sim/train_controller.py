@@ -34,6 +34,9 @@ def main():
     p.add_argument("--name", default="controller_dev")
     p.add_argument("--iters", type=int, default=None, help="total iterations (default 500; on --resume the saved value)")
     p.add_argument("--steps", type=int, default=128, help="steps per env per iteration")
+    p.add_argument("--brake-prior", action="store_true", help="initialize the retention actor from archived speed-brake decisions")
+    p.add_argument("--measured-domain", action="store_true", help="include measured seven-point fan profiles in retention training")
+    p.add_argument("--retention", action="store_true", help="two-wrist physical fan retention task")
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--envs-per-worker", type=int, default=4)
     p.add_argument("--lr", type=float, default=3e-4)
@@ -88,12 +91,23 @@ def main():
 
     session_settings = dict(tray="fan", wrist_model="my_follower", session_center=a.session_center,
                             session_elbow_bias=True) if a.session_center else {}
-    env = VecBalanceEnv(a.workers, a.envs_per_worker, seed=a.seed * 1000 + start_it * 50, domain_rand=not a.no_domain_rand,
+    if a.brake_prior and not (a.retention and a.measured_domain):
+        p.error("--brake-prior requires --retention --measured-domain")
+    if a.brake_prior:
+        session_settings["mirrored_profiles"] = True
+    if a.measured_domain:
+        if not a.retention:
+            p.error("--measured-domain requires --retention")
+        session_settings["measured_domain"] = True
+    env = VecBalanceEnv(a.workers, a.envs_per_worker, retention=a.retention, seed=a.seed * 1000 + start_it * 50, domain_rand=not a.no_domain_rand,
                         max_latency=a.max_latency, act_hist=a.act_hist, grip_rot_deg=a.grip_rot,
                         home_penalty=a.home_penalty, servo_rand=a.servo_rand, ball_noise=a.ball_noise,
                         residual_tilt_deg=a.residual_tilt_deg, measured_mount=a.measured_mount, **session_settings)
     N, T = env.n_envs, a.steps
     ac = ActorCritic(env.obs_dim, env.act_dim).to(dev)
+    if a.brake_prior and not ckpt:
+        from sim.retention_prior import initialize
+        print(f"Initial brake distillation loss {initialize(ac.actor,a.seed,dev):.4f}",flush=True)
     opt = torch.optim.Adam(ac.parameters(), lr=a.lr, eps=1e-5)
     if ckpt:
         ac.load_state_dict(ckpt["model"])
@@ -117,12 +131,16 @@ def main():
     else:
         csv_f = open(log_path, "w", newline="")
 
+    if a.retention:
+        env.set_curriculum(start_it / a.iters)
     obs = env.reset()
     recent = deque(maxlen=200)  # stats of the last finished episodes
     total0 = ckpt["steps"] if ckpt else 0
     t0, total = time.time(), total0
     best = ckpt.get("best", -1.0) if ckpt else -1.0
     for it in range(start_it + 1, a.iters + 1):
+        if a.retention:
+            env.set_curriculum((it-1) / a.iters)
         for g in opt.param_groups:  # linear lr decay to 0
             g["lr"] = a.lr * (1 - (it - 1) / a.iters)
 
@@ -186,6 +204,9 @@ def main():
             if recent and row["success"] >= best and len(recent) >= 100:
                 best = row["success"]
                 save(dict(model=ac.state_dict(), args=vars(a), iter=it, steps=total), run_dir / "best.pt")
+            if a.retention:
+                save(dict(model=ac.state_dict(), args=vars(a), iter=it, steps=total),
+                     run_dir / f"candidate-{it:04d}.pt")
             save(dict(model=ac.state_dict(), opt=opt.state_dict(), args=vars(a), iter=it, steps=total, best=best), run_dir / "last.pt")
     env.close()
     print(f"done: {total/1e6:.2f}M steps in {(time.time()-t0)/60:.1f} min, checkpoints in {run_dir}")

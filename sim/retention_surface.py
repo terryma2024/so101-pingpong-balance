@@ -1,0 +1,133 @@
+"""A continuous height field in the playable centre, joined to the original four-lobed rim."""
+
+from xml.etree import ElementTree as ET
+
+import mujoco
+import numpy as np
+
+from sim import fan_tray
+
+HALF = 0.060
+RELIEF = 0.004
+GRID = 25
+
+
+def fan_spec():
+    tree = fan_tray.build()
+    frame = tree.find(".//frame")
+    asset = tree.find("asset")
+    ET.SubElement(
+        asset,
+        "hfield",
+        name="core",
+        nrow=str(GRID),
+        ncol=str(GRID),
+        size=fan_tray.numbers([HALF, HALF, 2 * RELIEF, fan_tray.THICKNESS]),
+    )
+    common = {
+        "group": "3",
+        "mass": "0",
+        "contype": "1",
+        "conaffinity": "1",
+        "condim": "6",
+        "solref": "0.004 1",
+    }
+    ET.SubElement(
+        frame,
+        "geom",
+        name="relief",
+        type="hfield",
+        hfield="core",
+        pos=fan_tray.numbers([0, 0, fan_tray.THICKNESS / 2 - RELIEF]),
+        **common,
+    )
+    rays = np.arange(fan_tray.SAMPLES) * (2 * np.pi / fan_tray.SAMPLES)
+    dirs = np.stack((np.cos(rays), np.sin(rays)), axis=1)
+    outer = dirs * np.array([fan_tray.edge_radius(a) for a in rays])[:, None]
+    inner = dirs * (HALF / np.max(abs(dirs), axis=1))[:, None]
+    for i in range(len(rays)):
+        j = (i + 1) % len(rays)
+        name = f"rim_{i}"
+        fan_tray.add_prism(asset, name, [inner[i], outer[i], outer[j], inner[j]])
+        ET.SubElement(frame, "geom", name=name, type="mesh", mesh=name, **common)
+    return mujoco.MjSpec.from_string(
+        ET.tostring(tree, encoding="unicode"),
+        assets={
+            "fan_print.png": fan_tray.MODEL.with_name("fan_print.png").read_bytes()
+        },
+    )
+
+
+def surface_height(x, y, amplitude, angle, saddle):
+    """Height above nominal top (m). Rim height and slope both match the adjoining annulus."""
+    a, b = np.asarray(x) / HALF, np.asarray(y) / HALF
+    u = a * np.cos(angle) + b * np.sin(angle)
+    v = -a * np.sin(angle) + b * np.cos(angle)
+    taper = (np.maximum(0.0, 1 - a * a) * np.maximum(0.0, 1 - b * b)) ** 2
+    return amplitude * taper * (u * u - saddle * v * v) * 5
+
+
+def set_shape(
+    model,
+    flat_ids,
+    curved_ids,
+    amplitude,
+    angle,
+    saddle,
+    measured=None,
+    measured_scale=1.0,
+    flip=1,
+):
+    flat = amplitude == 0 and measured is None
+    for ids, enabled in ((flat_ids, flat), (curved_ids, not flat)):
+        model.geom_contype[ids] = int(enabled)
+        model.geom_conaffinity[ids] = int(enabled)
+    if not flat:
+        x, y = np.meshgrid(
+            np.linspace(-HALF, HALF, GRID), np.linspace(-HALF, HALF, GRID)
+        )
+        h = surface_height(x, y, amplitude, angle, saddle)
+        if measured:
+            h += measured_scale * measured_profile(measured, x * flip, y)[1]
+        if np.max(abs(h)) >= RELIEF:
+            raise ValueError("warp exceeds height-field range")
+        model.hfield_data[:] = (0.5 + h / (2 * RELIEF)).ravel()
+
+
+# Heights above the levelled table in mm, taken in three distinct placements.
+# Four outer readings are ordered handle, tip, left, right. Inner readings follow
+# the specified transect from negative to positive, passing the marked centre.
+TRANSECTS = {
+    "tip-low": ((295, 290, 296, 290), 1, (296, 291, 291)),
+    "right-low": ((296, 292, 296, 292), 0, (296, 295, 292)),
+    "left-low": ((294, 289, 292, 294), 0, (291, 292, 293)),
+}
+
+
+def measured_profile(name, x, y):
+    outer, axis, inner = TRANSECTS[name]
+    handle, tip, left, right = outer
+    slopes = np.array([right - left, tip - handle]) / 160
+    intercept = np.mean(outer)
+    offsets = inner - (intercept + slopes[axis] * np.array([-40.0, 0, 40]))
+    along, across = (y, x) if axis == 1 else (x, y)
+    knots = np.array([-HALF, -0.04, 0.0, 0.04, HALF])
+    heights = np.r_[0.0, offsets, 0.0] / 1000
+    # Piecewise cubic with monotone interior tangents. Join the flat annulus with zero slope.
+    secants = np.diff(heights) / np.diff(knots)
+    tangents = np.zeros(5)
+    for i in (1, 2, 3):
+        if secants[i - 1] * secants[i] > 0:
+            tangents[i] = 2 / (1 / secants[i - 1] + 1 / secants[i])
+    j = np.clip(np.searchsorted(knots, along) - 1, 0, 3)
+    span = knots[j + 1] - knots[j]
+    t = np.clip((along - knots[j]) / span, 0, 1)
+    h = (
+        (1 + 2 * t) * (1 - t) ** 2 * heights[j]
+        + t * (1 - t) ** 2 * span * tangents[j]
+        + t * t * (3 - 2 * t) * heights[j + 1]
+        + (t - 1) * t * t * span * tangents[j + 1]
+    )
+    return np.rad2deg(np.arctan(slopes)), h * np.maximum(
+        0.0, 1 - (np.asarray(across) / HALF) ** 2
+    ) ** 2

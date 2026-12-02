@@ -1,0 +1,929 @@
+[
+  {
+    "name": "center-brake-release",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 8.68,
+    "observed_bounds": null
+  },
+  {
+    "name": "center-brake-release",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 8.68,
+    "observed_bounds": null
+  },
+  {
+    "name": "center-brake-release",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 8.68,
+    "observed_bounds": null
+  },
+  {
+    "name": "center-brake-release",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 8.68,
+    "observed_bounds": null
+  },
+  {
+    "name": "center-brake-release",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 8.68,
+    "observed_bounds": null
+  },
+  {
+    "name": "center-brake-release",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 8.68,
+    "observed_bounds": null
+  },
+  {
+    "name": "center-brake-release",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 8.68,
+    "observed_bounds": null
+  },
+  {
+    "name": "center-brake-release",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 8.68,
+    "observed_bounds": null
+  },
+  {
+    "name": "center-brake-release",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 8.68,
+    "observed_bounds": null
+  },
+  {
+    "name": "nov30-brake-release",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 21.549999999999997,
+    "observed_bounds": null
+  },
+  {
+    "name": "nov30-brake-release",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 21.549999999999997,
+    "observed_bounds": null
+  },
+  {
+    "name": "nov30-brake-release",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 21.549999999999997,
+    "observed_bounds": null
+  },
+  {
+    "name": "nov30-brake-release",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 21.549999999999997,
+    "observed_bounds": null
+  },
+  {
+    "name": "nov30-brake-release",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 21.549999999999997,
+    "observed_bounds": null
+  },
+  {
+    "name": "nov30-brake-release",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 21.549999999999997,
+    "observed_bounds": null
+  },
+  {
+    "name": "nov30-brake-release",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 21.549999999999997,
+    "observed_bounds": null
+  },
+  {
+    "name": "nov30-brake-release",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 21.549999999999997,
+    "observed_bounds": null
+  },
+  {
+    "name": "nov30-brake-release",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 21.549999999999997,
+    "observed_bounds": null
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 1.7708333333333688,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 1.6250000000000282,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 1.9666666666667119,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 1.8020833333333703,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 2.264583333333365,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 2.041666666666711,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 1.9312500000000434,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 1.7520833333333679,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 2.266666666666698,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 2.050000000000044,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 2.9374999999999933,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 2.537500000000016,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 1.9875000000000462,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 1.79583333333337,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 2.381250000000025,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 2.11875000000004,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 3.2604166666666416,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 2.7625000000000033,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 0.833333333333331,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 0.7395833333333314,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 0.845833333333331,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 0.7520833333333313,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 0.8624999999999976,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 0.7666666666666646,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 0.8999999999999975,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 0.7812499999999979,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 0.9270833333333307,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 0.8062499999999978,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 0.9666666666666639,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 0.8354166666666644,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 0.922916666666664,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 0.7958333333333312,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 0.9645833333333306,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 0.8270833333333311,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 0.0,
+    "retained_s": 1.0270833333333318,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 0.8729166666666642,
+    "horizon_s": 60.0,
+    "observed_bounds": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "pitch-passive-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 1.314583333333346,
+    "horizon_s": 12.748728299047798,
+    "observed_bounds": null
+  },
+  {
+    "name": "pitch-passive-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 1.366666666666682,
+    "horizon_s": 12.748728299047798,
+    "observed_bounds": null
+  },
+  {
+    "name": "pitch-passive-push",
+    "contact": {
+      "sliding": 0.04,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": 1.4291666666666851,
+    "horizon_s": 12.748728299047798,
+    "observed_bounds": null
+  },
+  {
+    "name": "pitch-passive-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 12.748728299047798,
+    "observed_bounds": null
+  },
+  {
+    "name": "pitch-passive-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 12.748728299047798,
+    "observed_bounds": null
+  },
+  {
+    "name": "pitch-passive-push",
+    "contact": {
+      "sliding": 0.08,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 12.748728299047798,
+    "observed_bounds": null
+  },
+  {
+    "name": "pitch-passive-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0003,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 12.748728299047798,
+    "observed_bounds": null
+  },
+  {
+    "name": "pitch-passive-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.00035,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 12.748728299047798,
+    "observed_bounds": null
+  },
+  {
+    "name": "pitch-passive-push",
+    "contact": {
+      "sliding": 0.16,
+      "rolling": 0.0004,
+      "breakaway": 0.0008,
+      "transition_speed": 0.002
+    },
+    "spin": 1.0,
+    "retained_s": null,
+    "horizon_s": 12.748728299047798,
+    "observed_bounds": null
+  }
+]
