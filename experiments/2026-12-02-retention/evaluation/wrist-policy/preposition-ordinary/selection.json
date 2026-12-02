@@ -227,5 +227,42 @@
       "rest": 29,
       "moving": 25
     }
+  },
+  "poses": {
+    "fine1-16": {
+      "prepared": {
+        "mean_s": 49.302517361111114,
+        "held": 196,
+        "low_latches": 0,
+        "held_all_five": 38
+      },
+      "unchanged": {
+        "mean_s": 42.22701388888889,
+        "held": 167,
+        "low_latches": 0,
+        "held_all_five": 31
+      }
+    }
+  },
+  "long": {
+    "fine1-16": {
+      "prepared": {
+        "mean_s": 286.1724305555552,
+        "held": 57,
+        "low_latches": 0
+      },
+      "unchanged": {
+        "mean_s": 219.28600694444168,
+        "held": 43,
+        "low_latches": 0
+      },
+      "paired_difference": {
+        "estimate": 66.88642361111353,
+        "ci95": [
+          44.27600173611287,
+          90.67235850694719
+        ]
+      }
+    }
   }
 }

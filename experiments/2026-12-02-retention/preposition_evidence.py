@@ -33,6 +33,45 @@ from qualify_wrists import DATA, step
 from summarize_retention import comparison
 
 
+def recorded_start_admission():
+    from historical_releases import launches
+
+    from sim.retention_contact import Contact
+    from sim.retention_pulse import PulseEnv
+
+    rows = {}
+    env = PulseEnv()
+    try:
+        for c in launches():
+            name = c["recording"]
+            if name in rows:
+                continue
+            opt = dict(
+                c["options"],
+                contact=Contact(*c["contact"]),
+                empty_wrist_directions=[0, -1],
+            )
+            try:
+                env.reset(seed=c["seed"], options=opt)
+            except ValueError:
+                if not env.hold_reason:
+                    raise
+            rows[name] = {
+                "source_sha256": hashlib.sha256(
+                    (DATA / (name + ".npz")).read_bytes()
+                ).hexdigest(),
+                "initial_counts": opt["start_counts"],
+                "hold_goal": opt["hold_counts"],
+                "stop": env.hold_reason,
+                "goal_after_attempt": env.goal.tolist(),
+                "encoder_after_attempt": env.enc.tolist(),
+                "preparation_completed": env.preparation is not None,
+            }
+    finally:
+        env.close()
+    return rows
+
+
 def recorded():
     paths = [
         "nov30-countergrade-empty",
@@ -446,6 +485,8 @@ def evidence(run, follow, reference_run=None):
     for name in ("dev",) if ordinary else ("dev", "diagnose", "sensitivity"):
         pack(run / (name + ".jsonl"), dest / (name + ".jsonl.gz"))
     write(dest / "measured-empty-replay.json", recorded())
+    if not ordinary:
+        write(dest / "historical-start-admission.json", recorded_start_admission())
     write(dest / "selection.json", summary)
     print(best, passed)
 

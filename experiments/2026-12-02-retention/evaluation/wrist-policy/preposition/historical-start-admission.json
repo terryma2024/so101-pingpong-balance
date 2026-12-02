@@ -1,0 +1,107 @@
+{
+  "center-brake-release": {
+    "source_sha256": "89bc7bdd311f2a9526ebab64877cb1e307156b20d2d474482053b02651fc87a5",
+    "initial_counts": [
+      2089,
+      2354
+    ],
+    "hold_goal": [
+      2093,
+      2324
+    ],
+    "stop": "encoder",
+    "goal_after_attempt": [
+      2093,
+      2309
+    ],
+    "encoder_after_attempt": [
+      2089.0,
+      2338.735000000001
+    ],
+    "preparation_completed": false
+  },
+  "nov30-brake-release": {
+    "source_sha256": "a6341910a237d4350c7d6e0ae25d6c1765193d49392a5a83d635e5918532c1da",
+    "initial_counts": [
+      2089,
+      2356
+    ],
+    "hold_goal": [
+      2093,
+      2324
+    ],
+    "stop": "encoder",
+    "goal_after_attempt": [
+      2093,
+      2311
+    ],
+    "encoder_after_attempt": [
+      2089.0,
+      2340.612500000001
+    ],
+    "preparation_completed": false
+  },
+  "center-brake-push": {
+    "source_sha256": "a793deaac6338e5c5833864bd8b4d5ec72dca74ea1362c92ea84f2ecca4e7b88",
+    "initial_counts": [
+      2089,
+      2354
+    ],
+    "hold_goal": [
+      2093,
+      2324
+    ],
+    "stop": "encoder",
+    "goal_after_attempt": [
+      2093,
+      2309
+    ],
+    "encoder_after_attempt": [
+      2089.0,
+      2338.735000000001
+    ],
+    "preparation_completed": false
+  },
+  "advanced-preload-push": {
+    "source_sha256": "0d90b240f42341647a0eb42f1a74260548efc8c577e521a6818f560e83a5e23a",
+    "initial_counts": [
+      2074,
+      2354
+    ],
+    "hold_goal": [
+      2066,
+      2322
+    ],
+    "stop": "launch_window",
+    "goal_after_attempt": [
+      2066,
+      2322
+    ],
+    "encoder_after_attempt": [
+      2074.0,
+      2354.0
+    ],
+    "preparation_completed": false
+  },
+  "pitch-passive-push": {
+    "source_sha256": "d6605efab3e4003cd4149fe1c007b0a2dc529c880a7a12aacbf9b7f4bec3684d",
+    "initial_counts": [
+      2079,
+      2354
+    ],
+    "hold_goal": [
+      2073,
+      2329
+    ],
+    "stop": "launch_window",
+    "goal_after_attempt": [
+      2073,
+      2329
+    ],
+    "encoder_after_attempt": [
+      2079.0,
+      2354.0
+    ],
+    "preparation_completed": false
+  }
+}
