@@ -68,25 +68,29 @@ def outcome(world):
     }
 
 
-def warp_population(releases, population, scenes_per_batch=8):
+def warp_population(
+    releases, population, scenes_per_batch=8, *, source_env=None, actor_type=None
+):
     """Group by collision topology and restore candidate-by-release score order."""
     from sim.retention_mjwarp import WarpRelease
 
+    if source_env is None:
+        source_env = env
+    if actor_type is None:
+        actor_type = controller_type
     scores = np.empty((len(population), len(releases), 2))
     groups = {}
     for index, case in enumerate(releases):
-        env.reset(seed=case["seed"], options=case["options"])
-        source = copy(env)
-        source.m, source.d = copy(env.m), copy(env.d)
+        source_env.reset(seed=case["seed"], options=case["options"])
+        source = copy(source_env)
+        source.m, source.d = copy(source_env.m), copy(source_env.d)
         groups.setdefault(frozenset(source.support_ids), []).append((index, source))
     for group in groups.values():
         for offset in range(0, len(group), scenes_per_batch):
             chunk = group[offset : offset + scenes_per_batch]
             indices, sources = zip(*chunk)
             batch = WarpRelease(sources[0], len(population), sources[1:])
-            controllers = [
-                controller_type(gains) for _ in sources for gains in population
-            ]
+            controllers = [actor_type(gains) for _ in sources for gains in population]
             finish_batch(batch, controllers)
             for i, index in enumerate(indices):
                 worlds = batch.worlds[i * len(population) : (i + 1) * len(population)]

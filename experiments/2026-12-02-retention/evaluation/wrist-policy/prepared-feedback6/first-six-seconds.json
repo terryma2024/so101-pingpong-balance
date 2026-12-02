@@ -1,0 +1,722 @@
+[
+  {
+    "id": "dev6-00-0008",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-00-0009",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-00-0019",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-00-0037",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-00-0049",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-00-0067",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-01-0019",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      16.0,
+      26.0
+    ],
+    "max_encoder_change_counts": [
+      2.9999999999995453,
+      7.0
+    ]
+  },
+  {
+    "id": "dev6-01-0020",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      5.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-01-0022",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      8.0,
+      16.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-01-0024",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      12.0,
+      6.0
+    ],
+    "max_encoder_change_counts": [
+      4.992189652555226,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-01-0035",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      15.0,
+      24.0
+    ],
+    "max_encoder_change_counts": [
+      2.9999999999995453,
+      5.0
+    ]
+  },
+  {
+    "id": "dev6-01-0043",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-02-0011",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-02-0021",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-02-0040",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-02-0057",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-02-0061",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-02-0068",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-03-0000",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      11.0,
+      4.0
+    ],
+    "max_encoder_change_counts": [
+      9.999999999999545,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-03-0017",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      12.0,
+      20.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "id": "dev6-03-0049",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      17.0,
+      27.0
+    ],
+    "max_encoder_change_counts": [
+      5.966888397664661,
+      8.0
+    ]
+  },
+  {
+    "id": "dev6-03-0061",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      13.0,
+      27.0
+    ],
+    "max_encoder_change_counts": [
+      8.999999999999545,
+      8.0
+    ]
+  },
+  {
+    "id": "dev6-03-0063",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      8.0,
+      8.0
+    ],
+    "max_encoder_change_counts": [
+      6.999999999999545,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-03-0071",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      11.0,
+      23.0
+    ],
+    "max_encoder_change_counts": [
+      5.999999999999545,
+      3.0
+    ]
+  },
+  {
+    "id": "dev6-04-0004",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-04-0008",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-04-0029",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-04-0049",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      13.0,
+      24.0
+    ],
+    "max_encoder_change_counts": [
+      10.997944083968832,
+      5.0
+    ]
+  },
+  {
+    "id": "dev6-04-0062",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-04-0063",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-05-0015",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      15.0,
+      5.0
+    ],
+    "max_encoder_change_counts": [
+      2.9999999999995453,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-05-0021",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      10.0,
+      5.0
+    ],
+    "max_encoder_change_counts": [
+      4.999999999999545,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-05-0026",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      8.0,
+      16.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-05-0032",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      17.0,
+      10.0
+    ],
+    "max_encoder_change_counts": [
+      5.999999999999545,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-05-0036",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      17.0,
+      24.0
+    ],
+    "max_encoder_change_counts": [
+      5.999787587176343,
+      5.0
+    ]
+  },
+  {
+    "id": "dev6-05-0068",
+    "duration_s": 2.0187500000000456,
+    "max_goal_change_counts": [
+      17.0,
+      22.0
+    ],
+    "max_encoder_change_counts": [
+      5.999999995533017,
+      3.0
+    ]
+  },
+  {
+    "id": "dev6-06-0028",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-06-0036",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-06-0040",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-06-0048",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-06-0055",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-06-0056",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-07-0002",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      16.0,
+      5.0
+    ],
+    "max_encoder_change_counts": [
+      2.9999999999995453,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-07-0004",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      8.0,
+      20.0
+    ],
+    "max_encoder_change_counts": [
+      4.999999999999545,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-07-0016",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      24.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      5.0
+    ]
+  },
+  {
+    "id": "dev6-07-0019",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      26.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      7.0
+    ]
+  },
+  {
+    "id": "dev6-07-0021",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      12.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-07-0036",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      17.0,
+      5.0
+    ],
+    "max_encoder_change_counts": [
+      5.99333386845592,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-08-0003",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-08-0046",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      13.0,
+      6.0
+    ],
+    "max_encoder_change_counts": [
+      7.999999999999545,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-08-0051",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-08-0053",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      12.0,
+      5.0
+    ],
+    "max_encoder_change_counts": [
+      5.999999999999545,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-08-0055",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-08-0070",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      0.0,
+      0.0
+    ],
+    "max_encoder_change_counts": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-09-0017",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      13.0,
+      8.0
+    ],
+    "max_encoder_change_counts": [
+      10.999999999999545,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-09-0023",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      16.0,
+      24.0
+    ],
+    "max_encoder_change_counts": [
+      5.999999999999545,
+      3.0
+    ]
+  },
+  {
+    "id": "dev6-09-0041",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      13.0,
+      10.0
+    ],
+    "max_encoder_change_counts": [
+      8.999999999999545,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-09-0048",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      17.0,
+      21.0
+    ],
+    "max_encoder_change_counts": [
+      5.999999999999545,
+      3.0
+    ]
+  },
+  {
+    "id": "dev6-09-0049",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      12.0,
+      2.0
+    ],
+    "max_encoder_change_counts": [
+      6.999999999999545,
+      0.0
+    ]
+  },
+  {
+    "id": "dev6-09-0071",
+    "duration_s": 6.0,
+    "max_goal_change_counts": [
+      16.0,
+      23.0
+    ],
+    "max_encoder_change_counts": [
+      3.9999999999995453,
+      3.0
+    ]
+  }
+]

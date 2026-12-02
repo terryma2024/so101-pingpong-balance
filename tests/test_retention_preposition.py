@@ -112,6 +112,7 @@ class EmptyWristPreparationTest(unittest.TestCase):
 
     def test_frozen_recipe_is_applied_by_standard_evaluator(self):
         from sim import eval_retention
+        from sim.retention_feedback import INITIAL
         from sim.retention_pulse import LAUNCH_START
         from sim.retention_sequence import FEATURES
 
@@ -152,6 +153,17 @@ class EmptyWristPreparationTest(unittest.TestCase):
                     )
                 )
                 sources.append((label, str(p)))
+            gain_path = Path(tmp) / "feedback.json"
+            gain_path.write_text(
+                json.dumps(
+                    {
+                        "kind": "retention-feedback-v1",
+                        "parameters": INITIAL.tolist(),
+                        "empty_wrist_directions": [0, -1],
+                    }
+                )
+            )
+            sources.append(("feedback", str(gain_path)))
             eval_retention.init_worker(sources, True, baseline_preparation=[0, -1])
             self.addCleanup(eval_retention.ENV.close)
             ordinary = eval_retention.run_one((c, "ordinary"))
@@ -161,7 +173,7 @@ class EmptyWristPreparationTest(unittest.TestCase):
             )
             self.assertEqual(ordinary["low_ticks"], 0)
             expected = eval_retention.ENV.preparation
-            for label in ("fixed", "rule", "pulse-rule"):
+            for label in ("fixed", "rule", "pulse-rule", "feedback"):
                 eval_retention.run_one((c, label))
                 self.assertEqual(eval_retention.ENV.preparation, expected)
             loaded = eval_retention.run_one((c, "loaded"))

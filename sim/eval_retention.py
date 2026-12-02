@@ -42,6 +42,11 @@ SPLITS = {
     "test5": 712697,
     "stress5": 418721,
     "mobile5": 693749,
+    "dev6": 3629017,
+    "dev6-mobile": 6259381,
+    "test6": 8316503,
+    "stress6": 2178469,
+    "mobile6": 6451037,
 }
 PULSE_SPLITS = {
     "dev4",
@@ -53,7 +58,9 @@ PULSE_SPLITS = {
     "stress5",
     "mobile5",
 }
-LAUNCH_SPLITS = {"dev5", "test5", "stress5", "mobile5"}
+SIXTH_SPLITS = {"dev6", "dev6-mobile", "test6", "stress6", "mobile6"}
+PULSE_SPLITS.update(SIXTH_SPLITS)
+LAUNCH_SPLITS = {"dev5", "test5", "stress5", "mobile5"} | SIXTH_SPLITS
 DIRECTIONS = np.arange(8) * np.pi / 4
 
 
@@ -133,11 +140,12 @@ def cases(split, per_cell, horizon, measured_domain=False, *, release_seed=None)
                         ]
                 if measured_domain:
                     if group in ("warp", "combined"):
-                        # Reserve the left-low transect for the formal set. Keep both unseen
-                        # measured relief and geometrically generated relief in each test cell.
+                        # Through round five the left-low transect was held out. Round
+                        # six uses all measured transects on independent release seeds.
                         profiles = (
                             ["left-low", "tip-low", "right-low", None]
-                            if split
+                            if split in SIXTH_SPLITS
+                            or split
                             in (
                                 "test",
                                 "stress",
@@ -167,7 +175,7 @@ def cases(split, per_cell, horizon, measured_domain=False, *, release_seed=None)
                         if group in ("repeatability", "combined")
                         else [1.0, 1.0]
                     )
-                if split in ("stress", "stress2", "stress4", "stress5"):
+                if split in ("stress", "stress2", "stress4", "stress5", "stress6"):
                     opt["slip_patch"] = [
                         float(xy[0] + r.uniform(-12, 12)),
                         float(xy[1] + r.uniform(-12, 12)),
@@ -186,9 +194,13 @@ def cases(split, per_cell, horizon, measured_domain=False, *, release_seed=None)
                         if group in ("warp", "combined"):
                             opt["profile_scale"] = 1.25
                 threshold = 0.0008
-                if split in ("mobile3", "mobile4", "mobile5") or (
-                    split == "dev3" and k % 2 == 0
-                ):
+                if split in (
+                    "mobile3",
+                    "mobile4",
+                    "mobile5",
+                    "mobile6",
+                    "dev6-mobile",
+                ) or (split == "dev3" and k % 2 == 0):
                     drag, threshold, offset = (
                         (0.00020, 0.00035, 0.0),
                         (0.00030, 0.00045, 0.35),
@@ -263,6 +275,10 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
                 continue
             if config["kind"] != "retention-feedback-v1":
                 raise ValueError(f"unrecognized policy: {path}")
+            if "empty_wrist_directions" in config:
+                if not single_pulse:
+                    raise ValueError("prepared feedback requires the pulse environment")
+                PREPARATIONS[label] = config["empty_wrist_directions"]
             POLICIES[label] = np.array(config["parameters"])
         else:
             checkpoints.append((label, path))

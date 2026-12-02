@@ -1,0 +1,1223 @@
+{
+  "primary": "gain3",
+  "development_gate": false,
+  "training_releases": 1152,
+  "training_trajectories": 18432,
+  "results": {
+    "fixed": {
+      "n": 720,
+      "held": 644,
+      "physical_full": 644,
+      "low_latches": 0,
+      "mean_s": 54.002745949074075,
+      "cells": {
+        "nominal/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "nominal/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "warp/rest": {
+          "held": 61,
+          "n": 72
+        },
+        "warp/moving": {
+          "held": 49,
+          "n": 72
+        },
+        "slippery/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "slippery/moving": {
+          "held": 71,
+          "n": 72
+        },
+        "combined/rest": {
+          "held": 60,
+          "n": 72
+        },
+        "combined/moving": {
+          "held": 43,
+          "n": 72
+        }
+      },
+      "tail_s": 1.767737268518517,
+      "combined_moving_by_profile": {
+        "left-low": 9,
+        "right-low": 3,
+        "tip-low": 13,
+        "synthetic": 18
+      }
+    },
+    "rule": {
+      "n": 720,
+      "held": 652,
+      "physical_full": 652,
+      "low_latches": 0,
+      "mean_s": 54.635326967592604,
+      "cells": {
+        "nominal/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "nominal/moving": {
+          "held": 69,
+          "n": 72
+        },
+        "repeatability/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/moving": {
+          "held": 68,
+          "n": 72
+        },
+        "warp/rest": {
+          "held": 62,
+          "n": 72
+        },
+        "warp/moving": {
+          "held": 58,
+          "n": 72
+        },
+        "slippery/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "slippery/moving": {
+          "held": 66,
+          "n": 72
+        },
+        "combined/rest": {
+          "held": 64,
+          "n": 72
+        },
+        "combined/moving": {
+          "held": 49,
+          "n": 72
+        }
+      },
+      "tail_s": 6.3532696759260405,
+      "combined_moving_by_profile": {
+        "left-low": 9,
+        "right-low": 7,
+        "tip-low": 15,
+        "synthetic": 18
+      }
+    },
+    "pulse-rule": {
+      "n": 720,
+      "held": 657,
+      "physical_full": 658,
+      "low_latches": 1,
+      "mean_s": 55.58609375000005,
+      "cells": {
+        "nominal/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "nominal/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/moving": {
+          "held": 70,
+          "n": 72
+        },
+        "warp/rest": {
+          "held": 57,
+          "n": 72
+        },
+        "warp/moving": {
+          "held": 60,
+          "n": 72
+        },
+        "slippery/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "slippery/moving": {
+          "held": 70,
+          "n": 72
+        },
+        "combined/rest": {
+          "held": 63,
+          "n": 72
+        },
+        "combined/moving": {
+          "held": 49,
+          "n": 72
+        }
+      },
+      "tail_s": 15.860937500000537,
+      "combined_moving_by_profile": {
+        "left-low": 10,
+        "right-low": 6,
+        "tip-low": 15,
+        "synthetic": 18
+      }
+    },
+    "previous": {
+      "n": 720,
+      "held": 635,
+      "physical_full": 635,
+      "low_latches": 0,
+      "mean_s": 53.14796006944445,
+      "cells": {
+        "nominal/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "nominal/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/moving": {
+          "held": 70,
+          "n": 72
+        },
+        "warp/rest": {
+          "held": 52,
+          "n": 72
+        },
+        "warp/moving": {
+          "held": 55,
+          "n": 72
+        },
+        "slippery/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "slippery/moving": {
+          "held": 69,
+          "n": 72
+        },
+        "combined/rest": {
+          "held": 56,
+          "n": 72
+        },
+        "combined/moving": {
+          "held": 45,
+          "n": 72
+        }
+      },
+      "tail_s": 1.5458333333333574,
+      "combined_moving_by_profile": {
+        "left-low": 3,
+        "right-low": 9,
+        "tip-low": 15,
+        "synthetic": 18
+      }
+    },
+    "gain1": {
+      "n": 720,
+      "held": 666,
+      "physical_full": 666,
+      "low_latches": 0,
+      "mean_s": 55.73983796296297,
+      "cells": {
+        "nominal/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "nominal/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "warp/rest": {
+          "held": 62,
+          "n": 72
+        },
+        "warp/moving": {
+          "held": 60,
+          "n": 72
+        },
+        "slippery/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "slippery/moving": {
+          "held": 70,
+          "n": 72
+        },
+        "combined/rest": {
+          "held": 66,
+          "n": 72
+        },
+        "combined/moving": {
+          "held": 48,
+          "n": 72
+        }
+      },
+      "tail_s": 17.39837962962976,
+      "combined_moving_by_profile": {
+        "left-low": 9,
+        "right-low": 6,
+        "tip-low": 15,
+        "synthetic": 18
+      }
+    },
+    "gain2": {
+      "n": 720,
+      "held": 663,
+      "physical_full": 663,
+      "low_latches": 0,
+      "mean_s": 55.50972511574075,
+      "cells": {
+        "nominal/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "nominal/moving": {
+          "held": 71,
+          "n": 72
+        },
+        "repeatability/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/moving": {
+          "held": 71,
+          "n": 72
+        },
+        "warp/rest": {
+          "held": 62,
+          "n": 72
+        },
+        "warp/moving": {
+          "held": 60,
+          "n": 72
+        },
+        "slippery/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "slippery/moving": {
+          "held": 69,
+          "n": 72
+        },
+        "combined/rest": {
+          "held": 66,
+          "n": 72
+        },
+        "combined/moving": {
+          "held": 48,
+          "n": 72
+        }
+      },
+      "tail_s": 15.097251157407529,
+      "combined_moving_by_profile": {
+        "left-low": 9,
+        "right-low": 6,
+        "tip-low": 15,
+        "synthetic": 18
+      }
+    },
+    "gain3": {
+      "n": 720,
+      "held": 667,
+      "physical_full": 667,
+      "low_latches": 0,
+      "mean_s": 55.81613715277779,
+      "cells": {
+        "nominal/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "nominal/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "warp/rest": {
+          "held": 62,
+          "n": 72
+        },
+        "warp/moving": {
+          "held": 59,
+          "n": 72
+        },
+        "slippery/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "slippery/moving": {
+          "held": 71,
+          "n": 72
+        },
+        "combined/rest": {
+          "held": 66,
+          "n": 72
+        },
+        "combined/moving": {
+          "held": 49,
+          "n": 72
+        }
+      },
+      "tail_s": 18.161371527777906,
+      "combined_moving_by_profile": {
+        "left-low": 10,
+        "right-low": 6,
+        "tip-low": 15,
+        "synthetic": 18
+      }
+    }
+  },
+  "paired_vs_controls": {
+    "fixed": {
+      "estimate": 1.8133912037037163,
+      "ci95": [
+        1.1620489728009389,
+        2.5439915364583454
+      ]
+    },
+    "rule": {
+      "estimate": 1.1808101851851867,
+      "ci95": [
+        0.559335575810186,
+        1.812504774305557
+      ]
+    },
+    "pulse-rule": {
+      "estimate": 0.2300434027777368,
+      "ci95": [
+        -0.23605671296298128,
+        0.70683195891204
+      ]
+    },
+    "previous": {
+      "estimate": 2.668177083333337,
+      "ci95": [
+        1.5357726417823996,
+        3.7915793547453527
+      ]
+    }
+  },
+  "easy_results": {
+    "fixed": {
+      "n": 240,
+      "held": 183,
+      "physical_full": 183,
+      "low_latches": 0,
+      "mean_s": 46.27985243055556,
+      "cells": {
+        "nominal/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 16,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 9,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 22,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 8,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 16,
+          "n": 24
+        }
+      },
+      "tail_s": 1.2587673611111219,
+      "combined_moving_by_profile": {
+        "left-low": 3,
+        "right-low": 3,
+        "tip-low": 4,
+        "synthetic": 6
+      }
+    },
+    "rule": {
+      "n": 240,
+      "held": 173,
+      "physical_full": 173,
+      "low_latches": 0,
+      "mean_s": 44.018871527777776,
+      "cells": {
+        "nominal/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 17,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 15,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 16,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 13,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 18,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 11,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 11,
+          "n": 24
+        }
+      },
+      "tail_s": 1.6510416666666916,
+      "combined_moving_by_profile": {
+        "left-low": 1,
+        "right-low": 2,
+        "tip-low": 2,
+        "synthetic": 6
+      }
+    },
+    "pulse-rule": {
+      "n": 240,
+      "held": 180,
+      "physical_full": 180,
+      "low_latches": 0,
+      "mean_s": 47.67161458333383,
+      "cells": {
+        "nominal/rest": {
+          "held": 19,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 19,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 19,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 18,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 16,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 20,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 19,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 15,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 15,
+          "n": 24
+        }
+      },
+      "tail_s": 1.7854166666666889,
+      "combined_moving_by_profile": {
+        "left-low": 2,
+        "right-low": 3,
+        "tip-low": 4,
+        "synthetic": 6
+      }
+    },
+    "previous": {
+      "n": 240,
+      "held": 159,
+      "physical_full": 159,
+      "low_latches": 0,
+      "mean_s": 40.55720486111111,
+      "cells": {
+        "nominal/rest": {
+          "held": 18,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 15,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 15,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 17,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 13,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 19,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 17,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 13,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 12,
+          "n": 24
+        }
+      },
+      "tail_s": 1.2956597222222341,
+      "combined_moving_by_profile": {
+        "left-low": 0,
+        "right-low": 3,
+        "tip-low": 6,
+        "synthetic": 3
+      }
+    },
+    "gain1": {
+      "n": 240,
+      "held": 194,
+      "physical_full": 194,
+      "low_latches": 0,
+      "mean_s": 49.00504340277777,
+      "cells": {
+        "nominal/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 19,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 18,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 15,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 16,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 14,
+          "n": 24
+        }
+      },
+      "tail_s": 1.7223090277778021,
+      "combined_moving_by_profile": {
+        "left-low": 2,
+        "right-low": 3,
+        "tip-low": 3,
+        "synthetic": 6
+      }
+    },
+    "gain2": {
+      "n": 240,
+      "held": 194,
+      "physical_full": 194,
+      "low_latches": 0,
+      "mean_s": 49.05909722222222,
+      "cells": {
+        "nominal/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 19,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 17,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 15,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 16,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 15,
+          "n": 24
+        }
+      },
+      "tail_s": 1.7379340277778024,
+      "combined_moving_by_profile": {
+        "left-low": 2,
+        "right-low": 4,
+        "tip-low": 3,
+        "synthetic": 6
+      }
+    },
+    "gain3": {
+      "n": 240,
+      "held": 194,
+      "physical_full": 194,
+      "low_latches": 0,
+      "mean_s": 49.012881944444445,
+      "cells": {
+        "nominal/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 18,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 19,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 18,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 15,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 22,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 16,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 14,
+          "n": 24
+        }
+      },
+      "tail_s": 1.7600694444444687,
+      "combined_moving_by_profile": {
+        "left-low": 2,
+        "right-low": 3,
+        "tip-low": 3,
+        "synthetic": 6
+      }
+    }
+  },
+  "easy_paired_vs_controls": {
+    "fixed": {
+      "estimate": 2.7330295138888876,
+      "ci95": [
+        0.6083046874999961,
+        4.891159722222218
+      ]
+    },
+    "rule": {
+      "estimate": 4.994010416666669,
+      "ci95": [
+        3.1110737847222216,
+        6.936897135416664
+      ]
+    },
+    "pulse-rule": {
+      "estimate": 1.3412673611106147,
+      "ci95": [
+        -0.288027994791989,
+        2.9170718315965987
+      ]
+    },
+    "previous": {
+      "estimate": 8.455677083333331,
+      "ci95": [
+        5.287611545138891,
+        11.662768880208331
+      ]
+    }
+  },
+  "poses": {
+    "gain1": {
+      "pose_releases": 48,
+      "pose_replays": 240,
+      "pose_low_latches": 0,
+      "compliant_all_five": 41,
+      "pose_combined_moving_full60": 34
+    },
+    "gain2": {
+      "pose_releases": 48,
+      "pose_replays": 240,
+      "pose_low_latches": 0,
+      "compliant_all_five": 41,
+      "pose_combined_moving_full60": 34
+    },
+    "gain3": {
+      "pose_releases": 48,
+      "pose_replays": 240,
+      "pose_low_latches": 0,
+      "compliant_all_five": 41,
+      "pose_combined_moving_full60": 34
+    }
+  },
+  "long": {
+    "results": {
+      "fixed": {
+        "n": 60,
+        "held": 56,
+        "physical_full": 56,
+        "low_latches": 0,
+        "mean_s": 284.9997222222254,
+        "cells": {
+          "nominal/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "nominal/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "warp/rest": {
+            "held": 5,
+            "n": 6
+          },
+          "warp/moving": {
+            "held": 4,
+            "n": 6
+          },
+          "slippery/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "slippery/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "combined/rest": {
+            "held": 5,
+            "n": 6
+          },
+          "combined/moving": {
+            "held": 6,
+            "n": 6
+          }
+        }
+      },
+      "rule": {
+        "n": 60,
+        "held": 56,
+        "physical_full": 56,
+        "low_latches": 0,
+        "mean_s": 283.0067013888871,
+        "cells": {
+          "nominal/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "nominal/moving": {
+            "held": 5,
+            "n": 6
+          },
+          "repeatability/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "warp/rest": {
+            "held": 5,
+            "n": 6
+          },
+          "warp/moving": {
+            "held": 4,
+            "n": 6
+          },
+          "slippery/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "slippery/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "combined/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "combined/moving": {
+            "held": 6,
+            "n": 6
+          }
+        }
+      },
+      "previous": {
+        "n": 60,
+        "held": 55,
+        "physical_full": 55,
+        "low_latches": 0,
+        "mean_s": 278.31121527777555,
+        "cells": {
+          "nominal/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "nominal/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "warp/rest": {
+            "held": 3,
+            "n": 6
+          },
+          "warp/moving": {
+            "held": 4,
+            "n": 6
+          },
+          "slippery/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "slippery/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "combined/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "combined/moving": {
+            "held": 6,
+            "n": 6
+          }
+        }
+      },
+      "gain3": {
+        "n": 60,
+        "held": 58,
+        "physical_full": 58,
+        "low_latches": 0,
+        "mean_s": 290.2134722222222,
+        "cells": {
+          "nominal/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "nominal/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "warp/rest": {
+            "held": 5,
+            "n": 6
+          },
+          "warp/moving": {
+            "held": 5,
+            "n": 6
+          },
+          "slippery/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "slippery/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "combined/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "combined/moving": {
+            "held": 6,
+            "n": 6
+          }
+        }
+      },
+      "roll-only": {
+        "n": 60,
+        "held": 58,
+        "physical_full": 58,
+        "low_latches": 0,
+        "mean_s": 290.2234027777778,
+        "cells": {
+          "nominal/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "nominal/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "warp/rest": {
+            "held": 5,
+            "n": 6
+          },
+          "warp/moving": {
+            "held": 5,
+            "n": 6
+          },
+          "slippery/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "slippery/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "combined/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "combined/moving": {
+            "held": 6,
+            "n": 6
+          }
+        }
+      },
+      "pitch-only": {
+        "n": 60,
+        "held": 56,
+        "physical_full": 56,
+        "low_latches": 0,
+        "mean_s": 284.99604166666984,
+        "cells": {
+          "nominal/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "nominal/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "repeatability/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "warp/rest": {
+            "held": 5,
+            "n": 6
+          },
+          "warp/moving": {
+            "held": 4,
+            "n": 6
+          },
+          "slippery/rest": {
+            "held": 6,
+            "n": 6
+          },
+          "slippery/moving": {
+            "held": 6,
+            "n": 6
+          },
+          "combined/rest": {
+            "held": 5,
+            "n": 6
+          },
+          "combined/moving": {
+            "held": 6,
+            "n": 6
+          }
+        }
+      }
+    },
+    "first_six_seconds": {
+      "releases": 60,
+      "goal_moved": [
+        29,
+        31
+      ],
+      "encoder_moved_one_count": [
+        25,
+        14
+      ]
+    },
+    "paired_vs_controls": {
+      "fixed": {
+        "estimate": 5.213749999996809,
+        "ci95": [
+          0.002604166666666759,
+          15.168644965274586
+        ]
+      },
+      "rule": {
+        "estimate": 7.206770833335111,
+        "ci95": [
+          0.0007638888888888455,
+          19.31520833333689
+        ]
+      },
+      "previous": {
+        "estimate": 11.902256944446666,
+        "ci95": [
+          -4.093576388882222,
+          29.841527777777777
+        ]
+      },
+      "roll-only": {
+        "estimate": -0.009930555555554992,
+        "ci95": [
+          -0.029791666666664975,
+          0.0
+        ]
+      },
+      "pitch-only": {
+        "estimate": 5.2174305555523794,
+        "ci95": [
+          0.005069444444444659,
+          15.176249999996823
+        ]
+      }
+    }
+  }
+}
