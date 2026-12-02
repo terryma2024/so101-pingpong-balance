@@ -478,6 +478,38 @@ class EdgePulseTest(unittest.TestCase):
             actor.step(obs)
         self.assertEqual(actor.started, 1)
 
+    def test_guarded_pulse_precedes_new_cold_release_decisions(self):
+        config = {
+            "parameters": INITIAL.tolist(),
+            "pulse_gate": [10, 0.35, 4, -2],
+            "enabled": True,
+        }
+        parent = EdgePulseFeedback(config)
+        actor = EdgePulseFeedback(
+            dict(
+                config,
+                visual_replan={"ticks": [2, 2, 10], "tree": {"action": 5}},
+                release_displacement={
+                    "right_mm": 0.6,
+                    "duration_ticks": 6,
+                    "left_right": [-1, 1],
+                },
+            )
+        )
+        obs = self.obs()
+        obs[2:4] = 0
+        obs[8:10] = [0, 1]
+        for tick in range(7):
+            if tick == 2:
+                obs[0] += 0.05
+                obs[2:4] = [25 / 80, 18 / 80]
+                obs[7] += 1 / 32
+            np.testing.assert_array_equal(actor.step(obs), parent.step(obs))
+        self.assertEqual(parent.started, 2)
+        self.assertEqual(actor.started, parent.started)
+        self.assertIsNone(actor.release_displacement.triggered)
+        self.assertIsNone(actor.visual_replan.last_view)
+
     def test_clearance_and_tracking_are_required_at_trigger(self):
         for i, value in ((0, 0.95), (5, 2 / 12), (3, -0.3)):
             actor = self.actor()

@@ -262,6 +262,7 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
                         ),
                     }
                 for key in (
+                    "empty_release_roll",
                     "empty_pitch_waypoint",
                     "empty_release_pitch",
                     "empty_pitch_ready_gap",
@@ -440,6 +441,11 @@ def run_one(task, trace=None):
                 **(
                     {"response_views": pulse_policy.wrist_response.readings}
                     if getattr(pulse_policy, "wrist_response", None) is not None
+                    else {}
+                ),
+                **(
+                    {"onset_tick": pulse_policy.release_displacement.triggered}
+                    if getattr(pulse_policy, "release_displacement", None) is not None
                     else {}
                 ),
                 "last_supported_xy_mm": (

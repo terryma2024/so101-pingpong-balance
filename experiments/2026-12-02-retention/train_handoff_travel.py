@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from check_wrist_response import install_motor
+from recorded_takeover import DATA, stop_time
 from settled_roll_study import write_rows
 from train_camera_feedback import save
 from train_cross_backend_roll import paired
@@ -34,8 +35,27 @@ def population(out):
     return policies
 
 
-def group(out, name, seed, stages, method, hz, motor, configs, horizon, workers):
+def group(
+    out,
+    name,
+    seed,
+    stages,
+    method,
+    hz,
+    motor,
+    configs,
+    horizon,
+    workers,
+    *,
+    require_pre_stop=False,
+):
     cases, info, initialize = calibrated(seed, stages, hz, method)
+    if require_pre_stop:
+        for anchor, *_ in cases:
+            meta = read(DATA / (anchor["name"] + ".json"))
+            stop = stop_time(meta)
+            if not np.isfinite(stop) or not anchor["receipt_s"] < stop:
+                raise ValueError(f"missing or expired actual stop for {anchor['name']}")
     if motor != "mixed":
         pars, delay = read(out.parent / "wrist-response6/pitch-response.json")[
             "models"

@@ -358,6 +358,7 @@ class EmptyWristPreparationTest(unittest.TestCase):
                         enabled=True,
                         pulse_gate=[10, 0.35, 4, -2],
                         empty_pitch_waypoint=2343,
+                        empty_release_roll=2106,
                         empty_release_pitch=2315,
                         empty_pitch_ready_gap=4,
                     )
@@ -388,6 +389,7 @@ class EmptyWristPreparationTest(unittest.TestCase):
                 (dict(c, options=dict(c["options"], horizon=1 / 30)), "ready")
             )
             ready = eval_retention.ENV
+            self.assertGreater(ready.preparation["encoder"][0], expected["encoder"][0])
             self.assertGreater(ready.preparation["encoder"][1], expected["encoder"][1])
             self.assertEqual(ready.goal[1], round(ready.preparation["encoder"][1]) - 4)
 

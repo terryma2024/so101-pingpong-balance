@@ -23,6 +23,22 @@ from sim.retention_pulse import PulseEnv
 CAMERA_DELAY = 0.04
 
 
+def stop_time(meta):
+    keys = (
+        "guard_time_s",
+        "active_end_s",
+        "stop_s",
+        "live_stop_s",
+        "control_to_observation_s",
+    )
+    values = [
+        meta[k]
+        for k in keys
+        if isinstance(meta.get(k), (int, float)) and np.isfinite(meta[k])
+    ]
+    return min(values, default=float("inf"))
+
+
 def records(out, *, clips=None, radii=(3.0, 20.0)):
     if clips is None:
         clips = json.loads((out / "recordings.json").read_bytes())
@@ -35,14 +51,9 @@ def records(out, *, clips=None, radii=(3.0, 20.0)):
             enc = np.column_stack([z["present"], z["pitch_present"]])
             goal = np.column_stack([z["goal"], z["pitch_goal"]])
         meta = json.loads((DATA / (name + ".json")).read_bytes())
-        limit = min(
-            [5.0]
-            + [
-                meta[key]
-                for key in ("end_control_s", "guard_time_s", "active_end_s", "stop_s")
-                if isinstance(meta.get(key), (int, float))
-            ]
-        )
+        end = meta.get("end_control_s")
+        limit = min(5.0, end) if isinstance(end, (int, float)) else 5.0
+        stop = stop_time(meta)
         seen = np.flatnonzero(
             np.isfinite(xy).all(axis=1) & np.r_[True, np.diff(frame) > 0]
         )
@@ -51,6 +62,7 @@ def records(out, *, clips=None, radii=(3.0, 20.0)):
             for j, i in enumerate(seen):
                 if (
                     not 0 < frame[i] <= t[i] <= limit
+                    or t[i] >= stop
                     or np.linalg.norm(xy[i] - c["start_mm"]) < radius
                 ):
                     continue

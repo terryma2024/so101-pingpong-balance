@@ -1,0 +1,22 @@
+{
+  "n": 216,
+  "detected": 196,
+  "sign_agrees": 196,
+  "nonzero_command": 86,
+  "median_detect_tick": 4.0,
+  "roll_goal_diff": {
+    "changed": 71,
+    "before_either_position_stop": 71,
+    "median_tick_after_trigger": 1.0
+  },
+  "roll_encoder_diff": {
+    "changed": 58,
+    "before_either_position_stop": 58,
+    "median_tick_after_trigger": 7.0
+  },
+  "ball_diff_1mm": {
+    "changed": 37,
+    "before_either_position_stop": 31,
+    "median_tick_after_trigger": 18.0
+  }
+}

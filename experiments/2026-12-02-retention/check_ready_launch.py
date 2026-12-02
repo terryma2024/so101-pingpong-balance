@@ -26,17 +26,24 @@ def main(out, workers):
         for seed in CHECK:
             rs = evaluate(pool, hard(seed, 72, 60), [k for k, _ in pol])
             write_rows(out / f"ready-ablation-{seed}.jsonl.gz", rs)
+    archived(out, workers, pol, "ready-archive-60.jsonl.gz")
+
+
+def archived(out, workers, pol, filename, *, case_ids=None):
+    configs = dict(pol)
     entries = [
         r
         for r in read(out.parent / "wrist-response6/archive-launch-inputs.json")
         if r["preparation"] == "prior"
+        and (case_ids is None or r["case"]["id"] in case_ids)
     ]
     tasks = []
     for row in entries:
         for name, cfg in pol:
             recipe = row["recipe"].copy()
-            if "empty_pitch_ready_gap" in cfg:
-                recipe["empty_pitch_ready_gap"] = cfg["empty_pitch_ready_gap"]
+            for key in ("empty_pitch_ready_gap", "empty_release_roll"):
+                if key in cfg:
+                    recipe[key] = cfg[key]
             tasks.append((row["case"], recipe, name))
     start = partial(init_scene, pol)
     with ProcessPoolExecutor(workers, initializer=start) as pool:
@@ -71,7 +78,7 @@ def main(out, workers):
                     "gpu": outcome(w),
                 }
             )
-    write_rows(out / "ready-archive-60.jsonl.gz", results)
+    write_rows(out / filename, results)
 
 
 if __name__ == "__main__":
