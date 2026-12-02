@@ -18,22 +18,30 @@ RUNS = DIRECTORY.parents[1] / "outputs/retention-training"
 def summarize(version=4):
     screen = RUNS / f"pulse-v{version}-dev"
     training = RUNS / f"pulse-v{version}"
+    if version == 7:
+        training = screen = RUNS / "mjwarp-robust-v1"
     frozen = (
         DIRECTORY
-        / {4: "pulse-policy", 5: "launch-pulse-policy", 6: "robust-pulse-policy"}[
-            version
-        ]
+        / {
+            4: "pulse-policy",
+            5: "launch-pulse-policy",
+            6: "robust-pulse-policy",
+            7: "mjwarp-robust-policy",
+        }[version]
     )
     stages = (4, 8) if version == 4 else (4, 8, 12)
     per_cell = 32 if version == 4 else 54
     baselines = (
         ("fixed", "rule", "pulse-rule")
         + (("v4",) if version >= 5 else ())
-        + (("v5",) if version == 6 else ())
+        + (("v5",) if version >= 6 else ())
+        + (("v6",) if version == 7 else ())
     )
-    if version == 6:
+    if version >= 6:
         # Reuse previously verified releases and frozen baseline weights on open dev5.
-        source = DIRECTORY / "launch-pulse-policy"
+        source = DIRECTORY / (
+            "launch-pulse-policy" if version == 6 else "robust-pulse-policy"
+        )
         dataset = json.loads(
             gzip.decompress((source / "dev.manifest.json.gz").read_bytes())
         )
@@ -45,14 +53,18 @@ def summarize(version=4):
         ]
         chosen = json.loads((source / "selection.json").read_text())["primary"]
         old_rows = [
-            dict(r, policy="v5" if r["policy"] == chosen else r["policy"])
+            dict(r, policy=baselines[-1] if r["policy"] == chosen else r["policy"])
             for r in old_rows
             if r["policy"] in (*baselines[:-1], chosen)
         ]
         dataset["labels"] = list(baselines)
         dataset["controllers"] = {
-            "v4": dataset["controllers"]["v4"],
-            "v5": dataset["controllers"][chosen],
+            **{
+                p: dataset["controllers"][p]
+                for p in baselines[:-1]
+                if p in dataset["controllers"]
+            },
+            baselines[-1]: dataset["controllers"][chosen],
         }
         (screen / "baselines.manifest.json").write_text(json.dumps(dataset) + "\n")
         (screen / "baselines.jsonl").write_text(
@@ -131,6 +143,10 @@ def summarize(version=4):
         )
         if p == "v5":
             source = DIRECTORY / "launch-pulse-policy/s1-12.json"
+        if p == "v6":
+            old = DIRECTORY / "robust-pulse-policy"
+            previous = json.loads((old / "selection.json").read_text())["primary"]
+            source = old / (previous + ".json")
         data = source.read_bytes()
         if hashlib.sha256(data).hexdigest() != sha:
             raise ValueError("checkpoint changed")
@@ -158,5 +174,5 @@ def summarize(version=4):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", choices=(4, 5, 6), type=int, default=4)
+    parser.add_argument("--version", choices=(4, 5, 6, 7), type=int, default=4)
     summarize(parser.parse_args().version)

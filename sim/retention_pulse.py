@@ -44,7 +44,7 @@ class PulseEnv(RetentionEnv):
         self.pitch_queue = deque([int(self.goal[1])] * delay)
         return self.obs(), info
 
-    def step(self, action, *, start_pulse=False):
+    def _pulse_action(self, action, start_pulse):
         action = np.asarray(action, dtype=float).copy()
         pitch = int(self.goal[1])
         if start_pulse and self.hold_reason is None:
@@ -57,10 +57,16 @@ class PulseEnv(RetentionEnv):
         else:
             target = max(2314, pitch + int(np.rint(2 * np.clip(action[1], -1, 1))))
         action[1] = np.clip(target - pitch, -2, 2) / 2
-        result = super().step(action)
+        return action
+
+    def _record_low_target(self):
         if self.goal[1] < 2314:
             self.low_ticks += 1
             self.latched_low |= self.hold_reason is not None
+
+    def step(self, action, *, start_pulse=False):
+        result = super().step(self._pulse_action(action, start_pulse))
+        self._record_low_target()
         return result
 
     def _wrist_motion(self, new_goal):

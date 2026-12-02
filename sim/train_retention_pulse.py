@@ -3,6 +3,9 @@
 import argparse
 import json
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
+from copy import copy
+from importlib.util import find_spec
 from pathlib import Path
 
 import numpy as np
@@ -49,15 +52,62 @@ def rollout(case, gains):
             action, start_pulse=controller.started == tick
         )
         if fall or timeout:
-            return {
-                "time_s": env.fall_s if fall else env.horizon_s,
-                "censored": bool(timeout),
-                "guard_s": env.guard_s,
-                "stop": env.hold_reason,
-                "pulse_tick": env.pulse_start,
-                "low_ticks": env.low_ticks,
-                "latched_low": bool(env.latched_low),
-            }
+            return outcome(env)
+
+
+def outcome(world):
+    fell = world.fall_s is not None and world.fall_s <= world.horizon_s
+    return {
+        "time_s": float(world.fall_s if fell else world.horizon_s),
+        "censored": not fell,
+        "guard_s": world.guard_s,
+        "stop": world.hold_reason,
+        "pulse_tick": world.pulse_start,
+        "low_ticks": world.low_ticks,
+        "latched_low": bool(world.latched_low),
+    }
+
+
+def warp_population(releases, population, scenes_per_batch=8):
+    """Group by collision topology and restore candidate-by-release score order."""
+    from sim.retention_mjwarp import WarpRelease
+
+    scores = np.empty((len(population), len(releases), 2))
+    groups = {}
+    for index, case in enumerate(releases):
+        env.reset(seed=case["seed"], options=case["options"])
+        source = copy(env)
+        source.m, source.d = copy(env.m), copy(env.d)
+        groups.setdefault(frozenset(source.support_ids), []).append((index, source))
+    for group in groups.values():
+        for offset in range(0, len(group), scenes_per_batch):
+            chunk = group[offset : offset + scenes_per_batch]
+            indices, sources = zip(*chunk)
+            batch = WarpRelease(sources[0], len(population), sources[1:])
+            controllers = [
+                controller_type(gains) for _ in sources for gains in population
+            ]
+            finish_batch(batch, controllers)
+            for i, index in enumerate(indices):
+                worlds = batch.worlds[i * len(population) : (i + 1) * len(population)]
+                scores[:, index] = [
+                    (outcome(w)["time_s"], int(w.latched_low)) for w in worlds
+                ]
+    return scores
+
+
+def finish_batch(batch, controllers):
+    while not batch.done.all():
+        actions, pulses = [], []
+        for done, world, controller in zip(batch.done, batch.worlds, controllers):
+            action = (
+                (0.0, 0.0)
+                if done or world.hold_reason
+                else controller.step(world.obs())
+            )
+            actions.append(action)
+            pulses.append(controller.started == world.tick)
+        batch.step(actions, pulses)
 
 
 def score_job(job):
@@ -101,7 +151,9 @@ def training_cases(rng, horizon):
                 yield {"seed": int(rng.integers(2**31)), "options": opt}
 
 
-def train(out, workers, launch=False, robust=False):
+def train(
+    out, workers, launch=False, robust=False, backend="auto", max_generations=None
+):
     launch = launch or robust
     start, low, high = (
         (LAUNCH_START, LAUNCH_LOW, LAUNCH_HIGH) if launch else (START, LOW, HIGH)
@@ -118,6 +170,26 @@ def train(out, workers, launch=False, robust=False):
             / "experiments/2026-12-02-retention/launch-pulse-policy/s1-12.json"
         )
         start[: len(LAUNCH_START)] = json.loads(base.read_text())["gains"]
+    if max_generations is not None:
+        if not 1 <= max_generations <= len(generations):
+            raise ValueError("generation count outside training schedule")
+        generations = generations[:max_generations]
+    if backend == "auto":
+        backend = "cpu"
+        if find_spec("mujoco_warp") is not None:
+            import warp as wp
+
+            if wp.is_cuda_available():
+                backend = "mjwarp"
+    if backend not in ("cpu", "mjwarp"):
+        raise ValueError(f"unknown backend {backend}")
+    if backend == "mjwarp":
+        import mujoco_warp  # noqa: F401
+        import warp as wp
+
+        wp.get_device("cuda:0")
+        init(launch, robust)
+    print(f"Retention physics backend: {backend}", flush=True)
     out.mkdir(parents=True, exist_ok=False)
     rngs = [
         np.random.default_rng(
@@ -128,13 +200,17 @@ def train(out, workers, launch=False, robust=False):
     means = np.tile(start, (3, 1))
     scales = np.tile((high - low) * 0.25, (3, 1))
     with (
-        ProcessPoolExecutor(
-            workers, initializer=init, initargs=(launch, robust)
+        (
+            nullcontext()
+            if backend == "mjwarp"
+            else ProcessPoolExecutor(
+                workers, initializer=init, initargs=(launch, robust)
+            )
         ) as pool,
         (out / "curve.jsonl").open("w") as curve,
     ):
         for gen, horizon in enumerate(generations, 1):
-            jobs, pops = [], []
+            release_sets, pops = [], []
             for i, rng in enumerate(rngs):
                 candidates = np.clip(
                     rng.normal(means[i], scales[i], (14, len(start))), low, high
@@ -165,11 +241,25 @@ def train(out, workers, launch=False, robust=False):
                             ),
                         )
                     releases.extend(hard)
-                jobs.extend((c, p) for p in candidates for c in releases)
+                release_sets.append(releases)
                 pops.append(candidates)
-            values = np.array(list(pool.map(score_job, jobs, chunksize=2))).reshape(
-                3, 14, (28 if robust else 20), 2
-            )
+            if backend == "mjwarp":
+                values = np.stack(
+                    [
+                        warp_population(releases, pop)
+                        for releases, pop in zip(release_sets, pops)
+                    ]
+                )
+            else:
+                jobs = (
+                    (c, p)
+                    for cases, pop in zip(release_sets, pops)
+                    for p in pop
+                    for c in cases
+                )
+                values = np.array(list(pool.map(score_job, jobs, chunksize=2))).reshape(
+                    3, 14, (28 if robust else 20), 2
+                )
             for i, population in enumerate(pops):
                 survival = values[i, :, :, 0].mean(1)
                 if robust:
@@ -192,12 +282,13 @@ def train(out, workers, launch=False, robust=False):
                     else ("launch-roll-pulse-v1" if launch else "one-loaded-pulse-v1"),
                     "seed": i + 1,
                     "generation": gen,
+                    "backend": backend,
                     "names": PARAMETERS + LAUNCH_NAMES + ROBUST_NAMES
                     if robust
                     else (PARAMETERS + LAUNCH_NAMES if launch else PARAMETERS),
                     "gains": means[i].tolist(),
                 }
-                if gen in (4, 8, 12):
+                if gen in (4, 8, 12) or gen == len(generations):
                     (out / f"s{i + 1}-{gen}.json").write_text(
                         json.dumps(checkpoint, indent=2) + "\n"
                     )
@@ -223,5 +314,18 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--launch-roll", action="store_true")
     p.add_argument("--robust", action="store_true")
+    p.add_argument("--backend", choices=("auto", "cpu", "mjwarp"), default="auto")
+    p.add_argument(
+        "--generations",
+        type=int,
+        help="stop and save after this many scheduled generations",
+    )
     args = p.parse_args()
-    train(args.out, args.workers, args.launch_roll, args.robust)
+    train(
+        args.out,
+        args.workers,
+        args.launch_roll,
+        args.robust,
+        args.backend,
+        args.generations,
+    )

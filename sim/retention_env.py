@@ -349,8 +349,7 @@ class RetentionEnv(BalanceEnv):
         )
         return rate * (self.plateau - self.enc)
 
-    def step(self, action):
-        m, d = self.m, self.d
+    def _command_wrist(self, action):
         change = np.rint(2 * np.clip(action, -1, 1)).astype(int)
         if change.shape != (2,):
             raise ValueError("two wrist increments required")
@@ -369,7 +368,11 @@ class RetentionEnv(BalanceEnv):
             new_goal = self.goal
         self.actions.append((new_goal - self.goal) * 0.5)
         self.goal = new_goal
-        movement = self._wrist_motion(new_goal)
+        return self._wrist_motion(new_goal)
+
+    def step(self, action):
+        m, d = self.m, self.d
+        movement = self._command_wrist(action)
         axes = self.v_adr[[4, 3]]
         d.qpos[self.q_adr] = self.q0
         d.qpos[self.q_adr[[4, 3]]] += COUNT * (self.enc - self.start)

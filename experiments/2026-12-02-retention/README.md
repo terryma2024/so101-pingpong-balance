@@ -100,3 +100,23 @@ study=experiments/2026-12-02-retention
 绘图使用带 Matplotlib 的系统 Python。仿真、选模和统计均使用项目虚拟环境。
 
 限幅复核在 160 个不同释放上持续给两个腕轴饱和的正反向命令，其中 32 个场景插入视觉中断。12,643 个控制周期内两轴每拍最大改变量都是 2 个计数，触及了规定的四个寄存器端点。3,552 个已锁存周期里目标变化为零，MuJoCo 警告计数为零。该复核独立于正式成绩。[约束复核结果](evaluation/limits.json)
+
+### MJWarp 并行训练与 CPU MuJoCo 复验
+
+在 RTX 5060 Ti 上完成 12 代、3 个独立种子的鲁棒策略训练，共 14,112 次带球仿真，用时 20 分 23 秒。每批最多包含 8 个同类碰撞几何的释放，每个释放并行比较 14 份策略。GPU 以 480 Hz 计算完整机械臂与扇面接触、速度相关滚阻、局部滑区和脱离支撑。CPU 以 30 Hz 运行实测舵机响应、相机延迟、停令和策略更新。腕位、摩擦和高度场在各释放间独立。
+
+训练期间每秒读取一次整卡利用率，1,221 次采样的中位数为 50%。同配置首代单独计时，GPU 用时 36.16 秒，18 进程 CPU 用时 12.75 秒。最终代码又跑了一遍首代，通过默认后端自动选择了 CUDA，用时 38.94 秒，此时 CPU 同时在复验策略。以上时间包含进程启动，GPU 使用已有的内核编译缓存。
+
+原 CPU MuJoCo 在同一批 540 个开发场景上复验了 9 份 GPU 训练权重。按原规则选出的种子 2、第 8 代策略，60 秒封顶的平均留球时间为 54.26 秒。同批普通反馈规则为 48.59 秒，历史 CPU 训练的 v5 为 54.97 秒。主策略在低摩擦运动释放中有 49/54 次留满 60 秒；低摩擦、定位误差与扇面变形叠加后，静止和运动释放分别为 41/54 和 39/54，均低于 44/54 的开发门槛。300 秒独立验收集继续封存。[选择规则与分组成绩](mjwarp-robust-policy/selection.json)
+
+固定策略和释放种子做了六组逐拍对照。两个后端对四次留满 6 秒、两次掉球的判断一致，三个触发 40 mm 停令的时刻也相同。一次复合扰动掉球的时刻相差 0.042 秒；在实测翘曲扇面上，同一时刻的球心位置最多相差 12.63 mm。GPU 采用单精度求解，每个物理步更新滚阻；CPU 参考实现随接触状态每 1–4 步更新滚阻。正式成绩继续使用原 CPU 评测器。[逐释放对照](evaluation/mjwarp-parity.json)
+
+在装有 CUDA 的主机上可用以下命令复算训练。选择 `--backend mjwarp` 会要求使用 GPU，`--backend cpu` 使用历史参考实现。默认 `auto` 在已安装 MJWarp 且 CUDA 可用时选择 GPU。
+
+```sh
+uv pip install --python .venv/bin/python --index-url https://pypi.tuna.tsinghua.edu.cn/simple/ 'mujoco-warp==3.17.0' 'warp-lang==1.20.0'
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.
+.venv/bin/python -m sim.train_retention_pulse --backend mjwarp --robust \
+  --out outputs/retention-training/mjwarp-reproduction
+SO101_TEST_CUDA=1 .venv/bin/python -m unittest discover -s tests -p test_retention_mjwarp.py
+```
