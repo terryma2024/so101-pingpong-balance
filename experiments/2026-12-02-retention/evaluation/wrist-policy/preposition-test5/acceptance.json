@@ -1,0 +1,2501 @@
+{
+  "primary": "primary",
+  "per_cell": 200,
+  "paired_cases": 2000,
+  "metrics60": {
+    "nominal/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "primary": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "replica2": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "replica3": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "nominal/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 2,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 193,
+        "rate": 0.965,
+        "rate_ci": [
+          0.9295293884777106,
+          0.9829444579914325
+        ],
+        "rmst": 58.07338541666666,
+        "worst_decile_s": 40.733854166666625,
+        "guarded": 10,
+        "missing": 0,
+        "fell": 7
+      },
+      "primary": {
+        "n": 200,
+        "survived": 196,
+        "rate": 0.98,
+        "rate_ci": [
+          0.9497129130941747,
+          0.9921955735836504
+        ],
+        "rmst": 58.895375,
+        "worst_decile_s": 48.95374999999998,
+        "guarded": 16,
+        "missing": 0,
+        "fell": 4
+      },
+      "replica2": {
+        "n": 200,
+        "survived": 175,
+        "rate": 0.875,
+        "rate_ci": [
+          0.8219857499741782,
+          0.9138802552428728
+        ],
+        "rmst": 52.82596875,
+        "worst_decile_s": 2.328125000000023,
+        "guarded": 68,
+        "missing": 0,
+        "fell": 25
+      },
+      "replica3": {
+        "n": 200,
+        "survived": 196,
+        "rate": 0.98,
+        "rate_ci": [
+          0.9497129130941747,
+          0.9921955735836504
+        ],
+        "rmst": 58.87734375,
+        "worst_decile_s": 48.773437499999986,
+        "guarded": 38,
+        "missing": 0,
+        "fell": 4
+      }
+    },
+    "repeatability/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "primary": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "replica2": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "replica3": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "repeatability/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 5,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 195,
+        "rate": 0.975,
+        "rate_ci": [
+          0.9428216595933592,
+          0.9892752803482385
+        ],
+        "rmst": 58.61204166666666,
+        "worst_decile_s": 46.12041666666664,
+        "guarded": 11,
+        "missing": 0,
+        "fell": 5
+      },
+      "primary": {
+        "n": 200,
+        "survived": 195,
+        "rate": 0.975,
+        "rate_ci": [
+          0.9428216595933592,
+          0.9892752803482385
+        ],
+        "rmst": 58.574895833333336,
+        "worst_decile_s": 45.748958333333334,
+        "guarded": 30,
+        "missing": 0,
+        "fell": 5
+      },
+      "replica2": {
+        "n": 200,
+        "survived": 173,
+        "rate": 0.865,
+        "rate_ci": [
+          0.8107086162924761,
+          0.9055342954521199
+        ],
+        "rmst": 52.24402083333334,
+        "worst_decile_s": 2.1323958333333666,
+        "guarded": 57,
+        "missing": 0,
+        "fell": 27
+      },
+      "replica3": {
+        "n": 200,
+        "survived": 194,
+        "rate": 0.97,
+        "rate_ci": [
+          0.936105707545482,
+          0.9861796856598883
+        ],
+        "rmst": 58.298770833333336,
+        "worst_decile_s": 42.98770833333332,
+        "guarded": 39,
+        "missing": 0,
+        "fell": 6
+      }
+    },
+    "warp/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 169,
+        "rate": 0.845,
+        "rate_ci": [
+          0.7883930940765809,
+          0.8886036307231058
+        ],
+        "rmst": 52.45776041666675,
+        "worst_decile_s": 1.3378125000000147,
+        "guarded": 48,
+        "missing": 0,
+        "fell": 31
+      },
+      "rule": {
+        "n": 200,
+        "survived": 180,
+        "rate": 0.9,
+        "rate_ci": [
+          0.8505941875672842,
+          0.9343295513309033
+        ],
+        "rmst": 55.10121875000002,
+        "worst_decile_s": 11.012187500000241,
+        "guarded": 40,
+        "missing": 0,
+        "fell": 20
+      },
+      "primary": {
+        "n": 200,
+        "survived": 161,
+        "rate": 0.805,
+        "rate_ci": [
+          0.7445595562538744,
+          0.8539447946559938
+        ],
+        "rmst": 48.83265625000004,
+        "worst_decile_s": 1.5638541666666916,
+        "guarded": 76,
+        "missing": 0,
+        "fell": 39
+      },
+      "replica2": {
+        "n": 200,
+        "survived": 166,
+        "rate": 0.83,
+        "rate_ci": [
+          0.7718411637168755,
+          0.8757209208741291
+        ],
+        "rmst": 51.03989583333344,
+        "worst_decile_s": 1.472395833333354,
+        "guarded": 65,
+        "missing": 0,
+        "fell": 34
+      },
+      "replica3": {
+        "n": 200,
+        "survived": 167,
+        "rate": 0.835,
+        "rate_ci": [
+          0.7773421846094062,
+          0.8800314467178258
+        ],
+        "rmst": 51.32401041666678,
+        "worst_decile_s": 1.493333333333355,
+        "guarded": 65,
+        "missing": 0,
+        "fell": 33
+      }
+    },
+    "warp/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 146,
+        "rate": 0.73,
+        "rate_ci": [
+          0.6645656480133176,
+          0.7867655018531402
+        ],
+        "rmst": 44.44570833333332,
+        "worst_decile_s": 1.1009375000000035,
+        "guarded": 95,
+        "missing": 0,
+        "fell": 54
+      },
+      "rule": {
+        "n": 200,
+        "survived": 160,
+        "rate": 0.8,
+        "rate_ci": [
+          0.7391448134346231,
+          0.8495479907390177
+        ],
+        "rmst": 48.75964583333339,
+        "worst_decile_s": 1.2865625000000116,
+        "guarded": 81,
+        "missing": 0,
+        "fell": 40
+      },
+      "primary": {
+        "n": 200,
+        "survived": 159,
+        "rate": 0.795,
+        "rate_ci": [
+          0.7337430194757767,
+          0.8451382379616367
+        ],
+        "rmst": 48.053250000000006,
+        "worst_decile_s": 1.3319791666666807,
+        "guarded": 98,
+        "missing": 0,
+        "fell": 41
+      },
+      "replica2": {
+        "n": 200,
+        "survived": 147,
+        "rate": 0.735,
+        "rate_ci": [
+          0.6698242380737778,
+          0.7913184585289075
+        ],
+        "rmst": 44.56526041666668,
+        "worst_decile_s": 1.2875000000000116,
+        "guarded": 97,
+        "missing": 0,
+        "fell": 53
+      },
+      "replica3": {
+        "n": 200,
+        "survived": 153,
+        "rate": 0.765,
+        "rate_ci": [
+          0.7015863111723765,
+          0.8184256658476728
+        ],
+        "rmst": 46.41677083333336,
+        "worst_decile_s": 1.2766666666666777,
+        "guarded": 92,
+        "missing": 0,
+        "fell": 47
+      }
+    },
+    "slippery/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "primary": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "replica2": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "replica3": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "slippery/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 5,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 182,
+        "rate": 0.91,
+        "rate_ci": [
+          0.8622342812328362,
+          0.9423125511378062
+        ],
+        "rmst": 55.011958333333325,
+        "worst_decile_s": 10.119583333333244,
+        "guarded": 23,
+        "missing": 0,
+        "fell": 18
+      },
+      "primary": {
+        "n": 200,
+        "survived": 195,
+        "rate": 0.975,
+        "rate_ci": [
+          0.9428216595933592,
+          0.9892752803482385
+        ],
+        "rmst": 58.57273958333333,
+        "worst_decile_s": 45.72739583333333,
+        "guarded": 42,
+        "missing": 0,
+        "fell": 5
+      },
+      "replica2": {
+        "n": 200,
+        "survived": 158,
+        "rate": 0.79,
+        "rate_ci": [
+          0.7283538314009772,
+          0.8407158793002087
+        ],
+        "rmst": 47.86290625000001,
+        "worst_decile_s": 1.8132291666667033,
+        "guarded": 95,
+        "missing": 0,
+        "fell": 42
+      },
+      "replica3": {
+        "n": 200,
+        "survived": 187,
+        "rate": 0.935,
+        "rate_ci": [
+          0.8919809207009326,
+          0.9616236453508464
+        ],
+        "rmst": 56.26685416666666,
+        "worst_decile_s": 22.66854166666667,
+        "guarded": 65,
+        "missing": 0,
+        "fell": 13
+      }
+    },
+    "combined/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 155,
+        "rate": 0.775,
+        "rate_ci": [
+          0.7122587676433965,
+          0.8273763028491075
+        ],
+        "rmst": 47.15883333333334,
+        "worst_decile_s": 1.1365625000000041,
+        "guarded": 71,
+        "missing": 0,
+        "fell": 45
+      },
+      "rule": {
+        "n": 200,
+        "survived": 168,
+        "rate": 0.84,
+        "rate_ci": [
+          0.7828592983793307,
+          0.8843258796841288
+        ],
+        "rmst": 50.97616666666667,
+        "worst_decile_s": 1.3475000000000144,
+        "guarded": 64,
+        "missing": 0,
+        "fell": 32
+      },
+      "primary": {
+        "n": 200,
+        "survived": 137,
+        "rate": 0.685,
+        "rate_ci": [
+          0.6176504391426983,
+          0.7453767900977134
+        ],
+        "rmst": 41.91786458333341,
+        "worst_decile_s": 1.3697916666666823,
+        "guarded": 95,
+        "missing": 0,
+        "fell": 63
+      },
+      "replica2": {
+        "n": 200,
+        "survived": 135,
+        "rate": 0.675,
+        "rate_ci": [
+          0.6073198511603015,
+          0.7360842846076556
+        ],
+        "rmst": 42.42133333333357,
+        "worst_decile_s": 1.3371875000000137,
+        "guarded": 85,
+        "missing": 0,
+        "fell": 65
+      },
+      "replica3": {
+        "n": 200,
+        "survived": 137,
+        "rate": 0.685,
+        "rate_ci": [
+          0.6176504391426983,
+          0.7453767900977134
+        ],
+        "rmst": 43.0629791666669,
+        "worst_decile_s": 1.363229166666682,
+        "guarded": 85,
+        "missing": 0,
+        "fell": 63
+      }
+    },
+    "combined/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 125,
+        "rate": 0.625,
+        "rate_ci": [
+          0.5561430369897835,
+          0.6891456314159001
+        ],
+        "rmst": 38.04609375000001,
+        "worst_decile_s": 0.987708333333333,
+        "guarded": 118,
+        "missing": 0,
+        "fell": 75
+      },
+      "rule": {
+        "n": 200,
+        "survived": 130,
+        "rate": 0.65,
+        "rate_ci": [
+          0.5816346433604027,
+          0.7127117587264176
+        ],
+        "rmst": 39.73209375000004,
+        "worst_decile_s": 1.0769791666666695,
+        "guarded": 107,
+        "missing": 0,
+        "fell": 70
+      },
+      "primary": {
+        "n": 200,
+        "survived": 131,
+        "rate": 0.655,
+        "rate_ci": [
+          0.5867558925905387,
+          0.717402056232509
+        ],
+        "rmst": 39.82788541666667,
+        "worst_decile_s": 1.0875000000000026,
+        "guarded": 104,
+        "missing": 0,
+        "fell": 69
+      },
+      "replica2": {
+        "n": 200,
+        "survived": 130,
+        "rate": 0.65,
+        "rate_ci": [
+          0.5816346433604027,
+          0.7127117587264176
+        ],
+        "rmst": 39.51389583333334,
+        "worst_decile_s": 1.0591666666666677,
+        "guarded": 103,
+        "missing": 0,
+        "fell": 70
+      },
+      "replica3": {
+        "n": 200,
+        "survived": 135,
+        "rate": 0.675,
+        "rate_ci": [
+          0.6073198511603015,
+          0.7360842846076556
+        ],
+        "rmst": 40.987718750000006,
+        "worst_decile_s": 1.0592708333333347,
+        "guarded": 102,
+        "missing": 0,
+        "fell": 65
+      }
+    }
+  },
+  "metrics300": {
+    "nominal/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "primary": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 2,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "nominal/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 5,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 193,
+        "rate": 0.965,
+        "rate_ci": [
+          0.9295293884777106,
+          0.9829444579914325
+        ],
+        "rmst": 289.67338541666663,
+        "worst_decile_s": 196.73385416666662,
+        "guarded": 12,
+        "missing": 0,
+        "fell": 7
+      },
+      "primary": {
+        "n": 200,
+        "survived": 196,
+        "rate": 0.98,
+        "rate_ci": [
+          0.9497129130941747,
+          0.9921955735836504
+        ],
+        "rmst": 294.095375,
+        "worst_decile_s": 240.95374999999999,
+        "guarded": 23,
+        "missing": 0,
+        "fell": 4
+      }
+    },
+    "repeatability/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "primary": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 2,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "repeatability/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 6,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 195,
+        "rate": 0.975,
+        "rate_ci": [
+          0.9428216595933592,
+          0.9892752803482385
+        ],
+        "rmst": 292.61204166666664,
+        "worst_decile_s": 226.12041666666664,
+        "guarded": 12,
+        "missing": 0,
+        "fell": 5
+      },
+      "primary": {
+        "n": 200,
+        "survived": 195,
+        "rate": 0.975,
+        "rate_ci": [
+          0.9428216595933592,
+          0.9892752803482385
+        ],
+        "rmst": 292.5748958333333,
+        "worst_decile_s": 225.7489583333333,
+        "guarded": 33,
+        "missing": 0,
+        "fell": 5
+      }
+    },
+    "warp/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 146,
+        "rate": 0.73,
+        "rate_ci": [
+          0.6645656480133176,
+          0.7867655018531402
+        ],
+        "rmst": 239.34965624999433,
+        "worst_decile_s": 1.3378125000000147,
+        "guarded": 80,
+        "missing": 0,
+        "fell": 54
+      },
+      "rule": {
+        "n": 200,
+        "survived": 169,
+        "rate": 0.845,
+        "rate_ci": [
+          0.7883930940765809,
+          0.8886036307231058
+        ],
+        "rmst": 261.77739583333175,
+        "worst_decile_s": 11.012187500000241,
+        "guarded": 74,
+        "missing": 0,
+        "fell": 31
+      },
+      "primary": {
+        "n": 200,
+        "survived": 157,
+        "rate": 0.785,
+        "rate_ci": [
+          0.7229769265100358,
+          0.836281237454923
+        ],
+        "rmst": 239.72006249999774,
+        "worst_decile_s": 1.5638541666666916,
+        "guarded": 84,
+        "missing": 0,
+        "fell": 43
+      }
+    },
+    "warp/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 143,
+        "rate": 0.715,
+        "rate_ci": [
+          0.6488465397039501,
+          0.7730499699538257
+        ],
+        "rmst": 217.2482499999987,
+        "worst_decile_s": 1.1009375000000035,
+        "guarded": 100,
+        "missing": 0,
+        "fell": 57
+      },
+      "rule": {
+        "n": 200,
+        "survived": 157,
+        "rate": 0.785,
+        "rate_ci": [
+          0.7229769265100358,
+          0.836281237454923
+        ],
+        "rmst": 239.10287500000086,
+        "worst_decile_s": 1.2865625000000116,
+        "guarded": 86,
+        "missing": 0,
+        "fell": 43
+      },
+      "primary": {
+        "n": 200,
+        "survived": 157,
+        "rate": 0.785,
+        "rate_ci": [
+          0.7229769265100358,
+          0.836281237454923
+        ],
+        "rmst": 237.64193749999882,
+        "worst_decile_s": 1.3319791666666807,
+        "guarded": 102,
+        "missing": 0,
+        "fell": 43
+      }
+    },
+    "slippery/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "primary": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "slippery/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 5,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 182,
+        "rate": 0.91,
+        "rate_ci": [
+          0.8622342812328362,
+          0.9423125511378062
+        ],
+        "rmst": 273.4119583333333,
+        "worst_decile_s": 34.11958333333324,
+        "guarded": 23,
+        "missing": 0,
+        "fell": 18
+      },
+      "primary": {
+        "n": 200,
+        "survived": 195,
+        "rate": 0.975,
+        "rate_ci": [
+          0.9428216595933592,
+          0.9892752803482385
+        ],
+        "rmst": 292.5727395833333,
+        "worst_decile_s": 225.72739583333333,
+        "guarded": 43,
+        "missing": 0,
+        "fell": 5
+      }
+    },
+    "combined/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 144,
+        "rate": 0.72,
+        "rate_ci": [
+          0.6540769541334948,
+          0.7776311022605082
+        ],
+        "rmst": 225.83388541666304,
+        "worst_decile_s": 1.1365625000000041,
+        "guarded": 90,
+        "missing": 0,
+        "fell": 56
+      },
+      "rule": {
+        "n": 200,
+        "survived": 157,
+        "rate": 0.785,
+        "rate_ci": [
+          0.7229769265100358,
+          0.836281237454923
+        ],
+        "rmst": 245.82028124999587,
+        "worst_decile_s": 1.3475000000000144,
+        "guarded": 82,
+        "missing": 0,
+        "fell": 43
+      },
+      "primary": {
+        "n": 200,
+        "survived": 134,
+        "rate": 0.67,
+        "rate_ci": [
+          0.6021668477377708,
+          0.7314257412939589
+        ],
+        "rmst": 204.22818749999848,
+        "worst_decile_s": 1.3697916666666823,
+        "guarded": 100,
+        "missing": 0,
+        "fell": 66
+      }
+    },
+    "combined/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 125,
+        "rate": 0.625,
+        "rate_ci": [
+          0.5561430369897835,
+          0.6891456314159001
+        ],
+        "rmst": 188.04609375,
+        "worst_decile_s": 0.987708333333333,
+        "guarded": 118,
+        "missing": 0,
+        "fell": 75
+      },
+      "rule": {
+        "n": 200,
+        "survived": 129,
+        "rate": 0.645,
+        "rate_ci": [
+          0.5765211307549063,
+          0.7080137245956868
+        ],
+        "rmst": 195.21798958333267,
+        "worst_decile_s": 1.0769791666666695,
+        "guarded": 108,
+        "missing": 0,
+        "fell": 71
+      },
+      "primary": {
+        "n": 200,
+        "survived": 128,
+        "rate": 0.64,
+        "rate_ci": [
+          0.5714152816600326,
+          0.703308026954333
+        ],
+        "rmst": 195.7044166666644,
+        "worst_decile_s": 1.0875000000000026,
+        "guarded": 107,
+        "missing": 0,
+        "fell": 72
+      }
+    }
+  },
+  "differences60": {
+    "fixed": {
+      "estimate": 0.2864687500000021,
+      "ci95": [
+        -0.9512023958333343,
+        1.5106573437500008
+      ]
+    },
+    "rule": {
+      "estimate": 0.7470041666666516,
+      "ci95": [
+        -0.4220709895833502,
+        1.9505159374999648
+      ]
+    }
+  },
+  "differences300": {
+    "fixed": {
+      "estimate": -1.3940270833329973,
+      "ci95": [
+        -5.735731067708313,
+        2.9148847395834867
+      ]
+    },
+    "rule": {
+      "estimate": -4.107831250000172,
+      "ci95": [
+        -7.877598489583944,
+        -0.2173358333332527
+      ]
+    }
+  },
+  "gates": {
+    "nominal_static": true,
+    "moving_over_fixed": false,
+    "moving_vs_rule": true,
+    "primary_slippery/rest_80pct": true,
+    "primary_slippery/moving_80pct": true,
+    "primary_combined/rest_80pct": false,
+    "primary_combined/moving_80pct": false,
+    "replica2_slippery/rest_80pct": true,
+    "replica2_slippery/moving_80pct": false,
+    "replica2_combined/rest_80pct": false,
+    "replica2_combined/moving_80pct": false,
+    "replica3_slippery/rest_80pct": true,
+    "replica3_slippery/moving_80pct": true,
+    "replica3_combined/rest_80pct": false,
+    "replica3_combined/moving_80pct": false,
+    "slippery/moving_tail": false,
+    "combined/moving_tail": true,
+    "long_over_baselines": false,
+    "no_low_latches": true
+  },
+  "five_controller_coverage": {
+    "nominal/rest": {
+      "n": 200,
+      "any_retained_60": 200,
+      "all_retained_60": 200
+    },
+    "nominal/moving": {
+      "n": 200,
+      "any_retained_60": 200,
+      "all_retained_60": 166
+    },
+    "repeatability/rest": {
+      "n": 200,
+      "any_retained_60": 200,
+      "all_retained_60": 200
+    },
+    "repeatability/moving": {
+      "n": 200,
+      "any_retained_60": 200,
+      "all_retained_60": 169
+    },
+    "warp/rest": {
+      "n": 200,
+      "any_retained_60": 193,
+      "all_retained_60": 137
+    },
+    "warp/moving": {
+      "n": 200,
+      "any_retained_60": 183,
+      "all_retained_60": 110
+    },
+    "slippery/rest": {
+      "n": 200,
+      "any_retained_60": 200,
+      "all_retained_60": 200
+    },
+    "slippery/moving": {
+      "n": 200,
+      "any_retained_60": 200,
+      "all_retained_60": 141
+    },
+    "combined/rest": {
+      "n": 200,
+      "any_retained_60": 182,
+      "all_retained_60": 110
+    },
+    "combined/moving": {
+      "n": 200,
+      "any_retained_60": 162,
+      "all_retained_60": 90
+    }
+  },
+  "combined_moving_by_profile": {
+    "left-low": {
+      "fixed": {
+        "n": 50,
+        "survived": 32,
+        "rate": 0.64,
+        "rate_ci": [
+          0.5014101687611308,
+          0.7586125034815299
+        ],
+        "rmst": 39.04583333333334,
+        "worst_decile_s": 1.3404166666666808,
+        "guarded": 41,
+        "missing": 0,
+        "fell": 18
+      },
+      "rule": {
+        "n": 50,
+        "survived": 24,
+        "rate": 0.48,
+        "rate_ci": [
+          0.3479713528657838,
+          0.6148825510995504
+        ],
+        "rmst": 30.435125000000163,
+        "worst_decile_s": 1.4458333333333528,
+        "guarded": 46,
+        "missing": 0,
+        "fell": 26
+      },
+      "primary": {
+        "n": 50,
+        "survived": 9,
+        "rate": 0.18,
+        "rate_ci": [
+          0.0977019267023434,
+          0.30796053674300383
+        ],
+        "rmst": 12.05391666666668,
+        "worst_decile_s": 1.0395833333333333,
+        "guarded": 47,
+        "missing": 0,
+        "fell": 41
+      },
+      "replica2": {
+        "n": 50,
+        "survived": 10,
+        "rate": 0.2,
+        "rate_ci": [
+          0.11243750015776291,
+          0.3303710593222502
+        ],
+        "rmst": 13.118083333333345,
+        "worst_decile_s": 0.9862499999999983,
+        "guarded": 48,
+        "missing": 0,
+        "fell": 40
+      },
+      "replica3": {
+        "n": 50,
+        "survived": 9,
+        "rate": 0.18,
+        "rate_ci": [
+          0.0977019267023434,
+          0.30796053674300383
+        ],
+        "rmst": 12.062166666666679,
+        "worst_decile_s": 0.9787499999999983,
+        "guarded": 49,
+        "missing": 0,
+        "fell": 41
+      }
+    },
+    "tip-low": {
+      "fixed": {
+        "n": 50,
+        "survived": 39,
+        "rate": 0.78,
+        "rate_ci": [
+          0.6475845041874673,
+          0.872460840297854
+        ],
+        "rmst": 47.09700000000001,
+        "worst_decile_s": 0.9995833333333332,
+        "guarded": 25,
+        "missing": 0,
+        "fell": 11
+      },
+      "rule": {
+        "n": 50,
+        "survived": 43,
+        "rate": 0.86,
+        "rate_ci": [
+          0.7381380628941486,
+          0.9304916657298358
+        ],
+        "rmst": 51.797333333333334,
+        "worst_decile_s": 1.1025000000000038,
+        "guarded": 15,
+        "missing": 0,
+        "fell": 7
+      },
+      "primary": {
+        "n": 50,
+        "survived": 46,
+        "rate": 0.92,
+        "rate_ci": [
+          0.8116175308165755,
+          0.9684504859114064
+        ],
+        "rmst": 55.294708333333325,
+        "worst_decile_s": 12.947083333333339,
+        "guarded": 7,
+        "missing": 0,
+        "fell": 4
+      },
+      "replica2": {
+        "n": 50,
+        "survived": 46,
+        "rate": 0.92,
+        "rate_ci": [
+          0.8116175308165755,
+          0.9684504859114064
+        ],
+        "rmst": 55.297875000000005,
+        "worst_decile_s": 12.978750000000009,
+        "guarded": 8,
+        "missing": 0,
+        "fell": 4
+      },
+      "replica3": {
+        "n": 50,
+        "survived": 46,
+        "rate": 0.92,
+        "rate_ci": [
+          0.8116175308165755,
+          0.9684504859114064
+        ],
+        "rmst": 55.297875000000005,
+        "worst_decile_s": 12.978750000000009,
+        "guarded": 8,
+        "missing": 0,
+        "fell": 4
+      }
+    },
+    "right-low": {
+      "fixed": {
+        "n": 50,
+        "survived": 4,
+        "rate": 0.08,
+        "rate_ci": [
+          0.031549514088593744,
+          0.18838246918342452
+        ],
+        "rmst": 6.041541666666678,
+        "worst_decile_s": 0.8387499999999978,
+        "guarded": 46,
+        "missing": 0,
+        "fell": 46
+      },
+      "rule": {
+        "n": 50,
+        "survived": 13,
+        "rate": 0.26,
+        "rate_ci": [
+          0.15871527493552606,
+          0.3955315726484844
+        ],
+        "rmst": 16.69591666666668,
+        "worst_decile_s": 0.8924999999999977,
+        "guarded": 46,
+        "missing": 0,
+        "fell": 37
+      },
+      "primary": {
+        "n": 50,
+        "survived": 28,
+        "rate": 0.56,
+        "rate_ci": [
+          0.4230602802165722,
+          0.6883780078874253
+        ],
+        "rmst": 34.29475000000001,
+        "worst_decile_s": 0.9670833333333315,
+        "guarded": 39,
+        "missing": 0,
+        "fell": 22
+      },
+      "replica2": {
+        "n": 50,
+        "survived": 31,
+        "rate": 0.62,
+        "rate_ci": [
+          0.48150446930993357,
+          0.7413721068980612
+        ],
+        "rmst": 37.76295833333334,
+        "worst_decile_s": 0.9841666666666651,
+        "guarded": 33,
+        "missing": 0,
+        "fell": 19
+      },
+      "replica3": {
+        "n": 50,
+        "survived": 32,
+        "rate": 0.64,
+        "rate_ci": [
+          0.5014101687611308,
+          0.7586125034815299
+        ],
+        "rmst": 38.91370833333333,
+        "worst_decile_s": 0.9841666666666651,
+        "guarded": 33,
+        "missing": 0,
+        "fell": 18
+      }
+    },
+    "synthetic": {
+      "fixed": {
+        "n": 50,
+        "survived": 50,
+        "rate": 1.0,
+        "rate_ci": [
+          0.928652400866645,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 6,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 50,
+        "survived": 50,
+        "rate": 1.0,
+        "rate_ci": [
+          0.928652400866645,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "primary": {
+        "n": 50,
+        "survived": 48,
+        "rate": 0.96,
+        "rate_ci": [
+          0.8653990931249335,
+          0.9889611156723798
+        ],
+        "rmst": 57.66816666666668,
+        "worst_decile_s": 36.68166666666668,
+        "guarded": 11,
+        "missing": 0,
+        "fell": 2
+      },
+      "replica2": {
+        "n": 50,
+        "survived": 43,
+        "rate": 0.86,
+        "rate_ci": [
+          0.7381380628941486,
+          0.9304916657298358
+        ],
+        "rmst": 51.87666666666667,
+        "worst_decile_s": 1.6850000000000285,
+        "guarded": 14,
+        "missing": 0,
+        "fell": 7
+      },
+      "replica3": {
+        "n": 50,
+        "survived": 48,
+        "rate": 0.96,
+        "rate_ci": [
+          0.8653990931249335,
+          0.9889611156723798
+        ],
+        "rmst": 57.677125,
+        "worst_decile_s": 36.77125000000001,
+        "guarded": 12,
+        "missing": 0,
+        "fell": 2
+      }
+    }
+  },
+  "passed": false,
+  "paired300": {
+    "fixed": {
+      "n": 2000,
+      "held": 1758,
+      "physical_full": 1758,
+      "low_latches": 0,
+      "mean_s": 267.0477885416656,
+      "cells": {
+        "nominal/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "nominal/moving": {
+          "held": 200,
+          "n": 200
+        },
+        "repeatability/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "repeatability/moving": {
+          "held": 200,
+          "n": 200
+        },
+        "warp/rest": {
+          "held": 146,
+          "n": 200
+        },
+        "warp/moving": {
+          "held": 143,
+          "n": 200
+        },
+        "slippery/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "slippery/moving": {
+          "held": 200,
+          "n": 200
+        },
+        "combined/rest": {
+          "held": 144,
+          "n": 200
+        },
+        "combined/moving": {
+          "held": 125,
+          "n": 200
+        }
+      },
+      "primary_minus_this_s": {
+        "estimate": -1.3940270833329973,
+        "ci95": [
+          -5.735731067708313,
+          2.9148847395834867
+        ]
+      }
+    },
+    "rule": {
+      "n": 2000,
+      "held": 1782,
+      "physical_full": 1782,
+      "low_latches": 0,
+      "mean_s": 269.7615927083328,
+      "cells": {
+        "nominal/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "nominal/moving": {
+          "held": 193,
+          "n": 200
+        },
+        "repeatability/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "repeatability/moving": {
+          "held": 195,
+          "n": 200
+        },
+        "warp/rest": {
+          "held": 169,
+          "n": 200
+        },
+        "warp/moving": {
+          "held": 157,
+          "n": 200
+        },
+        "slippery/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "slippery/moving": {
+          "held": 182,
+          "n": 200
+        },
+        "combined/rest": {
+          "held": 157,
+          "n": 200
+        },
+        "combined/moving": {
+          "held": 129,
+          "n": 200
+        }
+      },
+      "primary_minus_this_s": {
+        "estimate": -4.107831250000172,
+        "ci95": [
+          -7.877598489583944,
+          -0.2173358333332527
+        ]
+      }
+    },
+    "pulse-rule": {
+      "n": 2000,
+      "held": 1803,
+      "physical_full": 1805,
+      "low_latches": 12,
+      "mean_s": 273.10118854166615,
+      "cells": {
+        "nominal/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "nominal/moving": {
+          "held": 196,
+          "n": 200
+        },
+        "repeatability/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "repeatability/moving": {
+          "held": 198,
+          "n": 200
+        },
+        "warp/rest": {
+          "held": 162,
+          "n": 200
+        },
+        "warp/moving": {
+          "held": 165,
+          "n": 200
+        },
+        "slippery/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "slippery/moving": {
+          "held": 191,
+          "n": 200
+        },
+        "combined/rest": {
+          "held": 147,
+          "n": 200
+        },
+        "combined/moving": {
+          "held": 144,
+          "n": 200
+        }
+      },
+      "primary_minus_this_s": {
+        "estimate": -7.447427083333567,
+        "ci95": [
+          -11.137957682292233,
+          -3.7890059895835715
+        ]
+      }
+    },
+    "primary": {
+      "n": 2000,
+      "held": 1762,
+      "physical_full": 1762,
+      "low_latches": 0,
+      "mean_s": 265.6537614583326,
+      "cells": {
+        "nominal/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "nominal/moving": {
+          "held": 196,
+          "n": 200
+        },
+        "repeatability/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "repeatability/moving": {
+          "held": 195,
+          "n": 200
+        },
+        "warp/rest": {
+          "held": 157,
+          "n": 200
+        },
+        "warp/moving": {
+          "held": 157,
+          "n": 200
+        },
+        "slippery/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "slippery/moving": {
+          "held": 195,
+          "n": 200
+        },
+        "combined/rest": {
+          "held": 134,
+          "n": 200
+        },
+        "combined/moving": {
+          "held": 128,
+          "n": 200
+        }
+      }
+    },
+    "original": {
+      "n": 2000,
+      "held": 1445,
+      "physical_full": 1445,
+      "low_latches": 0,
+      "mean_s": 218.10137499999962,
+      "cells": {
+        "nominal/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "nominal/moving": {
+          "held": 150,
+          "n": 200
+        },
+        "repeatability/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "repeatability/moving": {
+          "held": 140,
+          "n": 200
+        },
+        "warp/rest": {
+          "held": 116,
+          "n": 200
+        },
+        "warp/moving": {
+          "held": 115,
+          "n": 200
+        },
+        "slippery/rest": {
+          "held": 192,
+          "n": 200
+        },
+        "slippery/moving": {
+          "held": 136,
+          "n": 200
+        },
+        "combined/rest": {
+          "held": 97,
+          "n": 200
+        },
+        "combined/moving": {
+          "held": 99,
+          "n": 200
+        }
+      },
+      "primary_minus_this_s": {
+        "estimate": 47.55238645833299,
+        "ci95": [
+          43.015608828124854,
+          52.22516492187472
+        ]
+      }
+    }
+  },
+  "additional60": {
+    "replica2": {
+      "n": 2000,
+      "held": 1684,
+      "physical_full": 1684,
+      "low_latches": 0,
+      "mean_s": 51.047328125000035,
+      "cells": {
+        "nominal/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "nominal/moving": {
+          "held": 175,
+          "n": 200
+        },
+        "repeatability/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "repeatability/moving": {
+          "held": 173,
+          "n": 200
+        },
+        "warp/rest": {
+          "held": 166,
+          "n": 200
+        },
+        "warp/moving": {
+          "held": 147,
+          "n": 200
+        },
+        "slippery/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "slippery/moving": {
+          "held": 158,
+          "n": 200
+        },
+        "combined/rest": {
+          "held": 135,
+          "n": 200
+        },
+        "combined/moving": {
+          "held": 130,
+          "n": 200
+        }
+      }
+    },
+    "replica3": {
+      "n": 2000,
+      "held": 1769,
+      "physical_full": 1769,
+      "low_latches": 0,
+      "mean_s": 53.523444791666705,
+      "cells": {
+        "nominal/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "nominal/moving": {
+          "held": 196,
+          "n": 200
+        },
+        "repeatability/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "repeatability/moving": {
+          "held": 194,
+          "n": 200
+        },
+        "warp/rest": {
+          "held": 167,
+          "n": 200
+        },
+        "warp/moving": {
+          "held": 153,
+          "n": 200
+        },
+        "slippery/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "slippery/moving": {
+          "held": 187,
+          "n": 200
+        },
+        "combined/rest": {
+          "held": 137,
+          "n": 200
+        },
+        "combined/moving": {
+          "held": 135,
+          "n": 200
+        }
+      }
+    },
+    "v4": {
+      "n": 2000,
+      "held": 1826,
+      "physical_full": 1826,
+      "low_latches": 2,
+      "mean_s": 55.00421666666666,
+      "cells": {
+        "nominal/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "nominal/moving": {
+          "held": 200,
+          "n": 200
+        },
+        "repeatability/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "repeatability/moving": {
+          "held": 198,
+          "n": 200
+        },
+        "warp/rest": {
+          "held": 170,
+          "n": 200
+        },
+        "warp/moving": {
+          "held": 164,
+          "n": 200
+        },
+        "slippery/rest": {
+          "held": 200,
+          "n": 200
+        },
+        "slippery/moving": {
+          "held": 197,
+          "n": 200
+        },
+        "combined/rest": {
+          "held": 157,
+          "n": 200
+        },
+        "combined/moving": {
+          "held": 140,
+          "n": 200
+        }
+      }
+    }
+  },
+  "stress5": {
+    "fixed": {
+      "n": 240,
+      "held": 186,
+      "physical_full": 186,
+      "low_latches": 0,
+      "mean_s": 47.13280381944449,
+      "cells": {
+        "nominal/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 24,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 24,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 12,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 10,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 23,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 12,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 9,
+          "n": 24
+        }
+      },
+      "primary_minus_this_s": {
+        "estimate": 0.3777343750000194,
+        "ci95": [
+          -2.9512510850694342,
+          3.681659505208309
+        ]
+      }
+    },
+    "rule": {
+      "n": 240,
+      "held": 181,
+      "physical_full": 181,
+      "low_latches": 0,
+      "mean_s": 46.64746527777796,
+      "cells": {
+        "nominal/rest": {
+          "held": 22,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 22,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 23,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 16,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 16,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 23,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 19,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 12,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 8,
+          "n": 24
+        }
+      },
+      "primary_minus_this_s": {
+        "estimate": 0.8630729166665528,
+        "ci95": [
+          -2.2475850694444484,
+          3.930143663194434
+        ]
+      }
+    },
+    "pulse-rule": {
+      "n": 240,
+      "held": 193,
+      "physical_full": 194,
+      "low_latches": 2,
+      "mean_s": 49.72560763888911,
+      "cells": {
+        "nominal/rest": {
+          "held": 23,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 23,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 22,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 21,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 19,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 18,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 22,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 22,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 13,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 10,
+          "n": 24
+        }
+      },
+      "primary_minus_this_s": {
+        "estimate": -2.215069444444597,
+        "ci95": [
+          -5.352969401041623,
+          0.9300894097221234
+        ]
+      }
+    },
+    "primary": {
+      "n": 240,
+      "held": 187,
+      "physical_full": 187,
+      "low_latches": 0,
+      "mean_s": 47.510538194444514,
+      "cells": {
+        "nominal/rest": {
+          "held": 23,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 23,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 23,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 22,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 18,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 13,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 21,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 13,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 11,
+          "n": 24
+        }
+      }
+    }
+  },
+  "stress_push_states": {
+    "fixed": {
+      "stationary": {
+        "n": 88,
+        "held": 86
+      },
+      "slow_motor": {
+        "n": 120,
+        "held": 100
+      },
+      "fell_before_push": {
+        "n": 31,
+        "held": 0
+      },
+      "moving": {
+        "n": 1,
+        "held": 0
+      }
+    },
+    "rule": {
+      "stationary": {
+        "n": 85,
+        "held": 76
+      },
+      "slow_motor": {
+        "n": 120,
+        "held": 105
+      },
+      "fell_before_push": {
+        "n": 34,
+        "held": 0
+      },
+      "moving": {
+        "n": 1,
+        "held": 0
+      }
+    },
+    "pulse-rule": {
+      "stationary": {
+        "n": 96,
+        "held": 88
+      },
+      "slow_motor": {
+        "n": 120,
+        "held": 104
+      },
+      "fell_before_push": {
+        "n": 23,
+        "held": 0
+      },
+      "moving": {
+        "n": 1,
+        "held": 1
+      }
+    },
+    "primary": {
+      "fell_before_push": {
+        "n": 36,
+        "held": 0
+      },
+      "slow_motor": {
+        "n": 120,
+        "held": 107
+      },
+      "stationary": {
+        "n": 83,
+        "held": 79
+      },
+      "moving": {
+        "n": 1,
+        "held": 1
+      }
+    }
+  },
+  "mobile5": {
+    "fixed": {
+      "n": 240,
+      "held": 193,
+      "physical_full": 193,
+      "low_latches": 0,
+      "mean_s": 48.63008680555556,
+      "cells": {
+        "nominal/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 21,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 15,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 12,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 23,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 16,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 14,
+          "n": 24
+        }
+      },
+      "primary_minus_this_s": {
+        "estimate": -7.369730902777777,
+        "ci95": [
+          -10.920251302083333,
+          -3.9986701388888917
+        ]
+      }
+    },
+    "rule": {
+      "n": 240,
+      "held": 186,
+      "physical_full": 186,
+      "low_latches": 0,
+      "mean_s": 47.09209201388889,
+      "cells": {
+        "nominal/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 17,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 14,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 20,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 16,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 24,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 16,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 18,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 13,
+          "n": 24
+        }
+      },
+      "primary_minus_this_s": {
+        "estimate": -5.831736111111107,
+        "ci95": [
+          -9.128926432291664,
+          -2.5649587673611083
+        ]
+      }
+    },
+    "pulse-rule": {
+      "n": 240,
+      "held": 189,
+      "physical_full": 189,
+      "low_latches": 0,
+      "mean_s": 49.81297743055604,
+      "cells": {
+        "nominal/rest": {
+          "held": 20,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 18,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 20,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 20,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 17,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 18,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 21,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 19,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 19,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 17,
+          "n": 24
+        }
+      },
+      "primary_minus_this_s": {
+        "estimate": -8.552621527778255,
+        "ci95": [
+          -11.228110243055736,
+          -6.125101779514411
+        ]
+      }
+    },
+    "primary": {
+      "n": 240,
+      "held": 162,
+      "physical_full": 162,
+      "low_latches": 0,
+      "mean_s": 41.26035590277778,
+      "cells": {
+        "nominal/rest": {
+          "held": 19,
+          "n": 24
+        },
+        "nominal/moving": {
+          "held": 16,
+          "n": 24
+        },
+        "repeatability/rest": {
+          "held": 20,
+          "n": 24
+        },
+        "repeatability/moving": {
+          "held": 9,
+          "n": 24
+        },
+        "warp/rest": {
+          "held": 16,
+          "n": 24
+        },
+        "warp/moving": {
+          "held": 15,
+          "n": 24
+        },
+        "slippery/rest": {
+          "held": 20,
+          "n": 24
+        },
+        "slippery/moving": {
+          "held": 18,
+          "n": 24
+        },
+        "combined/rest": {
+          "held": 16,
+          "n": 24
+        },
+        "combined/moving": {
+          "held": 13,
+          "n": 24
+        }
+      }
+    }
+  }
+}

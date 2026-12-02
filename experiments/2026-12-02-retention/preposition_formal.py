@@ -107,8 +107,8 @@ def report(result):
         "",
         "相同的 2,000 个独立释放覆盖十种工况，每格 200 次。主策略与三种基线均从空扇抬尖后的姿态出发。原姿态对照使用同一主网络且同样禁止带球短脉冲。五者均运行到实际掉球或 300 秒。两个独立训练种子及第四版历史基线在同一批释放上运行到 60 秒。",
         "",
-        "| 300 秒对照 | 合规留满次数 | 平均留存，秒 | 主策略相对该项的增益，秒（95% 配对区间） |",
-        "|---|---:|---:|---|",
+        "| 300 秒对照 | 合规留满次数 | 低位锁存次数 | 平均留存，秒 | 主策略相对该项的增益，秒（95% 配对区间） |",
+        "|---|---:|---:|---:|---|",
     ]
     names = {
         "primary": "主策略，空扇抬尖",
@@ -125,7 +125,9 @@ def report(result):
             if d is None
             else f"{d['estimate']:+.2f}（{d['ci95'][0]:+.2f} 至 {d['ci95'][1]:+.2f}）"
         )
-        lines.append(f"| {title} | {a['held']}/{a['n']} | {a['mean_s']:.2f} | {diff} |")
+        lines.append(
+            f"| {title} | {a['held']}/{a['n']} | {a['low_latches']} | {a['mean_s']:.2f} | {diff} |"
+        )
     lines += [
         "",
         "## 各工况留满 60 秒的次数",
@@ -157,6 +159,27 @@ def report(result):
             "",
             "本次未达到的预注册判据为 " + "、".join(f"`{k}`" for k in failed) + "。",
         ]
+    lines += [
+        "",
+        "### 联合困难带速的曲面分项",
+        "",
+        "每种曲面 50 次。左侧低的实测剖面在正式测试中首次纳入。",
+        "",
+        "| 曲面 | 固定腕 | 速度规则 | 主种子 | 种子 2 | 种子 3 |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for profile, title in (
+        ("left-low", "左侧低（留出）"),
+        ("right-low", "右侧低"),
+        ("tip-low", "扇尖低"),
+        ("synthetic", "合成"),
+    ):
+        cell = result["combined_moving_by_profile"][profile]
+        numbers = [
+            str(cell[k]["survived"])
+            for k in ("fixed", "rule", "primary", "replica2", "replica3")
+        ]
+        lines.append(f"| {title} | " + " | ".join(numbers) + " |")
     lines += [
         "",
         "## 独立压力复核",
