@@ -1,0 +1,3715 @@
+{
+  "mujoco": "3.17.0",
+  "time_origin": "last clear prefix frame for pushes; start of quiet window otherwise",
+  "trials": [
+    {
+      "recording": "center-brake-release",
+      "family": "native",
+      "contact": null,
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": 1.3458333333333476,
+      "first_true_40mm_s": 0.8145833333333311,
+      "max_excursion_mm": 132.47992005237865
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": 1.3437500000000142,
+      "first_true_40mm_s": 0.8208333333333311,
+      "max_excursion_mm": 134.55768663856
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": 1.562500000000025,
+      "first_true_40mm_s": 0.9604166666666639,
+      "max_excursion_mm": 133.72605516807477
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": 1.9354166666667103,
+      "first_true_40mm_s": 1.1895833333333399,
+      "max_excursion_mm": 134.33675860115903
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": 2.1750000000000367,
+      "first_true_40mm_s": 1.333333333333347,
+      "max_excursion_mm": 133.97152794833272
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": 1.3583333333333483,
+      "first_true_40mm_s": 0.8249999999999977,
+      "max_excursion_mm": 134.7985752631546
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": 1.7895833333333697,
+      "first_true_40mm_s": 1.0958333333333352,
+      "max_excursion_mm": 134.3825686249963
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 36.48268780860058
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.3318443477727233
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.08252307121642621
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.08252283005351346
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.08252259005618301
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.20495038991917847
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.20494708713448917
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.20494378868901375
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.6957973475172228
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.6956643397848836
+    },
+    {
+      "recording": "center-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        4.836699508427273,
+        -2.9587593538170722
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 8.68,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.6955314817430565
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "native",
+      "contact": null,
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": 1.3250000000000133,
+      "first_true_40mm_s": 0.7791666666666646,
+      "max_excursion_mm": 128.94809318310968
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": 1.3229166666666798,
+      "first_true_40mm_s": 0.7854166666666645,
+      "max_excursion_mm": 130.98217977792527
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": 1.5375000000000238,
+      "first_true_40mm_s": 0.9166666666666641,
+      "max_excursion_mm": 129.9988034422768
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": 1.9020833333333753,
+      "first_true_40mm_s": 1.1354166666666705,
+      "max_excursion_mm": 129.70848014053067
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": 2.131250000000039,
+      "first_true_40mm_s": 1.2750000000000108,
+      "max_excursion_mm": 129.80535381333883
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": 1.3270833333333467,
+      "first_true_40mm_s": 0.7874999999999979,
+      "max_excursion_mm": 130.0858875177474
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": 1.7604166666667016,
+      "first_true_40mm_s": 1.0458333333333327,
+      "max_excursion_mm": 131.0560594687115
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": 8.970833333332985,
+      "max_excursion_mm": 71.8532215526361
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.822460507916221
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.2035418262287998
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.20354141791037128
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.20354101076245024
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.5074487955376874
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.5074413136891862
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.5074338365192609
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 1.7259513375083015
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 1.72562348921798
+    },
+    {
+      "recording": "nov30-brake-release",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967886
+      ],
+      "start_mm": [
+        -7.535612056312857,
+        0.36864774070556905
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 21.549999999999997,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 1.7252959989651107
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "native",
+      "contact": null,
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.1895833333333399,
+      "first_true_40mm_s": 0.5229166666666655,
+      "max_excursion_mm": 117.88729791310641
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "native",
+      "contact": null,
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.085416666666668,
+      "first_true_40mm_s": 0.40416666666666584,
+      "max_excursion_mm": 111.13033426383709
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.1750000000000058,
+      "first_true_40mm_s": 0.5145833333333322,
+      "max_excursion_mm": 118.8571961122484
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.0687500000000005,
+      "first_true_40mm_s": 0.40624999999999917,
+      "max_excursion_mm": 112.33136605189407
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.3416666666666808,
+      "first_true_40mm_s": 0.5812499999999986,
+      "max_excursion_mm": 122.63337724277777
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.252083333333343,
+      "first_true_40mm_s": 0.46874999999999895,
+      "max_excursion_mm": 118.97168223392936
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.5895833333333598,
+      "first_true_40mm_s": 0.6770833333333316,
+      "max_excursion_mm": 125.44100307274395
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.485416666666688,
+      "first_true_40mm_s": 0.564583333333332,
+      "max_excursion_mm": 122.65902550312518
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.7312500000000335,
+      "first_true_40mm_s": 0.7291666666666647,
+      "max_excursion_mm": 125.66135749223747
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.6312500000000285,
+      "first_true_40mm_s": 0.6187499999999985,
+      "max_excursion_mm": 124.24633838327986
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.1958333333333402,
+      "first_true_40mm_s": 0.5270833333333321,
+      "max_excursion_mm": 120.06609116016037
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.085416666666668,
+      "first_true_40mm_s": 0.4083333333333325,
+      "max_excursion_mm": 112.77515980234588
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.5583333333333582,
+      "first_true_40mm_s": 0.6999999999999982,
+      "max_excursion_mm": 124.41236702942446
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.4208333333333514,
+      "first_true_40mm_s": 0.5270833333333321,
+      "max_excursion_mm": 119.40441607592172
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 6.368749999999799,
+      "first_true_40mm_s": 1.9166666666667094,
+      "max_excursion_mm": 124.5095552355248
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 4.337499999999914,
+      "first_true_40mm_s": 1.1562500000000049,
+      "max_excursion_mm": 124.82641750454653
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 5.531254118723834
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 9.730558724438614
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.7708333333333688,
+      "first_true_40mm_s": 0.7874999999999979,
+      "max_excursion_mm": 125.55121990110176
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.6250000000000282,
+      "first_true_40mm_s": 0.5999999999999985,
+      "max_excursion_mm": 122.07436754709713
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.9666666666667119,
+      "first_true_40mm_s": 0.8708333333333309,
+      "max_excursion_mm": 125.71709355631423
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.8020833333333703,
+      "first_true_40mm_s": 0.6624999999999983,
+      "max_excursion_mm": 123.31943974757891
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 2.264583333333365,
+      "first_true_40mm_s": 0.9812499999999972,
+      "max_excursion_mm": 126.37492003546626
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 2.0395833333333777,
+      "first_true_40mm_s": 0.7395833333333314,
+      "max_excursion_mm": 123.30640275033645
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.9312500000000434,
+      "first_true_40mm_s": 0.8749999999999976,
+      "max_excursion_mm": 125.2707539908446
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.7520833333333679,
+      "first_true_40mm_s": 0.647916666666665,
+      "max_excursion_mm": 121.84781793299473
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 2.266666666666698,
+      "first_true_40mm_s": 1.018749999999998,
+      "max_excursion_mm": 125.27548593693606
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 2.0479166666667106,
+      "first_true_40mm_s": 0.7416666666666647,
+      "max_excursion_mm": 123.8736154656809
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 2.9291666666666605,
+      "first_true_40mm_s": 1.2562500000000099,
+      "max_excursion_mm": 125.04959548828572
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 2.537500000000016,
+      "first_true_40mm_s": 0.8874999999999975,
+      "max_excursion_mm": 123.7074082931505
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.9875000000000462,
+      "first_true_40mm_s": 0.9083333333333308,
+      "max_excursion_mm": 125.1498923066099
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 1.79583333333337,
+      "first_true_40mm_s": 0.6624999999999983,
+      "max_excursion_mm": 122.02491449076605
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 2.381250000000025,
+      "first_true_40mm_s": 1.0770833333333343,
+      "max_excursion_mm": 124.92252298433239
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 2.11875000000004,
+      "first_true_40mm_s": 0.7687499999999979,
+      "max_excursion_mm": 122.95658720606995
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 3.2583333333333084,
+      "first_true_40mm_s": 1.385416666666683,
+      "max_excursion_mm": 126.63627126681347
+    },
+    {
+      "recording": "center-brake-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        0.0,
+        -1.2499941741967957
+      ],
+      "start_mm": [
+        24.007545597659373,
+        -0.12885116821007614
+      ],
+      "velocity_mm_s": [
+        33.093083394863314,
+        9.897080530822699
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        2.4792425709892996,
+        2.8792882839916274
+      ],
+      "last_support_s": 2.752083333333337,
+      "first_true_40mm_s": 0.941666666666664,
+      "max_excursion_mm": 122.72878562531304
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "native",
+      "contact": null,
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.7645833333333313,
+      "first_true_40mm_s": 0.26666666666666633,
+      "max_excursion_mm": 101.62081616825607
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "native",
+      "contact": null,
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.6791666666666649,
+      "first_true_40mm_s": 0.20208333333333323,
+      "max_excursion_mm": 103.01154398537606
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.7229166666666648,
+      "first_true_40mm_s": 0.22083333333333316,
+      "max_excursion_mm": 103.05539679715997
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.6624999999999983,
+      "first_true_40mm_s": 0.20208333333333323,
+      "max_excursion_mm": 104.5937680378699
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.7062499999999982,
+      "first_true_40mm_s": 0.22083333333333316,
+      "max_excursion_mm": 103.20434472488276
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.6520833333333317,
+      "first_true_40mm_s": 0.19583333333333325,
+      "max_excursion_mm": 103.8928027464505
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.7208333333333314,
+      "first_true_40mm_s": 0.21874999999999983,
+      "max_excursion_mm": 103.72021514694795
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.660416666666665,
+      "first_true_40mm_s": 0.19583333333333325,
+      "max_excursion_mm": 103.093224647323
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.7229166666666648,
+      "first_true_40mm_s": 0.21874999999999983,
+      "max_excursion_mm": 103.35099392481968
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.6749999999999983,
+      "first_true_40mm_s": 0.19791666666666657,
+      "max_excursion_mm": 103.98378340141747
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.762499999999998,
+      "first_true_40mm_s": 0.2624999999999997,
+      "max_excursion_mm": 103.81499065481181
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.6791666666666649,
+      "first_true_40mm_s": 0.20416666666666655,
+      "max_excursion_mm": 104.7798465618269
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.8374999999999977,
+      "first_true_40mm_s": 0.2791666666666663,
+      "max_excursion_mm": 102.8510246375651
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.737499999999998,
+      "first_true_40mm_s": 0.21458333333333318,
+      "max_excursion_mm": 103.83899077047889
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 1.0208333333333315,
+      "first_true_40mm_s": 0.3124999999999995,
+      "max_excursion_mm": 102.69915660011065
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.8666666666666643,
+      "first_true_40mm_s": 0.2312499999999998,
+      "max_excursion_mm": 102.62494873756549
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 1.2208333333333414,
+      "first_true_40mm_s": 0.34166666666666606,
+      "max_excursion_mm": 100.94184009939991
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.9958333333333305,
+      "first_true_40mm_s": 0.24374999999999974,
+      "max_excursion_mm": 101.62507695586518
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.833333333333331,
+      "first_true_40mm_s": 0.26041666666666635,
+      "max_excursion_mm": 103.00461184170993
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.7395833333333314,
+      "first_true_40mm_s": 0.21041666666666653,
+      "max_excursion_mm": 103.73772224791493
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.845833333333331,
+      "first_true_40mm_s": 0.2624999999999997,
+      "max_excursion_mm": 102.80287971158211
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.7520833333333313,
+      "first_true_40mm_s": 0.21249999999999986,
+      "max_excursion_mm": 103.99014914552198
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.8624999999999976,
+      "first_true_40mm_s": 0.264583333333333,
+      "max_excursion_mm": 102.54450195360168
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.7666666666666646,
+      "first_true_40mm_s": 0.21249999999999986,
+      "max_excursion_mm": 103.52644863734025
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.8999999999999975,
+      "first_true_40mm_s": 0.29166666666666624,
+      "max_excursion_mm": 102.84061243095806
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.7812499999999979,
+      "first_true_40mm_s": 0.22083333333333316,
+      "max_excursion_mm": 103.22428231564218
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.9270833333333307,
+      "first_true_40mm_s": 0.2979166666666662,
+      "max_excursion_mm": 101.28962760700708
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.8062499999999978,
+      "first_true_40mm_s": 0.22291666666666649,
+      "max_excursion_mm": 103.34425583221352
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.9666666666666639,
+      "first_true_40mm_s": 0.3041666666666662,
+      "max_excursion_mm": 101.47146605404222
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.8354166666666644,
+      "first_true_40mm_s": 0.22708333333333314,
+      "max_excursion_mm": 102.70587773145968
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.922916666666664,
+      "first_true_40mm_s": 0.3041666666666662,
+      "max_excursion_mm": 101.75547866341319
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.7958333333333312,
+      "first_true_40mm_s": 0.22291666666666649,
+      "max_excursion_mm": 102.79984113463733
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.9645833333333306,
+      "first_true_40mm_s": 0.3145833333333328,
+      "max_excursion_mm": 101.46398586182745
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.8270833333333311,
+      "first_true_40mm_s": 0.22916666666666646,
+      "max_excursion_mm": 102.83571791599725
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 0.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 1.0270833333333318,
+      "first_true_40mm_s": 0.32499999999999946,
+      "max_excursion_mm": 102.64752459724694
+    },
+    {
+      "recording": "advanced-preload-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -1.3186813186813184,
+        -1.425818350020971
+      ],
+      "start_mm": [
+        23.357579487564692,
+        5.468642196625751
+      ],
+      "velocity_mm_s": [
+        59.51595838153936,
+        17.745081629308622
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 60.0,
+      "observed_fall_s": [
+        0.5448405960341915,
+        0.8448491970193572
+      ],
+      "last_support_s": 0.8729166666666642,
+      "first_true_40mm_s": 0.23333333333333311,
+      "max_excursion_mm": 103.69638680992736
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "native",
+      "contact": null,
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.0583333333333333,
+      "first_true_40mm_s": 0.6458333333333317,
+      "max_excursion_mm": 127.20631339664259
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.0458333333333327,
+      "first_true_40mm_s": 0.6458333333333317,
+      "max_excursion_mm": 128.52418861438932
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.0812500000000012,
+      "first_true_40mm_s": 0.6708333333333316,
+      "max_excursion_mm": 128.5262101147356
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.1395833333333374,
+      "first_true_40mm_s": 0.7062499999999982,
+      "max_excursion_mm": 128.25934024042735
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.02,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.1791666666666727,
+      "first_true_40mm_s": 0.7249999999999981,
+      "max_excursion_mm": 128.71090313996763
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0,
+        "breakaway": 0.0,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.052083333333333,
+      "first_true_40mm_s": 0.6499999999999984,
+      "max_excursion_mm": 127.96024663362277
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0002,
+        "breakaway": 0.0002,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.233333333333342,
+      "first_true_40mm_s": 0.762499999999998,
+      "max_excursion_mm": 128.36110257987804
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00045,
+        "breakaway": 0.00045,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.700000000000032,
+      "first_true_40mm_s": 1.0583333333333333,
+      "max_excursion_mm": 127.72707748323445
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "constant",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0006,
+        "breakaway": 0.0006,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 2.4937500000000186,
+      "first_true_40mm_s": 1.5583333333333582,
+      "max_excursion_mm": 127.86984430845047
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.3125000000000127,
+      "first_true_40mm_s": 0.8208333333333311,
+      "max_excursion_mm": 128.8382503865509
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.3645833333333486,
+      "first_true_40mm_s": 0.8541666666666643,
+      "max_excursion_mm": 128.67789959393298
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.04,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": 1.4270833333333517,
+      "first_true_40mm_s": 0.8895833333333308,
+      "max_excursion_mm": 128.5400112364319
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.45807873657437315
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.45806224319937205
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.08,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 0.45804578848773336
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0003,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 1.560315206308951
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.00035,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 1.5596180918634877
+    },
+    {
+      "recording": "pitch-passive-push",
+      "family": "breakaway",
+      "contact": {
+        "sliding": 0.16,
+        "rolling": 0.0004,
+        "breakaway": 0.0008,
+        "transition_speed": 0.002
+      },
+      "grade_deg": [
+        -0.8791208791208791,
+        -1.6895546137572355
+      ],
+      "start_mm": [
+        0.13385182154793362,
+        -0.9314765832545371
+      ],
+      "velocity_mm_s": [
+        0.0,
+        0.0
+      ],
+      "spin_ratio": 1.0,
+      "horizon_s": 12.748728299047798,
+      "observed_fall_s": null,
+      "last_support_s": null,
+      "first_true_40mm_s": null,
+      "max_excursion_mm": 1.5589227969729862
+    }
+  ]
+}

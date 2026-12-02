@@ -1,0 +1,661 @@
+{
+  "calibration": [
+    "nov30-direct-empty",
+    "nov30-direct-extended-empty",
+    "nov30-direct-early-trigger-empty",
+    "nov30-short-boost-empty",
+    "nov30-early-return-empty",
+    "nov30-middle-visual-empty"
+  ],
+  "parameters": {
+    "roll": [
+      10.0,
+      10.0,
+      5.0,
+      7.0,
+      0.35
+    ],
+    "pitch": [
+      2.0,
+      34.0,
+      0.0,
+      29.0,
+      0.65
+    ]
+  },
+  "evaluation": [
+    {
+      "source": "countergrade-empty/0",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.13339075609110296
+        ],
+        [
+          -1,
+          0.566724744043313
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.1667257120134309,
+          "timing_error_s": -0.033334955922327936,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.6667287050513551,
+          "timing_error_s": -0.1000039610080421,
+          "passed": false
+        }
+      ],
+      "false_events": 0,
+      "final_error": 0,
+      "extrema_error": 1
+    },
+    {
+      "source": "countergrade-empty/0",
+      "axis": "pitch",
+      "predicted_events": [
+        [
+          -1,
+          0.7000595700228587
+        ],
+        [
+          1,
+          1.3333963140612468
+        ]
+      ],
+      "events": [
+        {
+          "sign": -1,
+          "measured_s": 0.7000595700228587,
+          "timing_error_s": 0.0,
+          "passed": true
+        },
+        {
+          "sign": 1,
+          "measured_s": 1.3333963140612468,
+          "timing_error_s": 0.0,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 0,
+      "extrema_error": 2
+    },
+    {
+      "source": "countergrade-empty/1",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.10005510901100934
+        ],
+        [
+          -1,
+          0.6000540679087862
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.13340331800282001,
+          "timing_error_s": -0.03334820899181068,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.6667210099985823,
+          "timing_error_s": -0.06666694208979607,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 0,
+      "extrema_error": 1
+    },
+    {
+      "source": "countergrade-empty/1",
+      "axis": "pitch",
+      "predicted_events": [
+        [
+          -1,
+          0.7333968949969858
+        ],
+        [
+          1,
+          1.366721294936724
+        ]
+      ],
+      "events": [
+        {
+          "sign": -1,
+          "measured_s": 0.7333968949969858,
+          "timing_error_s": 0.0,
+          "passed": true
+        },
+        {
+          "sign": 1,
+          "measured_s": 1.366721294936724,
+          "timing_error_s": 0.0,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 0,
+      "extrema_error": 2
+    },
+    {
+      "source": "countergrade-empty/2",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.10005510307382792
+        ],
+        [
+          -1,
+          0.6000549580203369
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.133396789082326,
+          "timing_error_s": -0.03334168600849807,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.6667285520816222,
+          "timing_error_s": -0.06667359406128526,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 0,
+      "extrema_error": 1
+    },
+    {
+      "source": "countergrade-empty/2",
+      "axis": "pitch",
+      "predicted_events": [
+        [
+          -1,
+          0.7333891059970483
+        ],
+        [
+          1,
+          1.3667245010146871
+        ]
+      ],
+      "events": [
+        {
+          "sign": -1,
+          "measured_s": 0.7333891059970483,
+          "timing_error_s": 0.0,
+          "passed": true
+        },
+        {
+          "sign": 1,
+          "measured_s": 1.3667245010146871,
+          "timing_error_s": 0.0,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 0,
+      "extrema_error": 2
+    },
+    {
+      "source": "short-roll-empty/2101_1",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.133592838072218
+        ],
+        [
+          -1,
+          0.40075244999025017
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.16698465100489557,
+          "timing_error_s": -0.03339181293267757,
+          "passed": false
+        }
+      ],
+      "false_events": 1,
+      "final_error": 2,
+      "extrema_error": 5
+    },
+    {
+      "source": "short-roll-empty/2102_1",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.13357621105387807
+        ],
+        [
+          -1,
+          0.4340890230378136
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.2003557999851182,
+          "timing_error_s": -0.06677958893124014,
+          "passed": false
+        }
+      ],
+      "false_events": 1,
+      "final_error": 3,
+      "extrema_error": 4
+    },
+    {
+      "source": "short-roll-empty/2103_1",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.13357200101017952
+        ],
+        [
+          -1,
+          0.46748206892516464
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.16696415201295167,
+          "timing_error_s": -0.03339215100277215,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.5342621499439701,
+          "timing_error_s": -0.0667800810188055,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 1
+    },
+    {
+      "source": "short-roll-empty/counter3_1",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.13360102800652385
+        ],
+        [
+          -1,
+          0.46753131004516035
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.16699765005614609,
+          "timing_error_s": -0.03339662204962224,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.5343072490068153,
+          "timing_error_s": -0.0667759389616549,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 2
+    },
+    {
+      "source": "short-roll-empty/counter3_2",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.133569180034101
+        ],
+        [
+          -1,
+          0.4675090219825506
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.16695889201946557,
+          "timing_error_s": -0.033389711985364556,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.5343003609450534,
+          "timing_error_s": -0.06679133896250278,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 1
+    },
+    {
+      "source": "short-roll-empty/counter3_3",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.13358997798059136
+        ],
+        [
+          -1,
+          0.46749582095071673
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.16698420397005975,
+          "timing_error_s": -0.033394225989468396,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.5342737210448831,
+          "timing_error_s": -0.0667779000941664,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 1
+    },
+    {
+      "source": "short-roll-empty/counter5_1",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.1335192209808156
+        ],
+        [
+          -1,
+          0.5342055910732597
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.16690832504536957,
+          "timing_error_s": -0.033389104064553976,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.6010289420373738,
+          "timing_error_s": -0.06682335096411407,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 1
+    },
+    {
+      "source": "short-roll-empty/counter5_2",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.13357289705891162
+        ],
+        [
+          -1,
+          0.5342897040536627
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.1669665960362181,
+          "timing_error_s": -0.033393698977306485,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.6010833360487595,
+          "timing_error_s": -0.0667936319950968,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 1
+    },
+    {
+      "source": "short-roll-empty/counter5_3",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.13356884708628058
+        ],
+        [
+          -1,
+          0.534237605985254
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.16695978806819767,
+          "timing_error_s": -0.03339094098191708,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.6010208820225671,
+          "timing_error_s": -0.06678327603731304,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 1
+    },
+    {
+      "source": "counter-dwell-hil/hold",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.4341685929102823
+        ],
+        [
+          -1,
+          0.7681312729837373
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.4675656409235671,
+          "timing_error_s": -0.0333970480132848,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.8349206919083372,
+          "timing_error_s": -0.06678941892459989,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 1
+    },
+    {
+      "source": "counter-dwell-hil/hold",
+      "axis": "pitch",
+      "predicted_events": [
+        [
+          1,
+          0.4675656409235671
+        ],
+        [
+          -1,
+          1.469443837995641
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.5009631209541112,
+          "timing_error_s": -0.0333974800305441,
+          "passed": false
+        }
+      ],
+      "false_events": 1,
+      "final_error": 2,
+      "extrema_error": 3
+    },
+    {
+      "source": "counter-dwell-hil/hold-repeat",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.4340721989283338
+        ],
+        [
+          -1,
+          0.7679618829861283
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.467463708948344,
+          "timing_error_s": -0.03339151002001017,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.8013586879242212,
+          "timing_error_s": -0.03339680493809283,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 2
+    },
+    {
+      "source": "counter-dwell-hil/hold-repeat",
+      "axis": "pitch",
+      "predicted_events": [
+        [
+          1,
+          0.467463708948344
+        ],
+        [
+          -1,
+          1.3022453549783677
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.5008407279383391,
+          "timing_error_s": -0.03337701898999512,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 1.4024228180060163,
+          "timing_error_s": -0.10017746302764863,
+          "passed": false
+        }
+      ],
+      "false_events": 0,
+      "final_error": 0,
+      "extrema_error": 2
+    },
+    {
+      "source": "paired-hold-real",
+      "axis": "roll",
+      "predicted_events": [
+        [
+          1,
+          0.46664621389936656
+        ],
+        [
+          -1,
+          0.8333139199530706
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.49997807398904115,
+          "timing_error_s": -0.03333186008967459,
+          "passed": false
+        },
+        {
+          "sign": -1,
+          "measured_s": 0.9666485969210044,
+          "timing_error_s": -0.13333467696793377,
+          "passed": false
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 3
+    },
+    {
+      "source": "paired-hold-real",
+      "axis": "pitch",
+      "predicted_events": [
+        [
+          1,
+          0.46664621389936656
+        ],
+        [
+          -1,
+          1.366645724978298
+        ]
+      ],
+      "events": [
+        {
+          "sign": 1,
+          "measured_s": 0.46664621389936656,
+          "timing_error_s": 0.0,
+          "passed": true
+        },
+        {
+          "sign": -1,
+          "measured_s": 1.4666454289108515,
+          "timing_error_s": -0.09999970393255353,
+          "passed": true
+        }
+      ],
+      "false_events": 0,
+      "final_error": 1,
+      "extrema_error": 2
+    }
+  ]
+}
