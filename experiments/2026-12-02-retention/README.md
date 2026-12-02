@@ -75,3 +75,26 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.
 在相同的水平扇面上，初速 60 mm/s、无初始自旋，运动滚阻长度取 0.30 mm。一个相机周期后，切向系数 0.04 和 0.16 的接触点相对滑速分别为 28.33 和 0.17 mm/s。另从纯滚动开始，固定切向系数 0.16，运动滚阻长度从 0.30 增至 0.40 mm，在一秒内的位移由 20.4 减至 15.3 mm。[逐拍球速与接触点滑速](evaluation/contact-slip.json)
 
 首轮 240 个压力场景均完成三策略配对。120 个预定第 20 秒轻推的场景中，冻结 PPO 有 74 个在推前落球，46 个在推前停稳，16 个最终留满 60 秒；固定持位和速度规则最终分别留满 56 和 59 个。其余 120 个含空间滑区和慢腕响应的场景，三者分别留满 68、87、89 个。进入滑区的次数字段按实际轨迹统计。该项显示首轮 PPO 对这些扰动的适应不足。[压力测试分项统计](evaluation/stress.json)
+
+### 首轮正式复算
+
+完整的实测来源、数据复用、单位、版本和文件哈希见[数据索引](data-index.json)。以冻结提交 `89ea444` 的物理和场景生成器开展主评测。当前评测器还支持后续配方，原始清单及权重哈希可用于确认首轮复算相同。
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.
+run_dir=outputs/retention-training
+study=experiments/2026-12-02-retention
+.venv/bin/python -m sim.eval_retention --split test --per-cell 200 --horizon 300 \
+  --measured-domain --workers 22 --policy ppo-s1="$study/policy/seed1.pt" --out "$run_dir/formal300.jsonl"
+.venv/bin/python -m sim.eval_retention --split test --per-cell 200 --horizon 60 \
+  --measured-domain --workers 6 --skip-baselines --policy ppo-s2="$study/policy/seed2.pt" \
+  --policy ppo-s3="$study/policy/seed3.pt" --out "$run_dir/formal60.jsonl"
+.venv/bin/python -m sim.eval_retention --split stress --per-cell 24 --horizon 60 \
+  --measured-domain --workers 3 --policy ppo-s1="$study/policy/seed1.pt" --out "$run_dir/stress60.jsonl"
+.venv/bin/python "$study/historical_releases.py" > "$run_dir/historical.json"
+.venv/bin/python "$study/collect_evidence.py" "$run_dir" "$study/evaluation"
+/usr/bin/python3 "$study/survival_figure.py" "$study/evaluation/formal300.jsonl.gz" "$study/evaluation/survival.png"
+.venv/bin/python "$study/report_acceptance.py" "$study/evaluation"
+```
+
+绘图使用带 Matplotlib 的系统 Python。仿真、选模和统计均使用项目虚拟环境。

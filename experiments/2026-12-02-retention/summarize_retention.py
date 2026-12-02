@@ -59,6 +59,8 @@ def comparison(cells, reference, primary, tau, seed=0):
 
 
 def summarize(files, primary, replicas, per_cell):
+    if per_cell < 200:
+        raise ValueError("formal evaluation requires at least 200 releases per cell")
     if len(replicas) != 2 or len({primary, *replicas, "fixed", "rule"}) != 5:
         raise ValueError(
             "formal evaluation requires three independent policy labels and two baselines"
@@ -71,6 +73,8 @@ def summarize(files, primary, replicas, per_cell):
         scenarios = {r["id"]: r for r in manifest["cases"]}
         if len(scenarios) != len(manifest["cases"]):
             raise ValueError("duplicate release ID in manifest")
+        if len({r["seed"] for r in manifest["cases"]}) != len(scenarios):
+            raise ValueError("duplicate release seed in manifest")
         if expected_cases is None:
             expected_cases = scenarios
         elif set(scenarios) != set(expected_cases):
@@ -85,6 +89,10 @@ def summarize(files, primary, replicas, per_cell):
             cid, p = r["id"], r["policy"]
             if cid not in scenarios or p not in manifest["labels"] or (cid, p) in rows:
                 raise ValueError(f"unexpected/duplicate {cid}/{p}")
+            if any(
+                r[key] != scenarios[cid][key] for key in ("group", "moving", "family")
+            ):
+                raise ValueError(f"result differs from launch metadata for {cid}")
             h = scenarios[cid]["options"]["horizon"]
             if p in horizons and horizons[p] != h:
                 raise ValueError("mixed observation horizons within a controller")

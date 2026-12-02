@@ -1,0 +1,273 @@
+{
+  "units": {
+    "angles": "degree",
+    "encoders": "raw count, 360/4095 degrees per increment",
+    "times": "seconds; host/frame clocks converted to run-relative time",
+    "height_and_ball_coordinates": "millimetres; positive x right, positive y tip",
+    "physics": "SI units"
+  },
+  "software": {
+    "python": "3.12.3",
+    "mujoco": "3.17.0",
+    "numpy": "2.2.6",
+    "torch": "2.11.0+cu130",
+    "gymnasium": "1.4.0"
+  },
+  "primary_release_commit": "89ea444",
+  "partition": "Historical records are public development checks, grouped by capture; several have multiple uses. Independent performance evidence comes from held-out synthetic scenarios. No untouched real-world performance test is claimed.",
+  "human_height_measurements_mm": {
+    "source": "three separate seven-point placements reported by operator; acquisition date and absolute exposure unknown",
+    "outer_order": [
+      "handle80",
+      "tip80",
+      "left80",
+      "right80"
+    ],
+    "profiles": {
+      "tip-low": [
+        [
+          295,
+          290,
+          296,
+          290
+        ],
+        1,
+        [
+          296,
+          291,
+          291
+        ]
+      ],
+      "right-low": [
+        [
+          296,
+          292,
+          296,
+          292
+        ],
+        0,
+        [
+          296,
+          295,
+          292
+        ]
+      ],
+      "left-low": [
+        [
+          294,
+          289,
+          292,
+          294
+        ],
+        0,
+        [
+          291,
+          292,
+          293
+        ]
+      ]
+    }
+  },
+  "files": {
+    "experiments/2026-11-28-tilt/nov30-direct-empty.npz": {
+      "sha256": "dde839bf8a4e1f71e91a70bb4419f1f9df15d7279ddb811bdbe23f21b8490d93",
+      "uses": [
+        "roll fit, entire empty-tray sequences",
+        "training setup angles and initial raw counts"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-direct-extended-empty.npz": {
+      "sha256": "89c4ac94b001c4a60c3668e50294f6367ff1e5405582cfcef496d1bfcf62db6a",
+      "uses": [
+        "roll fit, entire empty-tray sequences",
+        "training setup angles and initial raw counts"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-direct-early-trigger-empty.npz": {
+      "sha256": "d64aa18667324ab733985754f1b95d25a7664f65952720aff2f39c81b2fae627",
+      "uses": [
+        "roll fit, entire empty-tray sequences"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-short-boost-empty.npz": {
+      "sha256": "db287d09fc4276d1186ba129c7fe0d307d9597d593b23e753b3121d5642234cf",
+      "uses": [
+        "roll fit, entire empty-tray sequences"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-early-return-empty.npz": {
+      "sha256": "ce015fa66ddcc0e77f105ab54ff718af8fa08417746c66045723562045afdd0e",
+      "uses": [
+        "roll fit, entire empty-tray sequences"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-middle-visual-empty.npz": {
+      "sha256": "e05ef43b6d309685bfe68674ce669929429d357fcae2632ffec8eac0f17c2103",
+      "uses": [
+        "roll fit, entire empty-tray sequences",
+        "training setup angles and initial raw counts"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-countergrade-empty.npz": {
+      "sha256": "41ee112b0376ee677ca5ff2aecc24b2c6287c461ccfe97f74809cde803f00aa7",
+      "uses": [
+        "public wrist timing and return check",
+        "training setup angles and initial raw counts"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-short-roll-empty.npz": {
+      "sha256": "9f5378f664e6e837dad5e9b7f428f427ba05b8165c0e017b81a8e1b92a0a564d",
+      "uses": [
+        "public wrist timing and return check"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-counter-dwell-hil.npz": {
+      "sha256": "18fcc7b523e7d883bc784955b9b016a36c2a951db2448e6357dd939007a3d6bf",
+      "uses": [
+        "public wrist timing and return check",
+        "held-out simulation launch joint vector; the capture may have other public calibration uses"
+      ],
+      "scope": "HIL has measured arm and simulated ball"
+    },
+    "experiments/2026-11-28-tilt/nov30-paired-hold-real.npz": {
+      "sha256": "f39e87f6ae3e3629026b5dfab37d292f035eab8c387ca94e22ed956aec5aa647",
+      "uses": [
+        "public wrist timing and return check",
+        "held-out simulation launch joint vector; the capture may have other public calibration uses",
+        "archived encoder-driven simulation, first 5 s; public development check"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-handle-paired-empty.npz": {
+      "sha256": "1ff843fe6eda9f95f5ac9721185002289551deedb2b9a06ee4e015d8ad0437f9",
+      "uses": [
+        "held-out simulation launch joint vector; the capture may have other public calibration uses"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-right-return-real.npz": {
+      "sha256": "64b476cd257ff6c4ec3d1781a682c7fb3a8dc09344803e873e268cce57955dbb",
+      "uses": [
+        "stationary baseline prefix for camera timing and noise; fresh wrist frames only"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-direct-right-real.npz": {
+      "sha256": "cf8a62c911d1fb8038330b92c98ccd5bc98906268ab9c55c7f90ce9b13431cfa",
+      "uses": [
+        "stationary baseline prefix for camera timing and noise; fresh wrist frames only",
+        "archived encoder-driven simulation, first 5 s; public development check"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-direct-extended-real.npz": {
+      "sha256": "1f7867a375f99e25bec3c8d11d5fbc01aece239babf55622f926d939e4b148a6",
+      "uses": [
+        "archived encoder-driven simulation, first 5 s; public development check"
+      ]
+    },
+    "experiments/2026-11-28-tilt/center-brake-release.npz": {
+      "sha256": "89bc7bdd311f2a9526ebab64877cb1e307156b20d2d474482053b02651fc87a5",
+      "uses": [
+        "recorded ball launch and pose for public replay"
+      ],
+      "scope": "releases and pushes are whole events, not independent frames"
+    },
+    "experiments/2026-11-28-tilt/nov30-brake-release.npz": {
+      "sha256": "a6341910a237d4350c7d6e0ae25d6c1765193d49392a5a83d635e5918532c1da",
+      "uses": [
+        "recorded ball launch and pose for public replay"
+      ],
+      "scope": "releases and pushes are whole events, not independent frames"
+    },
+    "experiments/2026-11-28-tilt/center-brake-push.npz": {
+      "sha256": "a793deaac6338e5c5833864bd8b4d5ec72dca74ea1362c92ea84f2ecca4e7b88",
+      "uses": [
+        "recorded ball launch and pose for public replay"
+      ],
+      "scope": "releases and pushes are whole events, not independent frames"
+    },
+    "experiments/2026-11-28-tilt/advanced-preload-push.npz": {
+      "sha256": "0d90b240f42341647a0eb42f1a74260548efc8c577e521a6818f560e83a5e23a",
+      "uses": [
+        "recorded ball launch and pose for public replay"
+      ],
+      "scope": "releases and pushes are whole events, not independent frames"
+    },
+    "experiments/2026-11-28-tilt/pitch-passive-push.npz": {
+      "sha256": "d6605efab3e4003cd4149fe1c007b0a2dc529c880a7a12aacbf9b7f4bec3684d",
+      "uses": [
+        "recorded ball launch and pose for public replay"
+      ],
+      "scope": "releases and pushes are whole events, not independent frames"
+    },
+    "experiments/2026-11-28-tilt/nov30-height-correction.npz": {
+      "sha256": "c03fd947bea069f22582928e1ecb69c02cdfc34e05b5c4ab277141c9f5cc3367",
+      "uses": [
+        "four 80 mm elevations, span, reference pose"
+      ]
+    },
+    "experiments/2026-11-28-tilt/pitch-passive-push.json": {
+      "sha256": "b1cc8de311a653b43e15b67f021753174a644a8ecf7b14a59aed97585c01260b",
+      "uses": [
+        "separate Nov. 28 stopped-after-push visibility window and ball location"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-retention-shadow.json": {
+      "sha256": "6b448ce1b8b1f0301780eb697f1bcf4d40939d47a9d2ac8ee359ae4f2af0408a",
+      "uses": [
+        "stationary release observation intervals"
+      ]
+    },
+    "experiments/2026-11-28-tilt/nov30-retention-fall-review.json": {
+      "sha256": "dcd96b25fd1e2edd2e9175125f1a5893e28e064233de61453cf61bb9cdc6a756",
+      "uses": [
+        "two hand-clear push velocity estimates and side-camera fall intervals"
+      ]
+    },
+    "experiments/2026-11-28-tilt/servo-brake-transfer.json": {
+      "sha256": "adda099f2ae58b51bc2341999b03055f285dacd53286f070260ca016de3bf057",
+      "uses": [
+        "archived pitch calibration"
+      ]
+    },
+    "experiments/2026-12-02-retention/contact-replays.json": {
+      "sha256": "dbdd6dbe222a91b392563741760fbc9a51564116fc866618b4c6bc203d500d91",
+      "uses": [
+        "derived public qualification output"
+      ]
+    },
+    "experiments/2026-12-02-retention/wrist-refit.json": {
+      "sha256": "1d3ea69c9eac12f699e40985ee4348f9cbe9006fec4f78ee938eaef0b6d2e1d7",
+      "uses": [
+        "derived public qualification output"
+      ]
+    },
+    "experiments/2026-12-02-retention/moving-contact.json": {
+      "sha256": "8a561660321af24c296770d133ec68ad9ef559f54ffea51f6d376132a02b4cd6",
+      "uses": [
+        "derived public qualification output"
+      ]
+    },
+    "sim/fan_tray.py": {
+      "sha256": "34894f9ae703035507db675d384ffb8aa425bf5b830e36041e850bd5813181a5",
+      "uses": [
+        "contact geometry or physical law"
+      ]
+    },
+    "sim/retention_surface.py": {
+      "sha256": "5988b24cbdf44b90c61866a65ce1f5c28fe50054d06531c17e8c9a3f27249635",
+      "uses": [
+        "contact geometry or physical law"
+      ]
+    },
+    "sim/retention_contact.py": {
+      "sha256": "8641fd99d3e773f92ea89f1313553e94638893370c9b6439faa5aad81a3c9f0d",
+      "uses": [
+        "contact geometry or physical law"
+      ]
+    },
+    "assets/so101/my_follower_mount.json": {
+      "sha256": "aefe57585f8f861b0536c965e171e059da9c4a5c3d29b26348d7b41ebe6608d0",
+      "uses": [
+        "measured gripper-to-fan offset and fixed wrist-camera mount"
+      ]
+    }
+  }
+}

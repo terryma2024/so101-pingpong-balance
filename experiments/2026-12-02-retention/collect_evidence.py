@@ -9,6 +9,7 @@ import numpy as np
 from summarize_retention import summarize
 
 from sim.eval_retention import init_worker, run_one
+from sim.fan_tray import BALL_STOP_RADIUS_MM, SAMPLES, edge_radius
 
 DIRECTORY = Path(__file__).resolve().parent
 
@@ -78,11 +79,18 @@ def write_traces(out, rows, cases):
         wanted["rescue"] = min(
             rescue, key=lambda r: (indexed[r["id"], "fixed"]["time_s"], r["id"])
         )["id"]
+    worse = [
+        r
+        for r in rows
+        if r["policy"] == "ppo-s1"
+        and r["time_s"] < 60
+        and indexed[r["id"], "fixed"]["censored"]
+    ]
+    if worse:
+        wanted["hold-wins"] = min(worse, key=lambda r: (r["time_s"], r["id"]))["id"]
     init_worker([("ppo-s1", str(DIRECTORY / "policy/seed1.pt"))])
-    meta = {}
     data = {}
     for kind, cid in wanted.items():
-        meta[kind] = cid
         for p in ("fixed", "rule", "ppo-s1"):
             trajectory = []
             actual = run_one((by_case[cid], p), trajectory)
@@ -94,10 +102,24 @@ def write_traces(out, rows, cases):
                 raise ValueError(f"replay differs from frozen evaluation: {cid}/{p}")
             data[f"{kind}_{p}"] = np.array(trajectory)
     np.savez_compressed(out / "trajectories.npz", **data)
+    angles = np.linspace(0, 2 * np.pi, SAMPLES + 1)
+    rim = (
+        np.column_stack((np.cos(angles), np.sin(angles)))
+        * np.array([1000 * edge_radius(angle) for angle in angles])[:, None]
+    )
     save_json(
         out / "trajectories.json",
         {
-            "cases": meta,
+            "cases": wanted,
+            "rim_xy_mm": rim.tolist(),
+            "stop_radius_mm": BALL_STOP_RADIUS_MM,
+            "releases": {
+                cid: by_case[cid]["options"]["start_mm"] for cid in wanted.values()
+            },
+            "outcomes": {
+                cid: {p: indexed[cid, p] for p in ("fixed", "rule", "ppo-s1")}
+                for cid in wanted.values()
+            },
             "columns": [
                 "control_s",
                 "true_right_mm",
