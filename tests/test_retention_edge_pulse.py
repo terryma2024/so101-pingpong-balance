@@ -8,6 +8,27 @@ from sim.retention_pulse import LOADED_PULSE
 
 
 class EdgePulseTest(unittest.TestCase):
+    def test_recorded_approach_uses_visible_outward_motion_and_bounded_wrist_targets(
+        self,
+    ):
+        from sim.retention_edge_pulse import RecordedApproach
+
+        cfg = {
+            "path": [[0, 1, 25, 0, 2089], [40, 1, 25, 0, 2089]],
+            "gains": [10, 0.1, 1, 1, 0, 0, -10],
+        }
+        route = RecordedApproach(cfg)
+        obs = np.zeros(48)
+        obs[:4] = [0.25, 0.5, 40 / 80, 0]
+        obs[9] = 1
+        np.testing.assert_array_equal(route.action(obs), [1, -1])
+        obs[6:8] = [15 / 32, -19 / 32]
+        np.testing.assert_array_equal(route.action(obs), [0, 0])
+        for index, value in ((0, -0.1), (0, 1.1), (2, -1), (8, 0.21), (9, 0)):
+            altered = obs.copy()
+            altered[index] = value
+            self.assertIsNone(route.action(altered))
+
     def test_first_look_brake_uses_fresh_initial_position_only(self):
         cfg = {
             "parameters": INITIAL.tolist(),

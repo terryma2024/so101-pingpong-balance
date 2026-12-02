@@ -1,0 +1,74 @@
+{
+  "reference_frames": [
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253
+  ],
+  "STEP": {
+    "original": {
+      "status": "ambiguous",
+      "fixed_pixel_rmse_px": 0.2767950863394143,
+      "frames": 6,
+      "points": 50,
+      "omega": [
+        0.17309592283430056,
+        0.2200064340452591,
+        -3.852237763746899
+      ],
+      "held_rmse_px": 1.2976481360373568,
+      "null_rmse_px": 9.310985226531411,
+      "condition": 3.8249017383620396,
+      "first_receipt": 0.9706194020109251,
+      "last_receipt": 1.2785656650085002
+    },
+    "masked": {
+      "status": "insufficient",
+      "frames": 1,
+      "points": 1
+    },
+    "original_pairs_touching_fixture_mask": 49
+  },
+  "nov30-lifted-pulse-real": {
+    "interval": [
+      -0.31,
+      -0.04
+    ],
+    "points": 37,
+    "test_points": 9,
+    "all_pairs_omega_local": [
+      -0.8908791347265916,
+      1.1893814733314103,
+      0.0593760080819452
+    ],
+    "test_rmse_px": 0.8667816692376356,
+    "stationary_test_rmse_px": 3.616286605158991,
+    "fixed_pixel_rmse_px": 3.0837454340764094,
+    "passes_fixed_and_zero_nulls": true
+  },
+  "center-brake-push": {
+    "interval": [
+      0.82,
+      1.13
+    ],
+    "points": 16,
+    "test_points": 5,
+    "all_pairs_omega_local": [
+      -2.2225853715149864,
+      0.8985218290045369,
+      0.11662971074959645
+    ],
+    "test_rmse_px": 2.82678689851954,
+    "stationary_test_rmse_px": 4.215177408948287,
+    "fixed_pixel_rmse_px": 3.9770662474404714,
+    "passes_fixed_and_zero_nulls": true
+  }
+}

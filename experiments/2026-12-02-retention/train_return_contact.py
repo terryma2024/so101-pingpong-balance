@@ -32,10 +32,14 @@ def tag(cases, coefficients):
 
 
 def main(out, workers):
+    transfer = json.loads((out / "spin-transfer.json").read_bytes())
+    if transfer.get("status") != "screened":
+        save(out / "spin-policy.json", {"status": "unidentified"})
+        return
     base = json.loads(EDGE.read_bytes())
     gated = json.loads((out / "gated-selection.json").read_bytes())["config"]
     ids = json.loads((out / "held.json").read_bytes())["models"]
-    eligible = json.loads((out / "spin-transfer.json").read_bytes())["failed"]
+    eligible = transfer["failed"]
     eligible = {
         k: v
         for k, v in eligible.items()

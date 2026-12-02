@@ -1,4 +1,6 @@
 {
+  "status": "historical-sensitivity",
+  "evidence_correction": "../rest-roll6/ink-audit.json",
   "seed": 899459,
   "eligible": {
     "8": [

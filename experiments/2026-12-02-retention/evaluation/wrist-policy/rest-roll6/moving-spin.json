@@ -1,0 +1,337 @@
+{
+  "center-early-real": {
+    "side": {
+      "0": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "1": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "2": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "3": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "4": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "5": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "13": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      }
+    },
+    "wrist": {
+      "0": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "1": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "2": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "3": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "4": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "5": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "13": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "ambiguous",
+          "fixed_pixel_rmse_px": 0.8621471429597075,
+          "frames": 4,
+          "points": 9,
+          "omega": [
+            0.04654589284561565,
+            0.18364983524255732,
+            -2.2215695219321954
+          ],
+          "held_rmse_px": 0.5212796209914721,
+          "null_rmse_px": 4.4830797348590785,
+          "condition": 5.399814969921948,
+          "first_receipt": 1.0029208739870228,
+          "last_receipt": 1.270968230033759
+        }
+      }
+    }
+  },
+  "center-step-real": {
+    "side": {
+      "0": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "1": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "2": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "3": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "4": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "5": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      }
+    },
+    "wrist": {
+      "0": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "1": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "2": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "3": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "4": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "5": {
+        "causal": {
+          "status": "insufficient",
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "status": "insufficient",
+          "frames": 1,
+          "points": 1
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,6 @@
 {
+  "status": "historical-sensitivity",
+  "evidence_correction": "../rest-roll6/ink-audit.json",
   "first": {
     "frames": 3,
     "points": 16,

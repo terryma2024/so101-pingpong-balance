@@ -1,0 +1,96 @@
+{
+  "retention_300s": {
+    "fixed": {
+      "all": {
+        "n": 48,
+        "cpu": 16,
+        "gpu": 3
+      },
+      "fit-1833": {
+        "n": 16,
+        "cpu": 9,
+        "gpu": 3
+      },
+      "opt-5-9": {
+        "n": 16,
+        "cpu": 3,
+        "gpu": 0
+      },
+      "opt-6-69": {
+        "n": 16,
+        "cpu": 4,
+        "gpu": 0
+      }
+    },
+    "joint": {
+      "all": {
+        "n": 48,
+        "cpu": 31,
+        "gpu": 21
+      },
+      "fit-1833": {
+        "n": 16,
+        "cpu": 12,
+        "gpu": 9
+      },
+      "opt-5-9": {
+        "n": 16,
+        "cpu": 9,
+        "gpu": 6
+      },
+      "opt-6-69": {
+        "n": 16,
+        "cpu": 10,
+        "gpu": 6
+      }
+    },
+    "learned": {
+      "all": {
+        "n": 48,
+        "cpu": 31,
+        "gpu": 21
+      },
+      "fit-1833": {
+        "n": 16,
+        "cpu": 12,
+        "gpu": 9
+      },
+      "opt-5-9": {
+        "n": 16,
+        "cpu": 9,
+        "gpu": 6
+      },
+      "opt-6-69": {
+        "n": 16,
+        "cpu": 10,
+        "gpu": 6
+      }
+    }
+  },
+  "hard_60s": {
+    "dev6": {
+      "joint": {
+        "n": 72,
+        "full": 49,
+        "low_latches": 0
+      },
+      "learned": {
+        "n": 72,
+        "full": 49,
+        "low_latches": 0
+      }
+    },
+    "fresh": {
+      "joint": {
+        "n": 72,
+        "full": 51,
+        "low_latches": 0
+      },
+      "learned": {
+        "n": 72,
+        "full": 51,
+        "low_latches": 0
+      }
+    }
+  }
+}

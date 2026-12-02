@@ -15,7 +15,11 @@ from train_return_contact import low_torsion
 
 
 def main(out, workers):
-    failures = json.loads((out / "spin-transfer.json").read_bytes())["failed"]
+    transfer = json.loads((out / "spin-transfer.json").read_bytes())
+    if transfer.get("status") != "screened":
+        save(out / "local-control-inputs.json", {"status": "unidentified"})
+        return
+    failures = transfer["failed"]
     contact = json.loads((out / "spin-contact.json").read_bytes())
     ids = json.loads((out / "held.json").read_bytes())["models"]
     scores = {

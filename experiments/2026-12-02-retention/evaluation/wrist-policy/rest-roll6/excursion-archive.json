@@ -1,0 +1,664 @@
+{
+  "passed": {
+    "0": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": true,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": true,
+      "quiet": true,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1": {
+      "center-brake-push/cpu": true,
+      "center-brake-push/gpu": true,
+      "nov30-lifted-pulse-real/cpu": true,
+      "nov30-lifted-pulse-real/gpu": true,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": true,
+      "static-right-onset/gpu": true,
+      "quiet": true,
+      "center-early-real/cpu": true,
+      "center-early-real/gpu": true,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1801": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": true,
+      "nov30-lifted-pulse-real/gpu": true,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": true,
+      "quiet": false,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1833": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": true,
+      "quiet": true,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1201": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": true,
+      "quiet": false,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1968": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": false,
+      "quiet": true,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1739": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": false,
+      "quiet": true,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1978": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": false,
+      "quiet": true,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1741": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": true,
+      "static-right-onset/gpu": true,
+      "quiet": false,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1838": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": false,
+      "quiet": true,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "2003": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": false,
+      "quiet": true,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1929": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": true,
+      "static-right-onset/gpu": true,
+      "quiet": false,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1848": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": false,
+      "quiet": true,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    },
+    "1863": {
+      "center-brake-push/cpu": false,
+      "center-brake-push/gpu": false,
+      "nov30-lifted-pulse-real/cpu": false,
+      "nov30-lifted-pulse-real/gpu": false,
+      "advanced-preload-push/cpu": true,
+      "advanced-preload-push/gpu": true,
+      "static-right-onset/cpu": false,
+      "static-right-onset/gpu": false,
+      "quiet": true,
+      "center-early-real/cpu": false,
+      "center-early-real/gpu": false,
+      "center-grade-release/cpu": true,
+      "center-grade-release/gpu": true
+    }
+  },
+  "metrics": {
+    "0": {
+      "center-brake-push/cpu": [
+        3.870833333333274,
+        29.6212152090745,
+        49.777416699297376
+      ],
+      "center-brake-push/gpu": [
+        3.065625,
+        23.292710278200097,
+        51.418759739280006
+      ],
+      "center-early-real/cpu": [
+        2.9291666666666405,
+        90.99195709238623,
+        78.41671810029622
+      ],
+      "center-early-real/gpu": [
+        2.3739583333333334,
+        95.36675704643879,
+        84.18002091206101
+      ],
+      "center-grade-release/cpu": [
+        1.403125000000017,
+        8.395794970659667,
+        83.67192405245675
+      ],
+      "center-grade-release/gpu": [
+        1.3354166666666667,
+        6.649335857804061,
+        91.40232557583184
+      ]
+    },
+    "1": {
+      "center-brake-push/cpu": [
+        3.197916666666645,
+        40.20843736469432,
+        46.96928973350651
+      ],
+      "center-brake-push/gpu": [
+        2.671875,
+        41.08582040297443,
+        47.35553211563983
+      ],
+      "center-early-real/cpu": [
+        3.64479166666662,
+        43.55631325457153,
+        61.73934462229867
+      ],
+      "center-early-real/gpu": [
+        3.1333333333333333,
+        56.438361122816694,
+        63.41942080949442
+      ],
+      "center-grade-release/cpu": [
+        1.9166666666667092,
+        26.711512273476362,
+        41.187625332719946
+      ],
+      "center-grade-release/gpu": [
+        1.7875,
+        27.91104523407189,
+        38.73335744371763
+      ]
+    },
+    "1801": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        41.92220770501469,
+        69.96289059020896
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        41.8974982260924,
+        75.38902758764667
+      ],
+      "center-early-real/cpu": [
+        3.293388981644922,
+        99.5738353937327,
+        100.86184963285743
+      ],
+      "center-early-real/gpu": [
+        3.249638981644918,
+        101.62103407149952,
+        95.77047305585585
+      ],
+      "center-grade-release/cpu": [
+        1.4427083333333526,
+        14.350561946895613,
+        82.2303833387059
+      ],
+      "center-grade-release/gpu": [
+        1.3677083333333333,
+        13.488920029156713,
+        91.77597014852067
+      ]
+    },
+    "1833": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        52.191559772965135,
+        49.32470122759588
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        43.652738030853946,
+        50.02398074526056
+      ],
+      "center-early-real/cpu": [
+        5.372194629956502,
+        42.93138005172811,
+        84.36891158417298
+      ],
+      "center-early-real/gpu": [
+        5.372194629956502,
+        45.181575730582495,
+        92.5575264449681
+      ],
+      "center-grade-release/cpu": [
+        1.285416666666678,
+        4.981094119503665,
+        91.38647608571925
+      ],
+      "center-grade-release/gpu": [
+        1.2322916666666668,
+        34.92176211698888,
+        85.48476498208734
+      ]
+    },
+    "1201": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        42.55277302215189,
+        64.36274010056142
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        42.0933743491566,
+        69.39777354482678
+      ],
+      "center-early-real/cpu": [
+        3.3569306483115917,
+        97.45750744867081,
+        98.40402949652344
+      ],
+      "center-early-real/gpu": [
+        3.292347314978251,
+        99.57398674881216,
+        100.7336007726862
+      ],
+      "center-grade-release/cpu": [
+        1.4093750000000176,
+        11.554204782202175,
+        85.57845192263044
+      ],
+      "center-grade-release/gpu": [
+        1.3354166666666667,
+        10.12411068220928,
+        93.83858049788702
+      ]
+    },
+    "1968": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        36.17129884517536,
+        59.70038164062907
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        37.14404857312233,
+        63.98257910360874
+      ],
+      "center-early-real/cpu": [
+        3.5558889816449346,
+        88.74682844323183,
+        97.66877943098056
+      ],
+      "center-early-real/gpu": [
+        3.386097314978251,
+        95.38814702126112,
+        102.69702449436255
+      ],
+      "center-grade-release/cpu": [
+        1.4989583333333552,
+        16.778626708353876,
+        77.36505205172264
+      ],
+      "center-grade-release/gpu": [
+        1.3927083333333332,
+        15.318815009205998,
+        89.08919867260086
+      ]
+    },
+    "1739": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        37.37333114605049,
+        58.3050831415932
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        37.30188607728512,
+        62.956194515682235
+      ],
+      "center-early-real/cpu": [
+        5.372194629956502,
+        42.49865068208387,
+        90.54819681426733
+      ],
+      "center-early-real/gpu": [
+        3.4777639816449177,
+        91.10698781673753,
+        105.07018610457293
+      ],
+      "center-grade-release/cpu": [
+        1.5531250000000245,
+        19.99585327806096,
+        73.20649274679218
+      ],
+      "center-grade-release/gpu": [
+        1.4364583333333334,
+        20.195098300890926,
+        84.96548164930783
+      ]
+    },
+    "1978": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        39.58566374264258,
+        49.216831154134155
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        37.566691319029545,
+        53.26671020206134
+      ],
+      "center-early-real/cpu": [
+        5.372194629956502,
+        40.911562448306256,
+        79.8793344759302
+      ],
+      "center-early-real/gpu": [
+        5.372194629956502,
+        40.74997688797142,
+        85.88627043368656
+      ],
+      "center-grade-release/cpu": [
+        1.5177083333333563,
+        16.04561108041308,
+        76.90090810498036
+      ],
+      "center-grade-release/gpu": [
+        1.4104166666666667,
+        14.728012448281289,
+        87.63588888459567
+      ]
+    },
+    "1741": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        41.834266132330384,
+        62.74786101893735
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        41.29892696114633,
+        66.91124697588532
+      ],
+      "center-early-real/cpu": [
+        3.372555648311592,
+        95.42178251233226,
+        106.39879621373807
+      ],
+      "center-early-real/gpu": [
+        3.3100556483115846,
+        99.54368302023077,
+        97.97481739264353
+      ],
+      "center-grade-release/cpu": [
+        1.4093750000000176,
+        10.24597261753788,
+        83.61613780532926
+      ],
+      "center-grade-release/gpu": [
+        1.34375,
+        8.094775989217347,
+        91.21680763783752
+      ]
+    },
+    "1838": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        36.362818580427955,
+        53.61879968980507
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        35.76737918429485,
+        58.752784729003906
+      ],
+      "center-early-real/cpu": [
+        5.372194629956502,
+        41.603933013284994,
+        89.13374696143033
+      ],
+      "center-early-real/gpu": [
+        3.5402639816449177,
+        88.75779334000933,
+        99.64729857394394
+      ],
+      "center-grade-release/cpu": [
+        1.4427083333333526,
+        12.731649712619483,
+        82.40114729141332
+      ],
+      "center-grade-release/gpu": [
+        1.3645833333333335,
+        11.567680396384953,
+        91.30343735292068
+      ]
+    },
+    "2003": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        42.817909841967506,
+        54.57738201487031
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        38.48320297859979,
+        57.947462598655996
+      ],
+      "center-early-real/cpu": [
+        5.372194629956502,
+        42.488980003320016,
+        90.49629860415216
+      ],
+      "center-early-real/gpu": [
+        3.5100556483115843,
+        91.03626034886629,
+        98.8143737471029
+      ],
+      "center-grade-release/cpu": [
+        1.430208333333352,
+        13.162337766981324,
+        84.86795103239123
+      ],
+      "center-grade-release/gpu": [
+        1.3416666666666668,
+        12.794851044029906,
+        94.26891775967701
+      ]
+    },
+    "1929": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        44.870735714697254,
+        50.296705139882576
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        51.5129839948341,
+        51.00877243393251
+      ],
+      "center-early-real/cpu": [
+        5.372194629956502,
+        44.26975558274608,
+        89.79327651549846
+      ],
+      "center-early-real/gpu": [
+        3.6298473149782513,
+        84.37616380000051,
+        104.40701261693196
+      ],
+      "center-grade-release/cpu": [
+        1.2822916666666777,
+        5.176562991122344,
+        92.10741224622167
+      ],
+      "center-grade-release/gpu": [
+        1.228125,
+        34.96754671405109,
+        85.0063993462554
+      ]
+    },
+    "1848": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        44.10199625360707,
+        49.99038745955592
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        35.844014127471596,
+        54.60486428037634
+      ],
+      "center-early-real/cpu": [
+        5.372194629956502,
+        41.48146160300207,
+        86.76335778829507
+      ],
+      "center-early-real/gpu": [
+        3.570472314978251,
+        86.54964061334302,
+        105.4716676209055
+      ],
+      "center-grade-release/cpu": [
+        1.4083333333333508,
+        10.765722716955256,
+        85.97359369541087
+      ],
+      "center-grade-release/gpu": [
+        1.3270833333333334,
+        9.719598012180453,
+        95.15465289653208
+      ]
+    },
+    "1863": {
+      "center-brake-push/cpu": [
+        4.220050363023765,
+        34.67637834530439,
+        61.25101806308615
+      ],
+      "center-brake-push/gpu": [
+        4.220050363023765,
+        33.52810765445496,
+        64.96636419516383
+      ],
+      "center-early-real/cpu": [
+        5.372194629956502,
+        44.88012516687043,
+        93.51677050876008
+      ],
+      "center-early-real/gpu": [
+        3.3788056483115847,
+        95.41462223270283,
+        103.46712889014918
+      ],
+      "center-grade-release/cpu": [
+        1.66250000000003,
+        22.860698349650157,
+        64.13786943575889
+      ],
+      "center-grade-release/gpu": [
+        1.51875,
+        20.152282807512158,
+        76.54199063013382
+      ]
+    }
+  }
+}

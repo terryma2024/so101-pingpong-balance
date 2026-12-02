@@ -105,7 +105,7 @@ def normal(p, r, f, scale):
     return ((along - np.sqrt(delta)) * ray - c) / RADIUS
 
 
-def pairs(rows, name, lo, hi, cal, scale):
+def pairs(rows, name, lo, hi, cal, scale, *, include_source_pixel=False):
     result = []
     start, end = INTERVAL[name]
     f = cal["f"]
@@ -131,14 +131,22 @@ def pairs(rows, name, lo, hi, cal, scale):
             aa = normal(np.array([x, y]), a, f, scale)
             bb = normal(np.array([u, v]), b, f, scale)
             if aa is not None and bb is not None:
+                record = (
+                    a["i"],
+                    dt,
+                    aa,
+                    bb,
+                    sphere_center(b, f, scale),
+                    np.array([u, v]),
+                )
                 result.append(
-                    (a["i"], dt, aa, bb, sphere_center(b, f, scale), np.array([u, v]))
+                    (*record, np.array([x, y])) if include_source_pixel else record
                 )
     return result
 
 
 def estimate(rows, name, lo, hi, cal, scale=1.0):
-    data = pairs(rows, name, lo, hi, cal, scale)
+    data = pairs(rows, name, lo, hi, cal, scale, include_source_pixel=True)
     if len(data) < 8:
         return None
     starts = np.array([d[0] for d in data])
@@ -172,7 +180,13 @@ def estimate(rows, name, lo, hi, cal, scale=1.0):
     # Signed local velocity corresponding to rolling with this angular state, R * omega cross normal.
     roll = RADIUS * np.array([local[1], -local[0]])
     all_v = rot.T @ solve(np.ones(len(data), bool))
+    fixed = np.linalg.norm(np.array([d[6] for d in data]) - pix, axis=1)
+    fixed_rms = float(np.mean(fixed[~train] ** 2) ** 0.5)
+    held_rms = float(np.mean(err[~train] ** 2) ** 0.5)
+    null_rms = float(np.mean(null[~train] ** 2) ** 0.5)
     return {
+        "fixed_pixel_rmse_px": fixed_rms,
+        "passes_fixed_and_zero_nulls": bool(held_rms < min(fixed_rms, null_rms)),
         "omega_local_rad_s": local.tolist(),
         "omega_camera_rad_s": w.tolist(),
         "roll_mm_s": roll.tolist(),

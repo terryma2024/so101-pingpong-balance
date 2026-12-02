@@ -1,4 +1,6 @@
 {
+  "status": "historical-sensitivity",
+  "evidence_correction": "../rest-roll6/ink-audit.json",
   "failed": {
     "prior/opt-6-43": [],
     "prior/opt-5-9": [],

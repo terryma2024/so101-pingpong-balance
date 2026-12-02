@@ -15,6 +15,10 @@ from train_camera_feedback import save
 
 
 def main(out):
+    contact = json.loads((out / "spin-contact.json").read_bytes())
+    if contact.get("status") != "screened":
+        save(out / "spin-transfer.json", {"status": "unidentified", "failed": {}})
+        return
     records = json.loads((PRIOR / "observed-grade-records.json").read_bytes())
     fit = json.loads((PRIOR / "observed-grade-fit.json").read_bytes())
     ids = json.loads((out / "held.json").read_bytes())["models"]
@@ -24,7 +28,7 @@ def main(out):
     checks = []
     hist = []
     criteria = {}
-    center = json.loads((out / "spin-contact.json").read_bytes())["patch_center_mm"]
+    center = contact["patch_center_mm"]
     for label, slide, torque, width in (
         ("prior", 0.08, 0.005, None),
         ("torsion", 0.08, 0.00005, None),
@@ -92,7 +96,7 @@ def main(out):
             criteria[label + "/" + k] = fails
     write_rows(out / "spin-archive.jsonl.gz", checks)
     write_rows(out / "spin-history.jsonl.gz", hist)
-    save(out / "spin-transfer.json", {"failed": criteria})
+    save(out / "spin-transfer.json", {"status": "screened", "failed": criteria})
 
 
 if __name__ == "__main__":

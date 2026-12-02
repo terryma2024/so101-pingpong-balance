@@ -132,7 +132,31 @@ def silhouette(frame, center, rng):
     )
 
 
-def mark_mask(frame, c, r):
+def fixed_dark_mask(filename, frame_ids):
+    """Mask dark fixture edges using reference frames outside the measurement interval."""
+    cap = cv2.VideoCapture(str(filename))
+    frame_ids = np.unique(np.asarray(frame_ids, dtype=int))
+    if len(frame_ids) < 3:
+        raise ValueError("need three independent reference frames")
+    votes = []
+    for idx in frame_ids[
+        np.linspace(0, len(frame_ids) - 1, min(15, len(frame_ids))).astype(int)
+    ]:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(idx))
+        ok, frame = cap.read()
+        if not ok:
+            raise ValueError(f"missing reference frame {idx} in {filename}")
+        hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+        orange = cv2.inRange(hsv, (1, 100, 75), (35, 255, 255))
+        orange = cv2.dilate(orange, np.ones((15, 15), np.uint8))
+        votes.append((frame.max(axis=2) < 100) & (orange == 0))
+    cap.release()
+    dark = (np.mean(votes, axis=0) >= 0.60).astype(np.uint8) * 255
+    # Exclude an LK half-window around each stationary edge.
+    return cv2.dilate(dark, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
+
+
+def mark_mask(frame, c, r, hardware=None):
     yy, xx = np.ogrid[: frame.shape[0], : frame.shape[1]]
     disk = ((xx - c[0]) ** 2 + (yy - c[1]) ** 2) < (0.93 * r) ** 2
     # The ink is dark reddish brown. Exclude the nearly black gripper and pale background.
@@ -154,6 +178,8 @@ def mark_mask(frame, c, r):
         disk & (red > limit + 20) & (red > 1.6 * blue + 6) & (hsv[:, :, 0] < 32)
     ).astype(np.uint8)
     ink[cv2.blur(bright.astype(np.float32), (13, 13)) < 0.26] = 0
+    if hardware is not None:
+        ink[hardware != 0] = 0
     return ink
 
 
@@ -165,6 +191,7 @@ def main(out):
         cap = cv2.VideoCapture(str(directory / "wrist.mp4"))
         if int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) != len(t):
             raise ValueError("timestamp/video length mismatch")
+        hardware = fixed_dark_mask(directory / "wrist.mp4", np.flatnonzero(t > 3.15))
         rng = np.random.default_rng(962)
         ids = np.flatnonzero((t >= -0.55) & (t < 3.1))
         cap.set(cv2.CAP_PROP_POS_FRAMES, int(ids[0]))
@@ -184,7 +211,7 @@ def main(out):
                 prev = None
                 continue
             c, r, ell, support = measured
-            mask = mark_mask(frame, c, r)
+            mask = mark_mask(frame, c, r, hardware)
             # Track corners that survive a forward/backward check on the printed region.
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
             pts = cv2.goodFeaturesToTrack(
@@ -213,6 +240,8 @@ def main(out):
                         and 0 <= bx < gray.shape[1]
                         and 0 <= by < gray.shape[0]
                         and near[by, bx]
+                        and not hardware[by, bx]
+                        and not hardware[tuple(np.rint(a).astype(int)[::-1])]
                     ):
                         pairs.append([*map(float, a), *map(float, b)])
             prev = (gray, pts)
@@ -232,6 +261,7 @@ def main(out):
         cap.release()
         archive[name] = {
             "source": str(directory.relative_to(RAW)),
+            "occluder_filter": "same-video independent dark reference",
             "sha256": hashlib.sha256(
                 (directory / "wrist.mp4").read_bytes()
             ).hexdigest(),

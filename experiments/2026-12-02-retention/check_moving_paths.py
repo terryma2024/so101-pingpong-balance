@@ -66,9 +66,9 @@ def summarize(r, path, duration, fell):
     return a
 
 
-def cpu(job):
-    e = setup(job)
-    impose(e)
+def cpu(job, initialize=setup, impose_motion=impose):
+    e = initialize(job)
+    impose_motion(e)
     c, _p, _m, _s, r = job
     path = [c["position"]]
     try:
@@ -82,16 +82,16 @@ def cpu(job):
         del e._wrist_motion
 
 
-def gpu(jobs):
+def gpu(jobs, initialize=setup, impose_motion=impose):
     src = []
     for job in jobs:
-        e = copy(setup(job))
+        e = copy(initialize(job))
         e.m, e.d = copy(e.m), copy(e.d)
         src.append(e)
     batch = WarpRelease(src[0], 1, src[1:])
     paths = [[j[0]["position"]] for j in jobs]
     for w in batch.worlds:
-        impose(w)
+        impose_motion(w)
     while not batch.done.all():
         live = np.flatnonzero(~batch.done)
         batch.step([(0, 0)] * len(jobs), [False] * len(jobs))

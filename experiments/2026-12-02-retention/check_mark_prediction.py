@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from measure_printed_spin import CENTER, RADIUS, normal, pairs, sphere_center
-from rolling_video import LIFTED, RAW, mark_mask
+from rolling_video import LIFTED, RAW, fixed_dark_mask, mark_mask, source
 from scipy.spatial.transform import Rotation
 
 
@@ -37,10 +37,10 @@ def turn(data, t1, t2, omega, cal):
     return vec
 
 
-def glyph(frame, row):
+def glyph(frame, row, hardware):
     c = np.array(row["center_px"])
     rad = row["radius_px"]
-    ink = mark_mask(frame, c, rad)
+    ink = mark_mask(frame, c, rad, hardware)
     yy = np.arange(ink.shape[0])
     ink[(yy > c[1] + 0.44 * rad) | (yy < c[1] - 0.78 * rad), :] = 0
     ink = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
@@ -65,6 +65,10 @@ def main(out):
         group[i][1].append(pixel)
     frames = [r for r in rows if 0 <= r["t"] <= 0.45]
     cap = cv2.VideoCapture(str(RAW / obs["source"] / "wrist.mp4"))
+    _, video_time, _, _ = source(LIFTED)
+    hardware = fixed_dark_mask(
+        RAW / obs["source"] / "wrist.mp4", np.flatnonzero(video_time > 3.15)
+    )
     masks = []
     images = []
     for r in frames:
@@ -73,7 +77,7 @@ def main(out):
         if not ok:
             raise ValueError("missing print frame")
         images.append(img)
-        masks.append(glyph(img, r))
+        masks.append(glyph(img, r, hardware))
     cap.release()
     start = frames[0]
     src = [normal(p, start, cal["f"], 1.0) for p in masks[0]]

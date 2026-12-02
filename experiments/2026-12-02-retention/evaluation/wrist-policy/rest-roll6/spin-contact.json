@@ -1,0 +1,14 @@
+{
+  "status": "unidentified",
+  "first": {
+    "status": "insufficient",
+    "frames": 0,
+    "points": 0
+  },
+  "last": {
+    "status": "insufficient",
+    "frames": 1,
+    "points": 1
+  },
+  "rows": []
+}

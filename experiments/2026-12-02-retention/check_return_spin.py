@@ -18,6 +18,12 @@ def interpolate(grid, times, values):
 
 def main(out):
     first, last = json.loads((out / "spin-halves.json").read_bytes())
+    if any(r.get("status") != "screened" for r in (first, last)):
+        save(
+            out / "spin-contact.json",
+            {"status": "unidentified", "first": first, "last": last, "rows": []},
+        )
+        return
     lo = last["first_receipt"] - 0.04
     hi = last["last_receipt"] - 0.04
     old = json.loads((out / "lobe-shots.json").read_bytes())[f"{STEP}/3.0"]
@@ -98,6 +104,7 @@ def main(out):
     save(
         out / "spin-contact.json",
         {
+            "status": "screened",
             "first": first,
             "last": last,
             "initial": shot["pos"],

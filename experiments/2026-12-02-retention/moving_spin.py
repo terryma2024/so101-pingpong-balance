@@ -9,12 +9,12 @@ import numpy as np
 from measure_printed_spin import CENTER, RADIUS, camera, normal, sphere_center
 from moving_side_observation import FOLDERS, STEP
 from right_side_paths import DATA, RAW
-from rolling_video import mark_mask
+from rolling_video import fixed_dark_mask, mark_mask
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 
 
-def observations(filename, frames, focal):
+def observations(filename, frames, focal, hardware):
     cap = cv2.VideoCapture(str(filename))
     pairs = []
     previous = None
@@ -24,7 +24,7 @@ def observations(filename, frames, focal):
         if not ok:
             raise ValueError("missing frame")
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        mask = mark_mask(img, c, r)
+        mask = mark_mask(img, c, r, hardware)
         pts = cv2.goodFeaturesToTrack(gray, 45, 0.008, 2.0, mask=mask)
         rec = {"center_px": c, "radius_px": r}
         if previous is not None:
@@ -48,6 +48,7 @@ def observations(filename, frames, focal):
                         and 0 <= u < gray.shape[1]
                         and 0 <= v < gray.shape[0]
                         and near[v, u]
+                        and (hardware is None or not hardware[v, u])
                     ):
                         continue
                     if (
@@ -58,7 +59,16 @@ def observations(filename, frames, focal):
                     n = normal(x, r0, focal, 1)
                     if n is not None:
                         pairs.append(
-                            (pj, pt, t, rot0.T @ n, rot, sphere_center(rec, focal), y)
+                            (
+                                pj,
+                                pt,
+                                t,
+                                rot0.T @ n,
+                                rot,
+                                sphere_center(rec, focal),
+                                y,
+                                x,
+                            )
                         )
         previous = j, t, gray, pts, rec, rot
     cap.release()
@@ -70,7 +80,7 @@ def solve(pairs, focal, lo, hi):
     ids = np.array([r[0] for r in rows])
     unique = np.unique(ids)
     if len(unique) < 3 or len(rows) < 9:
-        return {"frames": len(unique), "points": len(rows)}
+        return {"status": "insufficient", "frames": len(unique), "points": len(rows)}
     dt = np.array([r[2] - r[1] for r in rows])
     src = np.array([r[3] for r in rows])
     rot = np.array([r[4] for r in rows])
@@ -90,21 +100,27 @@ def solve(pairs, focal, lo, hi):
         lambda w: error(w).ravel(), fit.x, loss="soft_l1", f_scale=0.65
     )
     rms = lambda e: float(np.mean(np.sum(e * e, axis=1)) ** 0.5)
+    held = rms(error(fit.x)[~train])
+    fixed = rms((dst - np.array([r[7] for r in rows]))[~train])
+    null = rms(error(np.zeros(3))[~train])
     return {
+        "status": "screened" if held + 0.65 < min(fixed, null) else "ambiguous",
+        "fixed_pixel_rmse_px": fixed,
         "frames": len(unique),
         "points": len(rows),
         "omega": allfit.x.tolist(),
-        "held_rmse_px": rms(error(fit.x)[~train]),
-        "null_rmse_px": rms(error(np.zeros(3))[~train]),
+        "held_rmse_px": held,
+        "null_rmse_px": null,
         "condition": float(np.linalg.cond(fit.jac)),
         "first_receipt": min(r[1] for r in rows) + 0.04,
         "last_receipt": max(r[2] for r in rows) + 0.04,
     }
 
 
-def main(out):
-    raw = json.loads((out / "moving-side.json").read_bytes())
-    anchors = json.loads((out / "moving-anchors.json").read_bytes())
+def main(out, inputs=None):
+    inputs = inputs or out
+    raw = json.loads((inputs / "moving-side.json").read_bytes())
+    anchors = json.loads((inputs / "moving-anchors.json").read_bytes())
     wrist = camera()
     result = {}
     for n, folder in FOLDERS.items():
@@ -130,15 +146,25 @@ def main(out):
         ]
         result[n] = {}
         for key, frames, f in (("side", sframes, 400), ("wrist", wframes, wrist["f"])):
-            pairs = observations(RAW / folder / (key + ".mp4"), frames, f)
+            filename = RAW / folder / (key + ".mp4")
+            with np.load(DATA / (n + ".npz")) as z:
+                elapsed = z[key + "_host_s"] - z["action_start_host_s"]
+            hardware = fixed_dark_mask(
+                filename, np.flatnonzero((elapsed >= 2.1) & (elapsed <= 2.8))
+            )
+            pairs = observations(filename, frames, f, hardware)
             if n == STEP and key == "wrist":
                 segment = [
                     pair for pair in pairs if 0.90 <= pair[1] and pair[2] <= 1.30
                 ]
-                ids = sorted({row[0] for row in segment})
+                # Split by exposure time so the same frame intervals are tested before and after masking.
                 halves = []
-                for group in (ids[: len(ids) // 2], ids[len(ids) // 2 :]):
-                    sub = [row for row in segment if row[0] in group]
+                for late in (False, True):
+                    sub = [
+                        row
+                        for row in segment
+                        if ((row[1] + row[2]) / 2 >= 1.10) == late
+                    ]
                     halves.append(solve(sub, f, 0.90, 1.30))
                 (out / "spin-halves.json").write_text(
                     json.dumps(halves, indent=2, allow_nan=False) + "\n"
@@ -160,4 +186,6 @@ def main(out):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", required=True, type=Path)
-    main(p.parse_args().out)
+    p.add_argument("--inputs", type=Path)
+    a = p.parse_args()
+    main(a.out, a.inputs)

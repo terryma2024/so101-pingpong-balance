@@ -1,4 +1,6 @@
 {
+  "status": "historical-sensitivity",
+  "evidence_correction": "../rest-roll6/ink-audit.json",
   "seed": 879611,
   "selected": "9",
   "config": {

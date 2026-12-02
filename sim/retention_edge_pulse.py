@@ -112,6 +112,59 @@ class LateralStroke:
         return None
 
 
+class RecordedApproach:
+    """Track the velocity and cross-track position of a recorded supported rightward roll."""
+
+    def __init__(self, config):
+        self.path = np.asarray(config["path"], dtype=float)
+        if (
+            self.path.ndim != 2
+            or self.path.shape[1] != 5
+            or len(self.path) < 2
+            or not np.isfinite(self.path).all()
+            or not np.all(np.diff(self.path[:, 0]) > 0)
+        ):
+            raise ValueError(
+                "expected increasing rightward coordinates and finite approach states"
+            )
+        params = np.asarray(config["gains"], dtype=float)
+        if params.shape != (7,) or not np.isfinite(params).all():
+            raise ValueError("expected seven approach feedback parameters")
+        (
+            self.speed,
+            self.lead,
+            self.along,
+            self.cross,
+            self.cross_speed,
+            self.roll_bias,
+            self.pitch_bias,
+        ) = params
+        if self.speed <= 0 or not 0 <= self.lead <= 0.6:
+            raise ValueError("invalid approach trigger speed or lead time")
+
+    def action(self, obs):
+        if obs[9] <= 0 or not 0 <= obs[8] <= 0.20:
+            return None
+        x, y, vx, vy = obs[:4] * [40, 40, 80, 80]
+        if x < self.path[0, 0] or x > self.path[-1, 0] or vx < self.speed:
+            return None
+        lead = self.lead + obs[8]
+        lookup = x + vx * lead
+        ref_y, ref_vx, ref_vy, ref_roll = [
+            np.interp(lookup, self.path[:, 0], v) for v in self.path[:, 1:].T
+        ]
+        roll = ref_roll + self.roll_bias + self.along * (vx - ref_vx)
+        pitch = (
+            2354
+            + self.pitch_bias
+            + self.cross * (ref_y - y - vy * lead)
+            + self.cross_speed * (ref_vy - vy)
+        )
+        target = np.clip(np.rint([roll, pitch]), [2076, 2314], [2106, 2354])
+        start = np.array([2089, 2344]) + np.rint(obs[10:12] * 3)
+        return np.clip(target - start - np.rint(obs[6:8] * 32), -2, 2) / 2
+
+
 class EdgePulseFeedback:
     def __init__(self, config):
         self.brake = Feedback(np.array(config["parameters"], dtype=float, copy=True))
@@ -136,6 +189,11 @@ class EdgePulseFeedback:
         self.settled_first = (
             LateralStroke(config["settled_first_stroke"], first_look=True)
             if "settled_first_stroke" in config
+            else None
+        )
+        self.approach = (
+            RecordedApproach(config["recorded_approach"])
+            if "recorded_approach" in config
             else None
         )
         self.tick = 0
@@ -221,9 +279,15 @@ class EdgePulseFeedback:
             tracking = round(obs[6] * 32) - encoder
             if abs(encoder) <= 1 and abs(tracking) <= 5:
                 self.lateral = self.settled_first
+                self.approach = None
         if self.tick == 0 and self.prepared_bias is not None:
             self.brake.p[10:12] += self.prepared_bias * np.rint(obs[4:6] * 12)
         action = np.array(self.brake.step(obs), dtype=float)
+        if self.enabled and self.started is None and self.approach is not None:
+            correction = self.approach.action(obs)
+            if correction is not None:
+                self.tick += 1
+                return correction
         if self.enabled and self.started is None and self.lateral is not None:
             stroke = self.lateral.action(self.tick, obs)
             if stroke is not None:

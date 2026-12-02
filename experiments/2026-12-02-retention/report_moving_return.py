@@ -54,6 +54,7 @@ def summarize(out):
     fit = load(out, "lobe-fit")
     shots = load(out, "lobe-shots")
     lobe = rows(out, "lobe-check")
+    spin_supported = load(out, "spin-contact").get("status") == "screened"
     result = {
         "control": {
             n: controls(
@@ -67,9 +68,10 @@ def summarize(out):
                 "joint-long",
                 "spin-policy-long",
             )
+            if n != "spin-policy-long" or spin_supported
         }
     }
-    if (out / "local-control.jsonl.gz").exists():
+    if spin_supported and (out / "local-control.jsonl.gz").exists():
         result["control"]["local-control-60s"] = controls(
             rows(out, "local-control"), horizon=60
         )
@@ -108,6 +110,8 @@ def summarize(out):
         "spin-policy-dev6",
         "spin-policy-fresh",
     ]:
+        if name.startswith("spin-policy") and not spin_supported:
+            continue
         a = rows(out, name)
         result["hard"][name] = {
             k: {

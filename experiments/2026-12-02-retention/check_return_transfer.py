@@ -35,7 +35,7 @@ def launch_jobs(out, models):
         ref = dict(r, pos=cc["position"])
         jobs.append((cc, p, m, s, ref))
         reading = spin[n]["wrist"][str(c["stage"])]["centered"]
-        if reading.get("omega") and reading["held_rmse_px"] < reading["null_rmse_px"]:
+        if reading.get("status") == "screened":
             jobs.append(
                 (dict(cc, launch_source="centered+print"), p, m, reading["omega"], ref)
             )
