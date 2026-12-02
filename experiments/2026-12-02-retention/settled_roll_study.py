@@ -88,12 +88,8 @@ def run(task):
 
 
 def write_rows(path, rows):
-    path.write_bytes(
-        gzip.compress(
-            ("\n".join(json.dumps(r, allow_nan=False) for r in rows) + "\n").encode(),
-            mtime=0,
-        )
-    )
+    lines = "".join(json.dumps(row, allow_nan=False) + "\n" for row in rows)
+    path.write_bytes(gzip.compress(lines.encode(), mtime=0))
 
 
 def select(rows):

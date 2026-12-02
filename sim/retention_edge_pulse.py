@@ -7,6 +7,7 @@ import numpy as np
 from sim.retention_feedback import Feedback
 from sim.retention_forecast import fit_velocity
 from sim.retention_pulse import LOADED_PULSE
+from sim.retention_wrist_response import WristResponse
 
 
 class LateralStroke:
@@ -291,6 +292,11 @@ class EdgePulseFeedback:
             if "guard_approach" in config
             else None
         )
+        self.wrist_response = (
+            WristResponse(config["wrist_response"])
+            if "wrist_response" in config
+            else None
+        )
         self.axis_hold = config.get("ordinary_axis_hold")
         self.hold_axis = None
         if self.axis_hold is not None:
@@ -419,6 +425,8 @@ class EdgePulseFeedback:
         action = self._ordinary_step(obs)
         if self.guard_approach is not None and self.started is None:
             action = self.guard_approach.apply(tick, obs, action)
+        if self.wrist_response is not None and self.started is None:
+            action = self.wrist_response.apply(tick, obs, action)
         return action
 
     def _ordinary_step(self, obs):

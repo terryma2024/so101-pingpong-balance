@@ -420,6 +420,11 @@ def run_one(task, trace=None):
                 "stop": env.hold_reason,
                 "writes": writes,
                 "end_mm": env.truth[-1].tolist(),
+                **(
+                    {"response_views": pulse_policy.wrist_response.readings}
+                    if getattr(pulse_policy, "wrist_response", None) is not None
+                    else {}
+                ),
                 "last_supported_xy_mm": (
                     env.last_contact_xy.tolist()
                     if env.last_contact_xy is not None

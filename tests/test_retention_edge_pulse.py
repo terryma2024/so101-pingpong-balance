@@ -5,9 +5,73 @@ import numpy as np
 from sim.retention_edge_pulse import EdgePulseFeedback, GuardApproach
 from sim.retention_feedback import INITIAL, Feedback
 from sim.retention_pulse import LOADED_PULSE
+from sim.retention_wrist_response import STROKES, WristResponse
 
 
 class EdgePulseTest(unittest.TestCase):
+    def test_two_wrist_decisions_use_the_observed_encoder_response(self):
+        second = [{"action": 0} for _ in STROKES]
+        second[1] = {
+            "feature": 10,
+            "threshold": 1,
+            "left": {"action": 4},
+            "right": {"action": 3},
+        }
+        cfg = {"ticks": [6, 21], "first": {"action": 1}, "second": second}
+        ordinary = np.array([-1.0, 0.0])
+        for moved, pitch in ((0, -1), (3, 1)):
+            gate = WristResponse(cfg)
+            obs = self.obs()
+            obs[8:10] = [0.1, 1]
+            np.testing.assert_array_equal(gate.apply(0, obs, ordinary.copy()), [1, 0])
+            obs[4] += moved / 12
+            np.testing.assert_array_equal(
+                gate.apply(6, obs, ordinary.copy()), [-1, pitch]
+            )
+            self.assertEqual(gate.readings[1][10], moved)
+            np.testing.assert_array_equal(
+                gate.apply(21, obs, ordinary.copy()), ordinary
+            )
+        gate = WristResponse(cfg)
+        obs[8] = 0.24
+        np.testing.assert_array_equal(gate.apply(0, obs, ordinary.copy()), ordinary)
+        self.assertIsNone(gate.readings[0])
+        pulse = {
+            "parameters": INITIAL.tolist(),
+            "enabled": True,
+            "pulse_gate": [10, 0.35, 4, -2],
+        }
+        actor = EdgePulseFeedback(dict(pulse, wrist_response=cfg))
+        ref = EdgePulseFeedback(pulse)
+        actor.started = ref.started = 0
+        obs[8] = 0.1
+        np.testing.assert_array_equal(actor.step(obs), ref.step(obs))
+        self.assertIsNone(actor.wrist_response.readings[0])
+
+    def test_response_admission_is_decided_only_from_the_first_velocity(self):
+        config = {
+            "entry_speed_mm_s": 5.0,
+            "ticks": [6, 21],
+            "first": {"action": 1},
+            "second": [{"action": 1} for _ in STROKES],
+        }
+        for age, speed, expected in (
+            (0.05, 0.0, False),
+            (0.22, 8.0, False),
+            (0.05, 8.0, True),
+        ):
+            gate = WristResponse(config)
+            obs = self.obs()
+            obs[2:4] = [speed / 80, 0]
+            obs[8:10] = [age, 1]
+            raw = np.array([-1.0, 0.0])
+            first = gate.apply(0, obs, raw.copy())
+            obs[8], obs[2] = 0.05, 0.5
+            second = gate.apply(6, obs, raw.copy())
+            self.assertEqual(gate.admitted, expected)
+            self.assertEqual(first[0], 1 if expected else -1)
+            self.assertEqual(second[0], first[0])
+
     def test_approach_freezes_measured_target_only_after_a_fresh_outward_observation(
         self,
     ):

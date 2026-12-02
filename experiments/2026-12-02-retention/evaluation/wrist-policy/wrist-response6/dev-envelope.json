@@ -1,0 +1,12 @@
+{
+  "baseline_full": 49,
+  "actions": 81,
+  "screened": 1863,
+  "extended": 46,
+  "recoverable": [
+    "dev6-09-0000",
+    "dev6-09-0006",
+    "dev6-09-0056"
+  ],
+  "upper": 52
+}

@@ -1,0 +1,258 @@
+{
+  "train/0.2/prior-0/reset": {
+    "windows": 43,
+    "observed_motion": 8,
+    "mae_counts": 0.4418604651162791,
+    "correct_direction": 7,
+    "false_motion": 1,
+    "missed_motion": 1
+  },
+  "train/0.2/prior-0/history": {
+    "windows": 43,
+    "observed_motion": 8,
+    "mae_counts": 0.7441860465116279,
+    "correct_direction": 8,
+    "false_motion": 8,
+    "missed_motion": 0
+  },
+  "train/0.2/prior-1/reset": {
+    "windows": 43,
+    "observed_motion": 8,
+    "mae_counts": 0.23255813953488372,
+    "correct_direction": 7,
+    "false_motion": 0,
+    "missed_motion": 1
+  },
+  "train/0.2/prior-1/history": {
+    "windows": 43,
+    "observed_motion": 8,
+    "mae_counts": 0.5581395348837209,
+    "correct_direction": 8,
+    "false_motion": 7,
+    "missed_motion": 0
+  },
+  "train/0.2/prior-2/reset": {
+    "windows": 43,
+    "observed_motion": 8,
+    "mae_counts": 0.2558139534883721,
+    "correct_direction": 6,
+    "false_motion": 1,
+    "missed_motion": 2
+  },
+  "train/0.2/prior-2/history": {
+    "windows": 43,
+    "observed_motion": 8,
+    "mae_counts": 0.5116279069767442,
+    "correct_direction": 7,
+    "false_motion": 6,
+    "missed_motion": 1
+  },
+  "train/0.2/fitted/reset": {
+    "windows": 43,
+    "observed_motion": 8,
+    "mae_counts": 0.16279069767441862,
+    "correct_direction": 7,
+    "false_motion": 1,
+    "missed_motion": 1
+  },
+  "train/0.2/fitted/history": {
+    "windows": 43,
+    "observed_motion": 8,
+    "mae_counts": 0.2558139534883721,
+    "correct_direction": 7,
+    "false_motion": 0,
+    "missed_motion": 1
+  },
+  "train/0.5/prior-0/reset": {
+    "windows": 50,
+    "observed_motion": 15,
+    "mae_counts": 0.6,
+    "correct_direction": 12,
+    "false_motion": 2,
+    "missed_motion": 3
+  },
+  "train/0.5/prior-0/history": {
+    "windows": 50,
+    "observed_motion": 15,
+    "mae_counts": 0.7,
+    "correct_direction": 15,
+    "false_motion": 7,
+    "missed_motion": 0
+  },
+  "train/0.5/prior-1/reset": {
+    "windows": 50,
+    "observed_motion": 15,
+    "mae_counts": 0.5,
+    "correct_direction": 12,
+    "false_motion": 2,
+    "missed_motion": 3
+  },
+  "train/0.5/prior-1/history": {
+    "windows": 50,
+    "observed_motion": 15,
+    "mae_counts": 0.64,
+    "correct_direction": 15,
+    "false_motion": 7,
+    "missed_motion": 0
+  },
+  "train/0.5/prior-2/reset": {
+    "windows": 50,
+    "observed_motion": 15,
+    "mae_counts": 0.46,
+    "correct_direction": 12,
+    "false_motion": 1,
+    "missed_motion": 3
+  },
+  "train/0.5/prior-2/history": {
+    "windows": 50,
+    "observed_motion": 15,
+    "mae_counts": 0.5,
+    "correct_direction": 15,
+    "false_motion": 5,
+    "missed_motion": 0
+  },
+  "train/0.5/fitted/reset": {
+    "windows": 50,
+    "observed_motion": 15,
+    "mae_counts": 0.18,
+    "correct_direction": 15,
+    "false_motion": 3,
+    "missed_motion": 0
+  },
+  "train/0.5/fitted/history": {
+    "windows": 50,
+    "observed_motion": 15,
+    "mae_counts": 0.26,
+    "correct_direction": 15,
+    "false_motion": 2,
+    "missed_motion": 0
+  },
+  "held/0.2/prior-0/reset": {
+    "windows": 95,
+    "observed_motion": 13,
+    "mae_counts": 0.28421052631578947,
+    "correct_direction": 13,
+    "false_motion": 6,
+    "missed_motion": 0
+  },
+  "held/0.2/prior-0/history": {
+    "windows": 95,
+    "observed_motion": 13,
+    "mae_counts": 0.4105263157894737,
+    "correct_direction": 13,
+    "false_motion": 12,
+    "missed_motion": 0
+  },
+  "held/0.2/prior-1/reset": {
+    "windows": 95,
+    "observed_motion": 13,
+    "mae_counts": 0.16842105263157894,
+    "correct_direction": 12,
+    "false_motion": 2,
+    "missed_motion": 1
+  },
+  "held/0.2/prior-1/history": {
+    "windows": 95,
+    "observed_motion": 13,
+    "mae_counts": 0.3368421052631579,
+    "correct_direction": 12,
+    "false_motion": 10,
+    "missed_motion": 1
+  },
+  "held/0.2/prior-2/reset": {
+    "windows": 95,
+    "observed_motion": 13,
+    "mae_counts": 0.22105263157894736,
+    "correct_direction": 10,
+    "false_motion": 3,
+    "missed_motion": 3
+  },
+  "held/0.2/prior-2/history": {
+    "windows": 95,
+    "observed_motion": 13,
+    "mae_counts": 0.4,
+    "correct_direction": 10,
+    "false_motion": 11,
+    "missed_motion": 3
+  },
+  "held/0.2/fitted/reset": {
+    "windows": 95,
+    "observed_motion": 13,
+    "mae_counts": 0.23157894736842105,
+    "correct_direction": 7,
+    "false_motion": 3,
+    "missed_motion": 6
+  },
+  "held/0.2/fitted/history": {
+    "windows": 95,
+    "observed_motion": 13,
+    "mae_counts": 1.0315789473684212,
+    "correct_direction": 10,
+    "false_motion": 37,
+    "missed_motion": 3
+  },
+  "held/0.5/prior-0/reset": {
+    "windows": 110,
+    "observed_motion": 35,
+    "mae_counts": 0.3181818181818182,
+    "correct_direction": 35,
+    "false_motion": 5,
+    "missed_motion": 0
+  },
+  "held/0.5/prior-0/history": {
+    "windows": 110,
+    "observed_motion": 35,
+    "mae_counts": 0.3181818181818182,
+    "correct_direction": 35,
+    "false_motion": 6,
+    "missed_motion": 0
+  },
+  "held/0.5/prior-1/reset": {
+    "windows": 110,
+    "observed_motion": 35,
+    "mae_counts": 0.2818181818181818,
+    "correct_direction": 34,
+    "false_motion": 5,
+    "missed_motion": 1
+  },
+  "held/0.5/prior-1/history": {
+    "windows": 110,
+    "observed_motion": 35,
+    "mae_counts": 0.3090909090909091,
+    "correct_direction": 34,
+    "false_motion": 6,
+    "missed_motion": 1
+  },
+  "held/0.5/prior-2/reset": {
+    "windows": 110,
+    "observed_motion": 35,
+    "mae_counts": 0.3181818181818182,
+    "correct_direction": 33,
+    "false_motion": 3,
+    "missed_motion": 2
+  },
+  "held/0.5/prior-2/history": {
+    "windows": 110,
+    "observed_motion": 35,
+    "mae_counts": 0.36363636363636365,
+    "correct_direction": 33,
+    "false_motion": 5,
+    "missed_motion": 2
+  },
+  "held/0.5/fitted/reset": {
+    "windows": 110,
+    "observed_motion": 35,
+    "mae_counts": 0.5636363636363636,
+    "correct_direction": 19,
+    "false_motion": 4,
+    "missed_motion": 16
+  },
+  "held/0.5/fitted/history": {
+    "windows": 110,
+    "observed_motion": 35,
+    "mae_counts": 1.0,
+    "correct_direction": 26,
+    "false_motion": 30,
+    "missed_motion": 9
+  }
+}

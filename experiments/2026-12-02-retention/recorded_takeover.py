@@ -330,6 +330,8 @@ def replay(
                     low_ticks=e.low_ticks,
                     latched_low=e.latched_low,
                 )
+        if getattr(actor, "wrist_response", None) is not None:
+            row["response_views"] = actor.wrist_response.readings
         if getattr(actor, "guard_approach", None) is not None:
             row.update(actor.guard_approach.report())
         if cfg and cfg.get("report_lateral"):
