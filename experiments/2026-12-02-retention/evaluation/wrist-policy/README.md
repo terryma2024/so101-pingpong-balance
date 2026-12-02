@@ -131,3 +131,5 @@ study=experiments/2026-12-02-retention
 .venv/bin/python "$study/train_opening.py" --parent "$study/evaluation/wrist-policy/fine-sequence/fine1-16.json" --seed 485013 --out /tmp/so101-opening
 .venv/bin/python -m sim.eval_retention --split dev5 --per-cell 54 --horizon 60 --measured-domain --skip-baselines --workers 12 --policy sequence="$study/evaluation/wrist-policy/sequence/seq2-24.json" --out /tmp/so101-sequence-dev.jsonl
 ```
+
+三种实测摆位各用两段已有真机录像交换验证。右低的中央起伏减半后，两次后续位移误差均下降；按此约束重训的三组双腕反馈在原开发清单的困难带速工况留满 46、47、48 次，分母为 72，继续保留原策略的 49/72。[录像误差、训练及新释放复核](cross-profile6/README.md)

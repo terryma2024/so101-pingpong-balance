@@ -1,0 +1,546 @@
+{
+  "dev6/rest/nominal/all": {
+    "parent": {
+      "n": 36,
+      "mean_s": 51.430902777777845,
+      "held": 30,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 36,
+      "mean_s": 51.42274305555563,
+      "held": 30,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "635953": {
+      "n": 36,
+      "mean_s": 53.04467592592599,
+      "held": 31,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 0
+    },
+    "818897": {
+      "n": 36,
+      "mean_s": 50.88952546296316,
+      "held": 29,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 1
+    }
+  },
+  "dev6/rest/nominal/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 38.60694444444472,
+      "held": 5,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 38.61365740740767,
+      "held": 5,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 38.670833333333604,
+      "held": 5,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 36.436805555556305,
+      "held": 4,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 1
+    }
+  },
+  "dev6/rest/weak-smooth/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 53.631712962962965,
+      "held": 8,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 47.22731481481482,
+      "held": 7,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 1
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 60.0,
+      "held": 9,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 53.59837962962963,
+      "held": 8,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "dev6/rest/weak-chord/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 45.57407407407406,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 45.662037037037024,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 1
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 53.57939814814816,
+      "held": 8,
+      "low_latches": 0,
+      "gained": 2,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 51.918981481481524,
+      "held": 7,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 0
+    }
+  },
+  "dev6/moving/nominal/all": {
+    "parent": {
+      "n": 36,
+      "mean_s": 47.09913194444445,
+      "held": 28,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 36,
+      "mean_s": 37.57378472222222,
+      "held": 22,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 6
+    },
+    "635953": {
+      "n": 36,
+      "mean_s": 50.28269675925927,
+      "held": 30,
+      "low_latches": 0,
+      "gained": 3,
+      "lost": 1
+    },
+    "818897": {
+      "n": 36,
+      "mean_s": 43.98020833333334,
+      "held": 26,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 3
+    }
+  },
+  "dev6/moving/nominal/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 21.320370370370373,
+      "held": 3,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 14.767592592592605,
+      "held": 2,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 1
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 40.41550925925927,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 3,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 27.71944444444445,
+      "held": 4,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 0
+    }
+  },
+  "dev6/moving/weak-smooth/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 27.73611111111112,
+      "held": 4,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 21.187268518518536,
+      "held": 3,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 1
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 27.90740740740741,
+      "held": 4,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 27.919907407407408,
+      "held": 4,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "dev6/moving/weak-chord/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 27.827777777777786,
+      "held": 4,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 27.713657407407418,
+      "held": 4,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 1
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 34.17847222222223,
+      "held": 5,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 34.235879629629636,
+      "held": 5,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 0
+    }
+  },
+  "dev6-mobile/rest/nominal/all": {
+    "parent": {
+      "n": 36,
+      "mean_s": 45.55810185185246,
+      "held": 26,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 36,
+      "mean_s": 43.95914351851914,
+      "held": 25,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 1
+    },
+    "635953": {
+      "n": 36,
+      "mean_s": 45.578935185185806,
+      "held": 26,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "818897": {
+      "n": 36,
+      "mean_s": 44.02615740740802,
+      "held": 25,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 1
+    }
+  },
+  "dev6-mobile/rest/nominal/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 27.990277777780218,
+      "held": 3,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 28.013194444446896,
+      "held": 3,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 28.060648148150587,
+      "held": 3,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 28.07337962963208,
+      "held": 3,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "dev6-mobile/rest/weak-smooth/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 50.985648148148954,
+      "held": 7,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 51.039814814815585,
+      "held": 7,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 51.00810185185266,
+      "held": 7,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 51.959722222222155,
+      "held": 7,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "dev6-mobile/rest/weak-chord/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 50.3435185185198,
+      "held": 7,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 50.31203703703828,
+      "held": 7,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 50.362268518519805,
+      "held": 7,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 50.38333333333464,
+      "held": 7,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "dev6-mobile/moving/nominal/all": {
+    "parent": {
+      "n": 36,
+      "mean_s": 35.82355324074074,
+      "held": 21,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 36,
+      "mean_s": 35.81302083333333,
+      "held": 21,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 1
+    },
+    "635953": {
+      "n": 36,
+      "mean_s": 39.0265625,
+      "held": 23,
+      "low_latches": 0,
+      "gained": 2,
+      "lost": 0
+    },
+    "818897": {
+      "n": 36,
+      "mean_s": 37.41765046296297,
+      "held": 22,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 0
+    }
+  },
+  "dev6-mobile/moving/nominal/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 21.162037037037045,
+      "held": 3,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 21.200000000000006,
+      "held": 3,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 1
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 27.573842592592598,
+      "held": 4,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 27.58032407407408,
+      "held": 4,
+      "low_latches": 0,
+      "gained": 1,
+      "lost": 0
+    }
+  },
+  "dev6-mobile/moving/weak-smooth/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 40.50115740740742,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 40.51111111111112,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 40.48472222222223,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 40.50115740740742,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "dev6-mobile/moving/weak-chord/right": {
+    "parent": {
+      "n": 9,
+      "mean_s": 40.503009259259265,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "434791": {
+      "n": 9,
+      "mean_s": 40.51319444444445,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "635953": {
+      "n": 9,
+      "mean_s": 40.48449074074075,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "818897": {
+      "n": 9,
+      "mean_s": 40.503009259259265,
+      "held": 6,
+      "low_latches": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  }
+}

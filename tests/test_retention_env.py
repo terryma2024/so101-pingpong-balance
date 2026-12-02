@@ -87,6 +87,30 @@ class MovingFanTest(unittest.TestCase):
             )
             np.testing.assert_allclose(estimated, inner, atol=1.0e-9)
 
+    def test_relief_factor_preserves_grade_and_places_ball_on_updated_surface(self):
+        env = self.env
+        options = {
+            "group": "combined",
+            "profile": "right-low",
+            "profile_scale": 0.8,
+            "lateral_grade_offset": 0.35,
+            "start_mm": [0, 0],
+            "shape": [0, 0, 0],
+        }
+        env.reset(seed=37, options=options)
+        grade = env.grade.copy()
+        field = env.m.hfield_data.copy()
+        q = slice(env.ball_qadr, env.ball_qadr + 3)
+        ball = env.d.qpos[q].copy()
+        env.reset(seed=37, options=dict(options, profile_relief_factor=0.5))
+        np.testing.assert_array_equal(env.grade, grade)
+        np.testing.assert_allclose(
+            env.m.hfield_data - 0.5, (field - 0.5) / 2, atol=1e-7
+        )
+        # The measured centre is 1 mm above the outer plane before placement scaling.
+        normal = env.blade_frame()[1]
+        np.testing.assert_allclose(env.d.qpos[q] - ball, -0.0004 * normal, atol=1e-12)
+
     def test_chord_profile_preserves_ruler_points_and_outer_collar(self):
         from sim.retention_surface import measured_profile
 

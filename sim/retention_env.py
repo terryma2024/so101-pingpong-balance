@@ -177,6 +177,8 @@ class RetentionEnv(BalanceEnv):
         self.shape = tuple(
             opt.get("shape", (amp, rng.uniform(-np.pi, np.pi), rng.uniform(-0.3, 1.0)))
         )
+        # The ruler constrains the outer tilt independently of interior relief.
+        relief_scale = self.profile_scale * float(opt.get("profile_relief_factor", 1.0))
         chord_fraction = float(opt.get("chord_fraction", 0.0))
         set_shape(
             m,
@@ -184,7 +186,7 @@ class RetentionEnv(BalanceEnv):
             self.curved,
             *self.shape,
             self.profile,
-            self.profile_scale,
+            relief_scale,
             self.flip,
             chord_fraction,
         )
@@ -224,7 +226,7 @@ class RetentionEnv(BalanceEnv):
         dh = surface_height(*(start / 1000), *self.shape)
         if self.profile:
             dh += (
-                self.profile_scale
+                relief_scale
                 * measured_profile(
                     self.profile,
                     start[0] * self.flip / 1000,

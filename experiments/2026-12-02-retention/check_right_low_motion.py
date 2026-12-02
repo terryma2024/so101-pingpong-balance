@@ -12,9 +12,15 @@ from sim.retention_env import RetentionEnv
 from sim.retention_surface import measured_profile
 
 
-def extract(directory):
-    checks = json.loads((directory / "velocity-check.json").read_text())["trials"]
-    meta = json.loads((directory / "lateral-comparison.json").read_text())["trials"]
+def extract(directory, *, side_review=False):
+    if side_review:
+        meta = json.loads((directory / "paired-release-analysis.json").read_text())[
+            "trials"
+        ]
+        checks = meta
+    else:
+        checks = json.loads((directory / "velocity-check.json").read_text())["trials"]
+        meta = json.loads((directory / "lateral-comparison.json").read_text())["trials"]
     clips = []
     for trial, check in zip(meta, checks, strict=True):
         repeat = trial["repeat"]
@@ -24,6 +30,13 @@ def extract(directory):
             np.load(folder / "capture.npz") as cap,
         ):
             ids = check["wrist_frames"]
+            if side_review:
+                since_enter = cap["wrist_host_s"] - cap["manual_done_host_s"]
+                ids = [
+                    i
+                    for i in ids
+                    if since_enter[i] >= max(trial["release_rel_enter_s"])
+                ]
             det = cap["det"][ids]
             if repeat != check["repeat"] or not np.all(det[:, 3] > 0):
                 raise ValueError("capture does not match the reviewed frame list")
@@ -68,12 +81,13 @@ def predict(env, opt, v, times):
 
 def compare(env, clip, shape, contact, spin, count, relief_scale):
     t, xy = np.array(clip["time_s"]), np.array(clip["xy_mm"])
-    chord = float(shape == "right-low-chord")
-    grade, _ = measured_profile("right-low", 0, 0)
+    measured = clip.get("measured_profile", "right-low")
+    chord = float(shape == measured + "-chord")
+    grade, _ = measured_profile(measured, 0, 0)
     opt = {
         "group": "warp",
         "joints_deg": clip["joints_deg"],
-        "profile": "right-low" if shape else None,
+        "profile": measured if shape else None,
         "chord_fraction": chord,
         "profile_scale": relief_scale,
         "shape": [0, 0, 0],
