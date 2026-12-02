@@ -1,0 +1,2322 @@
+[
+  {
+    "case": "dev-00-0000",
+    "group": "nominal",
+    "moving": false,
+    "local_slope_deg": [
+      -0.0628378818343017,
+      -0.960310872430914
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-00-0001",
+    "group": "nominal",
+    "moving": false,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-00-0002",
+    "group": "nominal",
+    "moving": false,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-00-0003",
+    "group": "nominal",
+    "moving": false,
+    "local_slope_deg": [
+      -0.15062564997514294,
+      -1.0526839489456565
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-00-0004",
+    "group": "nominal",
+    "moving": false,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-00-0005",
+    "group": "nominal",
+    "moving": false,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-00-0006",
+    "group": "nominal",
+    "moving": false,
+    "local_slope_deg": [
+      -0.19726893009665047,
+      -1.004323743704055
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-00-0007",
+    "group": "nominal",
+    "moving": false,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-01-0000",
+    "group": "nominal",
+    "moving": true,
+    "local_slope_deg": [
+      0.02738051496578159,
+      -1.2431524287933275
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-01-0001",
+    "group": "nominal",
+    "moving": true,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-01-0002",
+    "group": "nominal",
+    "moving": true,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-01-0003",
+    "group": "nominal",
+    "moving": true,
+    "local_slope_deg": [
+      0.16954114161579323,
+      -1.0955384374581871
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-01-0004",
+    "group": "nominal",
+    "moving": true,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-01-0005",
+    "group": "nominal",
+    "moving": true,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-01-0006",
+    "group": "nominal",
+    "moving": true,
+    "local_slope_deg": [
+      -0.06726025124443738,
+      -1.1755794036150935
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-01-0007",
+    "group": "nominal",
+    "moving": true,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-02-0000",
+    "group": "repeatability",
+    "moving": false,
+    "local_slope_deg": [
+      -0.14698570148720091,
+      -1.1277102326947963
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-02-0001",
+    "group": "repeatability",
+    "moving": false,
+    "local_slope_deg": [
+      -0.005422537011759099,
+      -0.3558597815037026
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-02-0002",
+    "group": "repeatability",
+    "moving": false,
+    "local_slope_deg": [
+      -0.19765449580958128,
+      -0.06856529198636763
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-02-0003",
+    "group": "repeatability",
+    "moving": false,
+    "local_slope_deg": [
+      0.14043632093072098,
+      -1.0947865171252749
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-02-0004",
+    "group": "repeatability",
+    "moving": false,
+    "local_slope_deg": [
+      0.2905121961791304,
+      -0.14614310594722812
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-02-0005",
+    "group": "repeatability",
+    "moving": false,
+    "local_slope_deg": [
+      0.046358119747131055,
+      -0.5563710341213235
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-02-0006",
+    "group": "repeatability",
+    "moving": false,
+    "local_slope_deg": [
+      0.10289745535976688,
+      -0.8792471638215984
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-02-0007",
+    "group": "repeatability",
+    "moving": false,
+    "local_slope_deg": [
+      0.20953038315418154,
+      -0.08295043604130214
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-03-0000",
+    "group": "repeatability",
+    "moving": true,
+    "local_slope_deg": [
+      -0.2158437373257756,
+      -1.2186771735971016
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-03-0001",
+    "group": "repeatability",
+    "moving": true,
+    "local_slope_deg": [
+      0.06369438908270786,
+      -0.11424004822344382
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-03-0002",
+    "group": "repeatability",
+    "moving": true,
+    "local_slope_deg": [
+      0.08064457086132876,
+      -0.5748131725166201
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-03-0003",
+    "group": "repeatability",
+    "moving": true,
+    "local_slope_deg": [
+      -0.17744395447905476,
+      -1.294755927115698
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-03-0004",
+    "group": "repeatability",
+    "moving": true,
+    "local_slope_deg": [
+      -0.06542083530246914,
+      -0.4058325308145656
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-03-0005",
+    "group": "repeatability",
+    "moving": true,
+    "local_slope_deg": [
+      -0.23234052515050255,
+      -0.5302203282963539
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-03-0006",
+    "group": "repeatability",
+    "moving": true,
+    "local_slope_deg": [
+      -0.08964879901177666,
+      -0.999465926433494
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-03-0007",
+    "group": "repeatability",
+    "moving": true,
+    "local_slope_deg": [
+      0.08950497661900275,
+      -0.5692519647054911
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-04-0000",
+    "group": "warp",
+    "moving": false,
+    "local_slope_deg": [
+      -2.024957130140084,
+      -1.5736701438814595
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-04-0001",
+    "group": "warp",
+    "moving": false,
+    "local_slope_deg": [
+      -1.4155124846704166,
+      -0.985609721608435
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-04-0002",
+    "group": "warp",
+    "moving": false,
+    "local_slope_deg": [
+      -1.0976559780410493,
+      0.6174267646610738
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-04-0003",
+    "group": "warp",
+    "moving": false,
+    "local_slope_deg": [
+      -1.7338886090509662,
+      -1.3916206778751699
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-04-0004",
+    "group": "warp",
+    "moving": false,
+    "local_slope_deg": [
+      -1.5014376230749662,
+      -1.090536851812004
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-04-0005",
+    "group": "warp",
+    "moving": false,
+    "local_slope_deg": [
+      0.3766323834430733,
+      0.7085353680605259
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-04-0006",
+    "group": "warp",
+    "moving": false,
+    "local_slope_deg": [
+      -0.8591838903826239,
+      -1.0618763511816054
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-04-0007",
+    "group": "warp",
+    "moving": false,
+    "local_slope_deg": [
+      -0.8982577536803734,
+      -0.8445660678576868
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-05-0000",
+    "group": "warp",
+    "moving": true,
+    "local_slope_deg": [
+      -0.9283064739101214,
+      -7.806761419119224
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-05-0001",
+    "group": "warp",
+    "moving": true,
+    "local_slope_deg": [
+      -2.7215763095766805,
+      -1.5193576124555306
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-05-0002",
+    "group": "warp",
+    "moving": true,
+    "local_slope_deg": [
+      0.01846237296894597,
+      -0.34096914381108995
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-05-0003",
+    "group": "warp",
+    "moving": true,
+    "local_slope_deg": [
+      -1.5809226085154848,
+      -1.1660276818863697
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-05-0004",
+    "group": "warp",
+    "moving": true,
+    "local_slope_deg": [
+      -1.4297309628376467,
+      -0.5448008346233802
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-05-0005",
+    "group": "warp",
+    "moving": true,
+    "local_slope_deg": [
+      -0.13138534349715594,
+      -0.3074018089288627
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-05-0006",
+    "group": "warp",
+    "moving": true,
+    "local_slope_deg": [
+      -2.061774569075945,
+      -1.7719604408337915
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-05-0007",
+    "group": "warp",
+    "moving": true,
+    "local_slope_deg": [
+      -3.3775584933556044,
+      -1.214542782135535
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-06-0000",
+    "group": "slippery",
+    "moving": false,
+    "local_slope_deg": [
+      -0.10895983928999643,
+      -1.1124635065488708
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-06-0001",
+    "group": "slippery",
+    "moving": false,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-06-0002",
+    "group": "slippery",
+    "moving": false,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-06-0003",
+    "group": "slippery",
+    "moving": false,
+    "local_slope_deg": [
+      -0.08761331459556113,
+      -1.0176143488170626
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-06-0004",
+    "group": "slippery",
+    "moving": false,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-06-0005",
+    "group": "slippery",
+    "moving": false,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-06-0006",
+    "group": "slippery",
+    "moving": false,
+    "local_slope_deg": [
+      0.11471421542928725,
+      -0.9523748728562733
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-06-0007",
+    "group": "slippery",
+    "moving": false,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-07-0000",
+    "group": "slippery",
+    "moving": true,
+    "local_slope_deg": [
+      0.12229070900272836,
+      -0.9462861625139196
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-07-0001",
+    "group": "slippery",
+    "moving": true,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-07-0002",
+    "group": "slippery",
+    "moving": true,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-07-0003",
+    "group": "slippery",
+    "moving": true,
+    "local_slope_deg": [
+      -0.2047972610959757,
+      -1.1499713832859149
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-07-0004",
+    "group": "slippery",
+    "moving": true,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-07-0005",
+    "group": "slippery",
+    "moving": true,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-07-0006",
+    "group": "slippery",
+    "moving": true,
+    "local_slope_deg": [
+      -0.058725905228801306,
+      -1.1062983578531183
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-07-0007",
+    "group": "slippery",
+    "moving": true,
+    "local_slope_deg": [
+      0.0,
+      -0.28296120716382855
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-08-0000",
+    "group": "combined",
+    "moving": false,
+    "local_slope_deg": [
+      -2.3460045310546906,
+      -7.883754697177164
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-08-0001",
+    "group": "combined",
+    "moving": false,
+    "local_slope_deg": [
+      -2.440513336049686,
+      -0.6153197513849816
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-08-0002",
+    "group": "combined",
+    "moving": false,
+    "local_slope_deg": [
+      0.23844262948793754,
+      -0.04115122483989018
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-08-0003",
+    "group": "combined",
+    "moving": false,
+    "local_slope_deg": [
+      -1.3488696067210129,
+      -1.5041456120316903
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-08-0004",
+    "group": "combined",
+    "moving": false,
+    "local_slope_deg": [
+      -1.1587172674419968,
+      -1.4094491504178834
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-08-0005",
+    "group": "combined",
+    "moving": false,
+    "local_slope_deg": [
+      -0.2720077678016476,
+      -0.00017602133563194983
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-08-0006",
+    "group": "combined",
+    "moving": false,
+    "local_slope_deg": [
+      -1.519687627153673,
+      -5.703103008534353
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-08-0007",
+    "group": "combined",
+    "moving": false,
+    "local_slope_deg": [
+      -1.555970638765966,
+      -1.4516956477809255
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-09-0000",
+    "group": "combined",
+    "moving": true,
+    "local_slope_deg": [
+      -2.2732050560159434,
+      0.2219374004153722
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-09-0001",
+    "group": "combined",
+    "moving": true,
+    "local_slope_deg": [
+      -0.6768736391441909,
+      -1.1992993733900854
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-09-0002",
+    "group": "combined",
+    "moving": true,
+    "local_slope_deg": [
+      0.043371327362600125,
+      -0.7539529665117922
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-09-0003",
+    "group": "combined",
+    "moving": true,
+    "local_slope_deg": [
+      -3.305404174316266,
+      -0.2066767663226625
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-09-0004",
+    "group": "combined",
+    "moving": true,
+    "local_slope_deg": [
+      -3.1727828920630867,
+      -1.580827730706143
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-09-0005",
+    "group": "combined",
+    "moving": true,
+    "local_slope_deg": [
+      -0.04002305323828314,
+      -0.29405346933943904
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  },
+  {
+    "case": "dev-09-0006",
+    "group": "combined",
+    "moving": true,
+    "local_slope_deg": [
+      -1.7092038737018818,
+      -1.813522889738266
+    ],
+    "encoder_roll_delta_deg": [
+      -0.5274725274725276,
+      1.0549450549450552
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2089,
+      2344
+    ]
+  },
+  {
+    "case": "dev-09-0007",
+    "group": "combined",
+    "moving": true,
+    "local_slope_deg": [
+      -1.2614927049206375,
+      -1.3680342231121545
+    ],
+    "encoder_roll_delta_deg": [
+      -0.6153846153846155,
+      0.9670329670329672
+    ],
+    "encoder_pitch_delta_deg": [
+      -0.08791208791208792,
+      0.8791208791208792
+    ],
+    "roll_counts": [
+      2083,
+      2101
+    ],
+    "pitch_counts": [
+      2343,
+      2354
+    ],
+    "start_counts": [
+      2090,
+      2344
+    ]
+  }
+]

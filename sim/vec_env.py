@@ -18,8 +18,12 @@ def _worker(conn, env_kwargs, seeds, retention=False):
 
     if retention:
         from sim.retention_env import RetentionEnv
+        env_class = RetentionEnv
+        if env_kwargs.get("motion_residual"):
+            from sim.retention_residual import ResidualEnv
+            env_class = ResidualEnv
         envs = [
-            RetentionEnv(
+            env_class(
                 measured_domain=env_kwargs.get("measured_domain", False),
                 mirrored_profiles=env_kwargs.get("mirrored_profiles", False),
             )

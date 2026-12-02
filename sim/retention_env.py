@@ -134,7 +134,7 @@ class RetentionEnv(BalanceEnv):
         self.start = raw.copy()
         self.enc = raw.astype(float)
         self.plateau = self.enc.copy()
-        self.goal = np.array([2093, 2319])
+        self.goal = np.array(opt.get("hold_counts", [2093, 2319]), dtype=int)
         self.pars = self.motor.copy()
         if error:
             # Residual variations bracket historical roll/pitch fits; fixed throughout this placement.
@@ -160,7 +160,8 @@ class RetentionEnv(BalanceEnv):
             measured_grade, _ = measured_profile(self.profile, 0.0, 0.0)
             measured_grade[0] *= self.flip
             grade += self.profile_scale * (measured_grade - np.array([0.0, -0.28]))
-        self.grade = np.array(opt.get("grade_deg", grade))
+        self.grade = np.array(opt.get("grade_deg", grade), dtype=float)
+        self.grade[0] += opt.get("lateral_grade_offset", 0.0)
         self.contact_model = Contact(
             rng.uniform(0.04, 0.065) if slippery else rng.uniform(0.08, 0.16),
             rng.uniform(0.00030, 0.00035)
@@ -245,7 +246,11 @@ class RetentionEnv(BalanceEnv):
         self.nudge_state = None
         self.occlusion = opt.get("occlusion")
         self.first_true_guard = self.stop_time = None
-        self.hold_reason = None
+        self.hold_reason = (
+            "launch_window"
+            if np.any(self.goal < [2076, 2314]) or np.any(self.goal > [2106, 2354])
+            else None
+        )
         self.guard_s = self.fall_s = None
         self.last_support = self.last_contact_xy = None
         curriculum_horizon = (
@@ -265,6 +270,8 @@ class RetentionEnv(BalanceEnv):
         self.est_v = np.zeros(2)
         self.tick = 0
         self._observe()
+        if self.hold_reason is not None:
+            self.stop_time = 0.0
         return self.obs(), {}
 
     def _observe(self):
@@ -329,6 +336,16 @@ class RetentionEnv(BalanceEnv):
             floor |= other == self.floor_geom
         return supported, floor
 
+    def _wrist_motion(self, new_goal):
+        pos, neg, sp, sn, rate = self.pars
+        gap = new_goal - self.plateau
+        self.plateau = np.where(
+            gap >= pos,
+            new_goal - sp,
+            np.where(gap <= -neg, new_goal + sn, self.plateau),
+        )
+        return rate * (self.plateau - self.enc)
+
     def step(self, action):
         m, d = self.m, self.d
         change = np.rint(2 * np.clip(action, -1, 1)).astype(int)
@@ -349,14 +366,7 @@ class RetentionEnv(BalanceEnv):
             new_goal = self.goal
         self.actions.append((new_goal - self.goal) * 0.5)
         self.goal = new_goal
-        pos, neg, sp, sn, rate = self.pars
-        gap = new_goal - self.plateau
-        self.plateau = np.where(
-            gap >= pos,
-            new_goal - sp,
-            np.where(gap <= -neg, new_goal + sn, self.plateau),
-        )
-        movement = rate * (self.plateau - self.enc)
+        movement = self._wrist_motion(new_goal)
         axes = self.v_adr[[4, 3]]
         d.qpos[self.q_adr] = self.q0
         d.qpos[self.q_adr[[4, 3]]] += COUNT * (self.enc - self.start)

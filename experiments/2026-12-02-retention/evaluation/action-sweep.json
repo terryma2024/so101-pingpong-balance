@@ -1,0 +1,75 @@
+{
+  "nominal/rest": {
+    "n": 8,
+    "any_target_retained_8s": 8,
+    "no_target_retained": []
+  },
+  "nominal/moving": {
+    "n": 8,
+    "any_target_retained_8s": 6,
+    "no_target_retained": [
+      "dev-01-0000",
+      "dev-01-0006"
+    ]
+  },
+  "repeatability/rest": {
+    "n": 8,
+    "any_target_retained_8s": 8,
+    "no_target_retained": []
+  },
+  "repeatability/moving": {
+    "n": 8,
+    "any_target_retained_8s": 6,
+    "no_target_retained": [
+      "dev-03-0000",
+      "dev-03-0003"
+    ]
+  },
+  "warp/rest": {
+    "n": 8,
+    "any_target_retained_8s": 7,
+    "no_target_retained": [
+      "dev-04-0004"
+    ]
+  },
+  "warp/moving": {
+    "n": 8,
+    "any_target_retained_8s": 5,
+    "no_target_retained": [
+      "dev-05-0000",
+      "dev-05-0001",
+      "dev-05-0007"
+    ]
+  },
+  "slippery/rest": {
+    "n": 8,
+    "any_target_retained_8s": 8,
+    "no_target_retained": []
+  },
+  "slippery/moving": {
+    "n": 8,
+    "any_target_retained_8s": 6,
+    "no_target_retained": [
+      "dev-07-0000",
+      "dev-07-0006"
+    ]
+  },
+  "combined/rest": {
+    "n": 8,
+    "any_target_retained_8s": 5,
+    "no_target_retained": [
+      "dev-08-0000",
+      "dev-08-0001",
+      "dev-08-0007"
+    ]
+  },
+  "combined/moving": {
+    "n": 8,
+    "any_target_retained_8s": 5,
+    "no_target_retained": [
+      "dev-09-0000",
+      "dev-09-0004",
+      "dev-09-0007"
+    ]
+  }
+}

@@ -131,6 +131,45 @@ class MovingFanTest(unittest.TestCase):
         env._observe()
         self.assertEqual(env.guard_s, 0.0)
 
+    def test_archived_pose_outside_current_window_keeps_its_hold_target(self):
+        self.run_case(
+            {
+                "group": "nominal",
+                "hold_counts": [2066, 2320],
+                "start_counts": [2074, 2353],
+                "horizon": 0.3,
+            },
+            lambda k: [1.0, 1.0],
+        )
+        self.assertEqual(self.env.hold_reason, "launch_window")
+        self.assertEqual(self.env.stop_time, 0.0)
+        np.testing.assert_array_equal(self.env.goal, [2066, 2320])
+
+    def test_residual_quiet_preload_takes_up_slack_without_encoder_motion(self):
+        from sim.retention_contact import Contact
+        from sim.retention_residual import ResidualEnv
+
+        env = ResidualEnv()
+        try:
+            env.reset(
+                seed=7,
+                options={
+                    "group": "nominal",
+                    "start_mm": [0.0, 0.0],
+                    "velocity_mm_s": [0.0, 0.0],
+                    "grade_deg": [0.0, 0.0],
+                    "lateral_grade_offset": 0.0,
+                    "contact": Contact(0.08, 0.0003, 0.0008),
+                    "horizon": 1.0,
+                },
+            )
+            for _ in range(30):
+                env.step([1.0, 1.0])
+            np.testing.assert_array_equal(env.enc, env.start)
+            np.testing.assert_array_equal(env.goal, [2093, env.start[1] - 2])
+        finally:
+            env.close()
+
     def test_airborne_at_deadline_lands_back_on_fan(self):
         env = self.env
         env.reset(

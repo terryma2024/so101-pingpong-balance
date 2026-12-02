@@ -36,6 +36,7 @@ def main():
     p.add_argument("--steps", type=int, default=128, help="steps per env per iteration")
     p.add_argument("--brake-prior", action="store_true", help="initialize the retention actor from archived speed-brake decisions")
     p.add_argument("--measured-domain", action="store_true", help="include measured seven-point fan profiles in retention training")
+    p.add_argument("--motion-residual", action="store_true", help="PPO adjustments to the speed brake with uncertain breakaway")
     p.add_argument("--retention", action="store_true", help="two-wrist physical fan retention task")
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--envs-per-worker", type=int, default=4)
@@ -93,7 +94,11 @@ def main():
                             session_elbow_bias=True) if a.session_center else {}
     if a.brake_prior and not (a.retention and a.measured_domain):
         p.error("--brake-prior requires --retention --measured-domain")
-    if a.brake_prior:
+    if a.motion_residual:
+        if not (a.retention and a.measured_domain) or a.brake_prior:
+            p.error("--motion-residual requires --retention --measured-domain without --brake-prior")
+        session_settings["motion_residual"] = True
+    if a.brake_prior or a.motion_residual:
         session_settings["mirrored_profiles"] = True
     if a.measured_domain:
         if not a.retention:

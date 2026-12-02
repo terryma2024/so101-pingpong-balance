@@ -14,8 +14,20 @@ import numpy as np
 
 from sim.retention_contact import Contact
 from sim.retention_env import DATA, GROUPS, RetentionEnv
+from sim.retention_feedback import INITIAL, Feedback
+from sim.retention_residual import residual_increment
 
-SPLITS = {"dev": 203100, "test": 910700, "stress": 713900}
+SPLITS = {
+    "dev": 203100,
+    "test": 910700,
+    "stress": 713900,
+    "dev2": 542831,
+    "test2": 496123,
+    "stress2": 360271,
+    "dev3": 381629,
+    "test3": 804217,
+    "mobile3": 827319,
+}
 DIRECTIONS = np.arange(8) * np.pi / 4
 
 
@@ -93,7 +105,15 @@ def cases(split, per_cell, horizon, measured_domain=False):
                         # measured relief and geometrically generated relief in each test cell.
                         profiles = (
                             ["left-low", "tip-low", "right-low", None]
-                            if split in ("test", "stress")
+                            if split
+                            in (
+                                "test",
+                                "stress",
+                                "test2",
+                                "stress2",
+                                "test3",
+                                "mobile3",
+                            )
                             else ["tip-low", "right-low", None]
                         )
                         opt["profile"] = profiles[k % len(profiles)]
@@ -109,7 +129,7 @@ def cases(split, per_cell, horizon, measured_domain=False):
                         if group in ("repeatability", "combined")
                         else [1.0, 1.0]
                     )
-                if split == "stress":
+                if split in ("stress", "stress2"):
                     opt["slip_patch"] = [
                         float(xy[0] + r.uniform(-12, 12)),
                         float(xy[1] + r.uniform(-12, 12)),
@@ -127,37 +147,56 @@ def cases(split, per_cell, horizon, measured_domain=False):
                         opt["motor_rate_factor"] = [0.65, 0.65]
                         if group in ("warp", "combined"):
                             opt["profile_scale"] = 1.25
+                threshold = 0.0008
+                if split == "mobile3" or (split == "dev3" and k % 2 == 0):
+                    drag, threshold, offset = (
+                        (0.00020, 0.00035, 0.0),
+                        (0.00030, 0.00045, 0.35),
+                    )[(k // 2) % 2]
+                    mu = [0.04, 0.08][(k // 4) % 2]
+                    opt["lateral_grade_offset"] = offset
                 yield {
                     "id": f"{split}-{cell:02d}-{k:04d}",
                     "seed": seed,
                     "group": group,
                     "moving": moving,
                     "family": family,
-                    "contact": [mu, drag, 0.0008],
+                    "contact": [mu, drag, threshold],
                     "options": opt,
                 }
 
 
 def init_worker(controllers):
-    global ENV, POLICIES, BRAKE
+    global ENV, POLICIES, BRAKE, RESIDUALS
     sys.path.insert(0, str(DATA))
     from retention_screen import brake_target
 
     BRAKE = brake_target
     ENV = RetentionEnv()
     POLICIES = {}
-    if controllers:
+    RESIDUALS = set()
+    checkpoints = []
+    for label, path in controllers:
+        if Path(path).suffix == ".json":
+            config = json.loads(Path(path).read_text())
+            if config["kind"] != "retention-feedback-v1":
+                raise ValueError(f"unrecognized policy: {path}")
+            POLICIES[label] = np.array(config["parameters"])
+        else:
+            checkpoints.append((label, path))
+    if checkpoints:
         import torch
 
         torch.set_num_threads(1)
         from sim.ppo import ActorCritic
         from sim.retention_env import OBS_DIM
 
-        for label, path in controllers:
+        for label, path in checkpoints:
             model = ActorCritic(OBS_DIM, 2)
-            model.load_state_dict(
-                torch.load(path, map_location="cpu", weights_only=True)["model"]
-            )
+            checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+            model.load_state_dict(checkpoint["model"])
+            if checkpoint.get("args", {}).get("motion_residual"):
+                RESIDUALS.add(label)
             # Numpy inference avoids distribution construction on every simulated frame.
             POLICIES[label] = [
                 (layer.weight.detach().numpy(), layer.bias.detach().numpy())
@@ -171,6 +210,9 @@ def run_one(task, trace=None):
     env = ENV
     opt = dict(case["options"], contact=Contact(*case["contact"]))
     obs, _ = env.reset(seed=case["seed"], options=opt)
+    policy = POLICIES.get(label)
+    feedback = Feedback(policy) if isinstance(policy, np.ndarray) else None
+    residual_brake = Feedback(INITIAL) if label in RESIDUALS else None
     started = False
     writes = 0
     while True:
@@ -190,13 +232,17 @@ def run_one(task, trace=None):
                     0.37,
                 )
                 action = np.clip(target - env.goal, -2, 2) / 2
-            elif label in POLICIES:
+            elif feedback is not None:
+                action = feedback.step(obs)
+            elif policy is not None:
                 y = obs
-                layers = POLICIES[label]
+                layers = policy
                 for w, b in layers[:-1]:
                     y = np.tanh(w @ y + b)
                 w, b = layers[-1]
                 action = np.clip(w @ y + b, -1, 1)
+                if residual_brake is not None:
+                    action = residual_increment(obs, action, residual_brake)
         before = env.goal
         obs, _, term, trunc, _ = env.step(action)
         writes += int(np.any(before != env.goal))

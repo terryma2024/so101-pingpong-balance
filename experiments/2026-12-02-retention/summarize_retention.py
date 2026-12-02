@@ -59,12 +59,18 @@ def comparison(cells, reference, primary, tau, seed=0):
 
 
 def summarize(files, primary, replicas, per_cell):
+    if len(replicas) != 2 or len({primary, *replicas, "fixed", "rule"}) != 5:
+        raise ValueError(
+            "formal evaluation requires three independent policy labels and two baselines"
+        )
     rows = {}
     horizons = {}
     expected_cases = None
     for path in files:
         manifest = json.loads(path.with_suffix(".manifest.json").read_text())
         scenarios = {r["id"]: r for r in manifest["cases"]}
+        if len(scenarios) != len(manifest["cases"]):
+            raise ValueError("duplicate release ID in manifest")
         if expected_cases is None:
             expected_cases = scenarios
         elif set(scenarios) != set(expected_cases):
@@ -80,12 +86,18 @@ def summarize(files, primary, replicas, per_cell):
             if cid not in scenarios or p not in manifest["labels"] or (cid, p) in rows:
                 raise ValueError(f"unexpected/duplicate {cid}/{p}")
             h = scenarios[cid]["options"]["horizon"]
+            if p in horizons and horizons[p] != h:
+                raise ValueError("mixed observation horizons within a controller")
             if not 0 <= r["time_s"] <= h or (r["censored"] and r["time_s"] != h):
                 raise ValueError("invalid duration/censor flag")
             rows[cid, p] = r
             horizons[p] = h
     cells = {}
     policies = ["fixed", "rule", primary, *replicas]
+    if any(horizons.get(p, 0) < 300 for p in ("fixed", "rule", primary)) or any(
+        horizons.get(p, 0) < 60 for p in replicas
+    ):
+        raise ValueError("incomplete formal observation horizon")
     for cid, case in sorted(expected_cases.items()):
         key = case["group"] + ("/moving" if case["moving"] else "/rest")
         cell = cells.setdefault(key, {p: [] for p in policies})
@@ -94,25 +106,15 @@ def summarize(files, primary, replicas, per_cell):
     if len(cells) != 10 or any(len(c[primary]) != per_cell for c in cells.values()):
         raise ValueError("incomplete cell counts")
     m60 = {k: {p: stats(g, 60) for p, g in c.items()} for k, c in cells.items()}
-    long_ok = all(horizons[p] >= 300 for p in ("fixed", "rule", primary))
-    m300 = (
-        {
-            k: {p: stats(c[p], 300) for p in ("fixed", "rule", primary)}
-            for k, c in cells.items()
-        }
-        if long_ok
-        else {}
-    )
+    m300 = {
+        k: {p: stats(c[p], 300) for p in ("fixed", "rule", primary)}
+        for k, c in cells.items()
+    }
     moving = [c for k, c in cells.items() if k.endswith("/moving")]
     diffs = {p: comparison(moving, p, primary, 60) for p in ("fixed", "rule")}
-    longdiff = (
-        {
-            p: comparison(list(cells.values()), p, primary, 300)
-            for p in ("fixed", "rule")
-        }
-        if long_ok
-        else {}
-    )
+    longdiff = {
+        p: comparison(list(cells.values()), p, primary, 300) for p in ("fixed", "rule")
+    }
     gates = {
         "nominal_static": m60["nominal/rest"][primary]["rate"] >= 0.95,
         "moving_over_fixed": diffs["fixed"]["ci95"][0] > 0,
@@ -128,10 +130,7 @@ def summarize(files, primary, replicas, per_cell):
             m60[k][primary]["worst_decile_s"]
             >= max(m60[k][p]["worst_decile_s"] for p in ("fixed", "rule")) - 2.0
         )
-    if long_ok:
-        gates["long_over_baselines"] = all(
-            d["estimate"] >= 0 for d in longdiff.values()
-        )
+    gates["long_over_baselines"] = all(d["estimate"] >= 0 for d in longdiff.values())
     return {
         "primary": primary,
         "per_cell": per_cell,
