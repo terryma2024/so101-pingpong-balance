@@ -32,6 +32,13 @@ from sim.retention_pulse import (
 )
 
 
+class FixedWrist:
+    started = None
+
+    def step(self, obs):
+        return (0, 0)
+
+
 def init(launch=False, robust=False):
     global env, controller_type
     controller_type = (

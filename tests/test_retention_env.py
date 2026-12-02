@@ -90,6 +90,53 @@ class MovingFanTest(unittest.TestCase):
         env.reset(seed=7, options=opt)
         self.assertEqual(env.support_ids, set(env.flat))
 
+    def test_asymmetric_interior_anchors_rim_and_places_ball_on_field(self):
+        from sim.retention_surface import RELIEF, surface_height
+
+        e = self.env
+        opt = {"group": "nominal", "shape": [0, 0, 0], "start_mm": [20, -10]}
+        e.reset(seed=17, options=opt)
+        b = e.ball_qadr
+        original = e.d.qpos[b : b + 3].copy()
+        coeff = [0.00032, -0.00016]
+        e.reset(seed=17, options=dict(opt, interior_tilt_m=coeff))
+        field = e.m.hfield_data.reshape(25, 25)
+        self.assertEqual(e.support_ids, set(e.curved))
+        np.testing.assert_allclose(field[[0, -1]], 0.5)
+        np.testing.assert_allclose(field[:, [0, -1]], 0.5)
+        self.assertEqual(field[12, 12], 0.5)
+        dh = surface_height(0.020, -0.010, 0, 0, 0, interior_tilt=coeff)
+        self.assertAlmostEqual(dh, (field[10, 16] - 0.5) * 2 * RELIEF, places=9)
+        np.testing.assert_allclose(
+            e.d.qpos[b : b + 3] - original, e.blade_frame()[1] * dh, atol=1e-12
+        )
+        with self.assertRaisesRegex(ValueError, "two finite"):
+            e.reset(seed=17, options=dict(opt, interior_tilt_m=[1]))
+        e.reset(seed=17, options=dict(opt, interior_tilt_m=[0, 0]))
+        self.assertEqual(e.support_ids, set(e.flat))
+
+    def test_local_height_correction_matches_release_and_mesh_grid(self):
+        from sim.retention_surface import RELIEF, surface_height
+
+        e = self.env
+        opt = {"group": "nominal", "shape": [0, 0, 0], "start_mm": [-30, 15]}
+        e.reset(seed=81, options=opt)
+        b = e.ball_qadr
+        pos = e.d.qpos[b : b + 3].copy()
+        coeff = [0.00021, 0, 0, 0, -0.00013, 0, 0, 0, 0.00019]
+        e.reset(seed=81, options=dict(opt, local_relief_m=coeff))
+        self.assertEqual(e.support_ids, set(e.curved))
+        field = e.m.hfield_data.reshape(25, 25)
+        dh = surface_height(-0.030, 0.015, 0, 0, 0, local_relief=coeff)
+        self.assertAlmostEqual((field[15, 6] - 0.5) * 2 * RELIEF, dh, places=9)
+        np.testing.assert_allclose(
+            e.d.qpos[b : b + 3] - pos, e.blade_frame()[1] * dh, atol=1e-12
+        )
+        self.assertEqual(field[12, 12], 0.5)
+        self.assertEqual(field[0, 15], 0.5)
+        with self.assertRaisesRegex(ValueError, "nine finite"):
+            e.reset(seed=81, options=dict(opt, local_relief_m=[0] * 8))
+
     def test_measured_profiles_reproduce_transverse_heights(self):
         from sim.retention_surface import TRANSECTS, measured_profile
 

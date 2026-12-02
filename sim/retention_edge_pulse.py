@@ -25,6 +25,20 @@ class EdgePulseFeedback:
         self.require_motion_frames = config.get("require_motion_frames", False)
         self.frames = deque(maxlen=6)
         self.frame_tick = 0
+        self.roll_projection = config.get("projected_roll")
+        self.roll_motion = None
+        if self.roll_projection is not None:
+            params = np.asarray(self.roll_projection, dtype=float)
+            if (
+                params.shape != (4,)
+                or not np.isfinite(params).all()
+                or params[0] < 0
+                or not 0 <= params[3] < 40
+            ):
+                raise ValueError(
+                    "invalid projected-roll horizon, gain, bias or activation radius"
+                )
+            self.roll_projection = params
         self.prepared_bias = config.get("prepared_bias_scale")
         if self.prepared_bias is not None:
             self.prepared_bias = np.asarray(self.prepared_bias, dtype=float)
@@ -48,6 +62,17 @@ class EdgePulseFeedback:
         self.frame_tick += 1
         if stamp >= -1e-7 and (not self.frames or stamp > self.frames[-1][0] + 1e-5):
             self.frames.append((stamp, obs[:2].astype(float) * 40))
+            if self.roll_projection is not None:
+                self.roll_motion = None
+                if len(self.frames) >= 5:
+                    (t0, p0), (t1, p1), (t2, p2) = (
+                        self.frames[j] for j in (-5, -3, -1)
+                    )
+                    if min(t1 - t0, t2 - t1) >= 0.06 and t2 - t0 <= 0.50:
+                        first = (p1[0] - p0[0]) / (t1 - t0)
+                        last = (p2[0] - p1[0]) / (t2 - t1)
+                        accel = np.clip(2 * (last - first) / (t2 - t0), -160, 160)
+                        self.roll_motion = (last, accel)
 
     def warm(self, obs):
         self.observe(obs)
@@ -89,6 +114,16 @@ class EdgePulseFeedback:
                     self.started = self.tick
                 else:
                     action[1] = np.clip(2315 - goal, -2, 2) / 2
+        if self.roll_motion is not None and obs[9] > 0 and 0 <= obs[8] <= 0.20:
+            horizon, gain, bias, radius = self.roll_projection
+            pos = obs[:2] * 40
+            if np.linalg.norm(pos) >= radius and np.linalg.norm(obs[2:4]) * 80 >= 5:
+                velocity, acceleration = self.roll_motion
+                lead = horizon + obs[8]
+                projected = pos[0] + lead * velocity + 0.5 * lead**2 * acceleration
+                start = 2089 + round(obs[10] * 3)
+                target = np.clip(np.rint(start + bias + gain * projected), 2076, 2106)
+                action[0] = np.clip(target - (start + round(obs[6] * 32)), -2, 2) / 2
         if self.started is not None:
             self.brake.p[10] = self.roll_bias
             if (

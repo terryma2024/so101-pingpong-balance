@@ -58,13 +58,38 @@ def fan_spec():
     )
 
 
-def surface_height(x, y, amplitude, angle, saddle, center_offset=0.0):
+def surface_height(
+    x,
+    y,
+    amplitude,
+    angle,
+    saddle,
+    center_offset=0.0,
+    interior_tilt=None,
+    local_relief=None,
+):
     """Height above nominal top (m). Rim height and slope both match the adjoining annulus."""
     a, b = np.asarray(x) / HALF, np.asarray(y) / HALF
     u = a * np.cos(angle) + b * np.sin(angle)
     v = -a * np.sin(angle) + b * np.cos(angle)
     taper = (np.maximum(0.0, 1 - a * a) * np.maximum(0.0, 1 - b * b)) ** 2
     height = amplitude * taper * (u * u - saddle * v * v) * 5
+    if interior_tilt is not None:
+        tx, ty = interior_tilt
+        height += 3 * taper * (tx * a + ty * b)
+    if local_relief is not None:
+        # Nine local height corrections. All are anchored at the surveyed centre
+        # and meet the annulus with zero height and slope.
+        coords = np.array([-0.5, 0.0, 0.5])
+        cx, cy = np.meshgrid(coords, coords)
+        width = 2 * (0.35**2)
+        weights = np.exp(
+            -((a[..., None, None] - cx) ** 2 + (b[..., None, None] - cy) ** 2) / width
+        )
+        origin = np.exp(-(cx**2 + cy**2) / width)
+        height += taper * np.sum(
+            (weights - origin) * np.asarray(local_relief).reshape(3, 3), axis=(-2, -1)
+        )
     return height + center_offset * taper if center_offset else height
 
 
@@ -80,10 +105,26 @@ def set_shape(
     flip=1,
     chord_fraction=0.0,
     center_offset=0.0,
+    interior_tilt=None,
+    local_relief=None,
 ):
     if not np.isfinite(center_offset):
         raise ValueError("nonfinite fan centre height")
-    flat = amplitude == 0 and measured is None and center_offset == 0
+    if interior_tilt is not None:
+        interior_tilt = np.asarray(interior_tilt, dtype=float)
+        if interior_tilt.shape != (2,) or not np.isfinite(interior_tilt).all():
+            raise ValueError("expected two finite interior tilt coefficients")
+    if local_relief is not None:
+        local_relief = np.asarray(local_relief, dtype=float)
+        if local_relief.shape != (9,) or not np.isfinite(local_relief).all():
+            raise ValueError("expected nine finite local height coefficients")
+    flat = (
+        amplitude == 0
+        and measured is None
+        and center_offset == 0
+        and not np.any(interior_tilt)
+        and not np.any(local_relief)
+    )
     for ids, enabled in ((flat_ids, flat), (curved_ids, not flat)):
         model.geom_contype[ids] = int(enabled)
         model.geom_conaffinity[ids] = int(enabled)
@@ -91,7 +132,9 @@ def set_shape(
         x, y = np.meshgrid(
             np.linspace(-HALF, HALF, GRID), np.linspace(-HALF, HALF, GRID)
         )
-        h = surface_height(x, y, amplitude, angle, saddle, center_offset)
+        h = surface_height(
+            x, y, amplitude, angle, saddle, center_offset, interior_tilt, local_relief
+        )
         if measured:
             h += (
                 measured_scale

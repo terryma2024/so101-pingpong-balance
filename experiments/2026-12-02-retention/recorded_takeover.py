@@ -127,6 +127,8 @@ def prepare_takeover(
             "grade_deg": grade,
             "shape": p[6:9],
             "center_offset_m": p[9] if len(p) > 9 else 0.0,
+            "interior_tilt_m": p[10:12] if len(p) >= 12 else None,
+            "local_relief_m": p[12:] if len(p) > 12 else None,
             "contact": Contact(*p[:4]),
             "horizon": horizon,
             "start_counts": c["motor"],

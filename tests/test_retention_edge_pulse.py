@@ -83,6 +83,32 @@ class EdgePulseTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prepared wrist bias"):
             EdgePulseFeedback(dict(cfg, prepared_bias_scale=[1]))
 
+    def test_projected_roll_uses_distinct_recent_frames_and_respects_pulse_stage(self):
+        cfg = {
+            "parameters": INITIAL.tolist(),
+            "pulse_gate": [10, 0.35, 4, -2],
+            "enabled": False,
+            "projected_roll": [0.2, 1, 3, 8],
+            "roll_during_pulse": [-8, 6],
+        }
+        actor = EdgePulseFeedback(cfg)
+        obs = self.obs()
+        obs[6] = 0
+        for tick in range(13):
+            stamp = (tick // 3) * 0.1
+            obs[8] = tick / 30 - stamp
+            obs[0] = (10 + stamp * 10) / 40
+            obs[9] = 1
+            action = actor.step(obs)
+            if tick < 12:
+                self.assertIsNone(actor.roll_motion)
+        np.testing.assert_allclose(actor.roll_motion, [10, 0], atol=1e-3)
+        self.assertEqual(action[0], 1)
+        actor.started = actor.tick
+        self.assertEqual(actor.step(obs)[0], -1)
+        with self.assertRaisesRegex(ValueError, "projected-roll"):
+            EdgePulseFeedback(dict(cfg, projected_roll=[-0.1, 1, 3, 8]))
+
     def test_disabled_policy_matches_velocity_brake(self):
         actor = self.actor(False)
         base = Feedback(INITIAL)

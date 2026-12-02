@@ -16,14 +16,7 @@ from sim import eval_retention as ev
 from sim.retention_contact import Contact
 from sim.retention_edge_pulse import EdgePulseFeedback
 from sim.retention_mjwarp import WarpRelease
-from sim.train_retention_pulse import finish_batch, outcome
-
-
-class Fixed:
-    started = None
-
-    def step(self, obs):
-        return (0, 0)
+from sim.train_retention_pulse import FixedWrist, finish_batch, outcome
 
 
 def main(out, workers):
@@ -73,7 +66,7 @@ def main(out, workers):
         src.m, src.d = copy(e.m), copy(e.d)
         sources.append(src)
         actors.append(
-            Fixed()
+            FixedWrist()
             if actor == "fixed"
             else EdgePulseFeedback(fitted if actor == "adapted" else cfg)
         )

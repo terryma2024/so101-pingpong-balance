@@ -187,6 +187,8 @@ class RetentionEnv(BalanceEnv):
         relief_scale = self.profile_scale * float(opt.get("profile_relief_factor", 1.0))
         center_offset = float(opt.get("center_offset_m", 0.0))
         chord_fraction = float(opt.get("chord_fraction", 0.0))
+        interior_tilt = opt.get("interior_tilt_m")
+        local_relief = opt.get("local_relief_m")
         set_shape(
             m,
             self.flat,
@@ -197,9 +199,17 @@ class RetentionEnv(BalanceEnv):
             self.flip,
             chord_fraction,
             center_offset,
+            interior_tilt,
+            local_relief,
         )
         self.support_ids = set(
-            self.curved if self.shape[0] or self.profile or center_offset else self.flat
+            self.curved
+            if self.shape[0]
+            or self.profile
+            or center_offset
+            or np.any(interior_tilt)
+            or np.any(local_relief)
+            else self.flat
         )
         m.geom_friction[self.ids, 0] = self.contact_model.sliding
         m.body_quat[self.base] = self.base_quat
@@ -231,7 +241,9 @@ class RetentionEnv(BalanceEnv):
             opt.get("velocity_mm_s", speed * np.array([np.cos(vdir), np.sin(vdir)]))
         )
         self.initial_xy, self.initial_v = start.copy(), v.copy()
-        dh = surface_height(*(start / 1000), *self.shape, center_offset)
+        dh = surface_height(
+            *(start / 1000), *self.shape, center_offset, interior_tilt, local_relief
+        )
         if self.profile:
             dh += (
                 relief_scale

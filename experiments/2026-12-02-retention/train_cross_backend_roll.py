@@ -17,7 +17,7 @@ from train_rolling_feedback import simulate, variant
 
 from sim import eval_retention as ev
 from sim.retention_mjwarp import WarpRelease
-from sim.train_retention_pulse import finish_batch, outcome
+from sim.train_retention_pulse import FixedWrist, finish_batch, outcome
 
 
 def paired(cases, policies, horizon, workers):
@@ -43,7 +43,7 @@ def paired(cases, policies, horizon, workers):
                 src = copy(e)
                 src.m, src.d = copy(e.m), copy(e.d)
                 sources.append(src)
-            actors.append(a)
+            actors.append(a if a is not None else FixedWrist())
     batch = WarpRelease(sources[0], len(policies), sources[1:])
     finish_batch(batch, actors)
     return [
