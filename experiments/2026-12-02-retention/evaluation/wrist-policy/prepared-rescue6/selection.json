@@ -1,0 +1,403 @@
+{
+  "searched_parent": "gain3",
+  "search": {
+    "rest": {
+      "parent_held": 66,
+      "failures": 6,
+      "ordinary_rescues": 3,
+      "extra_pulse_rescues": 0,
+      "correction_bank_rescues": 2,
+      "gpu_trials": 1920,
+      "cpu_rechecks": 280,
+      "same_sequence_held": {
+        "0/both": 3,
+        "3/both": 3,
+        "5/both": 3,
+        "8/both": 2,
+        "0/roll": 3,
+        "0/pitch": 0
+      }
+    },
+    "moving": {
+      "parent_held": 49,
+      "failures": 23,
+      "ordinary_rescues": 5,
+      "extra_pulse_rescues": 0,
+      "correction_bank_rescues": 1,
+      "gpu_trials": 10704,
+      "cpu_rechecks": 1631,
+      "same_sequence_held": {
+        "0/both": 5,
+        "3/both": 4,
+        "5/both": 2,
+        "8/both": 1,
+        "0/roll": 5,
+        "0/pitch": 0
+      }
+    }
+  },
+  "empty_roll": {
+    "rest": {
+      "held_by_roll": {
+        "-1": 64,
+        "0": 66,
+        "1": 68
+      },
+      "prior_controls_and_search": 69,
+      "any_preparation": 70,
+      "union_of_all_witnesses": 70,
+      "held_by_profile": {
+        "left-low": {
+          "-1": 17,
+          "0": 15,
+          "1": 15
+        },
+        "tip-low": {
+          "-1": 17,
+          "0": 18,
+          "1": 18
+        },
+        "right-low": {
+          "-1": 12,
+          "0": 15,
+          "1": 17
+        },
+        "synthetic": {
+          "-1": 18,
+          "0": 18,
+          "1": 18
+        }
+      }
+    },
+    "moving": {
+      "held_by_roll": {
+        "-1": 49,
+        "0": 49,
+        "1": 49
+      },
+      "prior_controls_and_search": 54,
+      "any_preparation": 50,
+      "union_of_all_witnesses": 54,
+      "held_by_profile": {
+        "left-low": {
+          "-1": 10,
+          "0": 10,
+          "1": 10
+        },
+        "tip-low": {
+          "-1": 15,
+          "0": 15,
+          "1": 15
+        },
+        "right-low": {
+          "-1": 6,
+          "0": 6,
+          "1": 6
+        },
+        "synthetic": {
+          "-1": 18,
+          "0": 18,
+          "1": 18
+        }
+      }
+    }
+  },
+  "primary": "choice3",
+  "development_gate": false,
+  "results": {
+    "choice1": {
+      "n": 720,
+      "held": 667,
+      "physical_full": 667,
+      "low_latches": 0,
+      "mean_s": 55.81971932870372,
+      "cells": {
+        "nominal/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "nominal/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "warp/rest": {
+          "held": 62,
+          "n": 72
+        },
+        "warp/moving": {
+          "held": 61,
+          "n": 72
+        },
+        "slippery/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "slippery/moving": {
+          "held": 70,
+          "n": 72
+        },
+        "combined/rest": {
+          "held": 66,
+          "n": 72
+        },
+        "combined/moving": {
+          "held": 48,
+          "n": 72
+        }
+      },
+      "paired_vs_parent": {
+        "estimate": 0.07988136574074078,
+        "ci95": [
+          0.0001244212962963025,
+          0.2388581452546297
+        ]
+      },
+      "tail_s": 18.197193287037166,
+      "training_nondefault": 512,
+      "changed_dev_durations": 5
+    },
+    "choice2": {
+      "n": 720,
+      "held": 665,
+      "physical_full": 665,
+      "low_latches": 0,
+      "mean_s": 55.66522858796298,
+      "cells": {
+        "nominal/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "nominal/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/moving": {
+          "held": 71,
+          "n": 72
+        },
+        "warp/rest": {
+          "held": 62,
+          "n": 72
+        },
+        "warp/moving": {
+          "held": 60,
+          "n": 72
+        },
+        "slippery/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "slippery/moving": {
+          "held": 70,
+          "n": 72
+        },
+        "combined/rest": {
+          "held": 66,
+          "n": 72
+        },
+        "combined/moving": {
+          "held": 48,
+          "n": 72
+        }
+      },
+      "paired_vs_parent": {
+        "estimate": 0.15550347222222252,
+        "ci95": [
+          0.0007957175925925597,
+          0.39129072627314854
+        ]
+      },
+      "tail_s": 16.652285879629755,
+      "training_nondefault": 347,
+      "changed_dev_durations": 7
+    },
+    "choice3": {
+      "n": 720,
+      "held": 668,
+      "physical_full": 668,
+      "low_latches": 0,
+      "mean_s": 55.89706597222224,
+      "cells": {
+        "nominal/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "nominal/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "repeatability/moving": {
+          "held": 72,
+          "n": 72
+        },
+        "warp/rest": {
+          "held": 62,
+          "n": 72
+        },
+        "warp/moving": {
+          "held": 60,
+          "n": 72
+        },
+        "slippery/rest": {
+          "held": 72,
+          "n": 72
+        },
+        "slippery/moving": {
+          "held": 71,
+          "n": 72
+        },
+        "combined/rest": {
+          "held": 66,
+          "n": 72
+        },
+        "combined/moving": {
+          "held": 49,
+          "n": 72
+        }
+      },
+      "paired_vs_parent": {
+        "estimate": 0.08092881944444444,
+        "ci95": [
+          0.0005206163194444704,
+          0.24049544270833337
+        ]
+      },
+      "tail_s": 18.97065972222235,
+      "training_nondefault": 493,
+      "changed_dev_durations": 7
+    }
+  },
+  "training_trajectories": 16848,
+  "fresh": {
+    "results": {
+      "choice3": {
+        "n": 360,
+        "held": 336,
+        "physical_full": 336,
+        "low_latches": 0,
+        "mean_s": 56.33986689814818,
+        "cells": {
+          "nominal/rest": {
+            "held": 36,
+            "n": 36
+          },
+          "nominal/moving": {
+            "held": 36,
+            "n": 36
+          },
+          "repeatability/rest": {
+            "held": 36,
+            "n": 36
+          },
+          "repeatability/moving": {
+            "held": 36,
+            "n": 36
+          },
+          "warp/rest": {
+            "held": 32,
+            "n": 36
+          },
+          "warp/moving": {
+            "held": 31,
+            "n": 36
+          },
+          "slippery/rest": {
+            "held": 36,
+            "n": 36
+          },
+          "slippery/moving": {
+            "held": 36,
+            "n": 36
+          },
+          "combined/rest": {
+            "held": 29,
+            "n": 36
+          },
+          "combined/moving": {
+            "held": 28,
+            "n": 36
+          }
+        }
+      },
+      "parent": {
+        "n": 360,
+        "held": 336,
+        "physical_full": 336,
+        "low_latches": 0,
+        "mean_s": 56.33986689814818,
+        "cells": {
+          "nominal/rest": {
+            "held": 36,
+            "n": 36
+          },
+          "nominal/moving": {
+            "held": 36,
+            "n": 36
+          },
+          "repeatability/rest": {
+            "held": 36,
+            "n": 36
+          },
+          "repeatability/moving": {
+            "held": 36,
+            "n": 36
+          },
+          "warp/rest": {
+            "held": 32,
+            "n": 36
+          },
+          "warp/moving": {
+            "held": 31,
+            "n": 36
+          },
+          "slippery/rest": {
+            "held": 36,
+            "n": 36
+          },
+          "slippery/moving": {
+            "held": 36,
+            "n": 36
+          },
+          "combined/rest": {
+            "held": 29,
+            "n": 36
+          },
+          "combined/moving": {
+            "held": 28,
+            "n": 36
+          }
+        }
+      }
+    },
+    "changed_releases_by_field": {
+      "time_s": 0,
+      "writes": 255,
+      "stop": 2,
+      "end_mm": 59,
+      "latched_low": 0
+    },
+    "paired": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

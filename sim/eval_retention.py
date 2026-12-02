@@ -246,6 +246,12 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
     for label, path in controllers:
         if Path(path).suffix == ".json":
             config = json.loads(Path(path).read_text())
+            if config["kind"] == "prepared-correction-v1" and single_pulse:
+                from sim.retention_correction import CorrectionFeedback
+
+                PULSES[label] = (CorrectionFeedback, config)
+                PREPARATIONS[label] = config["empty_wrist_directions"]
+                continue
             if config["kind"] == "prepared-wrist-sequence-v1" and single_pulse:
                 from sim.retention_sequence import PreparedSequencePolicy
 

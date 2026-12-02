@@ -98,11 +98,15 @@ def gpu_screen(env, case, candidates, free_approach, horizon=5.0):
     ), np.array([w.latched_low for w in batch.worlds])
 
 
-def search(env, case, prior, free_approach):
+def search(env, case, prior, free_approach, *, ordinary_only=False):
     rng = np.random.default_rng([case["seed"], 20261202])
     lo, hi = LOW.copy(), HIGH.copy()
     if free_approach:
         lo[0], hi[0] = -1, 36
+    if ordinary_only:
+        if not free_approach:
+            raise ValueError("ordinary search requires free approach")
+        lo[0] = hi[0] = -1
     mu, std = (hi + lo) / 2, (hi - lo) * 0.5
     best = None
     best_score = (-1, -1.0)
@@ -112,7 +116,8 @@ def search(env, case, prior, free_approach):
             np.clip(rng.normal(mu, std, (48, len(mu))), lo, hi)
         ).astype(int)
         if gen == 0:
-            candidates[: len(prior)] = prior
+            if len(prior):
+                candidates[: len(prior)] = prior
             # Uniform sampling almost never keeps the post-pulse pitch at a register endpoint.
             for j, (roll, pitch) in enumerate(
                 (r, p) for r in (2076, 2090, 2106) for p in (2314, 2354)
@@ -124,6 +129,8 @@ def search(env, case, prior, free_approach):
                 candidates[-8:, 0] = -1
         else:
             candidates[0] = best
+        if ordinary_only:
+            candidates[:, 0] = -1
         times, locked = gpu_screen(env, case, candidates, free_approach)
         rank = np.lexsort((rng.random(len(times)), -times, locked))
         # Cross-check promising GPU trials on double-precision MuJoCo, including ties at 5 s.

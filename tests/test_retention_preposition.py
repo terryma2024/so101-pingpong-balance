@@ -202,3 +202,21 @@ class EmptyWristPreparationTest(unittest.TestCase):
         obs[8] = 0.08
         actor.step(obs)
         self.assertEqual(actor.started, 4)
+
+    def test_short_correction_uses_a_postrelease_frame_and_ends_at_tick_23(self):
+        from sim.retention_correction import DECISION, END, CorrectionFeedback
+        from sim.retention_feedback import INITIAL
+
+        obs = np.zeros(48, dtype=np.float32)
+        obs[6:8] = np.array([4, -25]) / 32
+        for fresh in (False, True):
+            with self.subTest(fresh=fresh):
+                actor = CorrectionFeedback(
+                    {"parameters": INITIAL, "tree": {"action": 5}}
+                )
+                for tick in range(END + 1):
+                    obs[8] = 0.04 if fresh else tick / 30 + 0.01
+                    expected = [1, 1] if fresh and DECISION <= tick < END else [0, 0]
+                    np.testing.assert_array_equal(actor.step(obs), expected)
+                self.assertEqual(actor.features is not None, fresh)
+                self.assertIsNone(actor.started)
