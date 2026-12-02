@@ -58,13 +58,14 @@ def fan_spec():
     )
 
 
-def surface_height(x, y, amplitude, angle, saddle):
+def surface_height(x, y, amplitude, angle, saddle, center_offset=0.0):
     """Height above nominal top (m). Rim height and slope both match the adjoining annulus."""
     a, b = np.asarray(x) / HALF, np.asarray(y) / HALF
     u = a * np.cos(angle) + b * np.sin(angle)
     v = -a * np.sin(angle) + b * np.cos(angle)
     taper = (np.maximum(0.0, 1 - a * a) * np.maximum(0.0, 1 - b * b)) ** 2
-    return amplitude * taper * (u * u - saddle * v * v) * 5
+    height = amplitude * taper * (u * u - saddle * v * v) * 5
+    return height + center_offset * taper if center_offset else height
 
 
 def set_shape(
@@ -78,8 +79,11 @@ def set_shape(
     measured_scale=1.0,
     flip=1,
     chord_fraction=0.0,
+    center_offset=0.0,
 ):
-    flat = amplitude == 0 and measured is None
+    if not np.isfinite(center_offset):
+        raise ValueError("nonfinite fan centre height")
+    flat = amplitude == 0 and measured is None and center_offset == 0
     for ids, enabled in ((flat_ids, flat), (curved_ids, not flat)):
         model.geom_contype[ids] = int(enabled)
         model.geom_conaffinity[ids] = int(enabled)
@@ -87,7 +91,7 @@ def set_shape(
         x, y = np.meshgrid(
             np.linspace(-HALF, HALF, GRID), np.linspace(-HALF, HALF, GRID)
         )
-        h = surface_height(x, y, amplitude, angle, saddle)
+        h = surface_height(x, y, amplitude, angle, saddle, center_offset)
         if measured:
             h += (
                 measured_scale

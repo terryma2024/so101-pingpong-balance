@@ -1,0 +1,702 @@
+{
+  "horizon_s": 60,
+  "primary": 490097,
+  "rows": [
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 0.0,
+        "delay": 0,
+        "policy": "parent",
+        "time_s": 2.625000000000011,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 1.9479166666666667,
+        "censored": false,
+        "guard_s": 1.0666666666666667,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 0.0,
+        "delay": 0,
+        "policy": "490097",
+        "time_s": 60.0,
+        "held": true,
+        "stop": null,
+        "last_encoder": [
+          2083,
+          2351
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.8958333333333335,
+        "censored": false,
+        "guard_s": 1.7666666666666666,
+        "stop": "position",
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 0.0,
+        "delay": 1,
+        "policy": "parent",
+        "time_s": 2.6270833333333443,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 1.9479166666666667,
+        "censored": false,
+        "guard_s": 1.0333333333333334,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 0.0,
+        "delay": 1,
+        "policy": "490097",
+        "time_s": 4.110416666666594,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2343
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 3.002083333333333,
+        "censored": false,
+        "guard_s": 1.7333333333333334,
+        "stop": "position",
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 0.0,
+        "delay": 2,
+        "policy": "parent",
+        "time_s": 2.6270833333333443,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 1.9770833333333333,
+        "censored": false,
+        "guard_s": 1.1,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 0.0,
+        "delay": 2,
+        "policy": "490097",
+        "time_s": 3.766666666666613,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2343
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.89375,
+        "censored": false,
+        "guard_s": 1.7,
+        "stop": "position",
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 1.0,
+        "delay": 0,
+        "policy": "parent",
+        "time_s": 2.4937500000000186,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 1.8291666666666666,
+        "censored": false,
+        "guard_s": 1.0666666666666667,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 1.0,
+        "delay": 0,
+        "policy": "490097",
+        "time_s": 3.1624999999999805,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2344
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.6,
+        "censored": false,
+        "guard_s": 1.7333333333333334,
+        "stop": "position",
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 1.0,
+        "delay": 1,
+        "policy": "parent",
+        "time_s": 2.4916666666666853,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 1.8458333333333332,
+        "censored": false,
+        "guard_s": 1.0333333333333334,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 1.0,
+        "delay": 1,
+        "policy": "490097",
+        "time_s": 2.962499999999992,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2344
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.8604166666666666,
+        "censored": false,
+        "guard_s": 1.7,
+        "stop": "position",
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 1.0,
+        "delay": 2,
+        "policy": "parent",
+        "time_s": 2.641666666666677,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 1.925,
+        "censored": false,
+        "guard_s": 1.0666666666666667,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1317,
+        "spin": 1.0,
+        "delay": 2,
+        "policy": "490097",
+        "time_s": 3.4124999999999663,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2343
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.5875,
+        "censored": false,
+        "guard_s": 1.7,
+        "stop": "position",
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 0.0,
+        "delay": 0,
+        "policy": "parent",
+        "time_s": 3.2416666666666427,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.39375,
+        "censored": false,
+        "guard_s": 1.3333333333333333,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 0.0,
+        "delay": 0,
+        "policy": "490097",
+        "time_s": 60.0,
+        "held": true,
+        "stop": null,
+        "last_encoder": [
+          2094,
+          2336
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.8354166666666667,
+        "censored": false,
+        "guard_s": 2.1666666666666665,
+        "stop": "position",
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 0.0,
+        "delay": 1,
+        "policy": "parent",
+        "time_s": 3.187499999999979,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.3479166666666664,
+        "censored": false,
+        "guard_s": 1.3666666666666667,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 0.0,
+        "delay": 1,
+        "policy": "490097",
+        "time_s": 60.0,
+        "held": true,
+        "stop": null,
+        "last_encoder": [
+          2094,
+          2336
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 3.183333333333333,
+        "censored": false,
+        "guard_s": 2.1666666666666665,
+        "stop": "position",
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 0.0,
+        "delay": 2,
+        "policy": "parent",
+        "time_s": 3.049999999999987,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2084,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.39375,
+        "censored": false,
+        "guard_s": 1.3666666666666667,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 0.0,
+        "delay": 2,
+        "policy": "490097",
+        "time_s": 60.0,
+        "held": true,
+        "stop": null,
+        "last_encoder": [
+          2083,
+          2351
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 3.15,
+        "censored": false,
+        "guard_s": 2.2,
+        "stop": "position",
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 1.0,
+        "delay": 0,
+        "policy": "parent",
+        "time_s": 3.197916666666645,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.310416666666667,
+        "censored": false,
+        "guard_s": 1.3333333333333333,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 1.0,
+        "delay": 0,
+        "policy": "490097",
+        "time_s": 60.0,
+        "held": true,
+        "stop": null,
+        "last_encoder": [
+          2094,
+          2336
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 60.0,
+        "censored": true,
+        "guard_s": null,
+        "stop": null,
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 1.0,
+        "delay": 1,
+        "policy": "parent",
+        "time_s": 3.2604166666666416,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.3291666666666666,
+        "censored": false,
+        "guard_s": 1.3666666666666667,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 1.0,
+        "delay": 1,
+        "policy": "490097",
+        "time_s": 60.0,
+        "held": true,
+        "stop": null,
+        "last_encoder": [
+          2094,
+          2336
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 60.0,
+        "censored": true,
+        "guard_s": null,
+        "stop": null,
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 1.0,
+        "delay": 2,
+        "policy": "parent",
+        "time_s": 3.197916666666645,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2348
+        ],
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.310416666666667,
+        "censored": false,
+        "guard_s": 1.3666666666666667,
+        "stop": "position",
+        "pulse_tick": null,
+        "low_ticks": 0,
+        "latched_low": false
+      }
+    },
+    {
+      "cpu": {
+        "name": "nov30-lifted-pulse-real",
+        "radius": 3.0,
+        "model": 1318,
+        "spin": 1.0,
+        "delay": 2,
+        "policy": "490097",
+        "time_s": 3.2604166666666416,
+        "held": false,
+        "stop": "position",
+        "last_encoder": [
+          2083,
+          2346
+        ],
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "gpu": {
+        "time_s": 2.8041666666666667,
+        "censored": false,
+        "guard_s": 2.1,
+        "stop": "position",
+        "pulse_tick": 1,
+        "low_ticks": 9,
+        "latched_low": false
+      }
+    }
+  ]
+}

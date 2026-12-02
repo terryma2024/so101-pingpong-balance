@@ -1,0 +1,7501 @@
+{
+  "traces": [
+    {
+      "name": "nov30-middle-visual-real",
+      "time": 1.400057737948373,
+      "t": [
+        0.0,
+        0.033332744031213224,
+        0.06666644406504929,
+        0.10000081802718341,
+        0.13333415100350976,
+        0.16666761599481106,
+        0.20000050705857575,
+        0.2333349830005318,
+        0.2666706159943715,
+        0.3000014760764316,
+        0.3333314780611545,
+        0.36666900699492544,
+        0.4000005890848115,
+        0.4333342550089583,
+        0.4666679920628667,
+        0.5000043479958549
+      ],
+      "g": [
+        2315,
+        2313,
+        2311,
+        2309,
+        2307,
+        2307,
+        2307,
+        2309,
+        2311,
+        2313,
+        2315,
+        2317,
+        2319,
+        2321,
+        2323,
+        2325
+      ],
+      "y": [
+        2344,
+        2344,
+        2344,
+        2344,
+        2343,
+        2341,
+        2339,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338
+      ]
+    },
+    {
+      "name": "nov30-countergrade-real",
+      "time": 0.6000588010065258,
+      "t": [
+        0.0,
+        0.03333349304739386,
+        0.06667295307852328,
+        0.10001838800963014,
+        0.1333446950884536,
+        0.16667385306209326,
+        0.2000134940026328,
+        0.23334327398333699,
+        0.26666828303132206,
+        0.29999859898816794,
+        0.33334820508025587,
+        0.36667048500385135,
+        0.4000056160148233,
+        0.4333426180528477,
+        0.46666946401819587
+      ],
+      "g": [
+        2315,
+        2313,
+        2311,
+        2309,
+        2307,
+        2306,
+        2308,
+        2310,
+        2312,
+        2314,
+        2316,
+        2318,
+        2320,
+        2322,
+        2324
+      ],
+      "y": [
+        2344,
+        2344,
+        2344,
+        2344,
+        2341,
+        2339,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338
+      ]
+    },
+    {
+      "name": "nov30-finish-real",
+      "time": 8.833394935005344,
+      "t": [
+        0.0,
+        0.03332923096604645,
+        0.06665955996140838,
+        0.09999534301459789,
+        0.1333268570015207,
+        0.16666276298929006,
+        0.19999599596485496,
+        0.23332903103437275
+      ],
+      "g": [
+        2314,
+        2312,
+        2314,
+        2316,
+        2318,
+        2319,
+        2319,
+        2319
+      ],
+      "y": [
+        2346,
+        2344,
+        2344,
+        2344,
+        2343,
+        2343,
+        2343,
+        2343
+      ]
+    },
+    {
+      "name": "nov30-handle-adjacent-real",
+      "time": 4.000059337937273,
+      "t": [
+        0.0,
+        0.033330625970847905,
+        0.06666371005121619,
+        0.10000017296988517,
+        0.13333135400898755,
+        0.16666899295523763,
+        0.20000727695878595,
+        0.23333353095222265,
+        0.2666734859813005,
+        0.30000182904768735
+      ],
+      "g": [
+        2315,
+        2313,
+        2312,
+        2312,
+        2314,
+        2316,
+        2318,
+        2320,
+        2322,
+        2323
+      ],
+      "y": [
+        2346,
+        2344,
+        2344,
+        2343,
+        2343,
+        2343,
+        2343,
+        2343,
+        2343,
+        2343
+      ]
+    },
+    {
+      "name": "nov30-handle-adjacent-real",
+      "time": 6.73339330800809,
+      "t": [
+        0.0,
+        0.03333404508884996,
+        0.06667768605984747,
+        0.10000616707839072,
+        0.13332962710410357,
+        0.1666675340384245,
+        0.1999978501116857,
+        0.23333092511165887,
+        0.2666650670580566
+      ],
+      "g": [
+        2315,
+        2313,
+        2312,
+        2314,
+        2316,
+        2318,
+        2320,
+        2322,
+        2324
+      ],
+      "y": [
+        2346,
+        2345,
+        2344,
+        2344,
+        2344,
+        2344,
+        2344,
+        2344,
+        2344
+      ]
+    }
+  ],
+  "grid_count": 3270,
+  "accepted": 32,
+  "accepted_fits": [
+    {
+      "id": 17,
+      "parameters": [
+        31,
+        27,
+        0.3,
+        2,
+        1.0
+      ],
+      "travel_counts": 7.9422541497974635,
+      "rmse_counts": [
+        1.1521055534495837,
+        1.1273524428727455,
+        1.1466125374124223,
+        1.1462358316341956,
+        1.1164406599458607
+      ]
+    },
+    {
+      "id": 46,
+      "parameters": [
+        31,
+        29,
+        0.3,
+        1,
+        1.0
+      ],
+      "travel_counts": 7.950916027327821,
+      "rmse_counts": [
+        1.3412628778886786,
+        1.1427553572475768,
+        0.9609618041877852,
+        1.443096714277095,
+        0.7315572032537292
+      ]
+    },
+    {
+      "id": 50,
+      "parameters": [
+        31,
+        29,
+        0.45,
+        2,
+        1.0
+      ],
+      "travel_counts": 7.996906203813978,
+      "rmse_counts": [
+        1.399824185721303,
+        1.3116309484659068,
+        1.0950563322373186,
+        1.4679348898615696,
+        0.8649922446885091
+      ]
+    },
+    {
+      "id": 60,
+      "parameters": [
+        31,
+        30,
+        0.3,
+        0,
+        1.0
+      ],
+      "travel_counts": 6.967967524269625,
+      "rmse_counts": [
+        1.1459948020377924,
+        1.2834271004712572,
+        1.1319402082628893,
+        1.33241614939109,
+        0.600690047837439
+      ]
+    },
+    {
+      "id": 64,
+      "parameters": [
+        31,
+        30,
+        0.45,
+        1,
+        1.0
+      ],
+      "travel_counts": 6.998368525821206,
+      "rmse_counts": [
+        1.0670596214267103,
+        1.3615450860527454,
+        1.1767100887707802,
+        1.3481496064679541,
+        0.70265168104408
+      ]
+    },
+    {
+      "id": 68,
+      "parameters": [
+        31,
+        30,
+        0.65,
+        2,
+        1.0
+      ],
+      "travel_counts": 6.999989903311416,
+      "rmse_counts": [
+        0.8577071956199361,
+        1.420240630785997,
+        1.2894188850784796,
+        1.4569804773018666,
+        0.8867688340647224
+      ]
+    },
+    {
+      "id": 71,
+      "parameters": [
+        31,
+        30,
+        0.85,
+        2,
+        1.0
+      ],
+      "travel_counts": 6.999999999695319,
+      "rmse_counts": [
+        1.056467259421589,
+        1.4709473316376238,
+        1.234801047247294,
+        1.3805337017377703,
+        0.8401767368398695
+      ]
+    },
+    {
+      "id": 121,
+      "parameters": [
+        32,
+        29,
+        0.3,
+        1,
+        1.0
+      ],
+      "travel_counts": 7.9422541497974635,
+      "rmse_counts": [
+        1.1521055534495837,
+        1.1273524428727455,
+        0.9609618041877852,
+        1.2879359124953378,
+        0.8928563591831443
+      ]
+    },
+    {
+      "id": 125,
+      "parameters": [
+        32,
+        29,
+        0.45,
+        2,
+        1.0
+      ],
+      "travel_counts": 7.99600800492135,
+      "rmse_counts": [
+        1.2825439850373153,
+        1.384269715594301,
+        1.0950563322373186,
+        1.445694030044831,
+        1.1019817220000354
+      ]
+    },
+    {
+      "id": 135,
+      "parameters": [
+        32,
+        30,
+        0.3,
+        0,
+        1.0
+      ],
+      "travel_counts": 6.966970536352164,
+      "rmse_counts": [
+        1.0888368697262139,
+        0.8009617825042382,
+        1.1319402082628893,
+        1.443096714277095,
+        0.7315572032537292
+      ]
+    },
+    {
+      "id": 139,
+      "parameters": [
+        32,
+        30,
+        0.45,
+        1,
+        1.0
+      ],
+      "travel_counts": 6.998311160047251,
+      "rmse_counts": [
+        1.010140566131724,
+        0.712222303591365,
+        1.1767100887707802,
+        1.4679348898615696,
+        0.8649922446885091
+      ]
+    },
+    {
+      "id": 142,
+      "parameters": [
+        32,
+        30,
+        0.65,
+        1,
+        1.0
+      ],
+      "travel_counts": 6.999996371984253,
+      "rmse_counts": [
+        1.4190487173273518,
+        0.9499485356850685,
+        1.0499046286706513,
+        1.3308101177298663,
+        0.7858904162741711
+      ]
+    },
+    {
+      "id": 257,
+      "parameters": [
+        33,
+        29,
+        0.3,
+        1,
+        0.5
+      ],
+      "travel_counts": 7.959577904858179,
+      "rmse_counts": [
+        1.1521055534495837,
+        1.1273524428727455,
+        0.8038493129473299,
+        1.1462358316341956,
+        1.1164406599458607
+      ]
+    },
+    {
+      "id": 259,
+      "parameters": [
+        33,
+        29,
+        0.3,
+        2,
+        0.5
+      ],
+      "travel_counts": 7.9422541497974635,
+      "rmse_counts": [
+        1.0507021864332637,
+        1.3830873854017685,
+        1.1072934636222038,
+        1.4727297514259508,
+        1.1962706934964564
+      ]
+    },
+    {
+      "id": 265,
+      "parameters": [
+        33,
+        29,
+        0.45,
+        2,
+        0.5
+      ],
+      "travel_counts": 7.997804402706606,
+      "rmse_counts": [
+        1.2825439850373153,
+        1.384269715594301,
+        1.0744671617927177,
+        1.4292275520482352,
+        1.3884268169591758
+      ]
+    },
+    {
+      "id": 285,
+      "parameters": [
+        33,
+        30,
+        0.3,
+        0,
+        0.5
+      ],
+      "travel_counts": 6.974030838540784,
+      "rmse_counts": [
+        0.9218037357116943,
+        0.7086066571764943,
+        0.5466754987425188,
+        0.9704664574372283,
+        0.6447002992512704
+      ]
+    },
+    {
+      "id": 287,
+      "parameters": [
+        33,
+        30,
+        0.3,
+        1,
+        0.5
+      ],
+      "travel_counts": 6.962901197915471,
+      "rmse_counts": [
+        0.5847370566106561,
+        0.90304066940782,
+        0.9609618041877852,
+        1.2879359124953378,
+        0.8928563591831443
+      ]
+    },
+    {
+      "id": 291,
+      "parameters": [
+        33,
+        30,
+        0.45,
+        0,
+        0.5
+      ],
+      "travel_counts": 6.999374394366441,
+      "rmse_counts": [
+        1.4170376191788097,
+        0.9833108687261942,
+        0.3140835518469976,
+        0.7485216652515071,
+        0.7211248350305934
+      ]
+    },
+    {
+      "id": 293,
+      "parameters": [
+        33,
+        30,
+        0.45,
+        1,
+        0.5
+      ],
+      "travel_counts": 6.9988625352120835,
+      "rmse_counts": [
+        0.8410515305251137,
+        0.7627862130273426,
+        0.7734152872634582,
+        1.0909585884839081,
+        0.9291426266052777
+      ]
+    },
+    {
+      "id": 295,
+      "parameters": [
+        33,
+        30,
+        0.45,
+        2,
+        0.5
+      ],
+      "travel_counts": 6.9979318822038294,
+      "rmse_counts": [
+        0.6627060414697842,
+        1.1159661540380574,
+        1.0950563322373186,
+        1.445694030044831,
+        1.1019817220000354
+      ]
+    },
+    {
+      "id": 299,
+      "parameters": [
+        33,
+        30,
+        0.65,
+        1,
+        0.5
+      ],
+      "travel_counts": 6.999998192053681,
+      "rmse_counts": [
+        1.2037827919242396,
+        0.8884893127300595,
+        0.7434220103173044,
+        0.9620902882817488,
+        1.001734684759697
+      ]
+    },
+    {
+      "id": 301,
+      "parameters": [
+        33,
+        30,
+        0.65,
+        2,
+        0.5
+      ],
+      "travel_counts": 6.999994834438894,
+      "rmse_counts": [
+        0.7474913107094296,
+        0.9545725091465662,
+        1.0097251088470667,
+        1.3511672605365808,
+        1.1567406604661432
+      ]
+    },
+    {
+      "id": 305,
+      "parameters": [
+        33,
+        30,
+        0.85,
+        1,
+        0.5
+      ],
+      "travel_counts": 6.999999999988177,
+      "rmse_counts": [
+        1.4649804638803328,
+        1.071859378170262,
+        0.8040578756367857,
+        0.905929822339847,
+        1.061869062355622
+      ]
+    },
+    {
+      "id": 307,
+      "parameters": [
+        33,
+        30,
+        0.85,
+        2,
+        0.5
+      ],
+      "travel_counts": 6.999999999920874,
+      "rmse_counts": [
+        0.9059528044218474,
+        0.9100479280112923,
+        1.0190209622604114,
+        1.311762537284526,
+        1.208676534396524
+      ]
+    },
+    {
+      "id": 313,
+      "parameters": [
+        33,
+        30,
+        1.0,
+        2,
+        0.5
+      ],
+      "travel_counts": 7.0,
+      "rmse_counts": [
+        1.0307764064044151,
+        0.9309493362512627,
+        1.0606601717798212,
+        1.3038404810405297,
+        1.247219128924647
+      ]
+    },
+    {
+      "id": 315,
+      "parameters": [
+        33,
+        31,
+        0.3,
+        0,
+        0.5
+      ],
+      "travel_counts": 7.965641219129338,
+      "rmse_counts": [
+        0.7854611258703168,
+        0.7625563971052772,
+        1.1319402082628893,
+        1.443096714277095,
+        0.7315572032537292
+      ]
+    },
+    {
+      "id": 321,
+      "parameters": [
+        33,
+        31,
+        0.45,
+        0,
+        0.5
+      ],
+      "travel_counts": 7.999064126653593,
+      "rmse_counts": [
+        1.0809643062218446,
+        0.7101408410187808,
+        0.8995618789479325,
+        1.2402579676850933,
+        0.5511467683952095
+      ]
+    },
+    {
+      "id": 323,
+      "parameters": [
+        33,
+        31,
+        0.45,
+        1,
+        0.5
+      ],
+      "travel_counts": 7.998298412097483,
+      "rmse_counts": [
+        0.49826866056338254,
+        0.5282552758385833,
+        1.1767100887707802,
+        1.4679348898615696,
+        0.8649922446885091
+      ]
+    },
+    {
+      "id": 327,
+      "parameters": [
+        33,
+        31,
+        0.65,
+        0,
+        0.5
+      ],
+      "travel_counts": 7.999998745407083,
+      "rmse_counts": [
+        1.4686203493586008,
+        1.0109457608919148,
+        0.7623595675667261,
+        1.109580808153504,
+        0.4160752770382025
+      ]
+    },
+    {
+      "id": 329,
+      "parameters": [
+        33,
+        31,
+        0.65,
+        1,
+        0.5
+      ],
+      "travel_counts": 7.999996415449459,
+      "rmse_counts": [
+        0.79913547374106,
+        0.3505213177238921,
+        1.0499046286706513,
+        1.3308101177298663,
+        0.7858904162741711
+      ]
+    },
+    {
+      "id": 335,
+      "parameters": [
+        33,
+        31,
+        0.85,
+        1,
+        0.5
+      ],
+      "travel_counts": 7.9999999999540705,
+      "rmse_counts": [
+        1.0562215960027863,
+        0.49950199210912044,
+        1.006726045590515,
+        1.2568931244963473,
+        0.7521912275786493
+      ]
+    },
+    {
+      "id": 341,
+      "parameters": [
+        33,
+        31,
+        1.0,
+        1,
+        0.5
+      ],
+      "travel_counts": 8.0,
+      "rmse_counts": [
+        1.1989578808281798,
+        0.6324555320336759,
+        1.0,
+        1.224744871391589,
+        0.7453559924999299
+      ]
+    }
+  ],
+  "leave_one_recording_out": [
+    {
+      "name": "nov30-countergrade-real",
+      "fit": [
+        33,
+        30,
+        0.3,
+        0,
+        0.5
+      ],
+      "rmse": 0.7086066571764943
+    },
+    {
+      "name": "nov30-finish-real",
+      "fit": [
+        33,
+        31,
+        0.85,
+        2,
+        0.5
+      ],
+      "rmse": 1.234801047247294
+    },
+    {
+      "name": "nov30-handle-adjacent-real",
+      "fit": [
+        33,
+        31,
+        0.85,
+        2,
+        0.5
+      ],
+      "rmse": 1.2738842834088966
+    },
+    {
+      "name": "nov30-middle-visual-real",
+      "fit": [
+        33,
+        30,
+        0.45,
+        0,
+        0.5
+      ],
+      "rmse": 1.4170376191788097
+    }
+  ],
+  "selected": [
+    {
+      "id": 287,
+      "parameters": [
+        33,
+        30,
+        0.3,
+        1,
+        0.5
+      ],
+      "travel_counts": 6.962901197915471,
+      "rmse_counts": [
+        0.5847370566106561,
+        0.90304066940782,
+        0.9609618041877852,
+        1.2879359124953378,
+        0.8928563591831443
+      ],
+      "predicted": [
+        2348.0,
+        2348.0,
+        2347.1,
+        2346.47,
+        2344.8289999999997,
+        2343.6803,
+        2342.87621,
+        2342.313347,
+        2341.9193428999997,
+        2341.6435400299997,
+        2341.450478021,
+        2341.3153346147,
+        2341.22073423029,
+        2341.154513961203,
+        2341.108159772842,
+        2341.0757118409892,
+        2341.0529982886924,
+        2341.0370988020845
+      ]
+    },
+    {
+      "id": 313,
+      "parameters": [
+        33,
+        30,
+        1.0,
+        2,
+        0.5
+      ],
+      "travel_counts": 7.0,
+      "rmse_counts": [
+        1.0307764064044151,
+        0.9309493362512627,
+        1.0606601717798212,
+        1.3038404810405297,
+        1.247219128924647
+      ],
+      "predicted": [
+        2348.0,
+        2348.0,
+        2348.0,
+        2345.0,
+        2345.0,
+        2341.0,
+        2341.0,
+        2341.0,
+        2341.0,
+        2341.0,
+        2341.0,
+        2341.0,
+        2341.0,
+        2341.0,
+        2341.0,
+        2341.0,
+        2341.0,
+        2341.0
+      ]
+    },
+    {
+      "id": 341,
+      "parameters": [
+        33,
+        31,
+        1.0,
+        1,
+        0.5
+      ],
+      "travel_counts": 8.0,
+      "rmse_counts": [
+        1.1989578808281798,
+        0.6324555320336759,
+        1.0,
+        1.224744871391589,
+        0.7453559924999299
+      ],
+      "predicted": [
+        2348.0,
+        2348.0,
+        2346.0,
+        2344.0,
+        2342.0,
+        2340.0,
+        2340.0,
+        2340.0,
+        2340.0,
+        2340.0,
+        2340.0,
+        2340.0,
+        2340.0,
+        2340.0,
+        2340.0,
+        2340.0,
+        2340.0,
+        2340.0
+      ]
+    }
+  ],
+  "primary": 490097,
+  "interventions": [
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2343
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 17
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 4.722916666666559,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 46
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2343
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 50
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.625000000000011,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.4937500000000186,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.2416666666666427,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 4.789583333333222,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 60
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 64
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2343
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2343
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 68
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 71
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2343
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 121
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 125
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.625000000000011,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.4937500000000186,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.2416666666666427,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 4.7958333333332215,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 135
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 139
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 142
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 5.599999999999842,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 257
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2343
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 259
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 265
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.625000000000011,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.4937500000000186,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.2416666666666427,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 285
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 287
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.625000000000011,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.4937500000000186,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.2416666666666427,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2094,
+        2341
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 291
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 293
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2343
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2343
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 295
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 5.447916666666518,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 299
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 4.743749999999891,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 301
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2094,
+        2341
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 305
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 307
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.641666666666677,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.049999999999987,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2084,
+        2348
+      ],
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 5.320833333333192,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 313
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.625000000000011,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.4937500000000186,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.2416666666666427,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 4.283333333333251,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 315
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.625000000000011,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 3.6187499999999546,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.4937500000000186,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.2416666666666427,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2351
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 4.166666666666591,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 321
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 3.514583333333294,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 4.537499999999903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2351
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 323
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.625000000000011,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 3.4333333333332985,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.4937500000000186,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 3.643749999999953,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.2416666666666427,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2094,
+        2340
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 3.197916666666645,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "490097",
+      "time_s": 5.049999999999874,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 327
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2083,
+        2349
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 4.17291666666659,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 329
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2094,
+        2340
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 3.8291666666666093,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 335
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.197916666666702,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.6270833333333443,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1125000000000402,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4916666666666853,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1317,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2345
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.187499999999979,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 60.0,
+      "held": true,
+      "stop": null,
+      "last_encoder": [
+        2094,
+        2340
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.612500000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 3.2604166666666416,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "pitch_fit": 341
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 1318,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "490097",
+      "time_s": 3.8104166666666104,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2347
+      ],
+      "pulse_tick": 1,
+      "low_ticks": 9,
+      "latched_low": false,
+      "pitch_fit": 341
+    }
+  ]
+}

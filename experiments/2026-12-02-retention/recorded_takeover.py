@@ -12,6 +12,7 @@ from train_camera_feedback import PARENT, save
 from train_frame_feedback import SEEDS
 
 from sim.retention_contact import Contact
+from sim.retention_edge_pulse import EdgePulseFeedback
 from sim.retention_env import COUNT, DATA
 from sim.retention_feedback import Feedback
 from sim.retention_forecast import ForecastFeedback, fit_velocity
@@ -111,20 +112,23 @@ def initialize():
     ENV = PulseEnv()
 
 
-def replay(task, *, condition_deadband=False, register_target=None):
-    c, p, model, spin, delay, label, cfg = task
+def prepare_takeover(
+    task, *, condition_deadband=False, horizon=60, pitch_parameters=None
+):
+    c, p, _, spin, delay, label, cfg = task
     e = ENV
     q = np.array(c["q"])
     dq = q - e.ref_pose
     grade = e.base_grade + [dq[4], -sum(dq[1:4])] + np.array(p[4:6])
     e.reset(
-        seed=937051 + delay,
+        seed=c.get("camera_seed", 937051) + delay,
         options={
             "group": "nominal",
             "grade_deg": grade,
-            "shape": p[6:],
+            "shape": p[6:9],
+            "center_offset_m": p[9] if len(p) > 9 else 0.0,
             "contact": Contact(*p[:4]),
-            "horizon": 60,
+            "horizon": horizon,
             "start_counts": c["motor"],
             "hold_counts": c["goal"],
             "joints_deg": q,
@@ -134,6 +138,8 @@ def replay(task, *, condition_deadband=False, register_target=None):
             "pitch_delay_ticks": delay,
         },
     )
+    if pitch_parameters is not None:
+        e.pars[:, 1] = pitch_parameters
     if condition_deadband:
         # The anchor was stationary at these integer registers. Use the smallest
         # integer start threshold consistent with that fact on each axis.
@@ -156,13 +162,12 @@ def replay(task, *, condition_deadband=False, register_target=None):
     motor_t = np.array(c["motor_t"])
     enc = np.array(c["motor_xy"])
     goals = np.array(c["goal_xy"])
-    actor = (
-        ForecastFeedback(cfg)
-        if cfg is not None
-        else Feedback(replay.base)
-        if label == "parent"
-        else None
-    )
+    pulse = cfg is not None and cfg["kind"] == "prepared-edge-pulse-v1"
+    actor = None
+    if cfg is not None:
+        actor = EdgePulseFeedback(cfg) if pulse else ForecastFeedback(cfg)
+    elif label == "parent":
+        actor = Feedback(replay.base)
 
     def feed(now):
         ids = np.flatnonzero(arrival <= now + 1e-9)
@@ -180,9 +185,11 @@ def replay(task, *, condition_deadband=False, register_target=None):
         obs[6:8] = (goals[j] - e.start) / 32
         return obs
 
-    for tick in range(-18, 0):
+    for tick in range(-c.get("warm_ticks", 18), 0):
         obs = feed(tick / 30)
-        if actor:
+        if pulse:
+            actor.warm(obs)
+        elif actor:
             actor.step(obs)
     obs = feed(0)
     # All new synthetic frames must follow the real causal prefix. Restore
@@ -193,6 +200,24 @@ def replay(task, *, condition_deadband=False, register_target=None):
         e.truth[i] = np.array(
             [np.interp((i - len(e.truth) + 1) / 30, trail, axis) for axis in pos.T]
         )
+    return e, actor, obs, pulse
+
+
+def replay(
+    task,
+    *,
+    condition_deadband=False,
+    register_target=None,
+    horizon=60,
+    pitch_parameters=None,
+):
+    c, _, model, spin, delay, label, _ = task
+    e, actor, obs, pulse = prepare_takeover(
+        task,
+        condition_deadband=condition_deadband,
+        horizon=horizon,
+        pitch_parameters=pitch_parameters,
+    )
     recorded = label in ("recorded", "recorded-drop")
     frozen = label == "encoder-fixed" or recorded
     if frozen:
@@ -215,7 +240,9 @@ def replay(task, *, condition_deadband=False, register_target=None):
             action = actor.step(obs) if actor and e.hold_reason is None else (0.0, 0.0)
             if register_target is not None and e.hold_reason is None:
                 action = np.clip(np.rint(register_target - e.goal), -2, 2) / 2
-            obs, _, fell, timeout, _ = e.step(action)
+            obs, _, fell, timeout, _ = e.step(
+                action, start_pulse=pulse and actor.started == e.tick
+            )
             if label == "recorded":
                 track.append(e.truth[-1].copy())
                 if e.tick / 30 >= max(c["future_f"]):
@@ -224,7 +251,7 @@ def replay(task, *, condition_deadband=False, register_target=None):
                 break
             if fell or timeout:
                 break
-        if e.low_ticks or e.latched_low:
+        if not pulse and (e.low_ticks or e.latched_low):
             raise ValueError("loaded low register")
         row = {
             "name": c["name"],
@@ -256,12 +283,18 @@ def replay(task, *, condition_deadband=False, register_target=None):
             )
         else:
             row.update(
-                time_s=float(e.fall_s) if fell else 60.0,
+                time_s=float(e.fall_s) if fell else float(horizon),
                 held=not fell,
                 stop=e.hold_reason,
             )
             if condition_deadband:
                 row["last_encoder"] = np.rint(e.enc).astype(int).tolist()
+            if pulse:
+                row.update(
+                    pulse_tick=e.pulse_start,
+                    low_ticks=e.low_ticks,
+                    latched_low=e.latched_low,
+                )
         return row
     finally:
         if frozen:

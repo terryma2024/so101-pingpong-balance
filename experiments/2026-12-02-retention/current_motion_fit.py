@@ -121,7 +121,8 @@ def replay(task, *, include_track=False):
             "velocity_mm_s": [0, 0],
             "contact": Contact(*pars[:4]),
             "grade_deg": grade,
-            "shape": pars[6:] or (0.0, 0.0, 0.0),
+            "shape": pars[6:9] or (0.0, 0.0, 0.0),
+            "center_offset_m": pars[9] if len(pars) > 9 else 0.0,
         },
     )
     trace = [ENV.initial_xy.copy()]

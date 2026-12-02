@@ -1,0 +1,86 @@
+import unittest
+
+import numpy as np
+
+from sim.retention_edge_pulse import EdgePulseFeedback
+from sim.retention_feedback import INITIAL, Feedback
+
+
+class EdgePulseTest(unittest.TestCase):
+    def actor(self, enabled=True):
+        return EdgePulseFeedback(
+            {
+                "parameters": INITIAL.tolist(),
+                "pulse_gate": [10, 0.35, 4, -2],
+                "enabled": enabled,
+            }
+        )
+
+    def obs(self):
+        x = np.zeros(48, dtype=np.float32)
+        x[:2] = [0.22, 0.18]
+        x[2:4] = [25 / 80, 18 / 80]
+        x[8] = 0.05
+        x[11] = (2348 - 2344) / 3
+        x[7] = (2314 - 2348) / 32
+        return x
+
+    def test_stages_from_2314_before_triggering_once(self):
+        actor = self.actor()
+        obs = self.obs()
+        self.assertEqual(actor.step(obs)[1], 0.5)
+        self.assertIsNone(actor.started)
+        obs[7] += 1 / 32
+        actor.step(obs)
+        self.assertEqual(actor.started, 1)
+        for _ in range(20):
+            actor.step(obs)
+        self.assertEqual(actor.started, 1)
+
+    def test_clearance_and_tracking_are_required_at_trigger(self):
+        for i, value in ((0, 0.95), (5, 2 / 12), (3, -0.3)):
+            actor = self.actor()
+            obs = self.obs()
+            obs[7] += 1 / 32
+            obs[i] = value
+            actor.step(obs)
+            self.assertIsNone(actor.started)
+
+    def test_roll_target_is_used_only_for_selected_pulse_ticks(self):
+        cfg = {
+            "parameters": INITIAL.tolist(),
+            "pulse_gate": [10, 0.35, 4, -2],
+            "enabled": True,
+        }
+        learned = EdgePulseFeedback(dict(cfg, roll_during_pulse=[-8, 2]))
+        parent = EdgePulseFeedback(cfg)
+        obs = self.obs()
+        obs[7] += 1 / 32
+        for tick in range(4):
+            original = parent.step(obs)
+            actual = learned.step(obs)
+            if tick < 2:
+                self.assertEqual(actual[0], -1)
+            else:
+                np.testing.assert_array_equal(actual, original)
+
+    def test_disabled_policy_matches_velocity_brake(self):
+        actor = self.actor(False)
+        base = Feedback(INITIAL)
+        for _ in range(8):
+            obs = self.obs()
+            np.testing.assert_array_equal(actor.step(obs), base.step(obs))
+            self.assertIsNone(actor.started)
+
+    def test_frame_gate_excludes_prerelease_and_repeated_observations(self):
+        actor = self.actor()
+        actor.require_motion_frames = True
+        obs = self.obs()
+        obs[7] += 1 / 32
+        for tick, stamp in enumerate(
+            (-0.08, -0.04, 0.01, 0.01, 0.08, 0.08, 0.08, 0.16)
+        ):
+            obs[8] = tick / 30 - stamp
+            obs[0] = (8 + 12 * stamp) / 40
+            actor.step(obs)
+            self.assertEqual(actor.started, 7 if tick == 7 else None)

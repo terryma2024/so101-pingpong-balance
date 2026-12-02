@@ -73,6 +73,23 @@ class MovingFanTest(unittest.TestCase):
         self.run_case(dict(opt, shape=(0.0007, 0.3, 1.0)), lambda k: [0, 0])
         self.assertGreater(np.linalg.norm(self.env.truth[-1] - flat), 1.0)
 
+    def test_center_offset_alone_activates_surface_and_preserves_rim_height(self):
+        env = self.env
+        opt = {"group": "nominal", "shape": (0, 0, 0), "start_mm": [0, 0]}
+        env.reset(seed=7, options=opt)
+        q = slice(env.ball_qadr, env.ball_qadr + 3)
+        flat = env.d.qpos[q].copy()
+        env.reset(seed=7, options=dict(opt, center_offset_m=-0.0005))
+        self.assertEqual(env.support_ids, set(env.curved))
+        normal = env.blade_frame()[1]
+        np.testing.assert_allclose(env.d.qpos[q] - flat, -0.0005 * normal, atol=1e-12)
+        field = env.m.hfield_data.reshape(25, 25)
+        np.testing.assert_allclose(field[[0, -1]], 0.5)
+        np.testing.assert_allclose(field[:, [0, -1]], 0.5)
+        self.assertLess(field[12, 12], 0.5)
+        env.reset(seed=7, options=opt)
+        self.assertEqual(env.support_ids, set(env.flat))
+
     def test_measured_profiles_reproduce_transverse_heights(self):
         from sim.retention_surface import TRANSECTS, measured_profile
 

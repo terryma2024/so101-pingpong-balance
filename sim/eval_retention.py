@@ -247,6 +247,12 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
     for label, path in controllers:
         if Path(path).suffix == ".json":
             config = json.loads(Path(path).read_text())
+            if config["kind"] == "prepared-edge-pulse-v1" and single_pulse:
+                from sim.retention_edge_pulse import EdgePulseFeedback
+
+                PULSES[label] = (EdgePulseFeedback, config)
+                PREPARATIONS[label] = config["empty_wrist_directions"]
+                continue
             if config["kind"] == "prepared-forecast-feedback-v1" and single_pulse:
                 from sim.retention_forecast import ForecastFeedback
 
