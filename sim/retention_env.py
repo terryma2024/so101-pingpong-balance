@@ -72,6 +72,9 @@ def calibration():
 
 
 class RetentionEnv(BalanceEnv):
+    goal_low = (2076, 2314)
+    goal_high = (2106, 2354)
+
     @staticmethod
     def _load_model(light, grip_rot_deg, tray):
         return BalanceEnv._load_model(light, grip_rot_deg, tray, fan_spec=fan_spec())
@@ -248,7 +251,7 @@ class RetentionEnv(BalanceEnv):
         self.first_true_guard = self.stop_time = None
         self.hold_reason = (
             "launch_window"
-            if np.any(self.goal < [2076, 2314]) or np.any(self.goal > [2106, 2354])
+            if np.any(self.goal < self.goal_low) or np.any(self.goal > self.goal_high)
             else None
         )
         self.guard_s = self.fall_s = None
@@ -359,7 +362,7 @@ class RetentionEnv(BalanceEnv):
         new_goal = (
             self.goal
             if self.hold_reason
-            else np.clip(self.goal + change, [2076, 2314], [2106, 2354])
+            else np.clip(self.goal + change, self.goal_low, self.goal_high)
         )
         if np.any(np.abs(new_goal - np.rint(self.enc)) > [32, 42]):
             self.hold_reason = self.hold_reason or "tracking"
