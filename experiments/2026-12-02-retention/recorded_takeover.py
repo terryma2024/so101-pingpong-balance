@@ -6,6 +6,7 @@ import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import mujoco
 import numpy as np
 from settled_roll_study import write_rows
 from train_camera_feedback import PARENT, save
@@ -124,6 +125,7 @@ def prepare_takeover(
         seed=c.get("camera_seed", 937051) + delay,
         options={
             "group": "nominal",
+            "slip_patch": c.get("slip_patch"),
             "grade_deg": grade,
             "shape": p[6:9],
             "center_offset_m": p[9] if len(p) > 9 else 0.0,
@@ -142,6 +144,7 @@ def prepare_takeover(
                 else {"spin_local_rad_s": spin}
             ),
             "pitch_delay_ticks": delay,
+            "roll_follow_counts": c.get("roll_follow_counts"),
         },
     )
     if "roll_parameters" in c:
@@ -160,8 +163,24 @@ def prepare_takeover(
         # The anchor was stationary at these integer registers. Use the smallest
         # integer start threshold consistent with that fact on each axis.
         gap = e.goal - e.enc
-        e.pars[0] = np.maximum(e.pars[0], gap + 1)
-        e.pars[1] = np.maximum(e.pars[1], 1 - gap)
+        axes = slice(1, None) if "moving_roll" in c else slice(None)
+        e.pars[0, axes] = np.maximum(e.pars[0, axes], gap[axes] + 1)
+        e.pars[1, axes] = np.maximum(e.pars[1, axes], 1 - gap[axes])
+    if "moving_roll" in c:
+        motor = c["moving_roll"]
+        e.plateau[0] = motor["plateau"]
+        # The video measures relative velocity. Add the rigid transport velocity
+        # of the observed moving tray to the world-space ball velocity.
+        arm_speed = float(motor["counts_per_s"]) * COUNT
+        linear, angular = np.zeros((3, e.m.nv)), np.zeros((3, e.m.nv))
+        mujoco.mj_jacSite(e.m, e.d, linear, angular, e.face_site)
+        axis = e.v_adr[4]
+        omega = angular[:, axis] * arm_speed
+        rel = e.d.xpos[e.ball_body] - e.d.site_xpos[e.face_site]
+        b = e.ball_vadr
+        e.d.qvel[b : b + 3] += linear[:, axis] * arm_speed + np.cross(omega, rel)
+        e.d.qvel[b + 3 : b + 6] += e.d.xmat[e.ball_body].reshape(3, 3).T @ omega
+        mujoco.mj_forward(e.m, e.d)
     # Re-express the reset pose against the original release reference for both guards and feedback.
     e.start = np.array(c["initial"])
     e.q0[[4, 3]] -= (e.enc - e.start) * COUNT

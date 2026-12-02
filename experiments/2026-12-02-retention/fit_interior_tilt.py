@@ -56,6 +56,7 @@ def reset(r, physics, spin):
             "center_offset_m": physics[9],
             "interior_tilt_m": physics[10:12],
             "local_relief_m": physics[12:] if len(physics) > 12 else None,
+            "slip_patch": r.get("slip_patch"),
             "grade_deg": ENV.base_grade
             + [dq[4], -sum(dq[1:4])]
             + physics[4:6]

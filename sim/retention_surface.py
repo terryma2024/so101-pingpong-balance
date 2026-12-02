@@ -26,7 +26,16 @@ def rim_height(xy, rise, width=None):
     return rise * np.clip((radial - outer + band) / band, 0.0, 1.0)
 
 
-def fan_spec(rim_rise_m=0.0, rim_width_m=None):
+def right_lobe_height(point, fraction, profile):
+    """Smooth depression anchored to the core, physical rim and both sector boundaries."""
+    depth, cx, cy, sx, sy = profile
+    x, y = point
+    theta = np.arctan2(y, x)
+    taper = np.sin(np.pi * fraction) ** 2 * np.cos(2 * theta) ** 2
+    return -depth * taper * np.exp(-0.5 * (((x - cx) / sx) ** 2 + ((y - cy) / sy) ** 2))
+
+
+def fan_spec(rim_rise_m=0.0, rim_width_m=None, right_profile=None):
     """Compile an optional continuous rise from the core boundary to each lobe tip."""
     if not np.isfinite(rim_rise_m) or abs(rim_rise_m) >= RELIEF:
         raise ValueError("outer fan rise exceeds the height-field range")
@@ -34,6 +43,17 @@ def fan_spec(rim_rise_m=0.0, rim_width_m=None):
         0 < rim_width_m <= fan_tray.OUTER_RADIUS - HALF
     ):
         raise ValueError("invalid edge band width")
+    if right_profile is not None:
+        prof = np.asarray(right_profile, dtype=float)
+        if (
+            prof.shape != (5,)
+            or not np.isfinite(prof).all()
+            or not 0 <= prof[0] < RELIEF
+            or min(prof[3:]) <= 0
+        ):
+            raise ValueError("invalid right lobe relief")
+        if rim_rise_m or rim_width_m is not None:
+            raise ValueError("overlapping right lobe and outer band models")
     tree = fan_tray.build()
     frame = tree.find(".//frame")
     asset = tree.find("asset")
@@ -72,6 +92,29 @@ def fan_spec(rim_rise_m=0.0, rim_width_m=None):
     for i in range(len(rays)):
         j = (i + 1) % len(rays)
         name = f"rim_{i}"
+        if right_profile is not None and (dirs[i, 0] + dirs[j, 0]) > abs(
+            dirs[i, 1] + dirs[j, 1]
+        ):
+            for k in range(6):
+                lo, hi = k / 6, (k + 1) / 6
+                corners = [(i, lo), (i, hi), (j, hi), (j, lo)]
+                polygon = [inner[a] + t * (outer[a] - inner[a]) for a, t in corners]
+                z = [
+                    right_lobe_height(point, t, right_profile)
+                    for point, (_, t) in zip(polygon, corners, strict=True)
+                ]
+                for h, ids in enumerate(((0, 1, 2), (0, 2, 3))):
+                    part = f"{name}_facet_{k}_{h}"
+                    fan_tray.add_prism(
+                        asset,
+                        part,
+                        [polygon[a] for a in ids],
+                        elevations=[z[a] for a in ids],
+                    )
+                    ET.SubElement(
+                        frame, "geom", name=part, type="mesh", mesh=part, **common
+                    )
+            continue
         rings = (
             [(name, inner, outer)]
             if rim_width_m is None

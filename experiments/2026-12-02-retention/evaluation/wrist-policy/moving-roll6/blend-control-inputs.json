@@ -1,0 +1,12 @@
+{
+  "seed": 977487,
+  "models": [
+    "opt-5-37/core-3-45/0.06",
+    "opt-4-84/core-3-45/0.06"
+  ],
+  "old_models": [
+    "opt-4-84",
+    "opt-6-94"
+  ],
+  "old_cases": "../outline-control6/optical-inputs.json"
+}

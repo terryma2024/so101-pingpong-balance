@@ -33,6 +33,30 @@ class FanTrayTest(unittest.TestCase):
             np.testing.assert_allclose(base[:, 2], 0.00171 / 2, atol=1e-8)
             np.testing.assert_allclose(band[[1, 2], 2], 0.00171 / 2 + 0.0006, atol=1e-8)
 
+    def test_right_lobe_profile_matches_core_rim_and_neighbor(self):
+        from sim.retention_surface import fan_spec
+
+        profile = [0.0006, 0.085, 0.014, 0.013, 0.024]
+        plain = fan_spec()
+        shaped = fan_spec(right_profile=profile)
+
+        def upper(spec, name, n):
+            return np.asarray(spec.mesh(name).uservert).reshape(-1, 3)[n : 2 * n]
+
+        orig = upper(plain, "rim_0", 4)
+        np.testing.assert_allclose(
+            upper(shaped, "rim_0_facet_0_0", 3)[0], orig[0], atol=1e-8
+        )
+        np.testing.assert_allclose(
+            upper(shaped, "rim_0_facet_5_0", 3)[1:], orig[1:3], atol=1e-8
+        )
+        self.assertLess(upper(shaped, "rim_0_facet_2_0", 3)[1, 2], orig[1, 2])
+        np.testing.assert_array_equal(
+            upper(shaped, "rim_24", 4), upper(plain, "rim_24", 4)
+        )
+        with self.assertRaisesRegex(ValueError, "invalid right lobe"):
+            fan_spec(right_profile=[0, 0.08, 0, 0, 0.01])
+
     def test_measured_mount_recovers_laser_span_and_camera_after_reset(self):
         env = BalanceEnv(tray="fan", measured_mount=True, domain_rand=True, cam_rand=0)
         self.addCleanup(env.close)

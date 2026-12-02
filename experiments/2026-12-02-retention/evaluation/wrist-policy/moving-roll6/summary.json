@@ -1,0 +1,1496 @@
+{
+  "control": {
+    "long": {
+      "center-early-real/fixed": {
+        "cpu": {
+          "n": 24,
+          "full": 11,
+          "capped_mean_s": 139.5817708333333
+        },
+        "gpu": {
+          "n": 24,
+          "full": 0,
+          "capped_mean_s": 2.7859374999999997
+        }
+      },
+      "center-early-real/base": {
+        "cpu": {
+          "n": 24,
+          "full": 14,
+          "capped_mean_s": 176.58255208333333
+        },
+        "gpu": {
+          "n": 24,
+          "full": 12,
+          "capped_mean_s": 151.52213541666666
+        }
+      },
+      "center-early-real/first": {
+        "cpu": {
+          "n": 24,
+          "full": 14,
+          "capped_mean_s": 176.58255208333333
+        },
+        "gpu": {
+          "n": 24,
+          "full": 12,
+          "capped_mean_s": 151.52170138888889
+        }
+      },
+      "center-early-real/moving": {
+        "cpu": {
+          "n": 24,
+          "full": 17,
+          "capped_mean_s": 213.53680555555556
+        },
+        "gpu": {
+          "n": 24,
+          "full": 12,
+          "capped_mean_s": 151.62612847222223
+        }
+      },
+      "center-step-real/fixed": {
+        "cpu": {
+          "n": 24,
+          "full": 0,
+          "capped_mean_s": 3.508333333333295
+        },
+        "gpu": {
+          "n": 24,
+          "full": 0,
+          "capped_mean_s": 2.882465277777778
+        }
+      },
+      "center-step-real/base": {
+        "cpu": {
+          "n": 24,
+          "full": 9,
+          "capped_mean_s": 114.66935763888887
+        },
+        "gpu": {
+          "n": 24,
+          "full": 7,
+          "capped_mean_s": 89.69314236111113
+        }
+      },
+      "center-step-real/first": {
+        "cpu": {
+          "n": 24,
+          "full": 9,
+          "capped_mean_s": 114.84904513888887
+        },
+        "gpu": {
+          "n": 24,
+          "full": 7,
+          "capped_mean_s": 89.79244791666667
+        }
+      },
+      "center-step-real/moving": {
+        "cpu": {
+          "n": 24,
+          "full": 0,
+          "capped_mean_s": 3.572309027777736
+        },
+        "gpu": {
+          "n": 24,
+          "full": 0,
+          "capped_mean_s": 2.9441840277777778
+        }
+      }
+    },
+    "gated-long": {
+      "center-early-real/base": {
+        "cpu": {
+          "n": 24,
+          "full": 18,
+          "capped_mean_s": 225.92777777777778
+        },
+        "gpu": {
+          "n": 24,
+          "full": 12,
+          "capped_mean_s": 151.51241319444443
+        }
+      },
+      "center-early-real/gated": {
+        "cpu": {
+          "n": 24,
+          "full": 21,
+          "capped_mean_s": 262.89131944444443
+        },
+        "gpu": {
+          "n": 24,
+          "full": 12,
+          "capped_mean_s": 151.61050347222223
+        }
+      },
+      "center-step-real/base": {
+        "cpu": {
+          "n": 24,
+          "full": 11,
+          "capped_mean_s": 139.3542534722222
+        },
+        "gpu": {
+          "n": 24,
+          "full": 8,
+          "capped_mean_s": 102.1540798611111
+        }
+      },
+      "center-step-real/gated": {
+        "cpu": {
+          "n": 24,
+          "full": 11,
+          "capped_mean_s": 139.3542534722222
+        },
+        "gpu": {
+          "n": 24,
+          "full": 8,
+          "capped_mean_s": 102.15442708333335
+        }
+      }
+    },
+    "core-control": {
+      "center-early-real/opt-6-125/fixed": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.52369791666663
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.623697916666667
+        }
+      },
+      "center-early-real/opt-6-125/base": {
+        "cpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 152.14609374999998
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.52239583333335
+        }
+      },
+      "center-early-real/opt-6-125/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 6,
+          "capped_mean_s": 225.95130208333333
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.67526041666667
+        }
+      },
+      "center-early-real/core-3-36/fixed": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.60104166666665
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.93958333333333
+        }
+      },
+      "center-early-real/core-3-36/base": {
+        "cpu": {
+          "n": 8,
+          "full": 8,
+          "capped_mean_s": 300.0
+        },
+        "gpu": {
+          "n": 8,
+          "full": 6,
+          "capped_mean_s": 226.16276041666666
+        }
+      },
+      "center-early-real/core-3-36/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 8,
+          "capped_mean_s": 300.0
+        },
+        "gpu": {
+          "n": 8,
+          "full": 7,
+          "capped_mean_s": 262.90104166666663
+        }
+      },
+      "center-step-real/opt-6-125/fixed": {
+        "cpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 3.251041666666642
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.6609375
+        }
+      },
+      "center-step-real/opt-6-125/base": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 40.31432291666665
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.93151041666667
+        }
+      },
+      "center-step-real/opt-6-125/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 40.31432291666665
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.92994791666666
+        }
+      },
+      "center-step-real/core-3-36/fixed": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 188.94296874999998
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 40.51927083333333
+        }
+      },
+      "center-step-real/core-3-36/base": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 188.66197916666664
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.55442708333332
+        }
+      },
+      "center-step-real/core-3-36/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 188.66197916666664
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.55494791666666
+        }
+      }
+    },
+    "blend-control": {
+      "center-brake-push/opt-4-84/base": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.05130208333335
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.454166666666666
+        }
+      },
+      "center-brake-push/opt-4-84/first": {
+        "cpu": {
+          "n": 8,
+          "full": 6,
+          "capped_mean_s": 225.84401041666666
+        },
+        "gpu": {
+          "n": 8,
+          "full": 6,
+          "capped_mean_s": 225.66979166666664
+        }
+      },
+      "center-brake-push/opt-4-84/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.05130208333335
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.45364583333333
+        }
+      },
+      "center-brake-push/opt-6-94/base": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.04244791666667
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.444010416666664
+        }
+      },
+      "center-brake-push/opt-6-94/first": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 188.72239583333334
+        },
+        "gpu": {
+          "n": 8,
+          "full": 6,
+          "capped_mean_s": 225.66614583333333
+        }
+      },
+      "center-brake-push/opt-6-94/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.04244791666667
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.44505208333333
+        }
+      },
+      "center-early-real/opt-4-84/base": {
+        "cpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 3.3403645833333035
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.9554687499999996
+        }
+      },
+      "center-early-real/opt-4-84/first": {
+        "cpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 3.616145833333288
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 3.1833333333333336
+        }
+      },
+      "center-early-real/opt-4-84/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 3.3403645833333035
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.9554687499999996
+        }
+      },
+      "center-early-real/opt-6-94/base": {
+        "cpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 3.388541666666635
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.9380208333333333
+        }
+      },
+      "center-early-real/opt-6-94/first": {
+        "cpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 3.6885416666666178
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 3.170052083333333
+        }
+      },
+      "center-early-real/opt-6-94/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 3.388541666666635
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.940104166666667
+        }
+      },
+      "center-early-real/opt-5-37/core-3-45/0.06/base": {
+        "cpu": {
+          "n": 8,
+          "full": 6,
+          "capped_mean_s": 226.01484374999998
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.53359375
+        }
+      },
+      "center-early-real/opt-5-37/core-3-45/0.06/first": {
+        "cpu": {
+          "n": 8,
+          "full": 6,
+          "capped_mean_s": 226.01484374999998
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.53385416666669
+        }
+      },
+      "center-early-real/opt-5-37/core-3-45/0.06/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 7,
+          "capped_mean_s": 262.89921875
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.63854166666667
+        }
+      },
+      "center-early-real/opt-4-84/core-3-45/0.06/base": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 189.03671874999998
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.59296875
+        }
+      },
+      "center-early-real/opt-4-84/core-3-45/0.06/first": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 189.03671874999998
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.59296875
+        }
+      },
+      "center-early-real/opt-4-84/core-3-45/0.06/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 7,
+          "capped_mean_s": 262.91119791666665
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.70989583333332
+        }
+      },
+      "center-step-real/opt-5-37/core-3-45/0.06/base": {
+        "cpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 152.00677083333332
+        },
+        "gpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.35651041666668
+        }
+      },
+      "center-step-real/opt-5-37/core-3-45/0.06/first": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.96796874999997
+        },
+        "gpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.45520833333333
+        }
+      },
+      "center-step-real/opt-5-37/core-3-45/0.06/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 152.00677083333332
+        },
+        "gpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.35651041666668
+        }
+      },
+      "center-step-real/opt-4-84/core-3-45/0.06/base": {
+        "cpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.9364583333333
+        },
+        "gpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.38958333333333
+        }
+      },
+      "center-step-real/opt-4-84/core-3-45/0.06/first": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.9200520833333
+        },
+        "gpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.49375
+        }
+      },
+      "center-step-real/opt-4-84/core-3-45/0.06/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.9364583333333
+        },
+        "gpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.38880208333333
+        }
+      }
+    },
+    "joint-long": {
+      "center-brake-push/settled/base": {
+        "cpu": {
+          "n": 16,
+          "full": 6,
+          "capped_mean_s": 114.02942708333336
+        },
+        "gpu": {
+          "n": 16,
+          "full": 3,
+          "capped_mean_s": 58.087109375
+        }
+      },
+      "center-brake-push/settled/first": {
+        "cpu": {
+          "n": 16,
+          "full": 11,
+          "capped_mean_s": 207.18372395833333
+        },
+        "gpu": {
+          "n": 16,
+          "full": 14,
+          "capped_mean_s": 262.84296875
+        }
+      },
+      "center-brake-push/settled/gated": {
+        "cpu": {
+          "n": 16,
+          "full": 6,
+          "capped_mean_s": 114.02942708333336
+        },
+        "gpu": {
+          "n": 16,
+          "full": 3,
+          "capped_mean_s": 58.086718749999996
+        }
+      },
+      "center-brake-push/settled/joint": {
+        "cpu": {
+          "n": 16,
+          "full": 11,
+          "capped_mean_s": 207.18372395833333
+        },
+        "gpu": {
+          "n": 16,
+          "full": 14,
+          "capped_mean_s": 262.84296875
+        }
+      },
+      "center-early-real/settled/base": {
+        "cpu": {
+          "n": 16,
+          "full": 0,
+          "capped_mean_s": 3.299348958333306
+        },
+        "gpu": {
+          "n": 16,
+          "full": 0,
+          "capped_mean_s": 2.837109375
+        }
+      },
+      "center-early-real/settled/first": {
+        "cpu": {
+          "n": 16,
+          "full": 0,
+          "capped_mean_s": 3.569661458333291
+        },
+        "gpu": {
+          "n": 16,
+          "full": 0,
+          "capped_mean_s": 3.036328125
+        }
+      },
+      "center-early-real/settled/gated": {
+        "cpu": {
+          "n": 16,
+          "full": 0,
+          "capped_mean_s": 3.299348958333306
+        },
+        "gpu": {
+          "n": 16,
+          "full": 0,
+          "capped_mean_s": 2.8364583333333337
+        }
+      },
+      "center-early-real/settled/joint": {
+        "cpu": {
+          "n": 16,
+          "full": 0,
+          "capped_mean_s": 3.569661458333291
+        },
+        "gpu": {
+          "n": 16,
+          "full": 0,
+          "capped_mean_s": 3.03671875
+        }
+      },
+      "center-early-real/return/base": {
+        "cpu": {
+          "n": 16,
+          "full": 11,
+          "capped_mean_s": 207.34244791666666
+        },
+        "gpu": {
+          "n": 16,
+          "full": 8,
+          "capped_mean_s": 151.513671875
+        }
+      },
+      "center-early-real/return/first": {
+        "cpu": {
+          "n": 16,
+          "full": 11,
+          "capped_mean_s": 207.34244791666666
+        },
+        "gpu": {
+          "n": 16,
+          "full": 8,
+          "capped_mean_s": 151.51328125
+        }
+      },
+      "center-early-real/return/gated": {
+        "cpu": {
+          "n": 16,
+          "full": 14,
+          "capped_mean_s": 262.89739583333335
+        },
+        "gpu": {
+          "n": 16,
+          "full": 7,
+          "capped_mean_s": 133.14166666666665
+        }
+      },
+      "center-early-real/return/joint": {
+        "cpu": {
+          "n": 16,
+          "full": 14,
+          "capped_mean_s": 262.89739583333335
+        },
+        "gpu": {
+          "n": 16,
+          "full": 7,
+          "capped_mean_s": 133.14140625
+        }
+      },
+      "center-step-real/return/base": {
+        "cpu": {
+          "n": 16,
+          "full": 6,
+          "capped_mean_s": 114.60325520833331
+        },
+        "gpu": {
+          "n": 16,
+          "full": 6,
+          "capped_mean_s": 114.34869791666668
+        }
+      },
+      "center-step-real/return/first": {
+        "cpu": {
+          "n": 16,
+          "full": 6,
+          "capped_mean_s": 114.71132812499997
+        },
+        "gpu": {
+          "n": 16,
+          "full": 6,
+          "capped_mean_s": 114.41236979166666
+        }
+      },
+      "center-step-real/return/gated": {
+        "cpu": {
+          "n": 16,
+          "full": 6,
+          "capped_mean_s": 114.60325520833331
+        },
+        "gpu": {
+          "n": 16,
+          "full": 6,
+          "capped_mean_s": 114.34817708333334
+        }
+      },
+      "center-step-real/return/joint": {
+        "cpu": {
+          "n": 16,
+          "full": 6,
+          "capped_mean_s": 114.60325520833331
+        },
+        "gpu": {
+          "n": 16,
+          "full": 6,
+          "capped_mean_s": 114.34856770833335
+        }
+      }
+    },
+    "spin-policy-long": {
+      "center-early-real/opt-6-69@0.08/base": {
+        "cpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.76354166666664
+        },
+        "gpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.59140625
+        }
+      },
+      "center-early-real/opt-6-69@0.08/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 152.1434895833333
+        },
+        "gpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.70182291666666
+        }
+      },
+      "center-early-real/opt-6-69@0.08/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.7578125
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.50885416666665
+        }
+      },
+      "center-early-real/opt-6-69@0.005/base": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 40.08671874999999
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.5700520833333336
+        }
+      },
+      "center-early-real/opt-6-69@0.005/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 40.26953124999998
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.545052083333333
+        }
+      },
+      "center-early-real/opt-6-69@0.005/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.15312499999999
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.595833333333333
+        }
+      },
+      "center-step-real/opt-6-69@0.08/base": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.53229166666665
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.13255208333334
+        }
+      },
+      "center-step-real/opt-6-69@0.08/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.53229166666665
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.1328125
+        }
+      },
+      "center-step-real/opt-6-69@0.08/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 114.53229166666665
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.1328125
+        }
+      },
+      "center-step-real/opt-6-69@0.005/base": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.76432291666667
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.279947916666664
+        }
+      },
+      "center-step-real/opt-6-69@0.005/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.76432291666667
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.279947916666664
+        }
+      },
+      "center-step-real/opt-6-69@0.005/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.76432291666667
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.28072916666666
+        }
+      },
+      "center-early-real/opt-5-37/core-3-45/0.06@0.08/base": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 188.85572916666666
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.54921875
+        }
+      },
+      "center-early-real/opt-5-37/core-3-45/0.06@0.08/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 6,
+          "capped_mean_s": 225.89192708333331
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.69401041666666
+        }
+      },
+      "center-early-real/opt-5-37/core-3-45/0.06@0.08/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 188.87838541666665
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.54375
+        }
+      },
+      "center-early-real/opt-5-37/core-3-45/0.06@0.005/base": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.14453125
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.687239583333333
+        }
+      },
+      "center-early-real/opt-5-37/core-3-45/0.06@0.005/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.34869791666665
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.80494791666667
+        }
+      },
+      "center-early-real/opt-5-37/core-3-45/0.06@0.005/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.24088541666666
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.84713541666666
+        }
+      },
+      "center-early-real/opt-4-84/core-3-45/0.06@0.08/base": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 188.91041666666666
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.58255208333333
+        }
+      },
+      "center-early-real/opt-4-84/core-3-45/0.06@0.08/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 6,
+          "capped_mean_s": 225.93333333333334
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.75911458333334
+        }
+      },
+      "center-early-real/opt-4-84/core-3-45/0.06@0.08/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 188.93802083333333
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.58541666666667
+        }
+      },
+      "center-early-real/opt-4-84/core-3-45/0.06@0.005/base": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.240625
+        },
+        "gpu": {
+          "n": 8,
+          "full": 0,
+          "capped_mean_s": 2.979166666666667
+        }
+      },
+      "center-early-real/opt-4-84/core-3-45/0.06@0.005/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.24557291666666
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.83151041666667
+        }
+      },
+      "center-early-real/opt-4-84/core-3-45/0.06@0.005/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 151.259375
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 40.12395833333333
+        }
+      },
+      "center-step-real/opt-5-37/core-3-45/0.06@0.08/base": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.41718749999997
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.15598958333334
+        }
+      },
+      "center-step-real/opt-5-37/core-3-45/0.06@0.08/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.41718749999997
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.15598958333334
+        }
+      },
+      "center-step-real/opt-5-37/core-3-45/0.06@0.08/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.41718749999997
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.15625
+        }
+      },
+      "center-step-real/opt-5-37/core-3-45/0.06@0.005/base": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.77812500000002
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.31614583333333
+        }
+      },
+      "center-step-real/opt-5-37/core-3-45/0.06@0.005/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.77812500000002
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.31588541666667
+        }
+      },
+      "center-step-real/opt-5-37/core-3-45/0.06@0.005/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.77812500000002
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.31614583333333
+        }
+      },
+      "center-step-real/opt-4-84/core-3-45/0.06@0.08/base": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.40208333333331
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 40.61979166666667
+        }
+      },
+      "center-step-real/opt-4-84/core-3-45/0.06@0.08/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.40208333333331
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 40.61979166666667
+        }
+      },
+      "center-step-real/opt-4-84/core-3-45/0.06@0.08/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 77.40208333333331
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 40.61979166666667
+        }
+      },
+      "center-step-real/opt-4-84/core-3-45/0.06@0.005/base": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.55520833333336
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.32083333333334
+        }
+      },
+      "center-step-real/opt-4-84/core-3-45/0.06@0.005/gated": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.55520833333336
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.32057291666667
+        }
+      },
+      "center-step-real/opt-4-84/core-3-45/0.06@0.005/selected": {
+        "cpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.55520833333336
+        },
+        "gpu": {
+          "n": 8,
+          "full": 1,
+          "capped_mean_s": 39.32083333333334
+        }
+      }
+    },
+    "local-control-60s": {
+      "center-early-real/base": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 38.97135416666664
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 31.56640625
+        }
+      },
+      "center-early-real/joint": {
+        "cpu": {
+          "n": 8,
+          "full": 7,
+          "capped_mean_s": 52.895572916666666
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 31.727343750000003
+        }
+      },
+      "center-early-real/spin-trained": {
+        "cpu": {
+          "n": 8,
+          "full": 5,
+          "capped_mean_s": 38.95364583333331
+        },
+        "gpu": {
+          "n": 8,
+          "full": 4,
+          "capped_mean_s": 31.563541666666666
+        }
+      },
+      "center-step-real/base": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 24.58515624999998
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 17.351041666666667
+        }
+      },
+      "center-step-real/joint": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 24.58515624999998
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 17.351302083333334
+        }
+      },
+      "center-step-real/spin-trained": {
+        "cpu": {
+          "n": 8,
+          "full": 3,
+          "capped_mean_s": 24.58515624999998
+        },
+        "gpu": {
+          "n": 8,
+          "full": 2,
+          "capped_mean_s": 17.351302083333334
+        }
+      }
+    }
+  },
+  "surface": {
+    "legacy": {
+      "fit_phases": {
+        "cpu": 3.4238210689172375,
+        "gpu": 3.4183233130330137
+      },
+      "step_holdout": {
+        "cpu": 5.406136991787428,
+        "gpu": 5.39175017414317
+      },
+      "park": {
+        "cpu": 0.8427927374969332,
+        "gpu": 0.8360697220963722
+      },
+      "early": {
+        "cpu": 4.44070705917189,
+        "gpu": 4.4258275274484635
+      },
+      "push": {
+        "cpu": 46.93646976469361,
+        "gpu": 46.94123480705466
+      }
+    },
+    "flat": {
+      "fit_phases": {
+        "cpu": 3.2295279047861283,
+        "gpu": 3.2152206826741763
+      },
+      "step_holdout": {
+        "cpu": 5.075241004347774,
+        "gpu": 5.053401768828071
+      },
+      "park": {
+        "cpu": 0.8334960768872036,
+        "gpu": 0.8321678650808004
+      },
+      "early": {
+        "cpu": 5.005405093676643,
+        "gpu": 4.984314044519066
+      },
+      "push": {
+        "cpu": 43.897442044017424,
+        "gpu": 45.017420121991265
+      }
+    },
+    "55": {
+      "fit_phases": {
+        "cpu": 1.7556347739389406,
+        "gpu": 1.7524474551146314
+      },
+      "step_holdout": {
+        "cpu": 2.989483384633537,
+        "gpu": 2.9935413397630968
+      },
+      "park": {
+        "cpu": 0.8305173568470204,
+        "gpu": 0.8310193250016785
+      },
+      "early": {
+        "cpu": 5.21735132058033,
+        "gpu": 5.2231582578066345
+      },
+      "push": {
+        "cpu": 43.83818669163853,
+        "gpu": 43.84977163474194
+      }
+    }
+  },
+  "hard": {
+    "gate-dev6": {
+      "base": {
+        "full": 49,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 41.35075231481481
+      },
+      "377981": {
+        "full": 48,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 40.48269675925926
+      },
+      "671263": {
+        "full": 49,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 41.35075231481481
+      },
+      "801277": {
+        "full": 48,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 40.50121527777779
+      }
+    },
+    "gate-fresh": {
+      "base": {
+        "full": 48,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 40.539756944444456
+      },
+      "377981": {
+        "full": 49,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 41.3240451388889
+      },
+      "671263": {
+        "full": 48,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 40.539756944444456
+      },
+      "801277": {
+        "full": 48,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 40.5392650462963
+      }
+    },
+    "gated-dev6": {
+      "gated": {
+        "full": 49,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 41.29574652777779
+      }
+    },
+    "gated-fresh": {
+      "gated": {
+        "full": 49,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 41.3259837962963
+      }
+    },
+    "dev": {
+      "moving": {
+        "full": 614,
+        "n": 648,
+        "low_latches": 0,
+        "capped_mean_s": 57.0596997170782
+      }
+    },
+    "joint-dev6": {
+      "joint": {
+        "full": 49,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 41.35075231481481
+      }
+    },
+    "joint-fresh": {
+      "joint": {
+        "full": 48,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 40.54152199074075
+      }
+    },
+    "joint-other": {
+      "joint": {
+        "full": 615,
+        "n": 648,
+        "low_latches": 0,
+        "capped_mean_s": 57.15173289609054
+      }
+    },
+    "spin-policy-dev6": {
+      "selected": {
+        "full": 44,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 37.27010995370371
+      }
+    },
+    "spin-policy-fresh": {
+      "selected": {
+        "full": 42,
+        "n": 72,
+        "low_latches": 0,
+        "capped_mean_s": 35.68417245370372
+      }
+    }
+  },
+  "camera": {
+    "center-early-real": {
+      "frames": 59,
+      "held_ink_median_px": 0.7654652493590877,
+      "camera_rmse_mm": 3.9044503756615416
+    },
+    "center-step-real": {
+      "frames": 76,
+      "held_ink_median_px": 0.5036454830896518,
+      "camera_rmse_mm": 3.0499631971314507
+    }
+  },
+  "parked": {
+    "center_mm": [
+      81.89529261769277,
+      18.445048846052984
+    ],
+    "scatter_rms_mm": 0.44748017668468876,
+    "n": 33
+  }
+}

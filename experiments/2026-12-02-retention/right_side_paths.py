@@ -28,6 +28,23 @@ SOURCES = {
 }
 
 
+def side_circle(img):
+    roi = img[45:235, 215:520]
+    hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+    mask = cv2.inRange(hsv, (4, 137, 85), (29, 255, 255))
+    cs, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    matches = []
+    for c in cs:
+        area = cv2.contourArea(c)
+        if not 490 < area < 5000 or len(c) < 18:
+            continue
+        (cx, cy), (a, b), _angle = cv2.fitEllipse(c)
+        if min(a, b) / max(a, b) < 0.75 or 4 * area / (np.pi * a * b) < 0.78:
+            continue
+        matches.append((area, [215 + cx, 45 + cy, (a + b) / 4]))
+    return max(matches)[1] if matches else None
+
+
 def circles(name):
     folder, lo, hi, clear = SOURCES[name]
     with np.load(DATA / (name + ".npz")) as z:
@@ -48,20 +65,7 @@ def circles(name):
         ok, img = cap.read()
         if not ok:
             raise ValueError("missing side frame")
-        roi = img[45:235, 215:520]
-        hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
-        mask = cv2.inRange(hsv, (4, 137, 85), (29, 255, 255))
-        cs, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-        matches = []
-        for c in cs:
-            area = cv2.contourArea(c)
-            if not 490 < area < 5000 or len(c) < 18:
-                continue
-            (cx, cy), (a, b), _angle = cv2.fitEllipse(c)
-            if min(a, b) / max(a, b) < 0.75 or 4 * area / (np.pi * a * b) < 0.78:
-                continue
-            matches.append((area, [215 + cx, 45 + cy, (a + b) / 4]))
-        circle = max(matches)[1] if matches else None
+        circle = side_circle(img)
         if j <= lo and circle:
             rows.append({"i": int(j), "t": float(st[j]), "circle": circle})
         if j in [indices[0], indices[len(indices) // 2], lo, hi]:

@@ -1,0 +1,133 @@
+{
+  "failed": {
+    "prior/opt-6-43": [],
+    "prior/opt-5-9": [],
+    "prior/opt-6-69": [],
+    "torsion/opt-6-43": [],
+    "torsion/opt-5-9": [],
+    "torsion/opt-6-69": [],
+    "both/opt-6-43": [
+      [
+        "center-early-real",
+        "cpu"
+      ],
+      [
+        "center-early-real",
+        "gpu"
+      ],
+      [
+        "center-brake-release",
+        "cpu"
+      ],
+      [
+        "center-brake-release",
+        "gpu"
+      ],
+      [
+        "nov30-brake-release",
+        "cpu"
+      ],
+      [
+        "nov30-brake-release",
+        "gpu"
+      ],
+      [
+        "pitch-passive-push",
+        "cpu"
+      ],
+      [
+        "pitch-passive-push",
+        "gpu"
+      ]
+    ],
+    "both/opt-5-9": [
+      [
+        "center-early-real",
+        "cpu"
+      ],
+      [
+        "center-early-real",
+        "gpu"
+      ],
+      [
+        "center-brake-release",
+        "cpu"
+      ],
+      [
+        "center-brake-release",
+        "gpu"
+      ],
+      [
+        "nov30-brake-release",
+        "cpu"
+      ],
+      [
+        "nov30-brake-release",
+        "gpu"
+      ],
+      [
+        "pitch-passive-push",
+        "cpu"
+      ],
+      [
+        "pitch-passive-push",
+        "gpu"
+      ]
+    ],
+    "both/opt-6-69": [
+      [
+        "center-early-real",
+        "cpu"
+      ],
+      [
+        "center-early-real",
+        "gpu"
+      ],
+      [
+        "center-brake-release",
+        "cpu"
+      ],
+      [
+        "center-brake-release",
+        "gpu"
+      ],
+      [
+        "nov30-brake-release",
+        "cpu"
+      ],
+      [
+        "nov30-brake-release",
+        "gpu"
+      ],
+      [
+        "pitch-passive-push",
+        "cpu"
+      ],
+      [
+        "pitch-passive-push",
+        "gpu"
+      ]
+    ],
+    "patch8/opt-6-43": [],
+    "patch8/opt-5-9": [],
+    "patch8/opt-6-69": [
+      [
+        "center-early-real",
+        "gpu"
+      ]
+    ],
+    "patch20/opt-6-43": [],
+    "patch20/opt-5-9": [
+      [
+        "center-early-real",
+        "gpu"
+      ]
+    ],
+    "patch20/opt-6-69": [
+      [
+        "center-early-real",
+        "gpu"
+      ]
+    ]
+  }
+}

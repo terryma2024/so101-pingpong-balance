@@ -20,15 +20,15 @@ from sim.retention_mjwarp import WarpRelease
 from sim.train_retention_pulse import FixedWrist, finish_batch, outcome
 
 
-def paired(cases, policies, horizon, workers):
+def paired(cases, policies, horizon, workers, *, initialize=init_worker):
     tasks = [
         (anchor, p, m, s, d, label, cfg, horizon)
         for anchor, p, m, s, d in cases
         for label, cfg in policies
     ]
-    with ProcessPoolExecutor(workers, initializer=init_worker) as pool:
+    with ProcessPoolExecutor(workers, initializer=initialize) as pool:
         cpu = list(pool.map(simulate, tasks))
-    init_worker()
+    initialize()
     actors, sources = [], []
     for case in cases:
         anchor, p, m, s, d = case

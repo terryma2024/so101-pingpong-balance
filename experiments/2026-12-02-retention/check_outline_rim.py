@@ -19,14 +19,18 @@ from sim.retention_surface import HALF, fan_spec
 
 
 class RimEnv(PulseEnv):
-    def __init__(self, rise, width):
+    def __init__(self, rise, width, right_profile=None):
         self.width = width
+        self.right_profile = right_profile
         self.rise = rise
         super().__init__()
 
     def _load_model(self, light, grip_rot_deg, tray):
         return BalanceEnv._load_model(
-            light, grip_rot_deg, tray, fan_spec=fan_spec(self.rise, self.width)
+            light,
+            grip_rot_deg,
+            tray,
+            fan_spec=fan_spec(self.rise, self.width, self.right_profile),
         )
 
     def reset(self, *, seed=None, options=None):

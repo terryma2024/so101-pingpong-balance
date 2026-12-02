@@ -30,6 +30,40 @@ class EdgePulseTest(unittest.TestCase):
             actor.step(obs)
             self.assertIsNone(actor.lateral.started)
 
+    def test_outward_register_lead_requires_matching_direction(self):
+        from sim.retention_edge_pulse import LateralStroke
+
+        for direction in (-1, 1):
+            stroke = LateralStroke([4, 8, 0.65, 4, 12, 2330, 5, 0, 2354], roll_lead=6)
+            obs = self.obs()
+            obs[:4] = [0.3 * direction, 0.1, 0.4 * direction, 0]
+            obs[9] = 1
+            obs[4] = 2 * direction / 12
+            obs[6] = 7 * direction / 32
+            self.assertIsNone(stroke.action(0, obs))
+            obs[6] = 8 * direction / 32
+            self.assertIsNotNone(stroke.action(1, obs))
+            self.assertEqual(stroke.direction, direction)
+
+    def test_settled_first_stroke_checks_both_initial_wrist_registers(self):
+        cfg = {
+            "parameters": INITIAL.tolist(),
+            "enabled": True,
+            "pulse_gate": [10, 0.35, 4, -2],
+            "lateral_stroke": [5, 8, 0.8, 4, 0, 2320, 4, 0, 2354],
+            "settled_first_stroke": [18, 12, 0.8, 8, -24, 2320, 8, 0, 2354],
+        }
+        for encoder, tracking, expected in ((1, 5, True), (2, 4, False), (0, 6, False)):
+            obs = self.obs()
+            obs[4] = encoder / 12
+            obs[6] = (encoder + tracking) / 32
+            actor = EdgePulseFeedback(cfg)
+            actor.step(obs)
+            self.assertEqual(actor.lateral is actor.settled_first, expected)
+            obs[4:7] = 0
+            actor.step(obs)
+            self.assertEqual(actor.lateral is actor.settled_first, expected)
+
     def actor(self, enabled=True):
         return EdgePulseFeedback(
             {

@@ -12,7 +12,7 @@ from sim.retention_pulse import LOADED_PULSE
 class LateralStroke:
     """Two ordinary wrist targets after the camera sees an outward lateral roll."""
 
-    def __init__(self, params, decision=None, first_look=False):
+    def __init__(self, params, decision=None, first_look=False, roll_lead=None):
         values = np.asarray(params, dtype=float)
         if values.shape != (9,) or not np.isfinite(values).all():
             raise ValueError("invalid lateral stroke")
@@ -30,6 +30,11 @@ class LateralStroke:
                 raise ValueError("invalid lateral stroke target")
         self.decision = decision
         self.first_look = first_look
+        self.roll_lead = roll_lead
+        if roll_lead is not None and not (
+            np.isfinite(roll_lead) and 0 <= roll_lead <= 32
+        ):
+            raise ValueError("invalid outward roll register lead")
         self.decision_values = None
         self.admitted = decision is None
         self.initial_speed = None
@@ -81,6 +86,10 @@ class LateralStroke:
             if not self.admitted:
                 return None
         if self.started is None:
+            if self.roll_lead is not None:
+                lead = np.sign(x) * (np.rint(obs[6] * 32) - np.rint(obs[4] * 12))
+                if lead < self.roll_lead:
+                    return None
             if self.first_look and tick != 0:
                 return None
             position_only = (
@@ -119,8 +128,14 @@ class EdgePulseFeedback:
                 config["lateral_stroke"],
                 config.get("lateral_decision"),
                 config.get("lateral_first_look", False),
+                config.get("lateral_roll_lead"),
             )
             if "lateral_stroke" in config
+            else None
+        )
+        self.settled_first = (
+            LateralStroke(config["settled_first_stroke"], first_look=True)
+            if "settled_first_stroke" in config
             else None
         )
         self.tick = 0
@@ -201,6 +216,11 @@ class EdgePulseFeedback:
 
     def step(self, obs):
         self.observe(obs)
+        if self.tick == 0 and self.settled_first is not None:
+            encoder = round(obs[4] * 12)
+            tracking = round(obs[6] * 32) - encoder
+            if abs(encoder) <= 1 and abs(tracking) <= 5:
+                self.lateral = self.settled_first
         if self.tick == 0 and self.prepared_bias is not None:
             self.brake.p[10:12] += self.prepared_bias * np.rint(obs[4:6] * 12)
         action = np.array(self.brake.step(obs), dtype=float)

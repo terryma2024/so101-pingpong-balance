@@ -1,0 +1,344 @@
+{
+  "center-early-real": {
+    "side": {
+      "0": {
+        "causal": {
+          "frames": 2,
+          "points": 2
+        },
+        "centered": {
+          "frames": 2,
+          "points": 2
+        }
+      },
+      "1": {
+        "causal": {
+          "frames": 2,
+          "points": 2
+        },
+        "centered": {
+          "frames": 2,
+          "points": 2
+        }
+      },
+      "2": {
+        "causal": {
+          "frames": 2,
+          "points": 2
+        },
+        "centered": {
+          "frames": 2,
+          "points": 2
+        }
+      },
+      "3": {
+        "causal": {
+          "frames": 2,
+          "points": 2
+        },
+        "centered": {
+          "frames": 2,
+          "points": 2
+        }
+      },
+      "4": {
+        "causal": {
+          "frames": 2,
+          "points": 2
+        },
+        "centered": {
+          "frames": 2,
+          "points": 2
+        }
+      },
+      "5": {
+        "causal": {
+          "frames": 2,
+          "points": 2
+        },
+        "centered": {
+          "frames": 2,
+          "points": 2
+        }
+      },
+      "13": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 0,
+          "points": 0
+        }
+      }
+    },
+    "wrist": {
+      "0": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "1": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "2": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "3": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 0,
+          "points": 0
+        }
+      },
+      "4": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 1,
+          "points": 3
+        }
+      },
+      "5": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 1,
+          "points": 3
+        }
+      },
+      "13": {
+        "causal": {
+          "frames": 1,
+          "points": 3
+        },
+        "centered": {
+          "frames": 5,
+          "points": 41,
+          "omega": [
+            0.10760897544826345,
+            0.2665766422864088,
+            -2.4855050909259635
+          ],
+          "held_rmse_px": 1.778920683192528,
+          "null_rmse_px": 5.16038995349453,
+          "condition": 3.7080325450496434,
+          "first_receipt": 0.9150179449934512,
+          "last_receipt": 1.270968230033759
+        }
+      }
+    }
+  },
+  "center-step-real": {
+    "side": {
+      "0": {
+        "causal": {
+          "frames": 2,
+          "points": 3
+        },
+        "centered": {
+          "frames": 2,
+          "points": 3
+        }
+      },
+      "1": {
+        "causal": {
+          "frames": 1,
+          "points": 1
+        },
+        "centered": {
+          "frames": 1,
+          "points": 1
+        }
+      },
+      "2": {
+        "causal": {
+          "frames": 1,
+          "points": 1
+        },
+        "centered": {
+          "frames": 1,
+          "points": 1
+        }
+      },
+      "3": {
+        "causal": {
+          "frames": 1,
+          "points": 1
+        },
+        "centered": {
+          "frames": 1,
+          "points": 1
+        }
+      },
+      "4": {
+        "causal": {
+          "frames": 1,
+          "points": 1
+        },
+        "centered": {
+          "frames": 1,
+          "points": 1
+        }
+      },
+      "5": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 0,
+          "points": 0
+        }
+      }
+    },
+    "wrist": {
+      "0": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 3,
+          "points": 16,
+          "omega": [
+            0.09907119088853075,
+            0.8102475791039838,
+            -3.824296151499575
+          ],
+          "held_rmse_px": 0.42070611636426053,
+          "null_rmse_px": 9.607336202628916,
+          "condition": 6.418628790322237,
+          "first_receipt": 0.9706194020109251,
+          "last_receipt": 1.1465727529721335
+        }
+      },
+      "1": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 4,
+          "points": 30,
+          "omega": [
+            0.1476261041956696,
+            0.408781907547754,
+            -3.8555565664924183
+          ],
+          "held_rmse_px": 1.0009202582029497,
+          "null_rmse_px": 9.607336202628916,
+          "condition": 4.3544329461964,
+          "first_receipt": 0.9706194020109251,
+          "last_receipt": 1.1905607199878432
+        }
+      },
+      "2": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 5,
+          "points": 40,
+          "omega": [
+            0.17360564469965697,
+            0.4327181697411584,
+            -3.8154414971959683
+          ],
+          "held_rmse_px": 0.9960555605080362,
+          "null_rmse_px": 9.310985226531411,
+          "condition": 4.3544329461964,
+          "first_receipt": 0.9706194020109251,
+          "last_receipt": 1.234559731965419
+        }
+      },
+      "3": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 5,
+          "points": 40,
+          "omega": [
+            0.17360564469965697,
+            0.4327181697411584,
+            -3.8154414971959683
+          ],
+          "held_rmse_px": 0.9960555605080362,
+          "null_rmse_px": 9.310985226531411,
+          "condition": 4.3544329461964,
+          "first_receipt": 0.9706194020109251,
+          "last_receipt": 1.234559731965419
+        }
+      },
+      "4": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 5,
+          "points": 40,
+          "omega": [
+            0.17360564469965697,
+            0.4327181697411584,
+            -3.8154414971959683
+          ],
+          "held_rmse_px": 0.9960555605080362,
+          "null_rmse_px": 9.310985226531411,
+          "condition": 4.3544329461964,
+          "first_receipt": 0.9706194020109251,
+          "last_receipt": 1.234559731965419
+        }
+      },
+      "5": {
+        "causal": {
+          "frames": 0,
+          "points": 0
+        },
+        "centered": {
+          "frames": 6,
+          "points": 50,
+          "omega": [
+            0.17309592283430056,
+            0.2200064340452591,
+            -3.852237763746899
+          ],
+          "held_rmse_px": 1.2976481360373568,
+          "null_rmse_px": 9.310985226531411,
+          "condition": 3.8249017383620396,
+          "first_receipt": 0.9706194020109251,
+          "last_receipt": 1.2785656650085002
+        }
+      }
+    }
+  }
+}

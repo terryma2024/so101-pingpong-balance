@@ -71,6 +71,15 @@ def calibration():
     )
 
 
+def moving_roll_target(encoder, plateau, goal, pars, follow):
+    pos, neg, sp, sn, _ = pars
+    gap = goal - plateau
+    travel = plateau - encoder
+    up = (gap >= pos) | ((travel > follow) & (gap > sp))
+    down = (gap <= -neg) | ((travel < -follow) & (gap < -sn))
+    return np.where(up, goal - sp, np.where(down, goal + sn, plateau))
+
+
 class RetentionEnv(BalanceEnv):
     goal_low = (2076, 2314)
     goal_high = (2106, 2354)
@@ -142,6 +151,11 @@ class RetentionEnv(BalanceEnv):
         self.start = raw.copy()
         self.enc = raw.astype(float)
         self.plateau = self.enc.copy()
+        self.roll_follow = opt.get("roll_follow_counts")
+        if self.roll_follow is not None and not (
+            np.isfinite(self.roll_follow) and self.roll_follow >= 0
+        ):
+            raise ValueError("invalid roll continuation threshold")
         self.goal = np.array(opt.get("hold_counts", [2093, 2319]), dtype=int)
         self.pars = self.motor.copy()
         if error:
@@ -382,11 +396,20 @@ class RetentionEnv(BalanceEnv):
     def _wrist_motion(self, new_goal):
         pos, neg, sp, sn, rate = self.pars
         gap = new_goal - self.plateau
-        self.plateau = np.where(
+        plateau = np.where(
             gap >= pos,
             new_goal - sp,
             np.where(gap <= -neg, new_goal + sn, self.plateau),
         )
+        if self.roll_follow is not None:
+            plateau[0] = moving_roll_target(
+                self.enc[0],
+                self.plateau[0],
+                new_goal[0],
+                self.pars[:, 0],
+                self.roll_follow,
+            )
+        self.plateau = plateau
         return rate * (self.plateau - self.enc)
 
     def _command_wrist(self, action):

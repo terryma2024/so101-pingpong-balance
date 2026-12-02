@@ -14,6 +14,25 @@ class MovingFanTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.env.close()
 
+    def test_moving_roll_continues_only_past_slack_in_the_current_direction(self):
+        env = self.env
+        for follow, target in ((None, 2084), (0.25, 2087)):
+            opts = {"roll_follow_counts": follow}
+            env.reset(seed=3, options=opts)
+            env.pars[:, 0] = [13, 14, 5, 7, 0.3]
+            env.enc[0], env.plateau[0] = 2079, 2084
+            delta = env._wrist_motion(np.array([2092, env.plateau[1]]))
+            self.assertEqual(env.plateau[0], target)
+            self.assertAlmostEqual(delta[0], 0.3 * (target - 2079))
+        for encoder, plateau, goal, expected in (
+            (2085, 2084, 2074, 2081),
+            (2084, 2084, 2074, 2084),
+            (2083, 2084, 2088, 2084),
+        ):
+            env.enc[0], env.plateau[0] = encoder, plateau
+            env._wrist_motion(np.array([goal, env.plateau[1]]))
+            self.assertEqual(env.plateau[0], expected)
+
     def run_case(self, options, action):
         env = self.env
         obs, _ = env.reset(seed=3, options=options)
