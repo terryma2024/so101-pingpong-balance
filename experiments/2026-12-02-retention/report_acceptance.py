@@ -28,8 +28,17 @@ def report(directory):
         "",
     ]
     failed = [k for k, v in data["gates"].items() if not v]
+    overall = {
+        p: sum(cell[p]["rmst"] for cell in long.values()) / len(long)
+        for p in ("fixed", "rule", primary)
+    }
     out += [
         "**首轮未通过正式验收。**" if failed else "**首轮通过统计门槛。**",
+        "",
+        (
+            f"十格等权、每次最多观察 300 秒时，冻结 PPO 平均留球 {overall[primary]:.2f} 秒，"
+            f"固定持位为 {overall['fixed']:.2f} 秒，速度制动规则为 {overall['rule']:.2f} 秒。"
+        ),
         "",
         "| 工况 | 释放 | 固定持位满 60 s | 速度规则满 60 s | PPO 满 60 s（95% 区间） | PPO 最差一成均值 | PPO 300 s 封顶均值 |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: |",

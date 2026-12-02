@@ -1,0 +1,1273 @@
+{
+  "primary": "ppo-s1",
+  "per_cell": 200,
+  "paired_cases": 2000,
+  "metrics60": {
+    "nominal/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "ppo-s2": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "ppo-s3": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "nominal/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 159,
+        "rate": 0.795,
+        "rate_ci": [
+          0.7337430194757767,
+          0.8451382379616367
+        ],
+        "rmst": 48.31023958333332,
+        "worst_decile_s": 2.035833333333366,
+        "guarded": 48,
+        "missing": 0,
+        "fell": 41
+      },
+      "rule": {
+        "n": 200,
+        "survived": 156,
+        "rate": 0.78,
+        "rate_ci": [
+          0.7176120008170652,
+          0.8318346164116661
+        ],
+        "rmst": 47.52028124999999,
+        "worst_decile_s": 2.059062500000033,
+        "guarded": 51,
+        "missing": 0,
+        "fell": 44
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 143,
+        "rate": 0.715,
+        "rate_ci": [
+          0.6488465397039501,
+          0.7730499699538257
+        ],
+        "rmst": 43.63472916666667,
+        "worst_decile_s": 1.862916666666705,
+        "guarded": 62,
+        "missing": 0,
+        "fell": 57
+      },
+      "ppo-s2": {
+        "n": 200,
+        "survived": 143,
+        "rate": 0.715,
+        "rate_ci": [
+          0.6488465397039501,
+          0.7730499699538257
+        ],
+        "rmst": 43.590114583333346,
+        "worst_decile_s": 1.841145833333372,
+        "guarded": 61,
+        "missing": 0,
+        "fell": 57
+      },
+      "ppo-s3": {
+        "n": 200,
+        "survived": 158,
+        "rate": 0.79,
+        "rate_ci": [
+          0.7283538314009772,
+          0.8407158793002087
+        ],
+        "rmst": 48.03040625,
+        "worst_decile_s": 2.0638541666666996,
+        "guarded": 51,
+        "missing": 0,
+        "fell": 42
+      }
+    },
+    "repeatability/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "ppo-s2": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "ppo-s3": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "repeatability/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 153,
+        "rate": 0.765,
+        "rate_ci": [
+          0.7015863111723765,
+          0.8184256658476728
+        ],
+        "rmst": 46.6538125,
+        "worst_decile_s": 2.066770833333366,
+        "guarded": 54,
+        "missing": 0,
+        "fell": 47
+      },
+      "rule": {
+        "n": 200,
+        "survived": 153,
+        "rate": 0.765,
+        "rate_ci": [
+          0.7015863111723765,
+          0.8184256658476728
+        ],
+        "rmst": 46.619843749999994,
+        "worst_decile_s": 2.082083333333367,
+        "guarded": 54,
+        "missing": 0,
+        "fell": 47
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 126,
+        "rate": 0.63,
+        "rate_ci": [
+          0.5612262992405038,
+          0.6938739159014072
+        ],
+        "rmst": 38.7855,
+        "worst_decile_s": 1.8540625000000392,
+        "guarded": 76,
+        "missing": 0,
+        "fell": 74
+      },
+      "ppo-s2": {
+        "n": 200,
+        "survived": 113,
+        "rate": 0.565,
+        "rate_ci": [
+          0.4957073625979479,
+          0.6318427449730074
+        ],
+        "rmst": 35.32938541666661,
+        "worst_decile_s": 1.8115625000000375,
+        "guarded": 95,
+        "missing": 0,
+        "fell": 87
+      },
+      "ppo-s3": {
+        "n": 200,
+        "survived": 154,
+        "rate": 0.77,
+        "rate_ci": [
+          0.706916956346966,
+          0.8229065674093107
+        ],
+        "rmst": 47.05498958333339,
+        "worst_decile_s": 2.0733333333333674,
+        "guarded": 56,
+        "missing": 0,
+        "fell": 46
+      }
+    },
+    "warp/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 129,
+        "rate": 0.645,
+        "rate_ci": [
+          0.5765211307549063,
+          0.7080137245956868
+        ],
+        "rmst": 41.99671875000022,
+        "worst_decile_s": 1.0463541666666674,
+        "guarded": 81,
+        "missing": 0,
+        "fell": 71
+      },
+      "rule": {
+        "n": 200,
+        "survived": 147,
+        "rate": 0.735,
+        "rate_ci": [
+          0.6698242380737778,
+          0.7913184585289075
+        ],
+        "rmst": 46.865885416666785,
+        "worst_decile_s": 1.1936458333333406,
+        "guarded": 72,
+        "missing": 0,
+        "fell": 53
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 118,
+        "rate": 0.59,
+        "rate_ci": [
+          0.5207645903369228,
+          0.6558432509151694
+        ],
+        "rmst": 36.58162500000009,
+        "worst_decile_s": 1.2283333333333422,
+        "guarded": 98,
+        "missing": 0,
+        "fell": 82
+      },
+      "ppo-s2": {
+        "n": 200,
+        "survived": 118,
+        "rate": 0.59,
+        "rate_ci": [
+          0.5207645903369228,
+          0.6558432509151694
+        ],
+        "rmst": 36.96611458333339,
+        "worst_decile_s": 1.2108333333333414,
+        "guarded": 98,
+        "missing": 0,
+        "fell": 82
+      },
+      "ppo-s3": {
+        "n": 200,
+        "survived": 143,
+        "rate": 0.715,
+        "rate_ci": [
+          0.6488465397039501,
+          0.7730499699538257
+        ],
+        "rmst": 46.04527083333357,
+        "worst_decile_s": 1.1282291666666713,
+        "guarded": 78,
+        "missing": 0,
+        "fell": 57
+      }
+    },
+    "warp/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 94,
+        "rate": 0.47,
+        "rate_ci": [
+          0.402047548732656,
+          0.5390831708499798
+        ],
+        "rmst": 29.03594791666667,
+        "worst_decile_s": 0.9509374999999979,
+        "guarded": 120,
+        "missing": 0,
+        "fell": 106
+      },
+      "rule": {
+        "n": 200,
+        "survived": 124,
+        "rate": 0.62,
+        "rate_ci": [
+          0.5510671801561942,
+          0.6844099415132621
+        ],
+        "rmst": 37.80035416666667,
+        "worst_decile_s": 1.0360416666666667,
+        "guarded": 110,
+        "missing": 0,
+        "fell": 76
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 106,
+        "rate": 0.53,
+        "rate_ci": [
+          0.46091682915002014,
+          0.5979524512673439
+        ],
+        "rmst": 32.566791666666674,
+        "worst_decile_s": 1.0692708333333345,
+        "guarded": 112,
+        "missing": 0,
+        "fell": 94
+      },
+      "ppo-s2": {
+        "n": 200,
+        "survived": 103,
+        "rate": 0.515,
+        "rate_ci": [
+          0.44610849192745905,
+          0.583326148281223
+        ],
+        "rmst": 31.88327083333329,
+        "worst_decile_s": 1.0572916666666672,
+        "guarded": 118,
+        "missing": 0,
+        "fell": 97
+      },
+      "ppo-s3": {
+        "n": 200,
+        "survived": 118,
+        "rate": 0.59,
+        "rate_ci": [
+          0.5207645903369228,
+          0.6558432509151694
+        ],
+        "rmst": 36.19231250000004,
+        "worst_decile_s": 0.9922916666666654,
+        "guarded": 114,
+        "missing": 0,
+        "fell": 82
+      }
+    },
+    "slippery/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 198,
+        "rate": 0.99,
+        "rate_ci": [
+          0.9642782382838243,
+          0.9972533418664554
+        ],
+        "rmst": 59.41954166666667,
+        "worst_decile_s": 54.19541666666667,
+        "guarded": 2,
+        "missing": 0,
+        "fell": 2
+      },
+      "ppo-s2": {
+        "n": 200,
+        "survived": 199,
+        "rate": 0.995,
+        "rate_ci": [
+          0.9722262956021082,
+          0.999116831284399
+        ],
+        "rmst": 59.709520833333336,
+        "worst_decile_s": 57.09520833333333,
+        "guarded": 1,
+        "missing": 0,
+        "fell": 1
+      },
+      "ppo-s3": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 60.0,
+        "worst_decile_s": 60.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "slippery/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 146,
+        "rate": 0.73,
+        "rate_ci": [
+          0.6645656480133176,
+          0.7867655018531402
+        ],
+        "rmst": 44.48259375,
+        "worst_decile_s": 1.8094791666667003,
+        "guarded": 55,
+        "missing": 0,
+        "fell": 54
+      },
+      "rule": {
+        "n": 200,
+        "survived": 145,
+        "rate": 0.725,
+        "rate_ci": [
+          0.6593166064233054,
+          0.7822029967069251
+        ],
+        "rmst": 44.19021875000001,
+        "worst_decile_s": 1.8200000000000345,
+        "guarded": 56,
+        "missing": 0,
+        "fell": 55
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 131,
+        "rate": 0.655,
+        "rate_ci": [
+          0.5867558925905387,
+          0.717402056232509
+        ],
+        "rmst": 40.18534375,
+        "worst_decile_s": 1.6726041666666973,
+        "guarded": 69,
+        "missing": 0,
+        "fell": 69
+      },
+      "ppo-s2": {
+        "n": 200,
+        "survived": 131,
+        "rate": 0.655,
+        "rate_ci": [
+          0.5867558925905387,
+          0.717402056232509
+        ],
+        "rmst": 40.2031875,
+        "worst_decile_s": 1.6235416666666946,
+        "guarded": 69,
+        "missing": 0,
+        "fell": 69
+      },
+      "ppo-s3": {
+        "n": 200,
+        "survived": 146,
+        "rate": 0.73,
+        "rate_ci": [
+          0.6645656480133176,
+          0.7867655018531402
+        ],
+        "rmst": 44.46865625,
+        "worst_decile_s": 1.8294791666667005,
+        "guarded": 55,
+        "missing": 0,
+        "fell": 54
+      }
+    },
+    "combined/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 105,
+        "rate": 0.525,
+        "rate_ci": [
+          0.4559739601468495,
+          0.5930837735342874
+        ],
+        "rmst": 34.098739583333526,
+        "worst_decile_s": 0.9616666666666649,
+        "guarded": 99,
+        "missing": 0,
+        "fell": 95
+      },
+      "rule": {
+        "n": 200,
+        "survived": 122,
+        "rate": 0.61,
+        "rate_ci": [
+          0.5409374595716995,
+          0.6749165686253021
+        ],
+        "rmst": 39.105989583333525,
+        "worst_decile_s": 1.0346875000000004,
+        "guarded": 92,
+        "missing": 0,
+        "fell": 78
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 110,
+        "rate": 0.55,
+        "rate_ci": [
+          0.4807561513847588,
+          0.6173593159775147
+        ],
+        "rmst": 34.14199999999996,
+        "worst_decile_s": 1.0921875000000028,
+        "guarded": 102,
+        "missing": 0,
+        "fell": 90
+      },
+      "ppo-s2": {
+        "n": 200,
+        "survived": 107,
+        "rate": 0.535,
+        "rate_ci": [
+          0.4658664687236334,
+          0.6028143584299581
+        ],
+        "rmst": 33.3455208333334,
+        "worst_decile_s": 1.0993750000000027,
+        "guarded": 105,
+        "missing": 0,
+        "fell": 93
+      },
+      "ppo-s3": {
+        "n": 200,
+        "survived": 119,
+        "rate": 0.595,
+        "rate_ci": [
+          0.5257971008133889,
+          0.6606222871749307
+        ],
+        "rmst": 38.21610416666669,
+        "worst_decile_s": 1.0047916666666663,
+        "guarded": 95,
+        "missing": 0,
+        "fell": 81
+      }
+    },
+    "combined/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 80,
+        "rate": 0.4,
+        "rate_ci": [
+          0.3346057856680751,
+          0.469163279607378
+        ],
+        "rmst": 24.804177083333343,
+        "worst_decile_s": 0.8233333333333311,
+        "guarded": 139,
+        "missing": 0,
+        "fell": 120
+      },
+      "rule": {
+        "n": 200,
+        "survived": 94,
+        "rate": 0.47,
+        "rate_ci": [
+          0.402047548732656,
+          0.5390831708499798
+        ],
+        "rmst": 28.954083333333344,
+        "worst_decile_s": 0.8621874999999977,
+        "guarded": 125,
+        "missing": 0,
+        "fell": 106
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 90,
+        "rate": 0.45,
+        "rate_ci": [
+          0.38264068402248536,
+          0.5192438486152413
+        ],
+        "rmst": 27.98904166666668,
+        "worst_decile_s": 0.8726041666666642,
+        "guarded": 129,
+        "missing": 0,
+        "fell": 110
+      },
+      "ppo-s2": {
+        "n": 200,
+        "survived": 86,
+        "rate": 0.43,
+        "rate_ci": [
+          0.36334322333434593,
+          0.49929512235847123
+        ],
+        "rmst": 26.73428125000006,
+        "worst_decile_s": 0.8718749999999975,
+        "guarded": 135,
+        "missing": 0,
+        "fell": 114
+      },
+      "ppo-s3": {
+        "n": 200,
+        "survived": 88,
+        "rate": 0.44,
+        "rate_ci": [
+          0.37297819251186043,
+          0.5092832466534114
+        ],
+        "rmst": 27.20026041666668,
+        "worst_decile_s": 0.8412499999999976,
+        "guarded": 130,
+        "missing": 0,
+        "fell": 112
+      }
+    }
+  },
+  "metrics300": {
+    "nominal/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 1,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 1,
+        "missing": 0,
+        "fell": 0
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 3,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "nominal/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 159,
+        "rate": 0.795,
+        "rate_ci": [
+          0.7337430194757767,
+          0.8451382379616367
+        ],
+        "rmst": 239.1102395833333,
+        "worst_decile_s": 2.035833333333366,
+        "guarded": 49,
+        "missing": 0,
+        "fell": 41
+      },
+      "rule": {
+        "n": 200,
+        "survived": 156,
+        "rate": 0.78,
+        "rate_ci": [
+          0.7176120008170652,
+          0.8318346164116661
+        ],
+        "rmst": 234.72028124999997,
+        "worst_decile_s": 2.059062500000033,
+        "guarded": 52,
+        "missing": 0,
+        "fell": 44
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 143,
+        "rate": 0.715,
+        "rate_ci": [
+          0.6488465397039501,
+          0.7730499699538257
+        ],
+        "rmst": 215.23472916666665,
+        "worst_decile_s": 1.862916666666705,
+        "guarded": 66,
+        "missing": 0,
+        "fell": 57
+      }
+    },
+    "repeatability/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 1,
+        "missing": 0,
+        "fell": 0
+      }
+    },
+    "repeatability/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 153,
+        "rate": 0.765,
+        "rate_ci": [
+          0.7015863111723765,
+          0.8184256658476728
+        ],
+        "rmst": 230.25381249999998,
+        "worst_decile_s": 2.066770833333366,
+        "guarded": 59,
+        "missing": 0,
+        "fell": 47
+      },
+      "rule": {
+        "n": 200,
+        "survived": 152,
+        "rate": 0.76,
+        "rate_ci": [
+          0.6962665902079601,
+          0.8139338400758618
+        ],
+        "rmst": 229.91843749999913,
+        "worst_decile_s": 2.082083333333367,
+        "guarded": 60,
+        "missing": 0,
+        "fell": 48
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 125,
+        "rate": 0.625,
+        "rate_ci": [
+          0.5561430369897835,
+          0.6891456314159001
+        ],
+        "rmst": 188.97285416666645,
+        "worst_decile_s": 1.8540625000000392,
+        "guarded": 79,
+        "missing": 0,
+        "fell": 75
+      }
+    },
+    "warp/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 111,
+        "rate": 0.555,
+        "rate_ci": [
+          0.48573302412803615,
+          0.6221939899704647
+        ],
+        "rmst": 181.61817708332651,
+        "worst_decile_s": 1.0463541666666674,
+        "guarded": 105,
+        "missing": 0,
+        "fell": 89
+      },
+      "rule": {
+        "n": 200,
+        "survived": 132,
+        "rate": 0.66,
+        "rate_ci": [
+          0.5918849552683646,
+          0.7220845402909105
+        ],
+        "rmst": 210.62998958332756,
+        "worst_decile_s": 1.1936458333333406,
+        "guarded": 95,
+        "missing": 0,
+        "fell": 68
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 114,
+        "rate": 0.57,
+        "rate_ci": [
+          0.5007048776415287,
+          0.636656776665654
+        ],
+        "rmst": 175.5618124999993,
+        "worst_decile_s": 1.2283333333333422,
+        "guarded": 109,
+        "missing": 0,
+        "fell": 86
+      }
+    },
+    "warp/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 92,
+        "rate": 0.46,
+        "rate_ci": [
+          0.3923305179997165,
+          0.5291771081104648
+        ],
+        "rmst": 141.30093750000054,
+        "worst_decile_s": 0.9509374999999979,
+        "guarded": 122,
+        "missing": 0,
+        "fell": 108
+      },
+      "rule": {
+        "n": 200,
+        "survived": 122,
+        "rate": 0.61,
+        "rate_ci": [
+          0.5409374595716995,
+          0.6749165686253021
+        ],
+        "rmst": 186.06762500000056,
+        "worst_decile_s": 1.0360416666666667,
+        "guarded": 112,
+        "missing": 0,
+        "fell": 78
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 106,
+        "rate": 0.53,
+        "rate_ci": [
+          0.46091682915002014,
+          0.5979524512673439
+        ],
+        "rmst": 159.76679166666668,
+        "worst_decile_s": 1.0692708333333345,
+        "guarded": 118,
+        "missing": 0,
+        "fell": 94
+      }
+    },
+    "slippery/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "rule": {
+        "n": 200,
+        "survived": 200,
+        "rate": 1.0,
+        "rate_ci": [
+          0.9811546736227346,
+          1.0
+        ],
+        "rmst": 300.0,
+        "worst_decile_s": 300.0,
+        "guarded": 0,
+        "missing": 0,
+        "fell": 0
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 198,
+        "rate": 0.99,
+        "rate_ci": [
+          0.9642782382838243,
+          0.9972533418664554
+        ],
+        "rmst": 297.01954166666667,
+        "worst_decile_s": 270.19541666666663,
+        "guarded": 2,
+        "missing": 0,
+        "fell": 2
+      }
+    },
+    "slippery/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 146,
+        "rate": 0.73,
+        "rate_ci": [
+          0.6645656480133176,
+          0.7867655018531402
+        ],
+        "rmst": 219.68259374999997,
+        "worst_decile_s": 1.8094791666667003,
+        "guarded": 55,
+        "missing": 0,
+        "fell": 54
+      },
+      "rule": {
+        "n": 200,
+        "survived": 145,
+        "rate": 0.725,
+        "rate_ci": [
+          0.6593166064233054,
+          0.7822029967069251
+        ],
+        "rmst": 218.19021874999999,
+        "worst_decile_s": 1.8200000000000345,
+        "guarded": 56,
+        "missing": 0,
+        "fell": 55
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 131,
+        "rate": 0.655,
+        "rate_ci": [
+          0.5867558925905387,
+          0.717402056232509
+        ],
+        "rmst": 197.38534375,
+        "worst_decile_s": 1.6726041666666973,
+        "guarded": 69,
+        "missing": 0,
+        "fell": 69
+      }
+    },
+    "combined/rest": {
+      "fixed": {
+        "n": 200,
+        "survived": 93,
+        "rate": 0.465,
+        "rate_ci": [
+          0.397185641570042,
+          0.5341335312763666
+        ],
+        "rmst": 151.0462812499958,
+        "worst_decile_s": 0.9616666666666649,
+        "guarded": 114,
+        "missing": 0,
+        "fell": 107
+      },
+      "rule": {
+        "n": 200,
+        "survived": 111,
+        "rate": 0.555,
+        "rate_ci": [
+          0.48573302412803615,
+          0.6221939899704647
+        ],
+        "rmst": 177.46659374999604,
+        "worst_decile_s": 1.0346875000000004,
+        "guarded": 105,
+        "missing": 0,
+        "fell": 89
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 103,
+        "rate": 0.515,
+        "rate_ci": [
+          0.44610849192745905,
+          0.583326148281223
+        ],
+        "rmst": 160.81009374999675,
+        "worst_decile_s": 1.0921875000000028,
+        "guarded": 111,
+        "missing": 0,
+        "fell": 97
+      }
+    },
+    "combined/moving": {
+      "fixed": {
+        "n": 200,
+        "survived": 79,
+        "rate": 0.395,
+        "rate_ci": [
+          0.3298410101320814,
+          0.4641165084071444
+        ],
+        "rmst": 119.92362499999965,
+        "worst_decile_s": 0.8233333333333311,
+        "guarded": 140,
+        "missing": 0,
+        "fell": 121
+      },
+      "rule": {
+        "n": 200,
+        "survived": 92,
+        "rate": 0.46,
+        "rate_ci": [
+          0.3923305179997165,
+          0.5291771081104648
+        ],
+        "rmst": 139.82409374999943,
+        "worst_decile_s": 0.8621874999999977,
+        "guarded": 127,
+        "missing": 0,
+        "fell": 108
+      },
+      "ppo-s1": {
+        "n": 200,
+        "survived": 87,
+        "rate": 0.435,
+        "rate_ci": [
+          0.3681572550269925,
+          0.504292637402052
+        ],
+        "rmst": 133.98268749999835,
+        "worst_decile_s": 0.8726041666666642,
+        "guarded": 132,
+        "missing": 0,
+        "fell": 113
+      }
+    }
+  },
+  "differences60": {
+    "fixed": {
+      "estimate": -2.0250729166666632,
+      "ci95": [
+        -3.190051249999995,
+        -0.9016910937499971
+      ]
+    },
+    "rule": {
+      "estimate": -4.384674999999996,
+      "ci95": [
+        -5.408210989583324,
+        -3.3874838020833273
+      ]
+    }
+  },
+  "differences300": {
+    "fixed": {
+      "estimate": -5.420181249999493,
+      "ci95": [
+        -9.44709531249922,
+        -1.6194007552082905
+      ]
+    },
+    "rule": {
+      "estimate": -16.80833854166618,
+      "ci95": [
+        -20.357938723956995,
+        -13.395414244791137
+      ]
+    }
+  },
+  "gates": {
+    "nominal_static": true,
+    "moving_over_fixed": false,
+    "moving_vs_rule": false,
+    "ppo-s1_slippery/rest_80pct": true,
+    "ppo-s1_slippery/moving_80pct": false,
+    "ppo-s1_combined/rest_80pct": false,
+    "ppo-s1_combined/moving_80pct": false,
+    "ppo-s2_slippery/rest_80pct": true,
+    "ppo-s2_slippery/moving_80pct": false,
+    "ppo-s2_combined/rest_80pct": false,
+    "ppo-s2_combined/moving_80pct": false,
+    "ppo-s3_slippery/rest_80pct": true,
+    "ppo-s3_slippery/moving_80pct": false,
+    "ppo-s3_combined/rest_80pct": false,
+    "ppo-s3_combined/moving_80pct": false,
+    "slippery/moving_tail": true,
+    "combined/moving_tail": true,
+    "long_over_baselines": false
+  },
+  "five_controller_coverage": {
+    "nominal/rest": {
+      "n": 200,
+      "any_retained_60": 200,
+      "all_retained_60": 200
+    },
+    "nominal/moving": {
+      "n": 200,
+      "any_retained_60": 159,
+      "all_retained_60": 141
+    },
+    "repeatability/rest": {
+      "n": 200,
+      "any_retained_60": 200,
+      "all_retained_60": 200
+    },
+    "repeatability/moving": {
+      "n": 200,
+      "any_retained_60": 154,
+      "all_retained_60": 108
+    },
+    "warp/rest": {
+      "n": 200,
+      "any_retained_60": 153,
+      "all_retained_60": 99
+    },
+    "warp/moving": {
+      "n": 200,
+      "any_retained_60": 129,
+      "all_retained_60": 81
+    },
+    "slippery/rest": {
+      "n": 200,
+      "any_retained_60": 200,
+      "all_retained_60": 198
+    },
+    "slippery/moving": {
+      "n": 200,
+      "any_retained_60": 146,
+      "all_retained_60": 129
+    },
+    "combined/rest": {
+      "n": 200,
+      "any_retained_60": 129,
+      "all_retained_60": 88
+    },
+    "combined/moving": {
+      "n": 200,
+      "any_retained_60": 101,
+      "all_retained_60": 68
+    }
+  }
+}
