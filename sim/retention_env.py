@@ -116,6 +116,11 @@ class RetentionEnv(BalanceEnv):
         if seed is not None:
             self.rng = np.random.default_rng(seed)
         opt = options or {}
+        self.contact_update_substeps = opt.get("contact_update_substeps", 4)
+        if not isinstance(
+            self.contact_update_substeps, (int, np.integer)
+        ) or self.contact_update_substeps not in (1, 2, 4):
+            raise ValueError("contact update interval must be 1, 2, or 4 substeps")
         rng, m, d = self.rng, self.m, self.d
         groups = (
             ("nominal", "repeatability")
@@ -145,7 +150,8 @@ class RetentionEnv(BalanceEnv):
             self.pars[4] *= rng.uniform(0.83, 1.15, 2)
         self.pars[4] *= opt.get("motor_rate_factor", 1.0)
         dq = pose - self.ref_pose
-        grade = self.base_grade + [dq[4], -sum(dq[1:4])]
+        self.pose_grade = self.base_grade + [dq[4], -sum(dq[1:4])]
+        grade = self.pose_grade.copy()
         grade += rng.uniform(-0.35, 0.35, 2) if error else np.zeros(2)
         self.profile = opt.get("profile")
         self.profile_scale = float(opt.get("profile_scale", 1.0))
@@ -439,7 +445,11 @@ class RetentionEnv(BalanceEnv):
                     )
                 self.fall_s = self.last_support
                 break
-            count = 1 if np.linalg.norm(xy) > 80 or not supported else min(4, remaining)
+            count = (
+                1
+                if np.linalg.norm(xy) > 80 or not supported
+                else min(self.contact_update_substeps, remaining)
+            )
             mujoco.mj_step(m, d, nstep=count)
             remaining -= count
         self.tick += 1

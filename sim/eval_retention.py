@@ -226,7 +226,8 @@ def cases(split, per_cell, horizon, measured_domain=False, *, release_seed=None)
 
 
 def init_worker(controllers, single_pulse=False, baseline_preparation=None):
-    global ENV, POLICIES, BRAKE, RESIDUALS, PULSES, PREPARATIONS, RELEASE_ROLLS
+    global ENV, POLICIES, BRAKE, RESIDUALS, PULSES
+    global PREPARATIONS, RELEASE_ROLLS, LEVEL_POLICIES
     sys.path.insert(0, str(DATA))
     from retention_screen import brake_target
 
@@ -236,6 +237,7 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
     POLICIES = {}
     PREPARATIONS = {}
     RELEASE_ROLLS = {}
+    LEVEL_POLICIES = {}
     if baseline_preparation is not None:
         if not single_pulse:
             raise ValueError("empty wrist preparation requires the pulse environment")
@@ -252,6 +254,13 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
 
                 PULSES[label] = (EdgePulseFeedback, config)
                 PREPARATIONS[label] = config["empty_wrist_directions"]
+                if "empty_level_policy" in config:
+                    LEVEL_POLICIES[label] = {
+                        "empty_level_policy": config["empty_level_policy"],
+                        "step_high_empty_pitch": config.get(
+                            "step_high_empty_pitch", False
+                        ),
+                    }
                 continue
             if config["kind"] == "prepared-forecast-feedback-v1" and single_pulse:
                 from sim.retention_forecast import ForecastFeedback
@@ -336,6 +345,9 @@ def run_one(task, trace=None):
         opt.setdefault("empty_wrist_directions", PREPARATIONS[label])
     if label in RELEASE_ROLLS:
         opt.setdefault("empty_release_roll", RELEASE_ROLLS[label])
+    if label in LEVEL_POLICIES:
+        for key, value in LEVEL_POLICIES[label].items():
+            opt.setdefault(key, value)
     obs, _ = env.reset(seed=case["seed"], options=opt)
     policy = POLICIES.get(label)
     feedback = Feedback(policy) if isinstance(policy, np.ndarray) else None

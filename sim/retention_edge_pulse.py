@@ -25,6 +25,14 @@ class EdgePulseFeedback:
         self.require_motion_frames = config.get("require_motion_frames", False)
         self.frames = deque(maxlen=6)
         self.frame_tick = 0
+        self.prepared_bias = config.get("prepared_bias_scale")
+        if self.prepared_bias is not None:
+            self.prepared_bias = np.asarray(self.prepared_bias, dtype=float)
+            if (
+                self.prepared_bias.shape != (2,)
+                or not np.isfinite(self.prepared_bias).all()
+            ):
+                raise ValueError("invalid prepared wrist bias")
         self.roll_stage = config.get("roll_during_pulse")
         if self.roll_stage is not None:
             offset, duration = self.roll_stage
@@ -47,6 +55,8 @@ class EdgePulseFeedback:
 
     def step(self, obs):
         self.observe(obs)
+        if self.tick == 0 and self.prepared_bias is not None:
+            self.brake.p[10:12] += self.prepared_bias * np.rint(obs[4:6] * 12)
         action = np.array(self.brake.step(obs), dtype=float)
         if self.enabled and self.started is None:
             pos, velocity = obs[:2] * 40, obs[2:4] * 80

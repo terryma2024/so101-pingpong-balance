@@ -101,6 +101,102 @@ class EmptyWristPreparationTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "ordinary register count"):
                 e.reset(seed=42, options=dict(options, empty_release_roll=bad))
 
+    def test_high_pitch_target_moves_empty_wrist_and_preserves_local_release(self):
+        e = self.env
+        options = dict(
+            self.options,
+            group="nominal",
+            start_counts=[2097, 2353],
+            hold_counts=[2104, 2354],
+        )
+        e.reset(seed=42, options=options)
+        local = self.ball_state()
+        history = []
+        command = e._command_wrist
+
+        def record(action):
+            movement = command(action)
+            history.append(e.goal.copy())
+            return movement
+
+        e._command_wrist = record
+        e.reset(seed=42, options=dict(options, empty_release_pitch=2319))
+        np.testing.assert_allclose(self.ball_state(), local, atol=1e-12)
+        np.testing.assert_array_equal(e.start, [2097, 2353])
+        np.testing.assert_array_equal(e.goal, [2104, 2319])
+        np.testing.assert_array_equal(np.rint(e.enc), [2097, 2348])
+        self.assertLessEqual(np.abs(np.diff(history, axis=0)).max(), 2)
+        self.assertEqual(e.tick, 0)
+        self.assertIsNone(e.pulse_start)
+        for bad in (2307, 2355, 2314.5):
+            with self.assertRaisesRegex(ValueError, "ordinary register count"):
+                e.reset(seed=42, options=dict(options, empty_release_pitch=bad))
+
+    def test_contact_update_interval_resets_to_the_default(self):
+        e = self.env
+        e.reset(seed=42, options=dict(self.options, contact_update_substeps=1))
+        self.assertEqual(e.contact_update_substeps, 1)
+        e.step((0, 0))
+        e.reset(seed=42, options=self.options)
+        self.assertEqual(e.contact_update_substeps, 4)
+        for interval in (0, 3, 2.0):
+            with self.assertRaisesRegex(ValueError, "contact update interval"):
+                e.reset(
+                    seed=42,
+                    options=dict(self.options, contact_update_substeps=interval),
+                )
+
+    def test_stepped_high_preparation_crosses_deadband_twice_in_ordinary_band(self):
+        e = self.env
+        commands = []
+        command = e._command_wrist
+
+        def record(a):
+            change = command(a)
+            commands.append(e.goal.copy())
+            return change
+
+        e._command_wrist = record
+        options = dict(
+            self.options,
+            group="nominal",
+            start_counts=[2097, 2353],
+            hold_counts=[2104, 2354],
+            empty_level_policy=[0, -12, -5, -9, -29, 1],
+        )
+        e.reset(seed=42, options=options)
+        direct = e.enc.copy()
+        commands.clear()
+        e.reset(seed=42, options=dict(options, step_high_empty_pitch=True))
+        counts = np.array(commands)
+        self.assertEqual(np.min(counts[:, 1]), 2314)
+        self.assertEqual(np.sum(counts[:, 1] == 2314), 2)
+        self.assertLessEqual(np.abs(np.diff(counts, axis=0)).max(), 2)
+        self.assertEqual(e.tick, 0)
+        self.assertIsNone(e.hold_reason)
+        np.testing.assert_array_equal(e.goal, [2076, 2319])
+        np.testing.assert_array_equal(np.rint(direct - e.enc), [0, 5])
+        np.testing.assert_array_equal(e.start, [2097, 2353])
+        with self.assertRaisesRegex(ValueError, "initially high"):
+            e.reset(seed=42, options=dict(self.options, empty_stepped_pitch=True))
+
+    def test_level_uses_measured_pose_independent_of_hidden_surface(self):
+        e = self.env
+        options = dict(
+            self.options,
+            group="nominal",
+            start_counts=[2097, 2353],
+            hold_counts=[2104, 2354],
+            empty_level_policy=[0, -12, -5, -9, -29, 1],
+        )
+        for grade, spin in (([2, 1], 0), ([-2, -2], 1)):
+            e.reset(seed=42, options=dict(options, grade_deg=grade, spin_ratio=spin))
+            np.testing.assert_array_equal(e.goal, [2076, 2319])
+            np.testing.assert_array_equal(np.rint(e.enc), [2085, 2348])
+        for bad in ([1, 2], [0, 0, 0, 0, 0, -1], [float("nan")] * 6):
+            with self.assertRaisesRegex(ValueError, "preparation parameters"):
+                e.reset(seed=42, options=dict(options, empty_level_policy=bad))
+
     def test_only_the_recorded_waveform_enters_the_low_window_before_release(self):
         e = self.env
         history = []

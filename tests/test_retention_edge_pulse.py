@@ -64,6 +64,25 @@ class EdgePulseTest(unittest.TestCase):
             else:
                 np.testing.assert_array_equal(actual, original)
 
+    def test_bias_uses_initial_encoder_and_is_applied_once(self):
+        cfg = {
+            "parameters": INITIAL.tolist(),
+            "pulse_gate": [10, 0.35, 4, -2],
+            "enabled": False,
+            "prepared_bias_scale": [0.5, 2],
+        }
+        actor = EdgePulseFeedback(cfg)
+        obs = self.obs()
+        obs[4:6] = [-6 / 12, -5 / 12]
+        actor.step(obs)
+        np.testing.assert_array_equal(actor.brake.p[10:12], [-3, -10])
+        obs[4:6] = [1, 1]
+        actor.step(obs)
+        np.testing.assert_array_equal(actor.brake.p[10:12], [-3, -10])
+        self.assertEqual(cfg["parameters"], INITIAL.tolist())
+        with self.assertRaisesRegex(ValueError, "prepared wrist bias"):
+            EdgePulseFeedback(dict(cfg, prepared_bias_scale=[1]))
+
     def test_disabled_policy_matches_velocity_brake(self):
         actor = self.actor(False)
         base = Feedback(INITIAL)

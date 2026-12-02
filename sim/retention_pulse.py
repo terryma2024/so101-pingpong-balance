@@ -43,10 +43,30 @@ class PulseEnv(RetentionEnv):
         self.latched_low = False
         self.pitch_queue = deque([int(self.goal[1])] * delay)
         self.preparation = None
+        if options and "empty_level_policy" in options:
+            from sim.retention_level import choose_level
+
+            recipe = choose_level(
+                self.pose_grade,
+                self.start,
+                self.goal,
+                self.motor,
+                options["empty_level_policy"],
+            )
+            options = dict(options, **recipe)
+        if (options or {}).get("step_high_empty_pitch") and self.start[1] >= 2351:
+            options = dict(
+                options,
+                empty_wrist_directions=[0, 0],
+                align_high_empty_pitch=False,
+                empty_stepped_pitch=True,
+            )
         shift_lift = (options or {}).get("align_high_empty_pitch", False)
         if options and (
             "empty_wrist_directions" in options
             or "empty_release_roll" in options
+            or "empty_release_pitch" in options
+            or options.get("empty_stepped_pitch")
             or shift_lift
         ):
             from sim.retention_preposition import prepare_release
@@ -61,6 +81,8 @@ class PulseEnv(RetentionEnv):
                 options.get("empty_pitch_retained", 1.0),
                 options.get("empty_release_roll"),
                 shift_lift,
+                options.get("empty_release_pitch"),
+                options.get("empty_stepped_pitch", False),
             )
             info["preparation"] = self.preparation
         return self.obs(), info
