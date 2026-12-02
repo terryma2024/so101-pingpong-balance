@@ -1,0 +1,634 @@
+{
+  "results": {
+    "policy-long": {
+      "1317/0/0": {
+        "cpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.542534722222238,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          },
+          "selected": {
+            "n": 12,
+            "at_cap": 9,
+            "mean_s": 225.8862847222222,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 1.8732638888888886,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 4,
+            "mean_s": 102.22031249999999,
+            "low_latches": 0
+          },
+          "selected": {
+            "n": 12,
+            "at_cap": 1,
+            "mean_s": 27.903645833333332,
+            "low_latches": 0
+          }
+        }
+      },
+      "all": {
+        "cpu": {
+          "ordinary": {
+            "n": 36,
+            "at_cap": 8,
+            "mean_s": 68.82442129629632,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 36,
+            "at_cap": 24,
+            "mean_s": 200.98929398148147,
+            "low_latches": 0
+          },
+          "selected": {
+            "n": 36,
+            "at_cap": 21,
+            "mean_s": 176.3355324074074,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "ordinary": {
+            "n": 36,
+            "at_cap": 0,
+            "mean_s": 1.9719907407407407,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 36,
+            "at_cap": 17,
+            "mean_s": 143.22858796296296,
+            "low_latches": 0
+          },
+          "selected": {
+            "n": 36,
+            "at_cap": 13,
+            "mean_s": 110.28107638888889,
+            "low_latches": 0
+          }
+        }
+      },
+      "1318/2/1": {
+        "cpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.8840277777777743,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.9678819444444358,
+            "low_latches": 0
+          },
+          "selected": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 3.120312499999983,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 1.9479166666666667,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 1,
+            "mean_s": 27.46545138888889,
+            "low_latches": 0
+          },
+          "selected": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.939583333333333,
+            "low_latches": 0
+          }
+        }
+      },
+      "3-085_0.0014_0.001": {
+        "cpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 8,
+            "mean_s": 201.04670138888892,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          },
+          "selected": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.094791666666667,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          },
+          "selected": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          }
+        }
+      }
+    },
+    "joint-long": {
+      "1317/0/0": {
+        "cpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.5053819444444625,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 11,
+            "mean_s": 275.33940972222223,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 12,
+            "at_cap": 9,
+            "mean_s": 225.87569444444443,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 1.8470486111111108,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 1,
+            "mean_s": 28.391319444444445,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 12,
+            "at_cap": 3,
+            "mean_s": 77.53072916666666,
+            "low_latches": 0
+          }
+        }
+      },
+      "all": {
+        "cpu": {
+          "ordinary": {
+            "n": 36,
+            "at_cap": 0,
+            "mean_s": 2.4864004629629815,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 36,
+            "at_cap": 28,
+            "mean_s": 234.23113425925925,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 36,
+            "at_cap": 29,
+            "mean_s": 242.3772569444444,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "ordinary": {
+            "n": 36,
+            "at_cap": 0,
+            "mean_s": 1.871585648148148,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 36,
+            "at_cap": 13,
+            "mean_s": 110.47748842592594,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 36,
+            "at_cap": 24,
+            "mean_s": 201.17390046296296,
+            "low_latches": 0
+          }
+        }
+      },
+      "3-032|3-085_0.0014_0.001|0.35|0.002": {
+        "cpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.933680555555549,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 12,
+            "at_cap": 10,
+            "mean_s": 250.64027777777778,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.071875,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          }
+        }
+      },
+      "1-066_0.002_0.002": {
+        "cpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.020138888888934,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 5,
+            "mean_s": 127.35399305555552,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 12,
+            "at_cap": 10,
+            "mean_s": 250.6157986111111,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 1.6958333333333335,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 3.041145833333333,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 12,
+            "at_cap": 9,
+            "mean_s": 225.9909722222222,
+            "low_latches": 0
+          }
+        }
+      }
+    },
+    "closest-long": {
+      "3-032|151/0/0|1.0|0.0014": {
+        "cpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.3270833333333614,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 12,
+            "at_cap": 5,
+            "mean_s": 127.7072916666666,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 1.9979166666666668,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 12,
+            "at_cap": 2,
+            "mean_s": 53.29965277777777,
+            "low_latches": 0
+          }
+        }
+      },
+      "all": {
+        "cpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.3270833333333614,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 12,
+            "at_cap": 5,
+            "mean_s": 127.7072916666666,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "ordinary": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 1.9979166666666668,
+            "low_latches": 0
+          },
+          "base": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          },
+          "joint": {
+            "n": 12,
+            "at_cap": 2,
+            "mean_s": 53.29965277777777,
+            "low_latches": 0
+          }
+        }
+      }
+    },
+    "spin-ablation": {
+      "1317/0/0": {
+        "cpu": {
+          "0.0": {
+            "n": 12,
+            "at_cap": 11,
+            "mean_s": 275.3236111111111,
+            "low_latches": 0
+          },
+          "1.0": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "0.0": {
+            "n": 12,
+            "at_cap": 6,
+            "mean_s": 151.75815972222222,
+            "low_latches": 0
+          },
+          "1.0": {
+            "n": 12,
+            "at_cap": 2,
+            "mean_s": 53.05156249999999,
+            "low_latches": 0
+          }
+        }
+      },
+      "all": {
+        "cpu": {
+          "0.0": {
+            "n": 36,
+            "at_cap": 23,
+            "mean_s": 192.7387152777778,
+            "low_latches": 0
+          },
+          "1.0": {
+            "n": 36,
+            "at_cap": 25,
+            "mean_s": 209.228125,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "0.0": {
+            "n": 36,
+            "at_cap": 17,
+            "mean_s": 143.27928240740738,
+            "low_latches": 0
+          },
+          "1.0": {
+            "n": 36,
+            "at_cap": 15,
+            "mean_s": 126.83715277777777,
+            "low_latches": 0
+          }
+        }
+      },
+      "1318/2/1": {
+        "cpu": {
+          "0.0": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.892534722222218,
+            "low_latches": 0
+          },
+          "1.0": {
+            "n": 12,
+            "at_cap": 1,
+            "mean_s": 27.684375,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "0.0": {
+            "n": 12,
+            "at_cap": 0,
+            "mean_s": 2.611458333333333,
+            "low_latches": 0
+          },
+          "1.0": {
+            "n": 12,
+            "at_cap": 1,
+            "mean_s": 27.45989583333333,
+            "low_latches": 0
+          }
+        }
+      },
+      "3-085_0.0014_0.001": {
+        "cpu": {
+          "0.0": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          },
+          "1.0": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          }
+        },
+        "gpu": {
+          "0.0": {
+            "n": 12,
+            "at_cap": 11,
+            "mean_s": 275.4682291666667,
+            "low_latches": 0
+          },
+          "1.0": {
+            "n": 12,
+            "at_cap": 12,
+            "mean_s": 300.0,
+            "low_latches": 0
+          }
+        }
+      }
+    },
+    "policy-gate": {
+      "base": {
+        "n": 72,
+        "at_cap": 49,
+        "mean_s": 41.35075231481481,
+        "low_latches": 0
+      },
+      "selected": {
+        "n": 72,
+        "at_cap": 49,
+        "mean_s": 41.350925925925935,
+        "low_latches": 0
+      }
+    },
+    "joint-gate": {
+      "joint": {
+        "n": 72,
+        "at_cap": 49,
+        "mean_s": 41.350925925925935,
+        "low_latches": 0
+      }
+    },
+    "joint-dev": {
+      "joint": {
+        "n": 648,
+        "at_cap": 618,
+        "mean_s": 57.42237011316873,
+        "low_latches": 0
+      }
+    },
+    "independent-gate": {
+      "base": {
+        "n": 72,
+        "at_cap": 50,
+        "mean_s": 42.15558449074074,
+        "low_latches": 0
+      },
+      "joint": {
+        "n": 72,
+        "at_cap": 50,
+        "mean_s": 42.15558449074074,
+        "low_latches": 0
+      }
+    },
+    "full-dev6": {
+      "n": 720,
+      "at_cap": 667,
+      "mean_s": 55.81522569444446,
+      "low_latches": 0
+    }
+  },
+  "paired_at_300s": {
+    "policy-long": {
+      "cpu": {
+        "gain": 0,
+        "loss": 3
+      },
+      "gpu": {
+        "gain": 1,
+        "loss": 5
+      }
+    },
+    "joint-long": {
+      "cpu": {
+        "gain": 7,
+        "loss": 6
+      },
+      "gpu": {
+        "gain": 11,
+        "loss": 0
+      }
+    },
+    "closest-long": {
+      "cpu": {
+        "gain": 0,
+        "loss": 7
+      },
+      "gpu": {
+        "gain": 0,
+        "loss": 10
+      }
+    }
+  }
+}

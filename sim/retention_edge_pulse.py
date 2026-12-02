@@ -47,6 +47,24 @@ class EdgePulseFeedback:
                 or not np.isfinite(self.prepared_bias).all()
             ):
                 raise ValueError("invalid prepared wrist bias")
+        self.return_brake = config.get("return_brake")
+        if self.return_brake is not None:
+            params = np.asarray(self.return_brake, dtype=float)
+            if params.shape != (5,) or not np.isfinite(params).all():
+                raise ValueError("invalid post-pulse parameters")
+            duration, lead, radius, offset, pitch = params
+            if (
+                duration < 1
+                or not duration.is_integer()
+                or lead < 0
+                or not 0 <= radius < 40
+                or abs(offset) > 30
+                or not 2314 <= pitch <= 2354
+            ):
+                raise ValueError(
+                    "invalid post-pulse duration, projection or ordinary targets"
+                )
+            self.return_brake = params
         self.roll_stage = config.get("roll_during_pulse")
         if self.roll_stage is not None:
             offset, duration = self.roll_stage
@@ -134,5 +152,18 @@ class EdgePulseFeedback:
                 goal = start_roll + round(obs[6] * 32)
                 target = np.clip(start_roll + self.roll_stage[0], 2076, 2106)
                 action[0] = np.clip(target - goal, -2, 2) / 2
+            if self.return_brake is not None:
+                duration, lead, radius, offset, pitch = self.return_brake
+                phase = self.tick - self.started - len(LOADED_PULSE)
+                if 0 <= phase < duration and obs[9] > 0 and 0 <= obs[8] <= 0.20:
+                    pos, vel = obs[:2] * 40, obs[2:4] * 80
+                    projected = pos + (lead + obs[8]) * vel
+                    if np.linalg.norm(projected) >= radius and projected @ vel > 0:
+                        start = np.array([2089, 2344]) + np.rint(obs[10:12] * 3)
+                        goal = start + np.rint(obs[6:8] * 32)
+                        roll = np.clip(
+                            start[0] + np.sign(projected[0]) * offset, 2076, 2106
+                        )
+                        action = np.clip([roll - goal[0], pitch - goal[1]], -2, 2) / 2
         self.tick += 1
         return action

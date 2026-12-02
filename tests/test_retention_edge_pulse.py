@@ -4,6 +4,7 @@ import numpy as np
 
 from sim.retention_edge_pulse import EdgePulseFeedback
 from sim.retention_feedback import INITIAL, Feedback
+from sim.retention_pulse import LOADED_PULSE
 
 
 class EdgePulseTest(unittest.TestCase):
@@ -108,6 +109,35 @@ class EdgePulseTest(unittest.TestCase):
         self.assertEqual(actor.step(obs)[0], -1)
         with self.assertRaisesRegex(ValueError, "projected-roll"):
             EdgePulseFeedback(dict(cfg, projected_roll=[-0.1, 1, 3, 8]))
+
+    def test_return_brake_requires_fresh_outward_motion_after_waveform(self):
+        cfg = {
+            "enabled": False,
+            "parameters": INITIAL.tolist(),
+            "pulse_gate": [10, 0.35, 4, -2],
+        }
+        for phase, age, live, velocity, active in (
+            (-1, 0.1, 1, 20, False),
+            (0, 0.1, 1, 20, True),
+            (1, 0.24, 1, 20, False),
+            (1, 0.1, 0, 20, False),
+            (1, 0.0, 1, -10, False),
+            (5, 0.1, 1, 20, False),
+        ):
+            parent = EdgePulseFeedback(cfg)
+            actor = EdgePulseFeedback(dict(cfg, return_brake=[5, 0.15, 3, -12, 2336]))
+            obs = self.obs()
+            obs[2:4] = [velocity / 80, 0]
+            obs[8:10] = [age, live]
+            for control in (actor, parent):
+                control.started = 0
+                control.tick = len(LOADED_PULSE) + phase
+            expected = parent.step(obs)
+            np.testing.assert_array_equal(
+                actor.step(obs), [-1, 1] if active else expected
+            )
+        with self.assertRaisesRegex(ValueError, "post-pulse"):
+            EdgePulseFeedback(dict(cfg, return_brake=[5, 0.15, 3, -12, 2307]))
 
     def test_disabled_policy_matches_velocity_brake(self):
         actor = self.actor(False)

@@ -60,7 +60,11 @@ def reset(r, physics, spin):
             "start_counts": [2089, 2344],
             "hold_counts": [2089, 2344],
             "contact": Contact(*physics[:4]),
-            "spin_ratio": spin,
+            **(
+                {"spin_ratio": spin}
+                if np.ndim(spin) == 0
+                else {"spin_local_rad_s": spin}
+            ),
             "horizon": r.get("quiet_s", r.get("horizon", 4.0)),
         },
     )

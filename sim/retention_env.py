@@ -264,11 +264,24 @@ class RetentionEnv(BalanceEnv):
         d.qpos[p + 3 : p + 7] = [1.0, 0.0, 0.0, 0.0]
         d.qvel[:] = 0
         d.qvel[b : b + 3] = (v[0] * u + v[1] * w) / 1000
-        d.qvel[b + 3 : b + 6] = (
-            opt.get("spin_ratio", rng.uniform(0, 1))
-            * np.cross(n, d.qvel[b : b + 3])
-            / self.ball_radius
-        )
+        spin_ratio = opt.get("spin_ratio", rng.uniform(0, 1))
+        if "spin_local_rad_s" in opt:
+            omega = np.asarray(opt["spin_local_rad_s"], dtype=float)
+            if (
+                "spin_ratio" in opt
+                or omega.shape != (3,)
+                or not np.isfinite(omega).all()
+            ):
+                raise ValueError(
+                    "supply either spin_ratio or three finite local angular velocities"
+                )
+            # The ball free joint starts at identity. Rotate tray-frame angular velocity
+            # into world coordinates before assigning its free-joint angular degrees of freedom.
+            d.qvel[b + 3 : b + 6] = np.column_stack([u, w, n]) @ omega
+        else:
+            d.qvel[b + 3 : b + 6] = (
+                spin_ratio * np.cross(n, d.qvel[b : b + 3]) / self.ball_radius
+            )
         mujoco.mj_forward(m, d)
         self.patch = opt.get("slip_patch")
         self.patch_crossed = False

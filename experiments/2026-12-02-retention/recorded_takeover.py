@@ -136,7 +136,11 @@ def prepare_takeover(
             "joints_deg": q,
             "start_mm": c["position"],
             "velocity_mm_s": c["velocity"],
-            "spin_ratio": spin,
+            **(
+                {"spin_ratio": spin}
+                if np.ndim(spin) == 0
+                else {"spin_local_rad_s": spin}
+            ),
             "pitch_delay_ticks": delay,
         },
     )

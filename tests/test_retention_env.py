@@ -31,6 +31,28 @@ class MovingFanTest(unittest.TestCase):
                 return reward
         self.fail("did not end")
 
+    def test_local_spin_matches_rolling_and_supports_normal_axis(self):
+        env = self.env
+        for grade in ([0, 0], [2.2, -3.5]):
+            opt = {"grade_deg": grade, "velocity_mm_s": [24, 16], "spin_ratio": 1}
+            env.reset(seed=7, options=opt)
+            angular = slice(env.ball_vadr + 3, env.ball_vadr + 6)
+            rolling = env.d.qvel[angular].copy()
+            del opt["spin_ratio"]
+            omega = [-0.016 / env.ball_radius, 0.024 / env.ball_radius, 0.7]
+            env.reset(seed=7, options=dict(opt, spin_local_rad_s=omega))
+            _, n, _, _ = env.blade_frame()
+            np.testing.assert_allclose(
+                env.d.qvel[angular], rolling + 0.7 * n, atol=1e-9
+            )
+        for extra in (
+            {"spin_ratio": 1, "spin_local_rad_s": [1, 2, 3]},
+            {"spin_local_rad_s": [1, 2]},
+            {"spin_local_rad_s": [1, np.nan, 3]},
+        ):
+            with self.assertRaisesRegex(ValueError, "three finite"):
+                env.reset(seed=7, options=extra)
+
     def test_grade_keeps_ball_and_wrist_rotates(self):
         opt = {
             "group": "nominal",

@@ -1,0 +1,95 @@
+"""Mask each wrist in turn on the same camera and angular states as the closest-track comparison."""
+
+import argparse
+import gzip
+import json
+from concurrent.futures import ProcessPoolExecutor
+from copy import copy
+from pathlib import Path
+
+import numpy as np
+from recorded_takeover import init_worker, prepare_takeover
+from settled_roll_study import write_rows
+from train_empty_level import EDGE
+
+from sim.retention_mjwarp import WarpRelease
+from sim.train_retention_pulse import finish_batch, outcome
+
+
+class MaskedWrist:
+    def __init__(self, actor, mask):
+        self.actor = actor
+        self.mask = np.asarray(mask)
+
+    @property
+    def started(self):
+        return self.actor.started if self.mask[1] else None
+
+    def step(self, obs):
+        return np.asarray(self.actor.step(obs)) * self.mask
+
+
+def prepare(job):
+    task, mask = job
+    e, actor, obs, _ = prepare_takeover(task, condition_deadband=True, horizon=300)
+    return e, MaskedWrist(actor, mask), obs
+
+
+def cpu(job):
+    e, actor, obs = prepare(job)
+    while True:
+        action = actor.step(obs) if not e.hold_reason else (0, 0)
+        obs, _, fell, end, _ = e.step(action, start_pulse=actor.started == e.tick)
+        if fell or end:
+            return outcome(e)
+
+
+def main(out, workers):
+    cohort = json.loads((out / "closest-holdout.json").read_bytes())
+    model = cohort["model"]
+    physics = json.loads((out / "refinement.json").read_bytes())["models"][model]
+    cfg = json.loads(EDGE.read_bytes())
+    masks = {"fixed": (0, 0), "roll": (1, 0), "pitch": (0, 1), "both": (1, 1)}
+    jobs = [
+        ((c["anchor"], physics, model, c["spin"], c["delay"], "base", cfg), mask)
+        for c in cohort["cases"]
+        for mask in masks.values()
+    ]
+    with ProcessPoolExecutor(workers, initializer=init_worker) as pool:
+        a = list(pool.map(cpu, jobs))
+    init_worker()
+    sources, actors = [], []
+    for j, job in enumerate(jobs):
+        e, actor, _ = prepare(job)
+        actors.append(actor)
+        if j % len(masks) == 0:
+            src = copy(e)
+            src.m, src.d = copy(e.m), copy(e.d)
+            sources.append(src)
+    batch = WarpRelease(sources[0], len(masks), sources[1:])
+    finish_batch(batch, actors)
+    b = [outcome(w) for w in batch.worlds]
+    rows = [
+        {
+            "draw": i // len(masks),
+            "axes": list(masks)[i % len(masks)],
+            "cpu": x,
+            "gpu": y,
+        }
+        for i, (x, y) in enumerate(zip(a, b, strict=True))
+    ]
+    with gzip.open(out / "closest-long.jsonl.gz") as f:
+        orig = [r for r in map(json.loads, f) if r["cpu"]["policy"] == "base"]
+    for old, both in zip(orig, [r for r in rows if r["axes"] == "both"], strict=True):
+        for key in ("cpu", "gpu"):
+            assert abs(old[key]["time_s"] - both[key]["time_s"]) < 1e-6
+            assert old[key]["pulse_tick"] == both[key]["pulse_tick"]
+    write_rows(out / "closest-axes.jsonl.gz", rows)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--workers", type=int, default=16)
+    a = p.parse_args()
+    main(a.out, a.workers)
