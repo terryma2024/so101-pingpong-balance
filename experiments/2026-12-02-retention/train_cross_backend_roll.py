@@ -32,6 +32,8 @@ def paired(cases, policies, horizon, workers, *, initialize=init_worker):
     rows = []
     for r, w, actor in zip(cpu, worlds, actors, strict=True):
         result = outcome(w)
+        if "approach_tick" in r:
+            result.update(actor.guard_approach.report())
         if "lateral_tick" in r:
             result["lateral_tick"] = actor.lateral.started
         if "decision" in r:

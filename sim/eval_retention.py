@@ -430,6 +430,11 @@ def run_one(task, trace=None):
                 "patch_crossed": bool(env.patch_crossed),
                 "nudge_state": env.nudge_state,
                 **(
+                    pulse_policy.guard_approach.report()
+                    if getattr(pulse_policy, "guard_approach", None) is not None
+                    else {}
+                ),
+                **(
                     {
                         "pulse_tick": env.pulse_start,
                         "low_ticks": env.low_ticks,

@@ -1,0 +1,76 @@
+{
+  "kind": "prepared-edge-pulse-v1",
+  "parameters": [
+    5.313156316701151,
+    0.2906384568761507,
+    0.2580132786811019,
+    0.04322572445967344,
+    0.1151036472499675,
+    0.02182837698182039,
+    2.116353781267313,
+    2.1736800746095115,
+    9.428512422737434,
+    3.4760047835693273,
+    0.9660086218977688,
+    -2.741156778103118
+  ],
+  "enabled": true,
+  "pulse_gate": [
+    14.62826969501559,
+    0.32006023258043653,
+    11.552843180182878,
+    -4.209563722923132
+  ],
+  "empty_wrist_directions": [
+    0,
+    -1
+  ],
+  "require_motion_frames": true,
+  "roll_during_pulse": [
+    -8,
+    6
+  ],
+  "lateral_stroke": [
+    12,
+    15,
+    0.65,
+    24,
+    0,
+    2320,
+    9,
+    -18,
+    2354
+  ],
+  "lateral_roll_lead": 3,
+  "lateral_decision": {
+    "tick": 0,
+    "feature": 0,
+    "threshold": 12,
+    "above": false
+  },
+  "settled_first_stroke": [
+    18,
+    12,
+    0.8,
+    8,
+    -24,
+    2320,
+    8,
+    0,
+    2354
+  ],
+  "guard_approach": {
+    "lead_s": 0.3,
+    "trigger_mm": 10,
+    "ticks": 21,
+    "feature": "pitch_encoder",
+    "threshold": -6.0,
+    "offsets": [
+      [
+        null,
+        0
+      ],
+      null
+    ]
+  }
+}

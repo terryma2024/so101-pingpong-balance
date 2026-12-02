@@ -330,6 +330,8 @@ def replay(
                     low_ticks=e.low_ticks,
                     latched_low=e.latched_low,
                 )
+        if getattr(actor, "guard_approach", None) is not None:
+            row.update(actor.guard_approach.report())
         if cfg and cfg.get("report_lateral"):
             row["lateral_tick"] = actor.lateral.started
         if cfg and cfg.get("lateral_decision") is not None:

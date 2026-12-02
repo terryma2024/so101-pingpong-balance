@@ -1,0 +1,72 @@
+{
+  "gates": [
+    [
+      0.3,
+      10
+    ],
+    [
+      0.3,
+      24
+    ]
+  ],
+  "offsets": [
+    null,
+    [
+      0,
+      null
+    ],
+    [
+      null,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      18,
+      null
+    ],
+    [
+      -18,
+      null
+    ],
+    [
+      null,
+      34
+    ],
+    [
+      null,
+      -34
+    ],
+    [
+      18,
+      34
+    ],
+    [
+      -18,
+      34
+    ],
+    [
+      18,
+      -34
+    ],
+    [
+      -18,
+      -34
+    ]
+  ],
+  "features": [
+    "right_mm",
+    "tip_mm",
+    "right_mm_s",
+    "tip_mm_s",
+    "roll_error",
+    "pitch_error",
+    "roll_encoder",
+    "pitch_encoder",
+    "radial_mm_s",
+    "right_fraction"
+  ],
+  "ticks": 21
+}

@@ -138,7 +138,10 @@ def capture(core, anchors):
 
 
 def handoff_cases(out, prior, seed, stages, surface="central"):
-    core = init(out, prior, surface)
+    return handoff_cases_from_core(init(out, prior, surface), seed, stages)
+
+
+def handoff_cases_from_core(core, seed, stages):
     source = list(draws(MOVING, ["opt-6-43"], [EARLY, STEP], seed, stages))
     states = capture(core, [c for c, _, _, _, _ in source])
     cases = []

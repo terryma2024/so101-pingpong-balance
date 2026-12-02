@@ -165,6 +165,96 @@ class RecordedApproach:
         return np.clip(target - start - np.rint(obs[6:8] * 32), -2, 2) / 2
 
 
+class GuardApproach:
+    """Choose an ordinary wrist target while an outward roll is still inside the guard."""
+
+    features = (
+        "right_mm",
+        "tip_mm",
+        "right_mm_s",
+        "tip_mm_s",
+        "roll_error",
+        "pitch_error",
+        "roll_encoder",
+        "pitch_encoder",
+        "radial_mm_s",
+        "right_fraction",
+    )
+
+    def __init__(self, config):
+        self.lead = config["lead_s"]
+        self.radius = config.get("trigger_mm", 40.0)
+        self.duration = config["ticks"]
+        self.index = self.features.index(config["feature"])
+        self.split = config["threshold"]
+        self.branches = config["offsets"]
+        if not (
+            np.isfinite([self.lead, self.split, self.radius]).all()
+            and 0 < self.radius <= 40
+            and 0 < self.lead <= 1
+            and isinstance(self.duration, int)
+            and 1 <= self.duration <= 60
+            and len(self.branches) == 2
+        ):
+            raise ValueError("invalid guard approach settings")
+        for pair in self.branches:
+            if pair is not None and (
+                len(pair) != 2
+                or not any(v is not None for v in pair)
+                or any(
+                    v is not None and (not isinstance(v, int) or abs(v) > 40)
+                    for v in pair
+                )
+            ):
+                raise ValueError("invalid ordinary wrist target offsets")
+        self.at = None
+        self.reading = None
+        self.targets = ()
+
+    def report(self):
+        return {"approach_tick": self.at, "approach_reading": self.reading}
+
+    def apply(self, tick, obs, action):
+        if self.at is None:
+            if not (obs[9] > 0 and 0 <= obs[8] <= 0.20):
+                return action
+            velocity = obs[2:4] * 80
+            position = obs[:2] * 40 + obs[8] * velocity
+            projected = position + self.lead * velocity
+            radius = np.linalg.norm(projected)
+            if radius < self.radius or position @ velocity <= 0:
+                return action
+            enc = np.rint(obs[4:6] * 12)
+            goal = np.rint(obs[6:8] * 32)
+            self.at = tick
+            self.reading = [
+                *map(float, position),
+                *map(float, velocity),
+                *map(float, goal - enc),
+                *map(float, enc),
+                float(position @ velocity / max(np.linalg.norm(position), 1)),
+                float(projected[0] / radius),
+            ]
+            offsets = self.branches[int(self.reading[self.index] > self.split)]
+            if offsets is not None:
+                start = np.array([2089, 2344]) + np.rint(obs[10:12] * 3)
+                signs = np.sign(projected) * [1, -1]
+                bounds = ((2076, 2106), (2314, 2354))
+                self.targets = [
+                    (
+                        j,
+                        np.clip(start[j] + enc[j] + signs[j] * v, *bounds[j])
+                        - start[j],
+                    )
+                    for j, v in enumerate(offsets)
+                    if v is not None
+                ]
+        if tick - self.at < self.duration:
+            for j, target in self.targets:
+                action[j] = np.clip(target - round(obs[6 + j] * 32), -2, 2) / 2
+        return action
+
+
 class EdgePulseFeedback:
     def __init__(self, config):
         self.brake = Feedback(np.array(config["parameters"], dtype=float, copy=True))
@@ -194,6 +284,11 @@ class EdgePulseFeedback:
         self.approach = (
             RecordedApproach(config["recorded_approach"])
             if "recorded_approach" in config
+            else None
+        )
+        self.guard_approach = (
+            GuardApproach(config["guard_approach"])
+            if "guard_approach" in config
             else None
         )
         self.axis_hold = config.get("ordinary_axis_hold")
@@ -320,6 +415,13 @@ class EdgePulseFeedback:
         self.brake.step(obs)
 
     def step(self, obs):
+        tick = self.tick
+        action = self._ordinary_step(obs)
+        if self.guard_approach is not None and self.started is None:
+            action = self.guard_approach.apply(tick, obs, action)
+        return action
+
+    def _ordinary_step(self, obs):
         if self.axis_hold is None:
             return self._step(obs)
         tick = self.tick

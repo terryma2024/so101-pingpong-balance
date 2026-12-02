@@ -2,12 +2,72 @@ import unittest
 
 import numpy as np
 
-from sim.retention_edge_pulse import EdgePulseFeedback
+from sim.retention_edge_pulse import EdgePulseFeedback, GuardApproach
 from sim.retention_feedback import INITIAL, Feedback
 from sim.retention_pulse import LOADED_PULSE
 
 
 class EdgePulseTest(unittest.TestCase):
+    def test_approach_freezes_measured_target_only_after_a_fresh_outward_observation(
+        self,
+    ):
+        gate = GuardApproach(
+            {
+                "lead_s": 0.5,
+                "ticks": 3,
+                "feature": "pitch_encoder",
+                "threshold": -6,
+                "offsets": [[None, 0], None],
+            }
+        )
+        obs = np.zeros(12)
+        obs[:4] = [10 / 40, 0, 70 / 80, 0]
+        obs[5] = -6 / 12
+        obs[7] = -20 / 32
+        obs[9] = 1
+        original = np.array([1.0, -1.0])
+        for tick, (age, speed) in enumerate(((0.24, 70), (0, -70), (0, 10))):
+            obs[8], obs[2] = age, speed / 80
+            np.testing.assert_array_equal(
+                gate.apply(tick, obs, original.copy()), original
+            )
+            self.assertIsNone(gate.at)
+        obs[2] = 70 / 80
+        np.testing.assert_array_equal(gate.apply(3, obs, original.copy()), [1, 1])
+        self.assertEqual(gate.at, 3)
+        obs[5] = 1
+        obs[7] = -6 / 32
+        np.testing.assert_array_equal(gate.apply(4, obs, original.copy()), [1, 0])
+        np.testing.assert_array_equal(gate.apply(6, obs, original.copy()), original)
+
+    def test_approach_keeps_started_pitch_waveform_and_clips_roll_target(self):
+        options = {
+            "lead_s": 0.3,
+            "ticks": 12,
+            "feature": "right_mm",
+            "threshold": 0,
+            "offsets": [None, [30, None]],
+        }
+        obs = self.obs()
+        obs[:4] = [30 / 40, 0, 60 / 80, 0]
+        obs[6] = 17 / 32
+        obs[8:10] = [0, 1]
+        obs[10] = 0
+        gate = GuardApproach(options)
+        self.assertEqual(
+            gate.apply(0, obs, np.ones(2))[0], 0
+        )  # 2089 + 17 is the high limit
+        cfg = {
+            "parameters": INITIAL.tolist(),
+            "enabled": True,
+            "pulse_gate": [10, 0.35, 4, -2],
+        }
+        actor = EdgePulseFeedback(dict(cfg, guard_approach=options))
+        ref = EdgePulseFeedback(cfg)
+        actor.started = ref.started = 0
+        np.testing.assert_array_equal(actor.step(obs), ref.step(obs))
+        self.assertIsNone(actor.guard_approach.at)
+
     def test_axis_hold_uses_first_visible_prediction_and_releases_on_schedule(self):
         cfg = {
             "parameters": INITIAL.tolist(),
