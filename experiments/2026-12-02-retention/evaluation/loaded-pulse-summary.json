@@ -1,0 +1,112 @@
+{
+  "all": {
+    "n": 320,
+    "mean_s": {
+      "original": 43.295605468749976,
+      "clipped_pulse": 43.295605468749976,
+      "loaded_pulse": 50.96285807291663
+    },
+    "full60": {
+      "original": 227,
+      "clipped_pulse": 227,
+      "loaded_pulse": 269
+    },
+    "used": 159,
+    "latched_low": 14,
+    "delta_from_clipped_stratified": {
+      "estimate": 7.667252604166661,
+      "ci95": [
+        5.701213378906243,
+        9.760907063802078
+      ]
+    }
+  },
+  "unlatched_after_pulse": {
+    "n": 306,
+    "mean_s": {
+      "original": 45.22334558823527,
+      "clipped_pulse": 45.22334558823527,
+      "loaded_pulse": 52.667272603485806
+    },
+    "full60": {
+      "original": 227,
+      "clipped_pulse": 227,
+      "loaded_pulse": 266
+    },
+    "used": 145,
+    "latched_low": 0,
+    "delta_from_clipped_stratified": {
+      "estimate": 7.449375785164304,
+      "ci95": [
+        5.499208970991513,
+        9.57341372791293
+      ]
+    }
+  },
+  "combined_moving": {
+    "n": 32,
+    "mean_s": {
+      "original": 28.89713541666667,
+      "clipped_pulse": 28.89713541666667,
+      "loaded_pulse": 39.81809895833334
+    },
+    "full60": {
+      "original": 15,
+      "clipped_pulse": 15,
+      "loaded_pulse": 21
+    },
+    "used": 26,
+    "latched_low": 6,
+    "delta_from_clipped_stratified": {
+      "estimate": 10.920963541666662,
+      "ci95": [
+        3.6654947916666663,
+        19.89945312499999
+      ]
+    }
+  },
+  "combined_rest": {
+    "n": 32,
+    "mean_s": {
+      "original": 36.17174479166667,
+      "clipped_pulse": 36.17174479166667,
+      "loaded_pulse": 41.70572916666667
+    },
+    "full60": {
+      "original": 19,
+      "clipped_pulse": 19,
+      "loaded_pulse": 22
+    },
+    "used": 21,
+    "latched_low": 3,
+    "delta_from_clipped_stratified": {
+      "estimate": 5.533984375,
+      "ci95": [
+        0.06894368489583652,
+        12.802672526041661
+      ]
+    }
+  },
+  "low_moving": {
+    "n": 32,
+    "mean_s": {
+      "original": 41.966927083333346,
+      "clipped_pulse": 41.966927083333346,
+      "loaded_pulse": 54.65625
+    },
+    "full60": {
+      "original": 22,
+      "clipped_pulse": 22,
+      "loaded_pulse": 29
+    },
+    "used": 21,
+    "latched_low": 0,
+    "delta_from_clipped_stratified": {
+      "estimate": 12.689322916666658,
+      "ci95": [
+        5.45439290364583,
+        21.559156901041657
+      ]
+    }
+  }
+}

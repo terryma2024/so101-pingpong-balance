@@ -1,0 +1,383 @@
+{
+  "units": {
+    "command": "raw servo counts",
+    "readback": "raw servo counts"
+  },
+  "fit": [
+    2.0,
+    34.0,
+    0.0,
+    29.0,
+    0.65
+  ],
+  "samples": [
+    {
+      "source": "nov30-middle-visual-real",
+      "sha256": "c1ea9a00adfac8db8e01dcb8484871a3d9d970e7a6d3a401029001869442b867",
+      "phase": [
+        "counter-restore-tip"
+      ],
+      "start_s": 1.400057737948373,
+      "release_to_first_ge2314_s": 0.29999873402994126,
+      "command": [
+        2313,
+        2311,
+        2309,
+        2307,
+        2307,
+        2307,
+        2309,
+        2311,
+        2313,
+        2315
+      ],
+      "readback": [
+        2344,
+        2344,
+        2344,
+        2343,
+        2341,
+        2339,
+        2338,
+        2338,
+        2338,
+        2338
+      ],
+      "simulated_readback": [
+        2344,
+        2344,
+        2340,
+        2339,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338
+      ],
+      "peak_abs_err_counts": 4,
+      "observed_ball_frames": 6,
+      "delay_sensitivity": [
+        {
+          "delay_ticks": 0,
+          "max_abs_counts": 4,
+          "rmse_counts": 2.049,
+          "readback": [
+            2344,
+            2344,
+            2340,
+            2339,
+            2338,
+            2338,
+            2338,
+            2338,
+            2338,
+            2338
+          ]
+        },
+        {
+          "delay_ticks": 1,
+          "max_abs_counts": 3,
+          "rmse_counts": 1.183,
+          "readback": [
+            2344,
+            2344,
+            2344,
+            2340,
+            2339,
+            2338,
+            2338,
+            2338,
+            2338,
+            2338
+          ]
+        },
+        {
+          "delay_ticks": 2,
+          "max_abs_counts": 1,
+          "rmse_counts": 0.447,
+          "readback": [
+            2344,
+            2344,
+            2344,
+            2344,
+            2340,
+            2339,
+            2338,
+            2338,
+            2338,
+            2338
+          ]
+        }
+      ]
+    },
+    {
+      "source": "nov30-countergrade-real",
+      "sha256": "855156c49face129b97ea0d14562897e60d88f5eb70c7f59f915f9b04ea17e04",
+      "phase": [
+        "countergrade"
+      ],
+      "start_s": 0.6000588010065258,
+      "release_to_first_ge2314_s": 0.2666651059407741,
+      "command": [
+        2313,
+        2311,
+        2309,
+        2307,
+        2306,
+        2308,
+        2310,
+        2312,
+        2314
+      ],
+      "readback": [
+        2344,
+        2344,
+        2344,
+        2341,
+        2339,
+        2338,
+        2338,
+        2338,
+        2338
+      ],
+      "simulated_readback": [
+        2344,
+        2344,
+        2340,
+        2339,
+        2338,
+        2338,
+        2338,
+        2338,
+        2338
+      ],
+      "peak_abs_err_counts": 4,
+      "observed_ball_frames": 4,
+      "delay_sensitivity": [
+        {
+          "delay_ticks": 0,
+          "max_abs_counts": 4,
+          "rmse_counts": 1.528,
+          "readback": [
+            2344,
+            2344,
+            2340,
+            2339,
+            2338,
+            2338,
+            2338,
+            2338,
+            2338
+          ]
+        },
+        {
+          "delay_ticks": 1,
+          "max_abs_counts": 1,
+          "rmse_counts": 0.333,
+          "readback": [
+            2344,
+            2344,
+            2344,
+            2340,
+            2339,
+            2338,
+            2338,
+            2338,
+            2338
+          ]
+        },
+        {
+          "delay_ticks": 2,
+          "max_abs_counts": 3,
+          "rmse_counts": 1.106,
+          "readback": [
+            2344,
+            2344,
+            2344,
+            2344,
+            2340,
+            2339,
+            2338,
+            2338,
+            2338
+          ]
+        }
+      ]
+    },
+    {
+      "source": "nov30-finish-real",
+      "sha256": "d58eac2aeb6579ade0bb738495e17f53126b7ced16d2c5571f3731efac8b09c5",
+      "phase": [
+        "finish"
+      ],
+      "start_s": 8.833394935005344,
+      "release_to_first_ge2314_s": 0.033330328995361924,
+      "command": [
+        2312,
+        2314
+      ],
+      "readback": [
+        2344,
+        2344
+      ],
+      "simulated_readback": [
+        2343,
+        2342
+      ],
+      "peak_abs_err_counts": 2,
+      "observed_ball_frames": 1,
+      "delay_sensitivity": [
+        {
+          "delay_ticks": 0,
+          "max_abs_counts": 2,
+          "rmse_counts": 1.581,
+          "readback": [
+            2343,
+            2342
+          ]
+        },
+        {
+          "delay_ticks": 1,
+          "max_abs_counts": 2,
+          "rmse_counts": 1.581,
+          "readback": [
+            2346,
+            2343
+          ]
+        },
+        {
+          "delay_ticks": 2,
+          "max_abs_counts": 2,
+          "rmse_counts": 2.0,
+          "readback": [
+            2346,
+            2346
+          ]
+        }
+      ]
+    },
+    {
+      "source": "nov30-handle-adjacent-real",
+      "sha256": "291bc24601e6e5d56ee9d3c0e05aa312c595c89cc36ca76a50f20fbeb80e775c",
+      "phase": [
+        "feedback"
+      ],
+      "start_s": 4.000059337937273,
+      "release_to_first_ge2314_s": 0.10000072803813964,
+      "command": [
+        2313,
+        2312,
+        2312,
+        2314
+      ],
+      "readback": [
+        2344,
+        2344,
+        2343,
+        2343
+      ],
+      "simulated_readback": [
+        2346,
+        2343,
+        2342,
+        2341
+      ],
+      "peak_abs_err_counts": 2,
+      "observed_ball_frames": 2,
+      "delay_sensitivity": [
+        {
+          "delay_ticks": 0,
+          "max_abs_counts": 2,
+          "rmse_counts": 1.581,
+          "readback": [
+            2346,
+            2343,
+            2342,
+            2341
+          ]
+        },
+        {
+          "delay_ticks": 1,
+          "max_abs_counts": 2,
+          "rmse_counts": 1.5,
+          "readback": [
+            2346,
+            2346,
+            2343,
+            2342
+          ]
+        },
+        {
+          "delay_ticks": 2,
+          "max_abs_counts": 3,
+          "rmse_counts": 2.062,
+          "readback": [
+            2346,
+            2346,
+            2346,
+            2343
+          ]
+        }
+      ]
+    },
+    {
+      "source": "nov30-handle-adjacent-real",
+      "sha256": "291bc24601e6e5d56ee9d3c0e05aa312c595c89cc36ca76a50f20fbeb80e775c",
+      "phase": [
+        "feedback"
+      ],
+      "start_s": 6.73339330800809,
+      "release_to_first_ge2314_s": 0.06667212198954076,
+      "command": [
+        2313,
+        2312,
+        2314
+      ],
+      "readback": [
+        2345,
+        2344,
+        2344
+      ],
+      "simulated_readback": [
+        2346,
+        2343,
+        2342
+      ],
+      "peak_abs_err_counts": 2,
+      "observed_ball_frames": 1,
+      "delay_sensitivity": [
+        {
+          "delay_ticks": 0,
+          "max_abs_counts": 2,
+          "rmse_counts": 1.414,
+          "readback": [
+            2346,
+            2343,
+            2342
+          ]
+        },
+        {
+          "delay_ticks": 1,
+          "max_abs_counts": 2,
+          "rmse_counts": 1.414,
+          "readback": [
+            2346,
+            2346,
+            2343
+          ]
+        },
+        {
+          "delay_ticks": 2,
+          "max_abs_counts": 2,
+          "rmse_counts": 1.732,
+          "readback": [
+            2346,
+            2346,
+            2346
+          ]
+        }
+      ]
+    }
+  ]
+}

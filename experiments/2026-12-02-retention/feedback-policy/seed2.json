@@ -1,0 +1,33 @@
+{
+  "kind": "retention-feedback-v1",
+  "parameters": [
+    6.765770419979277,
+    0.23505947043636619,
+    0.3727364473139643,
+    0.41490528091710244,
+    0.17030133071848128,
+    0.14065355735843366,
+    1.0043423223932098,
+    1.8135578376352584,
+    8.327166086118854,
+    3.0260914142802005,
+    1.3410931336556233,
+    -0.969495599871041
+  ],
+  "seed": 2,
+  "generation": 8,
+  "parameter_names": [
+    "speed_gate_mm_s",
+    "roll_counts_per_mm_s",
+    "pitch_counts_per_mm_s",
+    "position_gain_per_s",
+    "roll_accel_lead_s",
+    "pitch_accel_lead_s",
+    "roll_deadband_counts",
+    "pitch_deadband_counts",
+    "roll_takeup_counts",
+    "pitch_takeup_counts",
+    "roll_bias_counts",
+    "pitch_bias_counts"
+  ]
+}

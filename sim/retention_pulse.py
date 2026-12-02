@@ -1,0 +1,116 @@
+"""One recorded tip-lift waveform and a causal two-wrist retention policy for MuJoCo."""
+
+from collections import deque
+
+import numpy as np
+
+from sim.retention_env import RetentionEnv
+from sim.retention_feedback import INITIAL, Feedback
+
+# Successive 30 Hz targets from nov30-middle-visual-real, including the return to 2315.
+LOADED_PULSE = (2313, 2311, 2309, 2307, 2307, 2307, 2309, 2311, 2313, 2315)
+# Trigger velocity, position gain, earliest time, radial clearance, velocity lead,
+# early velocity mixing, roll gain, roll bias, pitch bias after pulse.
+PARAMETERS = (
+    "trigger_mm_s",
+    "position_per_s",
+    "wait_s",
+    "clearance_mm",
+    "lead_s",
+    "early_velocity_fraction",
+    "roll_gain_scale",
+    "roll_bias_counts",
+    "pitch_bias_counts",
+)
+START = np.array([5.0, 0.3, 0.10, 7.0, 0.32, 0.4, 1.0, 0.0, 0.0])
+LOW = np.array([-30.0, -1.0, 0.0, 3.0, 0.22, 0.0, 0.4, -6.0, -5.0])
+HIGH = np.array([25.0, 2.0, 0.30, 16.0, 0.52, 1.0, 2.2, 6.0, 6.0])
+
+
+class PulseEnv(RetentionEnv):
+    goal_low = (2076, 2307)
+
+    def reset(self, *, seed=None, options=None):
+        state = super().reset(seed=seed, options=options)
+        delay = int((options or {}).get("pitch_delay_ticks", 0))
+        if delay not in (0, 1, 2):
+            raise ValueError("expected pitch lag of zero, one or two ticks")
+        self.pulse_start = None
+        self.low_ticks = 0
+        self.latched_low = False
+        self.pitch_queue = deque([int(self.goal[1])] * delay)
+        return state
+
+    def step(self, action, *, start_pulse=False):
+        action = np.asarray(action, dtype=float).copy()
+        pitch = int(self.goal[1])
+        if start_pulse and self.hold_reason is None:
+            if self.pulse_start is not None or pitch != 2315:
+                raise ValueError("pulse requires a fresh release and predecessor 2315")
+            self.pulse_start = self.tick
+        phase = self.tick - self.pulse_start if self.pulse_start is not None else -1
+        if 0 <= phase < len(LOADED_PULSE):
+            target = LOADED_PULSE[phase]
+        else:
+            target = max(2314, pitch + int(np.rint(2 * np.clip(action[1], -1, 1))))
+        action[1] = np.clip(target - pitch, -2, 2) / 2
+        result = super().step(action)
+        if self.goal[1] < 2314:
+            self.low_ticks += 1
+            self.latched_low |= self.hold_reason is not None
+        return result
+
+    def _wrist_motion(self, new_goal):
+        if self.pitch_queue:
+            self.pitch_queue.append(new_goal[1])
+            new_goal = np.array([new_goal[0], self.pitch_queue.popleft()])
+        return super()._wrist_motion(new_goal)
+
+
+class PulseController:
+    def __init__(self, parameters):
+        self.p = np.asarray(parameters, dtype=float)
+        if self.p.shape != START.shape or not np.isfinite(self.p).all():
+            raise ValueError("invalid pulse policy")
+        gains = INITIAL.copy()
+        gains[1] *= self.p[6]
+        gains[10] = self.p[7]
+        self.brake = Feedback(gains)
+        self.frames = deque(maxlen=3)
+        self.started = None
+        self.tick = 0
+
+    def step(self, obs):
+        now = self.tick / 30
+        pos = obs[:2] * 40
+        velocity = obs[2:4] * 80
+        stamp = now - obs[8]
+        if not self.frames or stamp > self.frames[-1][0] + 1e-5:
+            self.frames.append((stamp, pos.copy()))
+        if len(self.frames) >= 2:
+            old_stamp, old_pos = self.frames[0]
+            interval = self.frames[-1][0] - old_stamp
+            if interval >= 0.04:
+                fast = np.clip((self.frames[-1][1] - old_pos) / interval, -180.0, 180.0)
+                velocity = velocity + self.p[5] * (fast - velocity)
+        updated = obs.copy()
+        updated[2:4] = velocity / 80
+        if self.started is not None:
+            self.brake.p[11] = self.p[8]
+        act = np.array(self.brake.step(updated), dtype=float)
+        start = np.rint(obs[10:12] * 3 + [2089, 2344])
+        pitch = round(start[1] + obs[7] * 32)
+        request = max(2314, pitch + int(np.rint(2 * act[1])))
+        if self.started is None:
+            # Stage at the recorded predecessor without crossing the original limit.
+            # Only the current camera estimate, frame age and encoder command enter this decision.
+            approach = np.linalg.norm(pos + velocity * (self.p[4] + max(0.0, obs[8])))
+            allowed = max(np.linalg.norm(pos), approach) < 40 - self.p[3]
+            trigger = velocity[1] + self.p[1] * pos[1] > self.p[0]
+            if pitch == 2315 and now >= self.p[2] and allowed and trigger:
+                self.started = self.tick
+            elif now < 0.35 or (allowed and trigger):
+                request = 2315
+        act[1] = np.clip(request - pitch, -2, 2) / 2
+        self.tick += 1
+        return act

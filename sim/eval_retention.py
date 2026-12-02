@@ -15,6 +15,7 @@ import numpy as np
 from sim.retention_contact import Contact
 from sim.retention_env import DATA, GROUPS, RetentionEnv
 from sim.retention_feedback import INITIAL, Feedback
+from sim.retention_pulse import START, PulseController, PulseEnv
 from sim.retention_residual import residual_increment
 
 SPLITS = {
@@ -27,6 +28,10 @@ SPLITS = {
     "dev3": 381629,
     "test3": 804217,
     "mobile3": 827319,
+    "dev4": 526781,
+    "test4": 903157,
+    "stress4": 760391,
+    "mobile4": 864251,
 }
 DIRECTIONS = np.arange(8) * np.pi / 4
 
@@ -113,6 +118,9 @@ def cases(split, per_cell, horizon, measured_domain=False):
                                 "stress2",
                                 "test3",
                                 "mobile3",
+                                "test4",
+                                "stress4",
+                                "mobile4",
                             )
                             else ["tip-low", "right-low", None]
                         )
@@ -129,7 +137,7 @@ def cases(split, per_cell, horizon, measured_domain=False):
                         if group in ("repeatability", "combined")
                         else [1.0, 1.0]
                     )
-                if split in ("stress", "stress2"):
+                if split in ("stress", "stress2", "stress4"):
                     opt["slip_patch"] = [
                         float(xy[0] + r.uniform(-12, 12)),
                         float(xy[1] + r.uniform(-12, 12)),
@@ -148,13 +156,15 @@ def cases(split, per_cell, horizon, measured_domain=False):
                         if group in ("warp", "combined"):
                             opt["profile_scale"] = 1.25
                 threshold = 0.0008
-                if split == "mobile3" or (split == "dev3" and k % 2 == 0):
+                if split in ("mobile3", "mobile4") or (split == "dev3" and k % 2 == 0):
                     drag, threshold, offset = (
                         (0.00020, 0.00035, 0.0),
                         (0.00030, 0.00045, 0.35),
                     )[(k // 2) % 2]
                     mu = [0.04, 0.08][(k // 4) % 2]
                     opt["lateral_grade_offset"] = offset
+                if split in ("dev4", "test4", "stress4", "mobile4"):
+                    opt["pitch_delay_ticks"] = (k // 3 + k % 3 + cell) % 3
                 yield {
                     "id": f"{split}-{cell:02d}-{k:04d}",
                     "seed": seed,
@@ -166,19 +176,23 @@ def cases(split, per_cell, horizon, measured_domain=False):
                 }
 
 
-def init_worker(controllers):
-    global ENV, POLICIES, BRAKE, RESIDUALS
+def init_worker(controllers, single_pulse=False):
+    global ENV, POLICIES, BRAKE, RESIDUALS, PULSES
     sys.path.insert(0, str(DATA))
     from retention_screen import brake_target
 
     BRAKE = brake_target
-    ENV = RetentionEnv()
+    ENV = PulseEnv() if single_pulse else RetentionEnv()
+    PULSES = {"pulse-rule": START} if single_pulse else {}
     POLICIES = {}
     RESIDUALS = set()
     checkpoints = []
     for label, path in controllers:
         if Path(path).suffix == ".json":
             config = json.loads(Path(path).read_text())
+            if config["kind"] == "one-loaded-pulse-v1" and single_pulse:
+                PULSES[label] = config["gains"]
+                continue
             if config["kind"] != "retention-feedback-v1":
                 raise ValueError(f"unrecognized policy: {path}")
             POLICIES[label] = np.array(config["parameters"])
@@ -213,6 +227,7 @@ def run_one(task, trace=None):
     policy = POLICIES.get(label)
     feedback = Feedback(policy) if isinstance(policy, np.ndarray) else None
     residual_brake = Feedback(INITIAL) if label in RESIDUALS else None
+    pulse_policy = PulseController(PULSES[label]) if label in PULSES else None
     started = False
     writes = 0
     while True:
@@ -232,6 +247,8 @@ def run_one(task, trace=None):
                     0.37,
                 )
                 action = np.clip(target - env.goal, -2, 2) / 2
+            elif pulse_policy is not None:
+                action = pulse_policy.step(obs)
             elif feedback is not None:
                 action = feedback.step(obs)
             elif policy is not None:
@@ -244,7 +261,12 @@ def run_one(task, trace=None):
                 if residual_brake is not None:
                     action = residual_increment(obs, action, residual_brake)
         before = env.goal
-        obs, _, term, trunc, _ = env.step(action)
+        if pulse_policy is None:
+            obs, _, term, trunc, _ = env.step(action)
+        else:
+            obs, _, term, trunc, _ = env.step(
+                action, start_pulse=pulse_policy.started == env.tick
+            )
         writes += int(np.any(before != env.goal))
         if trace is not None:
             trace.append(
@@ -279,6 +301,15 @@ def run_one(task, trace=None):
                 "stop_s": env.stop_time,
                 "patch_crossed": bool(env.patch_crossed),
                 "nudge_state": env.nudge_state,
+                **(
+                    {
+                        "pulse_tick": env.pulse_start,
+                        "low_ticks": env.low_ticks,
+                        "latched_low": bool(env.latched_low),
+                    }
+                    if isinstance(env, PulseEnv)
+                    else {}
+                ),
             }
 
 
@@ -293,10 +324,13 @@ def main():
     p.add_argument("--measured-domain", action="store_true")
     p.add_argument("--skip-baselines", action="store_true")
     a = p.parse_args()
+    single_pulse = a.split in ("dev4", "test4", "stress4", "mobile4")
     controllers = [v.split("=", 1) for v in a.policy]
-    labels = ([] if a.skip_baselines else ["fixed", "rule"]) + [
-        s for s, _ in controllers
-    ]
+    labels = (
+        []
+        if a.skip_baselines
+        else (["fixed", "rule", "pulse-rule"] if single_pulse else ["fixed", "rule"])
+    ) + [s for s, _ in controllers]
     if not labels or len(labels) != len(set(labels)):
         p.error("specify distinct policies")
     if a.per_cell < 1 or a.horizon <= 0 or a.workers < 1:
@@ -332,7 +366,7 @@ def main():
     ]
     with (
         concurrent.futures.ProcessPoolExecutor(
-            a.workers, initializer=init_worker, initargs=(controllers,)
+            a.workers, initializer=init_worker, initargs=(controllers, single_pulse)
         ) as pool,
         a.out.open("a") as f,
     ):

@@ -1,0 +1,302 @@
+{
+  "primary": 2,
+  "winners": {
+    "1": {
+      "label": "s1-400",
+      "metrics": [
+        42.729830729166636,
+        1.1180989583333374,
+        -27.28125
+      ],
+      "cells": {
+        "nominal/rest": 0.90625,
+        "slippery/rest": 0.875,
+        "slippery/moving": 0.6875,
+        "combined/rest": 0.59375,
+        "combined/moving": 0.4375
+      },
+      "sha256": "f252bb53eeb703ecaf95dacf92780dc9d5f9a8000fa7693fd359213945d87f25"
+    },
+    "2": {
+      "label": "s2-400",
+      "metrics": [
+        42.93328776041663,
+        1.1324869791666714,
+        -27.909375
+      ],
+      "cells": {
+        "nominal/rest": 0.90625,
+        "slippery/rest": 0.875,
+        "slippery/moving": 0.65625,
+        "combined/rest": 0.59375,
+        "combined/moving": 0.46875
+      },
+      "sha256": "e46b74d02c57d5ed970f582ca6cc40b0a2e0e28c168f4f86214d9560a08fac7b"
+    },
+    "3": {
+      "label": "s3-100",
+      "metrics": [
+        42.37740885416664,
+        1.108723958333337,
+        -29.571875
+      ],
+      "cells": {
+        "nominal/rest": 0.90625,
+        "slippery/rest": 0.875,
+        "slippery/moving": 0.6875,
+        "combined/rest": 0.59375,
+        "combined/moving": 0.4375
+      },
+      "sha256": "1d7de0be5f82e1f77cc083d394cab2ffbed618dcc6d6a80793efd3dbc330b564"
+    }
+  },
+  "open_final": false,
+  "all": {
+    "1": [
+      {
+        "label": "s1-100",
+        "metrics": [
+          42.39652343749997,
+          1.1184895833333377,
+          -27.85625
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.6875,
+          "combined/rest": 0.59375,
+          "combined/moving": 0.4375
+        },
+        "sha256": "9144042dffa51de3a1f0deaaf930e9282073d74df20f9e4fbf970c4f6cbdf0cf"
+      },
+      {
+        "label": "s1-200",
+        "metrics": [
+          42.36443359374997,
+          1.0921875000000032,
+          -28.5125
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.6875,
+          "combined/rest": 0.5625,
+          "combined/moving": 0.40625
+        },
+        "sha256": "769a55f904a646bb2401f2d5959680eae289847cd4ca79694f1381cd56476f02"
+      },
+      {
+        "label": "s1-300",
+        "metrics": [
+          42.03238932291664,
+          1.0991536458333369,
+          -28.06875
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.6875,
+          "combined/rest": 0.53125,
+          "combined/moving": 0.40625
+        },
+        "sha256": "67e3454d54b7bdddf5c0dbcd1525e7e6e87025394e770daff93eada927773c7c"
+      },
+      {
+        "label": "s1-400",
+        "metrics": [
+          42.729830729166636,
+          1.1180989583333374,
+          -27.28125
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.6875,
+          "combined/rest": 0.59375,
+          "combined/moving": 0.4375
+        },
+        "sha256": "f252bb53eeb703ecaf95dacf92780dc9d5f9a8000fa7693fd359213945d87f25"
+      },
+      {
+        "label": "s1-500",
+        "metrics": [
+          42.29970703125001,
+          1.0987630208333368,
+          -27.43125
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.6875,
+          "combined/rest": 0.53125,
+          "combined/moving": 0.4375
+        },
+        "sha256": "feb7437eba5f3ac960dfbec17b54c0c91636130d89465b078aa1e5f16aeaae08"
+      }
+    ],
+    "2": [
+      {
+        "label": "s2-100",
+        "metrics": [
+          42.746790364583305,
+          1.1595703125000059,
+          -27.16875
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.625,
+          "combined/rest": 0.59375,
+          "combined/moving": 0.46875
+        },
+        "sha256": "15f9313df355def50aeb465023eac450b1ccaa407041bbb646100975cdd768ac"
+      },
+      {
+        "label": "s2-200",
+        "metrics": [
+          41.77796874999998,
+          1.1522135416666723,
+          -31.08125
+        ],
+        "cells": {
+          "nominal/rest": 0.8125,
+          "slippery/rest": 0.8125,
+          "slippery/moving": 0.65625,
+          "combined/rest": 0.5625,
+          "combined/moving": 0.4375
+        },
+        "sha256": "ed599be611d5cdc1d28f320090c91e23e7ae7dd5d6f42f8426cd78aed2ea146d"
+      },
+      {
+        "label": "s2-300",
+        "metrics": [
+          42.31699869791673,
+          1.1447265625000052,
+          -30.509375
+        ],
+        "cells": {
+          "nominal/rest": 0.8125,
+          "slippery/rest": 0.8125,
+          "slippery/moving": 0.65625,
+          "combined/rest": 0.53125,
+          "combined/moving": 0.46875
+        },
+        "sha256": "ac7f7da3eeee7cff394c55ac7493649608fb634f8872cb8688fc7fe1b5d2bf65"
+      },
+      {
+        "label": "s2-400",
+        "metrics": [
+          42.93328776041663,
+          1.1324869791666714,
+          -27.909375
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.65625,
+          "combined/rest": 0.59375,
+          "combined/moving": 0.46875
+        },
+        "sha256": "e46b74d02c57d5ed970f582ca6cc40b0a2e0e28c168f4f86214d9560a08fac7b"
+      },
+      {
+        "label": "s2-500",
+        "metrics": [
+          42.57115234374988,
+          1.1342447916666716,
+          -29.75
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.84375,
+          "slippery/moving": 0.65625,
+          "combined/rest": 0.5625,
+          "combined/moving": 0.46875
+        },
+        "sha256": "6de8d2973c5379d3919ac78605aba49c1b5173ae3608d7fc52d621270dda2474"
+      }
+    ],
+    "3": [
+      {
+        "label": "s3-100",
+        "metrics": [
+          42.37740885416664,
+          1.108723958333337,
+          -29.571875
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.6875,
+          "combined/rest": 0.59375,
+          "combined/moving": 0.4375
+        },
+        "sha256": "1d7de0be5f82e1f77cc083d394cab2ffbed618dcc6d6a80793efd3dbc330b564"
+      },
+      {
+        "label": "s3-200",
+        "metrics": [
+          41.67213541666664,
+          1.0766276041666691,
+          -28.346875
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.65625,
+          "combined/rest": 0.59375,
+          "combined/moving": 0.4375
+        },
+        "sha256": "81b2296ab94ca7ecc4fb79528ff74bc3cf408aa63305dabac08663d916f84e40"
+      },
+      {
+        "label": "s3-300",
+        "metrics": [
+          41.48393880208331,
+          1.091406250000003,
+          -29.859375
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.65625,
+          "combined/rest": 0.59375,
+          "combined/moving": 0.4375
+        },
+        "sha256": "21a6b717818fcbfe08ac81a1b387be48467e9d7b7429b7bad215d43c5be1c023"
+      },
+      {
+        "label": "s3-400",
+        "metrics": [
+          41.525996093749974,
+          1.130403645833338,
+          -30.31875
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.6875,
+          "combined/rest": 0.59375,
+          "combined/moving": 0.40625
+        },
+        "sha256": "b91224161b42c057198d0c61ad60ab767e8ad4324c268f40049068bbf9874f3e"
+      },
+      {
+        "label": "s3-500",
+        "metrics": [
+          41.507929687499974,
+          1.120768229166671,
+          -30.484375
+        ],
+        "cells": {
+          "nominal/rest": 0.90625,
+          "slippery/rest": 0.875,
+          "slippery/moving": 0.6875,
+          "combined/rest": 0.59375,
+          "combined/moving": 0.40625
+        },
+        "sha256": "412059b99c2e6830e20d25eeb77153bbcc25e6415d1bdeb0ed244ccc62641e0f"
+      }
+    ]
+  }
+}

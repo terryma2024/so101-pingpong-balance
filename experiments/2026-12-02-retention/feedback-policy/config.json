@@ -1,0 +1,75 @@
+{
+  "algorithm": "cross-entropy policy search",
+  "objective": "mean physical retention seconds",
+  "population": 20,
+  "elite": 5,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "generations": 24,
+  "training_groups": [
+    "nominal",
+    "repeatability",
+    "warp",
+    "slippery",
+    "combined"
+  ],
+  "parameter_names": [
+    "speed_gate_mm_s",
+    "roll_counts_per_mm_s",
+    "pitch_counts_per_mm_s",
+    "position_gain_per_s",
+    "roll_accel_lead_s",
+    "pitch_accel_lead_s",
+    "roll_deadband_counts",
+    "pitch_deadband_counts",
+    "roll_takeup_counts",
+    "pitch_takeup_counts",
+    "roll_bias_counts",
+    "pitch_bias_counts"
+  ],
+  "low": [
+    1.0,
+    -0.15,
+    -0.3,
+    -0.25,
+    -0.25,
+    -0.25,
+    0.2,
+    0.2,
+    6.0,
+    1.0,
+    -5.0,
+    -5.0
+  ],
+  "high": [
+    12.0,
+    0.8,
+    0.8,
+    1.5,
+    0.45,
+    0.45,
+    4.0,
+    4.0,
+    15.0,
+    7.0,
+    5.0,
+    5.0
+  ],
+  "initial": [
+    5.0,
+    0.21,
+    0.21,
+    0.36,
+    0.08,
+    0.08,
+    1.5,
+    1.5,
+    10.0,
+    3.0,
+    0.0,
+    0.0
+  ]
+}

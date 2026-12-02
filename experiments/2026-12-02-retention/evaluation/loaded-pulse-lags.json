@@ -1,0 +1,59 @@
+[
+  {
+    "delay_ticks": 0,
+    "delta": {
+      "estimate": 7.667252604166661,
+      "ci95": [
+        5.701213378906243,
+        9.760907063802078
+      ]
+    },
+    "full60": {
+      "clipped_pulse": 227,
+      "loaded_pulse": 269
+    },
+    "combined_moving": {
+      "clipped_pulse": 15,
+      "loaded_pulse": 21
+    },
+    "latched_low": 14
+  },
+  {
+    "delay_ticks": 1,
+    "delta": {
+      "estimate": 7.334199218749992,
+      "ci95": [
+        5.429379557291665,
+        9.428459635416663
+      ]
+    },
+    "full60": {
+      "clipped_pulse": 227,
+      "loaded_pulse": 267
+    },
+    "combined_moving": {
+      "clipped_pulse": 15,
+      "loaded_pulse": 20
+    },
+    "latched_low": 14
+  },
+  {
+    "delay_ticks": 2,
+    "delta": {
+      "estimate": 7.641002604166661,
+      "ci95": [
+        5.6671461588541625,
+        9.789273437499993
+      ]
+    },
+    "full60": {
+      "clipped_pulse": 227,
+      "loaded_pulse": 269
+    },
+    "combined_moving": {
+      "clipped_pulse": 15,
+      "loaded_pulse": 20
+    },
+    "latched_low": 14
+  }
+]

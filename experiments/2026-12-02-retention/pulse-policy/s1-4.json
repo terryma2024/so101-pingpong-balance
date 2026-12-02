@@ -1,0 +1,27 @@
+{
+  "kind": "one-loaded-pulse-v1",
+  "seed": 1,
+  "generation": 4,
+  "names": [
+    "trigger_mm_s",
+    "position_per_s",
+    "wait_s",
+    "clearance_mm",
+    "lead_s",
+    "early_velocity_fraction",
+    "roll_gain_scale",
+    "roll_bias_counts",
+    "pitch_bias_counts"
+  ],
+  "gains": [
+    -9.660126129027004,
+    1.057395941970174,
+    0.09402884947378717,
+    8.625994534641666,
+    0.32971925004274405,
+    0.5805342019096581,
+    0.9797094234737772,
+    -0.7752516575464415,
+    -3.1392058187339447
+  ]
+}
