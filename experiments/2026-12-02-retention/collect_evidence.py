@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from report_acceptance import report as write_report
 from summarize_retention import summarize
 
 from sim.eval_retention import init_worker, run_one
@@ -163,6 +164,7 @@ def main():
         (out / (path.name + ".gz")).write_bytes(
             gzip.compress(path.read_bytes(), mtime=0)
         )
+    write_report(out)
 
 
 if __name__ == "__main__":

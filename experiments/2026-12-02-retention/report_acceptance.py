@@ -75,7 +75,11 @@ def report(directory):
                 f"{cell[p]['survived']}/200" for p in (primary, "ppo-s2", "ppo-s3")
             )
             out.append(f"| {groups[name]}、{verb} | {vals} | 160/200 |")
+    covered = data["five_controller_coverage"]["combined/moving"]["any_retained_60"]
     out += [
+        "",
+        f"在联合困难带初速的 200 次释放中，有 {covered} 次至少一条已测策略能留满 60 秒。"
+        "这个数把三份 PPO、固定持位和速度规则放在一起，事后逐例选优，用来判断只切换现有策略还有多少改善空间。",
         "",
         "## 压力测试与适用范围",
         "",

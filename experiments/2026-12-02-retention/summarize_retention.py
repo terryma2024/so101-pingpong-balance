@@ -139,6 +139,24 @@ def summarize(files, primary, replicas, per_cell):
             >= max(m60[k][p]["worst_decile_s"] for p in ("fixed", "rule")) - 2.0
         )
     gates["long_over_baselines"] = all(d["estimate"] >= 0 for d in longdiff.values())
+    # A retrospective chooser sees outcomes in advance. This measures the coverage of
+    # these five controllers on identical releases, not what a deployable policy attains.
+    library = {}
+    for k, cell in cells.items():
+        retained = np.array(
+            [
+                [
+                    r["time_s"] > 60 or (r["censored"] and r["time_s"] >= 60)
+                    for r in cell[p]
+                ]
+                for p in policies
+            ]
+        )
+        library[k] = {
+            "n": per_cell,
+            "any_retained_60": int(retained.any(axis=0).sum()),
+            "all_retained_60": int(retained.all(axis=0).sum()),
+        }
     return {
         "primary": primary,
         "per_cell": per_cell,
@@ -148,6 +166,7 @@ def summarize(files, primary, replicas, per_cell):
         "differences60": diffs,
         "differences300": longdiff,
         "gates": gates,
+        "five_controller_coverage": library,
     }
 
 
