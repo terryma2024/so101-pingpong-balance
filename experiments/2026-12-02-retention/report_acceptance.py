@@ -87,6 +87,25 @@ def report(directory):
     covered = data["five_controller_coverage"]["combined/moving"]["any_retained_60"]
     out += [
         "",
+        "联合困难且带初速的 200 次释放中，四种曲面各有 50 次。下表按预设曲面分组，列出留满 60 秒的次数。",
+        "",
+        "| 曲面 | 固定持位 | 速度规则 | PPO |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for name, title in (
+        ("left-low", "实测剖面，左侧低（留出）"),
+        ("tip-low", "实测剖面，扇尖低"),
+        ("right-low", "实测剖面，右侧低"),
+        ("synthetic", "仅合成弯曲"),
+    ):
+        profile = data["combined_moving_by_profile"][name]
+        counts = " | ".join(
+            f"{profile[p]['survived']}/{profile[p]['n']}"
+            for p in ("fixed", "rule", primary)
+        )
+        out.append(f"| {title} | {counts} |")
+    out += [
+        "",
         (
             f"在联合困难带初速的 200 次释放中，有 {covered} 次至少一条已测策略能留满 60 秒。"
             "这个数把三份 PPO、固定持位和速度规则放在一起，事后逐例选优，用来判断只切换现有策略还有多少改善空间。"

@@ -157,6 +157,14 @@ def summarize(files, primary, replicas, per_cell):
             "any_retained_60": int(retained.any(axis=0).sum()),
             "all_retained_60": int(retained.all(axis=0).sum()),
         }
+    profiles = {}
+    for cid, case in expected_cases.items():
+        if case["group"] != "combined" or not case["moving"]:
+            continue
+        name = case["options"].get("profile") or "synthetic"
+        by_policy = profiles.setdefault(name, {p: [] for p in policies})
+        for p in policies:
+            by_policy[p].append(rows[cid, p])
     return {
         "primary": primary,
         "per_cell": per_cell,
@@ -167,6 +175,10 @@ def summarize(files, primary, replicas, per_cell):
         "differences300": longdiff,
         "gates": gates,
         "five_controller_coverage": library,
+        "combined_moving_by_profile": {
+            name: {p: stats(group, 60) for p, group in by_policy.items()}
+            for name, by_policy in profiles.items()
+        },
     }
 
 
