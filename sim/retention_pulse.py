@@ -43,15 +43,24 @@ class PulseEnv(RetentionEnv):
         self.latched_low = False
         self.pitch_queue = deque([int(self.goal[1])] * delay)
         self.preparation = None
-        if "empty_wrist_directions" in (options or {}):
+        shift_lift = (options or {}).get("align_high_empty_pitch", False)
+        if options and (
+            "empty_wrist_directions" in options
+            or "empty_release_roll" in options
+            or shift_lift
+        ):
             from sim.retention_preposition import prepare_release
 
             self.preparation = prepare_release(
                 self,
-                options["empty_wrist_directions"],
+                options.get(
+                    "empty_wrist_directions", (0, -1) if shift_lift else (0, 0)
+                ),
                 LOADED_PULSE,
                 options.get("empty_pitch_fit"),
                 options.get("empty_pitch_retained", 1.0),
+                options.get("empty_release_roll"),
+                shift_lift,
             )
             info["preparation"] = self.preparation
         return self.obs(), info

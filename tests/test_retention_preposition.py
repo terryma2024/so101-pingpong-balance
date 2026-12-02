@@ -80,6 +80,27 @@ class EmptyWristPreparationTest(unittest.TestCase):
         self.assertIsNone(e.preparation)
         np.testing.assert_array_equal(e.enc, e.start)
 
+    def test_settled_release_roll_preserves_original_reference_and_local_launch(self):
+        e = self.env
+        options = dict(self.options, empty_wrist_directions=(0, -1))
+        e.reset(seed=42, options=options)
+        local = self.ball_state()
+        pitch = e.enc[1]
+        ref = e.start.copy()
+        for target in (2076, 2078, 2093, 2102, 2106):
+            e.reset(seed=42, options=dict(options, empty_release_roll=target))
+            np.testing.assert_allclose(self.ball_state(), local, atol=1e-12)
+            np.testing.assert_array_equal(e.start, ref)
+            np.testing.assert_array_equal(e.goal, [target, 2319])
+            np.testing.assert_allclose(e.enc, e.plateau, atol=1e-5, rtol=0)
+            self.assertAlmostEqual(e.enc[1], pitch)
+            self.assertIsNone(e.hold_reason)
+            self.assertEqual(e.tick, 0)
+            self.assertEqual(e.low_ticks, 0)
+        for bad in (2075, 2107, 2092.5):
+            with self.assertRaisesRegex(ValueError, "ordinary register count"):
+                e.reset(seed=42, options=dict(options, empty_release_roll=bad))
+
     def test_only_the_recorded_waveform_enters_the_low_window_before_release(self):
         e = self.env
         history = []
@@ -98,6 +119,39 @@ class EmptyWristPreparationTest(unittest.TestCase):
         )
         self.assertLessEqual(np.abs(np.diff(trace, axis=0)).max(), 2)
         self.assertIsNone(e.hold_reason)
+
+    def test_high_start_lift_stays_in_ordinary_band_and_preserves_encoder_guard(self):
+        options = dict(
+            self.options,
+            start_counts=[2089, 2354],
+            hold_counts=[2093, 2324],
+            empty_wrist_directions=[0, -1],
+            empty_release_roll=2102,
+        )
+        e = self.env
+        with self.assertRaisesRegex(ValueError, "pre-release wrist protection"):
+            e.reset(seed=42, options=options)
+        commands = []
+        command = e._command_wrist
+
+        def record(action):
+            movement = command(action)
+            commands.append(e.goal.copy())
+            return movement
+
+        e._command_wrist = record
+        e.reset(seed=42, options=dict(options, align_high_empty_pitch=True))
+        self.assertEqual(min(c[1] for c in commands), 2317)
+        np.testing.assert_array_equal(e.goal, [2102, 2324])
+        np.testing.assert_array_equal(e.start, [2089, 2354])
+        self.assertIsNone(e.hold_reason)
+        with self.assertRaisesRegex(ValueError, "ordinary pitch range"):
+            e.reset(
+                seed=42,
+                options=dict(
+                    options, start_counts=[2089, 2347], align_high_empty_pitch=True
+                ),
+            )
 
     def test_alternative_empty_fit_preserves_the_loaded_parameters(self):
         e = self.env
@@ -164,6 +218,13 @@ class EmptyWristPreparationTest(unittest.TestCase):
                 )
             )
             sources.append(("feedback", str(gain_path)))
+            shifted_path = Path(tmp) / "shifted.json"
+            shifted_path.write_text(
+                json.dumps(
+                    dict(json.loads(gain_path.read_bytes()), empty_release_roll=2106)
+                )
+            )
+            sources.append(("shifted", str(shifted_path)))
             eval_retention.init_worker(sources, True, baseline_preparation=[0, -1])
             self.addCleanup(eval_retention.ENV.close)
             ordinary = eval_retention.run_one((c, "ordinary"))
@@ -173,6 +234,11 @@ class EmptyWristPreparationTest(unittest.TestCase):
             )
             self.assertEqual(ordinary["low_ticks"], 0)
             expected = eval_retention.ENV.preparation
+            shifted = eval_retention.run_one((c, "shifted"))
+            self.assertEqual(shifted["low_ticks"], 0)
+            self.assertGreater(
+                eval_retention.ENV.preparation["encoder"][0], expected["encoder"][0]
+            )
             for label in ("fixed", "rule", "pulse-rule", "feedback"):
                 eval_retention.run_one((c, label))
                 self.assertEqual(eval_retention.ENV.preparation, expected)

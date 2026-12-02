@@ -1,0 +1,761 @@
+{
+  "2093": {
+    "nominal": {
+      "n": 144,
+      "held": 108,
+      "mean_s": 45.7534143518519
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 30,
+        "mean_s": 51.393750000000175
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.57175925925927
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.5800925925926
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 29,
+        "mean_s": 48.71030092592592
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.503009259259265
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 7,
+        "mean_s": 46.95787037037038
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.20769675925926
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 7,
+        "mean_s": 47.36712962962962
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 8,
+        "mean_s": 53.62199074074074
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 21,
+        "mean_s": 35.70190972222223
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 4,
+        "mean_s": 27.731712962962977
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.10069444444446
+      }
+    }
+  },
+  "2078": {
+    "nominal": {
+      "n": 144,
+      "held": 99,
+      "mean_s": 41.79267939814815
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 29,
+        "mean_s": 48.58796296296296
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 3,
+        "mean_s": 23.903472222223144
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 3,
+        "mean_s": 23.900925925926852
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 27,
+        "mean_s": 45.35711805555556
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 3,
+        "mean_s": 20.983101851851863
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 3,
+        "mean_s": 21.05324074074075
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 25,
+        "mean_s": 42.37824074074074
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 8,
+        "mean_s": 53.59560185185185
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 7,
+        "mean_s": 47.37222222222222
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 18,
+        "mean_s": 30.847395833333344
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 33.99305555555557
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 4,
+        "mean_s": 27.601388888888906
+      }
+    }
+  },
+  "2102": {
+    "nominal": {
+      "n": 144,
+      "held": 111,
+      "mean_s": 46.67342303240741
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 34,
+        "mean_s": 56.840682870370365
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.158738425925925
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.60000000000001
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.610185185185195
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 29,
+        "mean_s": 48.700578703703705
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 44.69583333333434
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 8,
+        "mean_s": 53.623842592592595
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 20,
+        "mean_s": 33.993692129629636
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.12615740740742
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.122222222222234
+      }
+    }
+  },
+  "2076": {
+    "nominal": {
+      "n": 144,
+      "held": 91,
+      "mean_s": 38.88476562499995
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 25,
+        "mean_s": 43.56313657407386
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 2,
+        "mean_s": 14.612500000000015
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 2,
+        "mean_s": 14.592592592592606
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 25,
+        "mean_s": 42.12552083333334
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 2,
+        "mean_s": 14.478472222222239
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 2,
+        "mean_s": 14.632175925925939
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 25,
+        "mean_s": 42.29317129629631
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 4,
+        "mean_s": 28.16111111111111
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 3,
+        "mean_s": 22.095833333333317
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 16,
+        "mean_s": 27.557233796296302
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 3,
+        "mean_s": 21.334490740740748
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 2,
+        "mean_s": 14.90949074074075
+      }
+    }
+  },
+  "2106": {
+    "nominal": {
+      "n": 144,
+      "held": 107,
+      "mean_s": 45.03227719907408
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 33,
+        "mean_s": 55.197974537037034
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 26,
+        "mean_s": 43.92413194444444
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.59421296296297
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.56574074074075
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.05914351851853
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 7,
+        "mean_s": 50.86504629629731
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 8,
+        "mean_s": 53.621759259259264
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 20,
+        "mean_s": 33.9478587962963
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 4,
+        "mean_s": 27.792592592592605
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.14537037037039
+      }
+    }
+  },
+  "fixed-179743": {
+    "nominal": {
+      "n": 144,
+      "held": 111,
+      "mean_s": 46.67342303240741
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 34,
+        "mean_s": 56.840682870370365
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.158738425925925
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.60000000000001
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.610185185185195
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 29,
+        "mean_s": 48.700578703703705
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 44.69583333333434
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 8,
+        "mean_s": 53.623842592592595
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 20,
+        "mean_s": 33.993692129629636
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.12615740740742
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.122222222222234
+      }
+    }
+  },
+  "setup-179743": {
+    "nominal": {
+      "n": 144,
+      "held": 121,
+      "mean_s": 50.72787905092592
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 36,
+        "mean_s": 60.0
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 31,
+        "mean_s": 51.97170138888889
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.59421296296297
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.56574074074075
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 31,
+        "mean_s": 51.95613425925926
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 7,
+        "mean_s": 50.86504629629731
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 8,
+        "mean_s": 53.621759259259264
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 23,
+        "mean_s": 38.983680555555566
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 4,
+        "mean_s": 27.792592592592605
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.14537037037039
+      }
+    }
+  },
+  "fixed-290531": {
+    "nominal": {
+      "n": 144,
+      "held": 111,
+      "mean_s": 46.67342303240741
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 34,
+        "mean_s": 56.840682870370365
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.158738425925925
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.60000000000001
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.610185185185195
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 29,
+        "mean_s": 48.700578703703705
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 44.69583333333434
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 8,
+        "mean_s": 53.623842592592595
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 20,
+        "mean_s": 33.993692129629636
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.12615740740742
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.122222222222234
+      }
+    }
+  },
+  "setup-290531": {
+    "nominal": {
+      "n": 144,
+      "held": 121,
+      "mean_s": 50.71535011574074
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 35,
+        "mean_s": 58.37615740740742
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 33,
+        "mean_s": 55.117418981481485
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.60000000000001
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.610185185185195
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 30,
+        "mean_s": 50.38217592592593
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 44.69583333333434
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 8,
+        "mean_s": 53.623842592592595
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 23,
+        "mean_s": 38.98564814814816
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.12615740740742
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.122222222222234
+      }
+    }
+  },
+  "fixed-5846783": {
+    "nominal": {
+      "n": 144,
+      "held": 111,
+      "mean_s": 46.67342303240741
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 34,
+        "mean_s": 56.840682870370365
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.158738425925925
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.60000000000001
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.610185185185195
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 29,
+        "mean_s": 48.700578703703705
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 44.69583333333434
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 8,
+        "mean_s": 53.623842592592595
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 20,
+        "mean_s": 33.993692129629636
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.12615740740742
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.122222222222234
+      }
+    }
+  },
+  "setup-5846783": {
+    "nominal": {
+      "n": 144,
+      "held": 121,
+      "mean_s": 50.72787905092592
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 36,
+        "held": 36,
+        "mean_s": 60.0
+      },
+      "dev6/rest/weak-chord": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/rest/weak-smooth": {
+        "n": 9,
+        "held": 9,
+        "mean_s": 60.0
+      },
+      "dev6/moving/nominal": {
+        "n": 36,
+        "held": 31,
+        "mean_s": 51.97170138888889
+      },
+      "dev6/moving/weak-chord": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.59421296296297
+      },
+      "dev6/moving/weak-smooth": {
+        "n": 9,
+        "held": 6,
+        "mean_s": 40.56574074074075
+      },
+      "dev6-mobile/rest/nominal": {
+        "n": 36,
+        "held": 31,
+        "mean_s": 51.95613425925926
+      },
+      "dev6-mobile/rest/weak-chord": {
+        "n": 9,
+        "held": 7,
+        "mean_s": 50.86504629629731
+      },
+      "dev6-mobile/rest/weak-smooth": {
+        "n": 9,
+        "held": 8,
+        "mean_s": 53.621759259259264
+      },
+      "dev6-mobile/moving/nominal": {
+        "n": 36,
+        "held": 23,
+        "mean_s": 38.983680555555566
+      },
+      "dev6-mobile/moving/weak-chord": {
+        "n": 9,
+        "held": 4,
+        "mean_s": 27.792592592592605
+      },
+      "dev6-mobile/moving/weak-smooth": {
+        "n": 9,
+        "held": 5,
+        "mean_s": 34.14537037037039
+      }
+    }
+  }
+}

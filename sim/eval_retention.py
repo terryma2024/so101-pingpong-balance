@@ -226,7 +226,7 @@ def cases(split, per_cell, horizon, measured_domain=False, *, release_seed=None)
 
 
 def init_worker(controllers, single_pulse=False, baseline_preparation=None):
-    global ENV, POLICIES, BRAKE, RESIDUALS, PULSES, PREPARATIONS
+    global ENV, POLICIES, BRAKE, RESIDUALS, PULSES, PREPARATIONS, RELEASE_ROLLS
     sys.path.insert(0, str(DATA))
     from retention_screen import brake_target
 
@@ -235,6 +235,7 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
     PULSES = {"pulse-rule": (PulseController, START)} if single_pulse else {}
     POLICIES = {}
     PREPARATIONS = {}
+    RELEASE_ROLLS = {}
     if baseline_preparation is not None:
         if not single_pulse:
             raise ValueError("empty wrist preparation requires the pulse environment")
@@ -285,6 +286,12 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
                 if not single_pulse:
                     raise ValueError("prepared feedback requires the pulse environment")
                 PREPARATIONS[label] = config["empty_wrist_directions"]
+            if "empty_release_roll" in config:
+                if not single_pulse:
+                    raise ValueError(
+                        "settled roll requires the prepared wrist environment"
+                    )
+                RELEASE_ROLLS[label] = config["empty_release_roll"]
             POLICIES[label] = np.array(config["parameters"])
         else:
             checkpoints.append((label, path))
@@ -315,6 +322,8 @@ def run_one(task, trace=None):
     opt = dict(case["options"], contact=Contact(*case["contact"]))
     if label in PREPARATIONS:
         opt.setdefault("empty_wrist_directions", PREPARATIONS[label])
+    if label in RELEASE_ROLLS:
+        opt.setdefault("empty_release_roll", RELEASE_ROLLS[label])
     obs, _ = env.reset(seed=case["seed"], options=opt)
     policy = POLICIES.get(label)
     feedback = Feedback(policy) if isinstance(policy, np.ndarray) else None

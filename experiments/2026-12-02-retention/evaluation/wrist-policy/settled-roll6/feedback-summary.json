@@ -1,0 +1,1568 @@
+{
+  "fresh": {
+    "8160235-fixed": {
+      "nominal": {
+        "n": 144,
+        "held": 109,
+        "mean_s": 45.88812210648148,
+        "tail_s": 1.317559523809537,
+        "gained": 10,
+        "lost": 9,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.134707754629587,
+          "ci95": [
+            -3.2442751736111965,
+            3.5425651041666675
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 62,
+        "mean_s": 51.99230324074074,
+        "tail_s": 1.7687500000000294,
+        "gained": 6,
+        "lost": 2,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 2.6915798611110247,
+          "ci95": [
+            -1.5708022280092606,
+            7.1209592013888905
+          ]
+        }
+      },
+      "weak-smooth": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.08715277777779,
+        "tail_s": 1.586805555555582,
+        "gained": 3,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.271990740740741,
+          "ci95": [
+            -1.58819878472222,
+            8.137617187499998
+          ]
+        }
+      },
+      "weak-chord": {
+        "n": 36,
+        "held": 26,
+        "mean_s": 44.863831018518766,
+        "tail_s": 1.5604166666666917,
+        "gained": 4,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 5.820428240740984,
+          "ci95": [
+            -0.3800332754627285,
+            12.290170717593316
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 47,
+        "mean_s": 39.783940972222226,
+        "tail_s": 1.1875000000000064,
+        "gained": 4,
+        "lost": 7,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -2.4221643518518507,
+          "ci95": [
+            -7.9682819733796295,
+            2.4445008680555556
+          ]
+        }
+      }
+    },
+    "8160235-setup": {
+      "nominal": {
+        "n": 144,
+        "held": 119,
+        "mean_s": 50.228356481481484,
+        "tail_s": 1.542261904761929,
+        "gained": 13,
+        "lost": 2,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 4.474942129629584,
+          "ci95": [
+            1.8672757523148087,
+            7.328349971064724
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 65,
+        "mean_s": 54.40700231481482,
+        "tail_s": 2.472023809523823,
+        "gained": 8,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 5.106278935185099,
+          "ci95": [
+            1.1201453993054686,
+            9.586344039351852
+          ]
+        }
+      },
+      "weak-smooth": {
+        "n": 36,
+        "held": 27,
+        "mean_s": 45.55069444444445,
+        "tail_s": 1.5604166666666917,
+        "gained": 3,
+        "lost": 2,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 1.735532407407404,
+          "ci95": [
+            -4.6305931712963,
+            8.101195023148144
+          ]
+        }
+      },
+      "weak-chord": {
+        "n": 36,
+        "held": 26,
+        "mean_s": 44.86498842592617,
+        "tail_s": 1.5770833333333591,
+        "gained": 3,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 5.8215856481483925,
+          "ci95": [
+            1.6576359953703719,
+            10.687077546296537
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 54,
+        "mean_s": 46.04971064814815,
+        "tail_s": 1.3032738095238217,
+        "gained": 5,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.843605324074069,
+          "ci95": [
+            0.8103971354166692,
+            7.293265335648144
+          ]
+        }
+      }
+    },
+    "9947105-fixed": {
+      "nominal": {
+        "n": 144,
+        "held": 109,
+        "mean_s": 45.889525462962965,
+        "tail_s": 1.3098214285714411,
+        "gained": 10,
+        "lost": 9,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.13611111111106777,
+          "ci95": [
+            -3.2462065972222227,
+            3.5567158564814814
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 62,
+        "mean_s": 51.96840277777778,
+        "tail_s": 1.7538690476190764,
+        "gained": 6,
+        "lost": 2,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 2.6676793981480627,
+          "ci95": [
+            -1.5926244212962968,
+            7.115416666666668
+          ]
+        }
+      },
+      "weak-smooth": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.08524305555556,
+        "tail_s": 1.5694444444444697,
+        "gained": 3,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.2700810185185185,
+          "ci95": [
+            -1.5892954282407386,
+            8.13310329861111
+          ]
+        }
+      },
+      "weak-chord": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.08854166666668,
+        "tail_s": 1.5340277777778013,
+        "gained": 5,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 8.04513888888889,
+          "ci95": [
+            1.6852459490740757,
+            14.450662615740734
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 47,
+        "mean_s": 39.81064814814815,
+        "tail_s": 1.1910714285714352,
+        "gained": 4,
+        "lost": 7,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -2.395457175925927,
+          "ci95": [
+            -7.925036168981489,
+            2.4549775752314815
+          ]
+        }
+      }
+    },
+    "9947105-setup": {
+      "nominal": {
+        "n": 144,
+        "held": 118,
+        "mean_s": 49.52790798611112,
+        "tail_s": 1.4875000000000214,
+        "gained": 13,
+        "lost": 3,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.7744936342592164,
+          "ci95": [
+            0.9811465567129203,
+            6.809810836226853
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 63,
+        "mean_s": 52.798611111111114,
+        "tail_s": 1.9994047619047952,
+        "gained": 7,
+        "lost": 2,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.497887731481396,
+          "ci95": [
+            -0.6407168692129702,
+            7.976090856481483
+          ]
+        }
+      },
+      "weak-smooth": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.08524305555556,
+        "tail_s": 1.5694444444444697,
+        "gained": 3,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.2700810185185185,
+          "ci95": [
+            -1.5892954282407386,
+            8.13310329861111
+          ]
+        }
+      },
+      "weak-chord": {
+        "n": 36,
+        "held": 28,
+        "mean_s": 47.08854166666668,
+        "tail_s": 1.5340277777778013,
+        "gained": 5,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 8.04513888888889,
+          "ci95": [
+            1.6852459490740757,
+            14.450662615740734
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 55,
+        "mean_s": 46.25720486111111,
+        "tail_s": 1.2797619047619158,
+        "gained": 6,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 4.051099537037036,
+          "ci95": [
+            0.08324652777777695,
+            8.054789496527775
+          ]
+        }
+      }
+    },
+    "2679121-fixed": {
+      "nominal": {
+        "n": 144,
+        "held": 101,
+        "mean_s": 43.504036458333616,
+        "tail_s": 1.310863095238108,
+        "gained": 7,
+        "lost": 14,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -2.2493778935182833,
+          "ci95": [
+            -5.743719256365655,
+            1.2860293692132414
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 56,
+        "mean_s": 48.80943287037093,
+        "tail_s": 1.7604166666667014,
+        "gained": 3,
+        "lost": 5,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -0.4912905092587887,
+          "ci95": [
+            -4.8057038483794825,
+            3.842818287037579
+          ]
+        }
+      },
+      "weak-smooth": {
+        "n": 36,
+        "held": 23,
+        "mean_s": 42.4203703703706,
+        "tail_s": 1.582638888888915,
+        "gained": 3,
+        "lost": 6,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -1.394791666666441,
+          "ci95": [
+            -8.409337384259137,
+            5.405658275463209
+          ]
+        }
+      },
+      "weak-chord": {
+        "n": 36,
+        "held": 22,
+        "mean_s": 40.645196759259676,
+        "tail_s": 1.5715277777778034,
+        "gained": 3,
+        "lost": 4,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 1.6017939814818938,
+          "ci95": [
+            -4.9627633101852,
+            8.10336082175988
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 45,
+        "mean_s": 38.198640046296305,
+        "tail_s": 1.1880952380952443,
+        "gained": 4,
+        "lost": 9,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -4.007465277777778,
+          "ci95": [
+            -9.631555989583331,
+            1.5534006076388875
+          ]
+        }
+      }
+    },
+    "2679121-setup": {
+      "nominal": {
+        "n": 144,
+        "held": 110,
+        "mean_s": 47.92110821759273,
+        "tail_s": 1.5202380952381185,
+        "gained": 10,
+        "lost": 8,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 2.167693865740833,
+          "ci95": [
+            -0.800919053819318,
+            5.349091435185215
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 60,
+        "mean_s": 53.10917245370392,
+        "tail_s": 2.3386904761904974,
+        "gained": 6,
+        "lost": 4,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.808449074074205,
+          "ci95": [
+            -0.5966420717591021,
+            8.411500289351999
+          ]
+        }
+      },
+      "weak-smooth": {
+        "n": 36,
+        "held": 23,
+        "mean_s": 43.12332175925979,
+        "tail_s": 1.5562500000000246,
+        "gained": 3,
+        "lost": 6,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -0.6918402777772569,
+          "ci95": [
+            -7.41538339120218,
+            5.665762442129993
+          ]
+        }
+      },
+      "weak-chord": {
+        "n": 36,
+        "held": 24,
+        "mean_s": 43.26620370370435,
+        "tail_s": 1.5868055555555818,
+        "gained": 3,
+        "lost": 2,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 4.222800925926569,
+          "ci95": [
+            -0.7810243055549911,
+            9.525720486112142
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 50,
+        "mean_s": 42.733043981481536,
+        "tail_s": 1.3068452380952504,
+        "gained": 4,
+        "lost": 4,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.5269386574074612,
+          "ci95": [
+            -3.752319155092585,
+            4.822066695601945
+          ]
+        }
+      }
+    }
+  },
+  "dev": {
+    "8160235-fixed": {
+      "nominal": {
+        "n": 720,
+        "held": 669,
+        "mean_s": 56.11638020833332,
+        "tail_s": 21.16380208333319,
+        "gained": 7,
+        "lost": 5,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.30024305555552844,
+          "ci95": [
+            -0.23890429687500928,
+            0.8955171440971897
+          ]
+        }
+      },
+      "nominal/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nominal/moving": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/moving": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "warp/rest": {
+        "n": 72,
+        "held": 63,
+        "mean_s": 54.29976851851845,
+        "tail_s": 4.462797619047921,
+        "gained": 2,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 1.9341145833331435,
+          "ci95": [
+            -0.8888997395834083,
+            5.057376302082944
+          ]
+        }
+      },
+      "warp/moving": {
+        "n": 72,
+        "held": 60,
+        "mean_s": 50.30827546296297,
+        "tail_s": 1.4791666666666876,
+        "gained": 3,
+        "lost": 2,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.8406828703703692,
+          "ci95": [
+            -2.3845254629629618,
+            4.090037615740736
+          ]
+        }
+      },
+      "slippery/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "slippery/moving": {
+        "n": 72,
+        "held": 70,
+        "mean_s": 58.435387731481484,
+        "tail_s": 43.90684523809523,
+        "gained": 0,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -0.7805555555555563,
+          "ci95": [
+            -2.3343750000000028,
+            0.0
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 56.779832175925854,
+        "tail_s": 26.878273809522998,
+        "gained": 1,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 1.028240740740661,
+          "ci95": [
+            -0.6432581018518468,
+            3.2432834201386367
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 49,
+        "mean_s": 41.34053819444445,
+        "tail_s": 1.1235119047619084,
+        "gained": 1,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -0.020052083333332752,
+          "ci95": [
+            -2.42960431134259,
+            2.3961263020833306
+          ]
+        }
+      }
+    },
+    "8160235-setup": {
+      "nominal": {
+        "n": 720,
+        "held": 682,
+        "mean_s": 57.02595486111113,
+        "tail_s": 30.259548611111313,
+        "gained": 16,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 1.209817708333341,
+          "ci95": [
+            0.6376430121528048,
+            1.8531702112268633
+          ]
+        }
+      },
+      "nominal/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nominal/moving": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/moving": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "warp/rest": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 55.980873842592594,
+        "tail_s": 18.66041666666668,
+        "gained": 5,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.615219907407291,
+          "ci95": [
+            0.8565603298611116,
+            6.934662905092473
+          ]
+        }
+      },
+      "warp/moving": {
+        "n": 72,
+        "held": 63,
+        "mean_s": 52.73162615740742,
+        "tail_s": 1.6913690476190766,
+        "gained": 4,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.2640335648148144,
+          "ci95": [
+            0.825143952546296,
+            6.513588686342589
+          ]
+        }
+      },
+      "slippery/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "slippery/moving": {
+        "n": 72,
+        "held": 70,
+        "mean_s": 58.435387731481484,
+        "tail_s": 43.90684523809523,
+        "gained": 0,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -0.7805555555555563,
+          "ci95": [
+            -2.3343750000000028,
+            0.0
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 70,
+        "mean_s": 59.29279513888908,
+        "tail_s": 52.72589285714485,
+        "gained": 4,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.541203703703896,
+          "ci95": [
+            0.98093171296318,
+            6.67847656250045
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 52,
+        "mean_s": 43.81886574074075,
+        "tail_s": 1.3047619047619168,
+        "gained": 3,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 2.4582754629629644,
+          "ci95": [
+            0.07002097800926087,
+            5.621451099537037
+          ]
+        }
+      }
+    },
+    "9947105-fixed": {
+      "nominal": {
+        "n": 720,
+        "held": 670,
+        "mean_s": 56.12730902777776,
+        "tail_s": 21.273090277777708,
+        "gained": 7,
+        "lost": 4,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.3111718749999802,
+          "ci95": [
+            -0.21293800636575402,
+            0.8444796730323987
+          ]
+        }
+      },
+      "nominal/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nominal/moving": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/moving": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "warp/rest": {
+        "n": 72,
+        "held": 62,
+        "mean_s": 52.824884259259264,
+        "tail_s": 1.8321428571428768,
+        "gained": 2,
+        "lost": 2,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.4592303240739566,
+          "ci95": [
+            -2.628144531250126,
+            3.604389467592538
+          ]
+        }
+      },
+      "warp/moving": {
+        "n": 72,
+        "held": 61,
+        "mean_s": 51.08469328703704,
+        "tail_s": 1.4622023809524012,
+        "gained": 3,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 1.6171006944444446,
+          "ci95": [
+            -1.5847403067129613,
+            4.841004774305553
+          ]
+        }
+      },
+      "slippery/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "slippery/moving": {
+        "n": 72,
+        "held": 71,
+        "mean_s": 59.20653935185185,
+        "tail_s": 51.83869047619048,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -0.009403935185184651,
+          "ci95": [
+            -0.028211805555553953,
+            0.0
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 56.779832175925854,
+        "tail_s": 26.878273809522998,
+        "gained": 1,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 1.028240740740661,
+          "ci95": [
+            -0.6432581018518468,
+            3.2432834201386367
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 49,
+        "mean_s": 41.3771412037037,
+        "tail_s": 1.1291666666666706,
+        "gained": 1,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.016550925925925015,
+          "ci95": [
+            -2.3961834490740728,
+            2.4249956597222213
+          ]
+        }
+      }
+    },
+    "9947105-setup": {
+      "nominal": {
+        "n": 720,
+        "held": 680,
+        "mean_s": 56.99181134259259,
+        "tail_s": 29.918113425925917,
+        "gained": 13,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 1.175674189814801,
+          "ci95": [
+            0.6589262876157466,
+            1.7815186631944215
+          ]
+        }
+      },
+      "nominal/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nominal/moving": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/moving": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "warp/rest": {
+        "n": 72,
+        "held": 65,
+        "mean_s": 55.215075231481485,
+        "tail_s": 10.783630952380959,
+        "gained": 3,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 2.849421296296179,
+          "ci95": [
+            0.5682964409721326,
+            5.815933159722086
+          ]
+        }
+      },
+      "warp/moving": {
+        "n": 72,
+        "held": 62,
+        "mean_s": 51.91979166666667,
+        "tail_s": 1.495833333333355,
+        "gained": 3,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 2.4521990740740724,
+          "ci95": [
+            0.04739149305555512,
+            5.643906973379628
+          ]
+        }
+      },
+      "slippery/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "slippery/moving": {
+        "n": 72,
+        "held": 71,
+        "mean_s": 59.20653935185185,
+        "tail_s": 51.83869047619048,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -0.009403935185184651,
+          "ci95": [
+            -0.028211805555553953,
+            0.0
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 69,
+        "mean_s": 58.9144097222222,
+        "tail_s": 48.83392857142839,
+        "gained": 3,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.1628182870370187,
+          "ci95": [
+            0.7898437500000003,
+            6.1972511574073765
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 53,
+        "mean_s": 44.66229745370371,
+        "tail_s": 1.2821428571428686,
+        "gained": 4,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.301707175925925,
+          "ci95": [
+            0.8590436921296305,
+            6.525284288194443
+          ]
+        }
+      }
+    },
+    "2679121-fixed": {
+      "nominal": {
+        "n": 720,
+        "held": 658,
+        "mean_s": 55.328078703703724,
+        "tail_s": 13.280787037037262,
+        "gained": 5,
+        "lost": 14,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -0.4880584490740644,
+          "ci95": [
+            -1.1761358506944435,
+            0.1863332609954084
+          ]
+        }
+      },
+      "nominal/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nominal/moving": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/moving": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 56.16122685185184,
+        "tail_s": 20.51547619047611,
+        "gained": 0,
+        "lost": 5,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -3.8387731481481557,
+          "ci95": [
+            -7.62077546296298,
+            -0.7687789351851867
+          ]
+        }
+      },
+      "warp/rest": {
+        "n": 72,
+        "held": 61,
+        "mean_s": 52.85283564814839,
+        "tail_s": 1.9639880952381108,
+        "gained": 0,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.48718171296308976,
+          "ci95": [
+            -1.7392129629629385,
+            2.511816406250333
+          ]
+        }
+      },
+      "warp/moving": {
+        "n": 72,
+        "held": 60,
+        "mean_s": 50.30460069444445,
+        "tail_s": 1.4586309523809722,
+        "gained": 3,
+        "lost": 2,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.8370081018518504,
+          "ci95": [
+            -2.3873611111111104,
+            4.087138310185181
+          ]
+        }
+      },
+      "slippery/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "slippery/moving": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 56.12306134259259,
+        "tail_s": 20.12291666666661,
+        "gained": 0,
+        "lost": 4,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -3.092881944444449,
+          "ci95": [
+            -6.2064026331018605,
+            -0.7561631944444466
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 66,
+        "mean_s": 56.50604745370369,
+        "tail_s": 24.06220238095222,
+        "gained": 1,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.7544560185185017,
+          "ci95": [
+            -0.7219610821761071,
+            2.788348524305692
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 49,
+        "mean_s": 41.33301504629631,
+        "tail_s": 1.1279761904761945,
+        "gained": 1,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -0.02757523148148081,
+          "ci95": [
+            -2.4367361111111085,
+            2.3872171585648143
+          ]
+        }
+      }
+    },
+    "2679121-setup": {
+      "nominal": {
+        "n": 720,
+        "held": 666,
+        "mean_s": 56.22022858796299,
+        "tail_s": 22.202285879629965,
+        "gained": 12,
+        "lost": 13,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.40409143518520585,
+          "ci95": [
+            -0.31176830150464957,
+            1.14302560763893
+          ]
+        }
+      },
+      "nominal/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nominal/moving": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repeatability/moving": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 56.16122685185184,
+        "tail_s": 20.51547619047611,
+        "gained": 0,
+        "lost": 5,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -3.8387731481481557,
+          "ci95": [
+            -7.62077546296298,
+            -0.7687789351851867
+          ]
+        }
+      },
+      "warp/rest": {
+        "n": 72,
+        "held": 61,
+        "mean_s": 54.573495370370416,
+        "tail_s": 10.007738095240992,
+        "gained": 1,
+        "lost": 2,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 2.2078414351851143,
+          "ci95": [
+            0.2369270833332191,
+            4.703549623842873
+          ]
+        }
+      },
+      "warp/moving": {
+        "n": 72,
+        "held": 63,
+        "mean_s": 52.731973379629636,
+        "tail_s": 1.736011904761933,
+        "gained": 4,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.264380787037037,
+          "ci95": [
+            0.8273321759259262,
+            6.513891782407406
+          ]
+        }
+      },
+      "slippery/rest": {
+        "n": 72,
+        "held": 72,
+        "mean_s": 60.0,
+        "tail_s": 60.0,
+        "gained": 0,
+        "lost": 0,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "slippery/moving": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 56.12306134259259,
+        "tail_s": 20.12291666666661,
+        "gained": 0,
+        "lost": 4,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": -3.092881944444449,
+          "ci95": [
+            -6.2064026331018605,
+            -0.7561631944444466
+          ]
+        }
+      },
+      "combined/rest": {
+        "n": 72,
+        "held": 68,
+        "mean_s": 58.7738136574077,
+        "tail_s": 47.387797619050616,
+        "gained": 3,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 3.0222222222225117,
+          "ci95": [
+            0.6227264178242445,
+            6.0062094907412895
+          ]
+        }
+      },
+      "combined/moving": {
+        "n": 72,
+        "held": 52,
+        "mean_s": 43.83871527777778,
+        "tail_s": 1.2991071428571548,
+        "gained": 4,
+        "lost": 1,
+        "low_latches": 0,
+        "mean_delta_s": {
+          "estimate": 2.4781250000000004,
+          "ci95": [
+            -0.7114019097222215,
+            6.392784288194445
+          ]
+        }
+      }
+    }
+  },
+  "primary_fixed_seed": 9947105,
+  "ordinary_gates_met": false
+}

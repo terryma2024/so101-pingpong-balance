@@ -3,10 +3,18 @@
 import mujoco
 import numpy as np
 
-from sim.retention_env import COUNT
+from sim.retention_env import COUNT, RetentionEnv
 
 
-def prepare_release(env, directions, pulse, pitch_fit=None, pitch_retained=1.0):
+def prepare_release(
+    env,
+    directions,
+    pulse,
+    pitch_fit=None,
+    pitch_retained=1.0,
+    release_roll=None,
+    align_high_pitch=False,
+):
     """Move from the original hold, preserve its guards, and release in tray coordinates."""
     if len(directions) != 2 or any(x not in (-1, 0, 1) for x in directions):
         raise ValueError("expected two directions from -1, 0, 1")
@@ -14,10 +22,18 @@ def prepare_release(env, directions, pulse, pitch_fit=None, pitch_retained=1.0):
         raise ValueError("settled pitch fraction must lie between zero and one")
     roll, pitch = directions
     hold = env.goal.copy()
+    release_hold = hold.copy()
+    if release_roll is not None:
+        if (
+            not isinstance(release_roll, (int, np.integer))
+            or not env.goal_low[0] <= release_roll <= env.goal_high[0]
+        ):
+            raise ValueError("release roll target must be an ordinary register count")
+        release_hold[0] = release_roll
     before = env.enc.copy()
     if env.tick or env.hold_reason or env.pulse_start is not None:
         raise ValueError("preparation requires a fresh admissible release")
-    if not (roll or pitch):
+    if not (roll or pitch or align_high_pitch) and np.array_equal(release_hold, hold):
         return {"encoder": before.tolist(), "initial": before.tolist(), "ticks": 0}
 
     def frame():
@@ -38,6 +54,19 @@ def prepare_release(env, directions, pulse, pitch_fit=None, pitch_retained=1.0):
     # Empty-tray records cover the endpoints. Keep the low pitch excursion short.
     r = {-1: 2076, 0: hold[0], 1: 2106}[roll]
     p = {-1: 2315, 0: hold[1], 1: 2352}[pitch]
+    if align_high_pitch:
+        # Historical launches at higher readbacks can keep the entire lift inside
+        # the ordinary pitch band while retaining the original encoder protection.
+        offset = int(env.start[1]) - 2344
+        if (
+            pitch != -1
+            or offset <= 0
+            or min(pulse) + offset < RetentionEnv.goal_low[1]
+            or p + offset > env.goal_high[1]
+        ):
+            raise ValueError("shifted empty lift must stay in the ordinary pitch range")
+        pulse = tuple(level + offset for level in pulse)
+        p += offset
     target = np.array([r, p])
     loaded = env.pars
     try:
@@ -53,14 +82,13 @@ def prepare_release(env, directions, pulse, pitch_fit=None, pitch_retained=1.0):
         if pitch < 0:
             for level in pulse:
                 command(np.array([r, level]))
-        # Return to identical ordinary registers. The settled encoder and the
-        # direction-dependent plateau retain the mechanical effect of the excursion.
+        # Settle at the release registers, retaining the original guard references.
         for _ in range(80):
-            command(hold)
+            command(release_hold)
     finally:
         env.pars = loaded
     if (
-        not np.array_equal(env.goal, hold)
+        not np.array_equal(env.goal, release_hold)
         or np.max(np.abs(env.enc - env.plateau)) > 1e-5
     ):
         raise RuntimeError(

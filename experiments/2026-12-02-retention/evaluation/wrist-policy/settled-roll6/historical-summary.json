@@ -1,0 +1,358 @@
+{
+  "advanced-preload-push": {
+    "start": [
+      2074,
+      2354
+    ],
+    "hold": [
+      2066,
+      2322
+    ],
+    "observed_s": [
+      0.5448405960341915,
+      0.8448491970193572
+    ],
+    "results": {
+      "original-wrist": {
+        "n": 18,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "original-lift": {
+        "n": 18,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "aligned-2093": {
+        "n": 18,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "aligned-2102": {
+        "n": 18,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "8160235": {
+        "n": 18,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "9947105": {
+        "n": 18,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "2679121": {
+        "n": 18,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      }
+    }
+  },
+  "center-brake-push": {
+    "start": [
+      2089,
+      2354
+    ],
+    "hold": [
+      2093,
+      2324
+    ],
+    "observed_s": [
+      2.4792425709892996,
+      2.8792882839916274
+    ],
+    "results": {
+      "original-wrist": {
+        "n": 18,
+        "admitted": 18,
+        "held": 18,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "original-lift": {
+        "n": 18,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "encoder"
+        ]
+      },
+      "aligned-2093": {
+        "n": 18,
+        "admitted": 18,
+        "held": 18,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "aligned-2102": {
+        "n": 18,
+        "admitted": 18,
+        "held": 18,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "8160235": {
+        "n": 18,
+        "admitted": 18,
+        "held": 18,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "9947105": {
+        "n": 18,
+        "admitted": 18,
+        "held": 18,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "2679121": {
+        "n": 18,
+        "admitted": 18,
+        "held": 12,
+        "mean_s": 41.67291666666662,
+        "rejections": []
+      }
+    }
+  },
+  "center-brake-release": {
+    "start": [
+      2089,
+      2354
+    ],
+    "hold": [
+      2093,
+      2324
+    ],
+    "observed_s": [
+      8.68
+    ],
+    "results": {
+      "original-wrist": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "original-lift": {
+        "n": 9,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "encoder"
+        ]
+      },
+      "aligned-2093": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "aligned-2102": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "8160235": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "9947105": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "2679121": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      }
+    }
+  },
+  "nov30-brake-release": {
+    "start": [
+      2089,
+      2356
+    ],
+    "hold": [
+      2093,
+      2324
+    ],
+    "observed_s": [
+      21.549999999999997
+    ],
+    "results": {
+      "original-wrist": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "original-lift": {
+        "n": 9,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "encoder"
+        ]
+      },
+      "aligned-2093": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "aligned-2102": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "8160235": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "9947105": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      },
+      "2679121": {
+        "n": 9,
+        "admitted": 9,
+        "held": 9,
+        "mean_s": 60.0,
+        "rejections": []
+      }
+    }
+  },
+  "pitch-passive-push": {
+    "start": [
+      2079,
+      2354
+    ],
+    "hold": [
+      2073,
+      2329
+    ],
+    "observed_s": [
+      12.748728299047798
+    ],
+    "results": {
+      "original-wrist": {
+        "n": 9,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "original-lift": {
+        "n": 9,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "aligned-2093": {
+        "n": 9,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "aligned-2102": {
+        "n": 9,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "8160235": {
+        "n": 9,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "9947105": {
+        "n": 9,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      },
+      "2679121": {
+        "n": 9,
+        "admitted": 0,
+        "held": 0,
+        "mean_s": null,
+        "rejections": [
+          "launch_window"
+        ]
+      }
+    }
+  }
+}

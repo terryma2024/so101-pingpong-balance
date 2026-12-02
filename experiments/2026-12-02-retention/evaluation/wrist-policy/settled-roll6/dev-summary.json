@@ -1,0 +1,211 @@
+{
+  "2093": {
+    "nominal": {
+      "n": 144,
+      "held": 115,
+      "mean_s": 48.55609085648148
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 66,
+        "mean_s": 55.75159143518518
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 49,
+        "mean_s": 41.36059027777779
+      }
+    }
+  },
+  "2078": {
+    "nominal": {
+      "n": 144,
+      "held": 107,
+      "mean_s": 45.4326099537038
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 60,
+        "mean_s": 51.24421296296317
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 47,
+        "mean_s": 39.62100694444445
+      }
+    }
+  },
+  "2102": {
+    "nominal": {
+      "n": 144,
+      "held": 116,
+      "mean_s": 49.05788483796292
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 56.77795138888881
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 49,
+        "mean_s": 41.33781828703704
+      }
+    }
+  },
+  "2076": {
+    "nominal": {
+      "n": 144,
+      "held": 104,
+      "mean_s": 44.15345775462973
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 58,
+        "mean_s": 49.5058449074076
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 46,
+        "mean_s": 38.801070601851855
+      }
+    }
+  },
+  "2106": {
+    "nominal": {
+      "n": 144,
+      "held": 109,
+      "mean_s": 46.03570601851858
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 62,
+        "mean_s": 52.332899305555685
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 47,
+        "mean_s": 39.73851273148148
+      }
+    }
+  },
+  "fixed-179743": {
+    "nominal": {
+      "n": 144,
+      "held": 116,
+      "mean_s": 49.05788483796292
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 56.77795138888881
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 49,
+        "mean_s": 41.33781828703704
+      }
+    }
+  },
+  "setup-179743": {
+    "nominal": {
+      "n": 144,
+      "held": 122,
+      "mean_s": 51.55449942129639
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 70,
+        "mean_s": 59.29279513888908
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 52,
+        "mean_s": 43.81620370370371
+      }
+    }
+  },
+  "fixed-290531": {
+    "nominal": {
+      "n": 144,
+      "held": 116,
+      "mean_s": 49.05788483796292
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 56.77795138888881
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 49,
+        "mean_s": 41.33781828703704
+      }
+    }
+  },
+  "setup-290531": {
+    "nominal": {
+      "n": 144,
+      "held": 122,
+      "mean_s": 51.766261574074065
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 69,
+        "mean_s": 58.912528935185165
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 53,
+        "mean_s": 44.619994212962965
+      }
+    }
+  },
+  "fixed-5846783": {
+    "nominal": {
+      "n": 144,
+      "held": 116,
+      "mean_s": 49.05788483796292
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 67,
+        "mean_s": 56.77795138888881
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 49,
+        "mean_s": 41.33781828703704
+      }
+    }
+  },
+  "setup-5846783": {
+    "nominal": {
+      "n": 144,
+      "held": 122,
+      "mean_s": 51.55449942129639
+    },
+    "cells": {
+      "dev6/rest/nominal": {
+        "n": 72,
+        "held": 70,
+        "mean_s": 59.29279513888908
+      },
+      "dev6/moving/nominal": {
+        "n": 72,
+        "held": 52,
+        "mean_s": 43.81620370370371
+      }
+    }
+  }
+}
