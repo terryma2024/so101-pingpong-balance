@@ -1,0 +1,24 @@
+{
+  "releases": 160,
+  "control_ticks": 12643,
+  "ticks_starting_latched": 3552,
+  "maximum_target_delta_counts": [
+    2.0,
+    2.0
+  ],
+  "min_target_counts": [
+    2076.0,
+    2314.0
+  ],
+  "max_target_counts": [
+    2106.0,
+    2354.0
+  ],
+  "stop_reasons": {
+    "missing": 32,
+    "none": 70,
+    "position": 58
+  },
+  "mujoco_warnings": 0,
+  "latched_target_changes": 0
+}
