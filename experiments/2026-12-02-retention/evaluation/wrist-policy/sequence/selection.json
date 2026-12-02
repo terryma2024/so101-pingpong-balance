@@ -1,0 +1,243 @@
+{
+  "physics": "MJWarp train, CPU MuJoCo dev",
+  "train_episodes": 24192,
+  "rollouts_per_release": 12,
+  "updates_per_seed": 24,
+  "development_releases": 540,
+  "winners": [
+    "seq1-24",
+    "seq2-24",
+    "seq3-24"
+  ],
+  "primary": "seq2-24",
+  "open_final": false,
+  "results": {
+    "seq1-8": {
+      "mean_s": 54.96704861111112,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 53,
+        "repeatability/rest": 54,
+        "repeatability/moving": 54,
+        "warp/rest": 46,
+        "warp/moving": 47,
+        "slippery/rest": 54,
+        "slippery/moving": 49,
+        "combined/rest": 42,
+        "combined/moving": 40
+      },
+      "worst_decile_s": 9.670486111111174
+    },
+    "seq1-16": {
+      "mean_s": 55.07303240740741,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.10598379629629646,
+        "ci95": [
+          0.0,
+          0.31753858024691395
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 53,
+        "repeatability/rest": 54,
+        "repeatability/moving": 54,
+        "warp/rest": 46,
+        "warp/moving": 47,
+        "slippery/rest": 54,
+        "slippery/moving": 49,
+        "combined/rest": 42,
+        "combined/moving": 41
+      },
+      "worst_decile_s": 10.730324074074137
+    },
+    "seq1-24": {
+      "mean_s": 55.15947145061729,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.19242283950617384,
+        "ci95": [
+          -0.522728298611111,
+          0.9243554205246927
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 52,
+        "warp/rest": 46,
+        "warp/moving": 47,
+        "slippery/rest": 53,
+        "slippery/moving": 51,
+        "combined/rest": 43,
+        "combined/moving": 42
+      },
+      "worst_decile_s": 11.594714506172911
+    },
+    "seq2-8": {
+      "mean_s": 55.07303240740741,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.10598379629629646,
+        "ci95": [
+          0.0,
+          0.31753858024691395
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 53,
+        "repeatability/rest": 54,
+        "repeatability/moving": 54,
+        "warp/rest": 46,
+        "warp/moving": 47,
+        "slippery/rest": 54,
+        "slippery/moving": 49,
+        "combined/rest": 42,
+        "combined/moving": 41
+      },
+      "worst_decile_s": 10.730324074074137
+    },
+    "seq2-16": {
+      "mean_s": 55.07303240740741,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.10598379629629646,
+        "ci95": [
+          0.0,
+          0.31753858024691395
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 53,
+        "repeatability/rest": 54,
+        "repeatability/moving": 54,
+        "warp/rest": 46,
+        "warp/moving": 47,
+        "slippery/rest": 54,
+        "slippery/moving": 49,
+        "combined/rest": 42,
+        "combined/moving": 41
+      },
+      "worst_decile_s": 10.730324074074137
+    },
+    "seq2-24": {
+      "mean_s": 55.25716435185186,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.2901157407407423,
+        "ci95": [
+          -0.1389076967592512,
+          0.7511547067901224
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 54,
+        "warp/rest": 46,
+        "warp/moving": 46,
+        "slippery/rest": 54,
+        "slippery/moving": 51,
+        "combined/rest": 43,
+        "combined/moving": 41
+      },
+      "worst_decile_s": 12.571643518518597
+    },
+    "seq3-8": {
+      "mean_s": 54.96704861111112,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 53,
+        "repeatability/rest": 54,
+        "repeatability/moving": 54,
+        "warp/rest": 46,
+        "warp/moving": 47,
+        "slippery/rest": 54,
+        "slippery/moving": 49,
+        "combined/rest": 42,
+        "combined/moving": 40
+      },
+      "worst_decile_s": 9.670486111111174
+    },
+    "seq3-16": {
+      "mean_s": 54.97054783950618,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.0034992283950614823,
+        "ci95": [
+          -0.3106646412037042,
+          0.3214816743827158
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 53,
+        "repeatability/rest": 54,
+        "repeatability/moving": 54,
+        "warp/rest": 47,
+        "warp/moving": 47,
+        "slippery/rest": 54,
+        "slippery/moving": 48,
+        "combined/rest": 42,
+        "combined/moving": 40
+      },
+      "worst_decile_s": 9.705478395061787
+    },
+    "seq3-24": {
+      "mean_s": 55.20287808641976,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.2358294753086411,
+        "ci95": [
+          -0.589557677469138,
+          1.077743152006172
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 50,
+        "warp/rest": 48,
+        "warp/moving": 48,
+        "slippery/rest": 54,
+        "slippery/moving": 50,
+        "combined/rest": 44,
+        "combined/moving": 41
+      },
+      "worst_decile_s": 12.028780864197584
+    }
+  },
+  "primary_followup": {
+    "long_releases": 60,
+    "full300": 54,
+    "mean300_s": 273.83319444444174,
+    "falls_after60": 1,
+    "pose_releases": 48,
+    "pose_replays": 240,
+    "pose_low_latches": 3,
+    "compliant_all_five": 42,
+    "pose_combined_moving_full60": 37
+  }
+}

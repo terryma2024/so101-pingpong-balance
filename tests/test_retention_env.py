@@ -87,6 +87,20 @@ class MovingFanTest(unittest.TestCase):
             )
             np.testing.assert_allclose(estimated, inner, atol=1.0e-9)
 
+    def test_chord_profile_preserves_ruler_points_and_outer_collar(self):
+        from sim.retention_surface import measured_profile
+
+        x = np.array([-0.06, -0.045, -0.04, 0.0, 0.04, 0.045, 0.06])
+        original = measured_profile("right-low", x, 0)[1]
+        for mix in (0.5, 1.0):
+            np.testing.assert_allclose(
+                measured_profile("right-low", x, 0, mix)[1], original
+            )
+        x = np.array([0.0, 0.01, 0.04])
+        chord = measured_profile("right-low", x, 0, 1.0)[1]
+        self.assertAlmostEqual(chord[1], 0.75 * chord[0] + 0.25 * chord[2])
+        self.assertNotAlmostEqual(chord[1], measured_profile("right-low", x, 0)[1][1])
+
     def test_missing_frame_latches_while_ball_remains_supported(self):
         opt = {
             "group": "nominal",

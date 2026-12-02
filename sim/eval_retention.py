@@ -57,12 +57,13 @@ LAUNCH_SPLITS = {"dev5", "test5", "stress5", "mobile5"}
 DIRECTIONS = np.arange(8) * np.pi / 4
 
 
-def cases(split, per_cell, horizon, measured_domain=False):
+def cases(split, per_cell, horizon, measured_domain=False, *, release_seed=None):
     """Deterministic balanced marginal quotas, shuffled independently within each release cell."""
+    seed_root = SPLITS[split] if release_seed is None else release_seed
     for j, group in enumerate(GROUPS):
         for moving in (False, True):
             cell = j * 2 + int(moving)
-            rng = np.random.default_rng(np.random.SeedSequence([SPLITS[split], cell]))
+            rng = np.random.default_rng(np.random.SeedSequence([seed_root, cell]))
 
             eccentric, directions, speed_bins, families = (
                 rng.permutation(np.arange(per_cell) % n) for n in (2, 8, 2, 9)
@@ -74,7 +75,7 @@ def cases(split, per_cell, horizon, measured_domain=False):
                 speed_bins = (pairs // 8 + directions) % 2
             for k in range(per_cell):
                 seed = int(
-                    np.random.SeedSequence([SPLITS[split], cell, k]).generate_state(1)[
+                    np.random.SeedSequence([seed_root, cell, k]).generate_state(1)[
                         0
                     ]
                 )
@@ -228,6 +229,16 @@ def init_worker(controllers, single_pulse=False):
     for label, path in controllers:
         if Path(path).suffix == ".json":
             config = json.loads(Path(path).read_text())
+            if config["kind"] == "opening-pulse-v1" and single_pulse:
+                from sim.retention_sequence import OpeningPolicy
+
+                PULSES[label] = (OpeningPolicy, config)
+                continue
+            if config["kind"] == "sequence-pulse-v1" and single_pulse:
+                from sim.retention_sequence import SequencePolicy
+
+                PULSES[label] = (SequencePolicy, config)
+                continue
             if config["kind"] == "one-loaded-pulse-v1" and single_pulse:
                 PULSES[label] = (PulseController, config["gains"])
                 continue

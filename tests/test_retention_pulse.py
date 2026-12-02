@@ -97,3 +97,84 @@ class RobustStartTest(unittest.TestCase):
         for _ in range(14):
             policy.step(obs)
         self.assertIsNotNone(policy.started)
+
+
+class SequenceDecisionTest(unittest.TestCase):
+    @staticmethod
+    def policy(pitch, decision_ticks=None, opening=None):
+        from sim.retention_pulse import LAUNCH_START
+        from sim.retention_sequence import FEATURES, OpeningPolicy, SequencePolicy
+
+        bias = np.zeros(8)
+        bias[1] = bias[4 + pitch] = 3.0
+        config = {
+            "base_gains": LAUNCH_START,
+            "layers": [
+                (np.zeros((2, FEATURES)), np.zeros(2)),
+                (np.zeros((8, 2)), bias),
+            ],
+        }
+        if decision_ticks is not None:
+            config["decision_ticks"] = decision_ticks
+        if opening is not None:
+            return OpeningPolicy(
+                {"parent": config, "trees": [{"action": a} for a in opening]}
+            )
+        return SequencePolicy(config)
+
+    def test_opening_choice_uses_the_common_prefix_before_requesting_pitch(self):
+        schedule = (0, 3, 5, 6)
+        parent = self.policy(1, schedule)
+        branches = [
+            self.policy(1, schedule, branch) for branch in ((0, 1), (1, 0), (1, 1))
+        ]
+        obs = np.zeros(48, dtype=np.float32)
+        obs[7], obs[9] = (2315 - 2344) / 32, 1.0
+        for tick in range(7):
+            baseline = parent.step(obs)
+            unchanged, late_network, late_pulse = [p.step(obs) for p in branches]
+            np.testing.assert_array_equal(unchanged, baseline)
+            if tick < 5:
+                np.testing.assert_array_equal(late_network, late_pulse)
+        self.assertIsNone(branches[0].opening_inputs[1])
+        self.assertEqual(branches[1].opening_inputs[1], branches[2].opening_inputs[1])
+        self.assertIsNone(branches[1].started)
+        self.assertEqual(branches[2].started, 5)
+
+    def test_checkpoint_controls_first_tick_after_wait(self):
+        from sim.retention_sequence import DECISIONS
+
+        obs = np.zeros(48, dtype=np.float32)
+        obs[7], obs[9] = (2315 - 2344) / 32, 1.0
+        for schedule, expected in ((DECISIONS, 6), (sorted((*DECISIONS, 5)), 5)):
+            policy = self.policy(1, schedule)
+            for tick in range(7):
+                policy.step(obs, choice=(1, 1 if tick < 5 else 2))
+            self.assertEqual(policy.started, expected)
+
+    def test_stage_waits_and_learned_trigger_uses_real_predecessor(self):
+        policy = self.policy(2)
+        obs = np.zeros(48, dtype=np.float32)
+        obs[7] = (2319 - 2344) / 32
+        obs[9] = 1.0
+        first = policy.step(obs)
+        self.assertEqual(tuple(first), (0.5, -1.0))
+        self.assertIsNone(policy.started)
+        obs[7] = (2315 - 2344) / 32
+        policy.step(obs)
+        self.assertEqual(policy.started, 1)
+        # The same policy must refuse at an incompatible initial encoder position.
+        policy = self.policy(2)
+        obs[7] = (2315 - 2354) / 32
+        obs[11] = (2354 - 2344) / 3
+        for _ in range(15):
+            self.assertEqual(policy.step(obs)[1], 0)
+        self.assertIsNone(policy.started)
+
+    def test_hold_option_suppresses_feedback_trigger(self):
+        policy = self.policy(1)
+        obs = np.zeros(48, dtype=np.float32)
+        obs[3], obs[7], obs[9] = 0.3, (2315 - 2344) / 32, 1.0
+        for _ in range(20):
+            policy.step(obs)
+        self.assertIsNone(policy.started)

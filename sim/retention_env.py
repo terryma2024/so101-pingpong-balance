@@ -177,6 +177,7 @@ class RetentionEnv(BalanceEnv):
         self.shape = tuple(
             opt.get("shape", (amp, rng.uniform(-np.pi, np.pi), rng.uniform(-0.3, 1.0)))
         )
+        chord_fraction = float(opt.get("chord_fraction", 0.0))
         set_shape(
             m,
             self.flat,
@@ -185,6 +186,7 @@ class RetentionEnv(BalanceEnv):
             self.profile,
             self.profile_scale,
             self.flip,
+            chord_fraction,
         )
         self.support_ids = set(
             self.curved if self.shape[0] or self.profile else self.flat
@@ -224,7 +226,10 @@ class RetentionEnv(BalanceEnv):
             dh += (
                 self.profile_scale
                 * measured_profile(
-                    self.profile, start[0] * self.flip / 1000, start[1] / 1000
+                    self.profile,
+                    start[0] * self.flip / 1000,
+                    start[1] / 1000,
+                    chord_fraction,
                 )[1]
             )
         p, b = self.ball_qadr, self.ball_vadr

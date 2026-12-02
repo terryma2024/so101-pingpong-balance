@@ -1,0 +1,432 @@
+{
+  "selection": {
+    "shortest_right_low": "dev5-09-0034",
+    "largest_gain": "dev5-07-0036",
+    "largest_loss": "dev5-01-0030"
+  },
+  "columns": [
+    "time_s",
+    "true_right_mm",
+    "true_tip_mm",
+    "camera_right_mm",
+    "camera_tip_mm",
+    "roll_encoder",
+    "pitch_encoder",
+    "roll_goal",
+    "pitch_goal"
+  ],
+  "runs": [
+    {
+      "key": "dev5-09-0034_v5",
+      "result": {
+        "id": "dev5-09-0034",
+        "group": "combined",
+        "moving": true,
+        "family": 7,
+        "policy": "v5",
+        "time_s": 0.9999999999999971,
+        "censored": false,
+        "guard_s": 0.5,
+        "stop": "position",
+        "writes": 12,
+        "end_mm": [
+          123.25153113596475,
+          43.16959284797551
+        ],
+        "last_supported_xy_mm": [
+          106.38229751989424,
+          34.376323887038346
+        ],
+        "true_guard_s": 0.3854166666666659,
+        "stop_s": 0.5,
+        "patch_crossed": false,
+        "nudge_state": null,
+        "pulse_tick": 2,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "case": {
+        "id": "dev5-09-0034",
+        "seed": 3520436399,
+        "group": "combined",
+        "moving": true,
+        "family": 7,
+        "contact": [
+          0.05,
+          0.00035,
+          0.0008
+        ],
+        "options": {
+          "group": "combined",
+          "horizon": 60.0,
+          "start_mm": [
+            -0.6066973029359284,
+            -0.6105094887745723
+          ],
+          "velocity_mm_s": [
+            57.11247374366162,
+            0.0
+          ],
+          "spin_ratio": 0.363796544499533,
+          "shape": [
+            0.00038914971151092975,
+            1.4062465909327377,
+            0.35
+          ],
+          "joints_deg": [
+            1.010989010989011,
+            -36.879120879120876,
+            15.252747252747254,
+            24.175824175824175,
+            3.7362637362637363
+          ],
+          "start_counts": [
+            2090,
+            2344
+          ],
+          "profile": "right-low",
+          "profile_scale": 0.9879699239538327,
+          "motor_rate_factor": [
+            1.0039412339663571,
+            0.9501882143006769
+          ],
+          "pitch_delay_ticks": 1
+        }
+      }
+    },
+    {
+      "key": "dev5-09-0034_seq2-24",
+      "result": {
+        "id": "dev5-09-0034",
+        "group": "combined",
+        "moving": true,
+        "family": 7,
+        "policy": "seq2-24",
+        "time_s": 1.0124999999999977,
+        "censored": false,
+        "guard_s": 0.5,
+        "stop": "position",
+        "writes": 12,
+        "end_mm": [
+          123.0878885729458,
+          43.77505886483045
+        ],
+        "last_supported_xy_mm": [
+          106.3585615830505,
+          34.8763113862584
+        ],
+        "true_guard_s": 0.3916666666666659,
+        "stop_s": 0.5,
+        "patch_crossed": false,
+        "nudge_state": null,
+        "pulse_tick": 2,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "case": {
+        "id": "dev5-09-0034",
+        "seed": 3520436399,
+        "group": "combined",
+        "moving": true,
+        "family": 7,
+        "contact": [
+          0.05,
+          0.00035,
+          0.0008
+        ],
+        "options": {
+          "group": "combined",
+          "horizon": 60.0,
+          "start_mm": [
+            -0.6066973029359284,
+            -0.6105094887745723
+          ],
+          "velocity_mm_s": [
+            57.11247374366162,
+            0.0
+          ],
+          "spin_ratio": 0.363796544499533,
+          "shape": [
+            0.00038914971151092975,
+            1.4062465909327377,
+            0.35
+          ],
+          "joints_deg": [
+            1.010989010989011,
+            -36.879120879120876,
+            15.252747252747254,
+            24.175824175824175,
+            3.7362637362637363
+          ],
+          "start_counts": [
+            2090,
+            2344
+          ],
+          "profile": "right-low",
+          "profile_scale": 0.9879699239538327,
+          "motor_rate_factor": [
+            1.0039412339663571,
+            0.9501882143006769
+          ],
+          "pitch_delay_ticks": 1
+        }
+      }
+    },
+    {
+      "key": "dev5-07-0036_v5",
+      "result": {
+        "id": "dev5-07-0036",
+        "group": "slippery",
+        "moving": true,
+        "family": 2,
+        "policy": "v5",
+        "time_s": 1.8937500000000416,
+        "censored": false,
+        "guard_s": 0.6,
+        "stop": "position",
+        "writes": 17,
+        "end_mm": [
+          -61.641676566942955,
+          110.60718853020933
+        ],
+        "last_supported_xy_mm": [
+          -49.49784186062439,
+          97.23415052451352
+        ],
+        "true_guard_s": 0.4666666666666656,
+        "stop_s": 0.6,
+        "patch_crossed": false,
+        "nudge_state": null,
+        "pulse_tick": 2,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "case": {
+        "id": "dev5-07-0036",
+        "seed": 1290823753,
+        "group": "slippery",
+        "moving": true,
+        "family": 2,
+        "contact": [
+          0.06,
+          0.0003,
+          0.0008
+        ],
+        "options": {
+          "group": "slippery",
+          "horizon": 60.0,
+          "start_mm": [
+            7.782433113131296,
+            13.741435200861229
+          ],
+          "velocity_mm_s": [
+            3.3167431268479494e-15,
+            54.16652587761949
+          ],
+          "spin_ratio": 0.9058439017014545,
+          "grade_deg": [
+            -0.11689123040370392,
+            -1.0239164245483263
+          ],
+          "motor_rate_factor": [
+            1.0,
+            1.0
+          ],
+          "pitch_delay_ticks": 2
+        }
+      }
+    },
+    {
+      "key": "dev5-07-0036_seq2-24",
+      "result": {
+        "id": "dev5-07-0036",
+        "group": "slippery",
+        "moving": true,
+        "family": 2,
+        "policy": "seq2-24",
+        "time_s": 60.0,
+        "censored": true,
+        "guard_s": 0.6,
+        "stop": "position",
+        "writes": 16,
+        "end_mm": [
+          -16.771165848530508,
+          83.95482186546126
+        ],
+        "last_supported_xy_mm": [
+          -16.77115538909636,
+          83.95480922251684
+        ],
+        "true_guard_s": 0.4666666666666656,
+        "stop_s": 0.6,
+        "patch_crossed": false,
+        "nudge_state": null,
+        "pulse_tick": 2,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "case": {
+        "id": "dev5-07-0036",
+        "seed": 1290823753,
+        "group": "slippery",
+        "moving": true,
+        "family": 2,
+        "contact": [
+          0.06,
+          0.0003,
+          0.0008
+        ],
+        "options": {
+          "group": "slippery",
+          "horizon": 60.0,
+          "start_mm": [
+            7.782433113131296,
+            13.741435200861229
+          ],
+          "velocity_mm_s": [
+            3.3167431268479494e-15,
+            54.16652587761949
+          ],
+          "spin_ratio": 0.9058439017014545,
+          "grade_deg": [
+            -0.11689123040370392,
+            -1.0239164245483263
+          ],
+          "motor_rate_factor": [
+            1.0,
+            1.0
+          ],
+          "pitch_delay_ticks": 2
+        }
+      }
+    },
+    {
+      "key": "dev5-01-0030_v5",
+      "result": {
+        "id": "dev5-01-0030",
+        "group": "nominal",
+        "moving": true,
+        "family": 1,
+        "policy": "v5",
+        "time_s": 60.0,
+        "censored": true,
+        "guard_s": 1.3,
+        "stop": "position",
+        "writes": 32,
+        "end_mm": [
+          -13.298149234810824,
+          55.17195453504251
+        ],
+        "last_supported_xy_mm": [
+          -13.298192483529178,
+          55.17192887685893
+        ],
+        "true_guard_s": 1.1500000000000046,
+        "stop_s": 1.3,
+        "patch_crossed": false,
+        "nudge_state": null,
+        "pulse_tick": 2,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "case": {
+        "id": "dev5-01-0030",
+        "seed": 1893191124,
+        "group": "nominal",
+        "moving": true,
+        "family": 1,
+        "contact": [
+          0.12,
+          0.0003,
+          0.0008
+        ],
+        "options": {
+          "group": "nominal",
+          "horizon": 60.0,
+          "start_mm": [
+            -11.413639979408442,
+            -12.777681942648911
+          ],
+          "velocity_mm_s": [
+            -41.6837558041517,
+            41.68375580415171
+          ],
+          "spin_ratio": 0.563036882594435,
+          "grade_deg": [
+            -0.18900043989988452,
+            -1.1459172589458213
+          ],
+          "motor_rate_factor": [
+            1.0,
+            1.0
+          ],
+          "pitch_delay_ticks": 1
+        }
+      }
+    },
+    {
+      "key": "dev5-01-0030_seq2-24",
+      "result": {
+        "id": "dev5-01-0030",
+        "group": "nominal",
+        "moving": true,
+        "family": 1,
+        "policy": "seq2-24",
+        "time_s": 4.152083333333258,
+        "censored": false,
+        "guard_s": 1.2,
+        "stop": "position",
+        "writes": 28,
+        "end_mm": [
+          49.8879345115821,
+          118.30395509740916
+        ],
+        "last_supported_xy_mm": [
+          40.14774897215582,
+          103.6273342890771
+        ],
+        "true_guard_s": 1.0833333333333346,
+        "stop_s": 1.2,
+        "patch_crossed": false,
+        "nudge_state": null,
+        "pulse_tick": 2,
+        "low_ticks": 9,
+        "latched_low": false
+      },
+      "case": {
+        "id": "dev5-01-0030",
+        "seed": 1893191124,
+        "group": "nominal",
+        "moving": true,
+        "family": 1,
+        "contact": [
+          0.12,
+          0.0003,
+          0.0008
+        ],
+        "options": {
+          "group": "nominal",
+          "horizon": 60.0,
+          "start_mm": [
+            -11.413639979408442,
+            -12.777681942648911
+          ],
+          "velocity_mm_s": [
+            -41.6837558041517,
+            41.68375580415171
+          ],
+          "spin_ratio": 0.563036882594435,
+          "grade_deg": [
+            -0.18900043989988452,
+            -1.1459172589458213
+          ],
+          "motor_rate_factor": [
+            1.0,
+            1.0
+          ],
+          "pitch_delay_ticks": 1
+        }
+      }
+    }
+  ]
+}

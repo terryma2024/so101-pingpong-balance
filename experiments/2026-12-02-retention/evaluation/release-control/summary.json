@@ -1,0 +1,135 @@
+{
+  "privileged_search": {
+    "immediate_staging": {
+      "cases": 20,
+      "gpu_trials": 5664,
+      "cpu_rechecks": 870,
+      "saved": [
+        "dev5-08-0028"
+      ],
+      "max_unsaved_s": 2.864583333333331
+    },
+    "free_approach": {
+      "cases": 19,
+      "gpu_trials": 5472,
+      "cpu_rechecks": 819,
+      "saved": [],
+      "max_unsaved_s": 2.864583333333331
+    }
+  },
+  "initially_uncovered_guard_s_median": 0.7166666666666666,
+  "above_optimistic_static_limit": [
+    "dev5-08-0013",
+    "dev5-08-0034",
+    "dev5-09-0012"
+  ],
+  "post_release_branch_best_in_hindsight_rest_moving": {
+    "6": [
+      43,
+      43
+    ],
+    "12": [
+      43,
+      43
+    ]
+  },
+  "branch_training": {
+    "releases": 360,
+    "rollouts": 3240,
+    "improvement_over_half_second": 4
+  },
+  "branch_policy": {
+    "development_releases": 540,
+    "mean_s": 54.96704861111112,
+    "low_latches": 0,
+    "max_change_vs_v5_s": 0.0
+  },
+  "identical_command": {
+    "all_five": 40,
+    "low_latches": 0,
+    "full60": {
+      "combined/False": 50,
+      "combined/True": 35,
+      "repeatability/False": 60,
+      "repeatability/True": 60
+    }
+  },
+  "preload": {
+    "reference": {
+      "mean_s": 54.259432870370375,
+      "low_latches": 0,
+      "full60": {
+        "combined/rest": 41,
+        "combined/moving": 39,
+        "nominal/rest": 54,
+        "nominal/moving": 53,
+        "repeatability/rest": 54,
+        "repeatability/moving": 52,
+        "slippery/rest": 54,
+        "slippery/moving": 49,
+        "warp/rest": 45,
+        "warp/moving": 46
+      }
+    },
+    "roll": {
+      "mean_s": 54.31176697530862,
+      "low_latches": 0,
+      "full60": {
+        "combined/rest": 42,
+        "combined/moving": 39,
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 52,
+        "slippery/rest": 54,
+        "slippery/moving": 49,
+        "warp/rest": 45,
+        "warp/moving": 44
+      }
+    },
+    "pitch": {
+      "mean_s": 54.2608487654321,
+      "low_latches": 0,
+      "full60": {
+        "combined/rest": 41,
+        "combined/moving": 39,
+        "nominal/rest": 54,
+        "nominal/moving": 53,
+        "repeatability/rest": 54,
+        "repeatability/moving": 52,
+        "slippery/rest": 54,
+        "slippery/moving": 49,
+        "warp/rest": 45,
+        "warp/moving": 46
+      }
+    },
+    "both": {
+      "mean_s": 54.20717978395062,
+      "low_latches": 0,
+      "full60": {
+        "combined/rest": 41,
+        "combined/moving": 39,
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 52,
+        "slippery/rest": 54,
+        "slippery/moving": 49,
+        "warp/rest": 45,
+        "warp/moving": 45
+      }
+    }
+  },
+  "files": {
+    "branch-eval-1.jsonl.gz": "c93b4677cc3a4b7bd7e9a864c0a2c6a7ffce0c6c0e7b5b3780a618966394ff46",
+    "branch-fit-1.json": "4382521ca3a3bc2c1d55684537fd5285c13427a5d1a1078c3ce233cb4454eb21",
+    "branch-fit-1.jsonl.gz": "957faeb2a6b13df7eeecd19755c9816fafda5efcfbd1bbb1f681d46e13ca2cf9",
+    "dev5-branch-replay.jsonl.gz": "6d756fdedf473b265f3a9349b8917eb4f4255fd4bfbeac0bc49a27a4737def7c",
+    "dev5-free-approach.jsonl.gz": "f7951278977d16863ddc8d60d8449c0f04c39dd1603c998a56edbb42bd63bbd0",
+    "dev5-hard-search.jsonl.gz": "1174e13cd58650f6d2b62d1eb86f7bfd4c29972205202f862e18de78bce3cdf7",
+    "dev5-preload.jsonl.gz": "ac12949eddaa8833fcadbc25f695ffe529473c8fa66ce9c2a6dcdaec4aaafd64",
+    "dev5-slope-authority.json.gz": "698d894c04c972a7093f3745be3d5a604845bf2d1fa5f9d2e1feec3dfa751082",
+    "pose-study.jsonl.gz": "9bb387581b5788d24276b6964b981c6299164131008661662bc09e54db69453a",
+    "pose-study.manifest.json.gz": "501ec5e04d500cac5569c7a36d99dde3dabcca935e56da1c40c36711ba3e675e"
+  }
+}

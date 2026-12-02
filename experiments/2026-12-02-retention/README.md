@@ -120,3 +120,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.
   --out outputs/retention-training/mjwarp-reproduction
 SO101_TEST_CUDA=1 .venv/bin/python -m unittest discover -s tests -p test_retention_mjwarp.py
 ```
+
+### 右低实录、曲面误差与松手后双腕控制
+
+两段同装夹右低真球录像显示，保持测得的整体坡度，在尺子半个分度内改变中央三点的局部高度，对随后 0.15 秒的向右位移有明显影响。研究记录保存了实测球心、滚阻和自旋对照、540 个原开发释放上的策略比较，以及相同五轴指令下的重复就位复演。[训练结果与复算入口](evaluation/wrist-policy/README.md)

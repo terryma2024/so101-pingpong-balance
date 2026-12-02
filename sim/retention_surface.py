@@ -77,6 +77,7 @@ def set_shape(
     measured=None,
     measured_scale=1.0,
     flip=1,
+    chord_fraction=0.0,
 ):
     flat = amplitude == 0 and measured is None
     for ids, enabled in ((flat_ids, flat), (curved_ids, not flat)):
@@ -88,7 +89,10 @@ def set_shape(
         )
         h = surface_height(x, y, amplitude, angle, saddle)
         if measured:
-            h += measured_scale * measured_profile(measured, x * flip, y)[1]
+            h += (
+                measured_scale
+                * measured_profile(measured, x * flip, y, chord_fraction)[1]
+            )
         if np.max(abs(h)) >= RELIEF:
             raise ValueError("warp exceeds height-field range")
         model.hfield_data[:] = (0.5 + h / (2 * RELIEF)).ravel()
@@ -104,7 +108,7 @@ TRANSECTS = {
 }
 
 
-def measured_profile(name, x, y):
+def measured_profile(name, x, y, chord_fraction=0.0):
     outer, axis, inner = TRANSECTS[name]
     handle, tip, left, right = outer
     slopes = np.array([right - left, tip - handle]) / 160
@@ -128,6 +132,13 @@ def measured_profile(name, x, y):
         + t * t * (3 - 2 * t) * heights[j + 1]
         + (t - 1) * t * t * span * tangents[j + 1]
     )
+    if chord_fraction:
+        if not 0 <= chord_fraction <= 1:
+            raise ValueError("chord_fraction must lie in [0, 1]")
+        # The ruler constrains the knots; curvature between them is unmeasured.
+        # Keep the outer collars and the annulus join identical for the comparison.
+        chord = np.interp(along, knots, heights)
+        h = h + np.where(np.abs(along) <= 0.04, chord_fraction * (chord - h), 0.0)
     return np.rad2deg(np.arctan(slopes)), h * np.maximum(
         0.0, 1 - (np.asarray(across) / HALF) ** 2
     ) ** 2

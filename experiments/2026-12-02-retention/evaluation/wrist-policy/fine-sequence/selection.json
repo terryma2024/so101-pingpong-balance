@@ -1,0 +1,419 @@
+{
+  "physics": "MJWarp train, CPU MuJoCo dev",
+  "train_episodes": 18936,
+  "distinct_training_releases": 1344,
+  "rollouts_per_release": 12,
+  "updates_per_seed": 16,
+  "development_releases": 540,
+  "winners": [
+    "fine1-16",
+    "fine2-8",
+    "fine3-16"
+  ],
+  "primary": "fine1-16",
+  "open_final": false,
+  "results": {
+    "fine1-8": {
+      "mean_s": 55.1077700617284,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.14072145061728258,
+        "ci95": [
+          -0.6956463155864219,
+          0.9883054591049367
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 50,
+        "warp/rest": 48,
+        "warp/moving": 48,
+        "slippery/rest": 53,
+        "slippery/moving": 50,
+        "combined/rest": 44,
+        "combined/moving": 41
+      },
+      "worst_decile_s": 11.077700617283998,
+      "paired_vs_parent": {
+        "estimate": -0.0517013888888914,
+        "ci95": [
+          -0.6862581018518542,
+          0.5663433641975286
+        ]
+      }
+    },
+    "fine1-16": {
+      "mean_s": 55.61913194444445,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.6520833333333332,
+        "ci95": [
+          -0.0888295717592597,
+          1.4080428240740732
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 52,
+        "warp/rest": 48,
+        "warp/moving": 49,
+        "slippery/rest": 54,
+        "slippery/moving": 50,
+        "combined/rest": 43,
+        "combined/moving": 43
+      },
+      "worst_decile_s": 16.191319444444506,
+      "paired_vs_parent": {
+        "estimate": 0.4596604938271593,
+        "ci95": [
+          -0.09890673225308635,
+          1.0740444637345672
+        ]
+      }
+    },
+    "fine2-8": {
+      "mean_s": 55.03760030864199,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.07055169753087749,
+        "ci95": [
+          -0.6661531635802338,
+          0.7742092978395311
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 52,
+        "warp/rest": 45,
+        "warp/moving": 48,
+        "slippery/rest": 54,
+        "slippery/moving": 50,
+        "combined/rest": 42,
+        "combined/moving": 42
+      },
+      "worst_decile_s": 10.37600308641995,
+      "paired_vs_parent": {
+        "estimate": -0.21956404320986483,
+        "ci95": [
+          -0.9025482253086176,
+          0.43285889274692385
+        ]
+      }
+    },
+    "fine2-16": {
+      "mean_s": 53.820605709876546,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": -1.146442901234568,
+        "ci95": [
+          -2.300307388117285,
+          0.008356674382716214
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 51,
+        "repeatability/rest": 53,
+        "repeatability/moving": 48,
+        "warp/rest": 48,
+        "warp/moving": 46,
+        "slippery/rest": 53,
+        "slippery/moving": 45,
+        "combined/rest": 42,
+        "combined/moving": 42
+      },
+      "worst_decile_s": 1.9808641975308807,
+      "paired_vs_parent": {
+        "estimate": -1.4365586419753107,
+        "ci95": [
+          -2.528973186728395,
+          -0.37695042438271953
+        ]
+      }
+    },
+    "fine3-8": {
+      "mean_s": 55.40752700617285,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.4404783950617282,
+        "ci95": [
+          -0.30224739583333365,
+          1.1912669753086398
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 52,
+        "warp/rest": 48,
+        "warp/moving": 48,
+        "slippery/rest": 54,
+        "slippery/moving": 50,
+        "combined/rest": 44,
+        "combined/moving": 41
+      },
+      "worst_decile_s": 14.075270061728455,
+      "paired_vs_parent": {
+        "estimate": 0.20464891975308705,
+        "ci95": [
+          0.0004935378086422193,
+          0.50986545138889
+        ]
+      }
+    },
+    "fine3-16": {
+      "mean_s": 55.4146450617284,
+      "low_latches": 0,
+      "paired_vs_v5": {
+        "estimate": 0.44759645061728326,
+        "ci95": [
+          -0.3823740354938289,
+          1.285713348765432
+        ]
+      },
+      "full60": {
+        "nominal/rest": 54,
+        "nominal/moving": 52,
+        "repeatability/rest": 54,
+        "repeatability/moving": 51,
+        "warp/rest": 48,
+        "warp/moving": 49,
+        "slippery/rest": 54,
+        "slippery/moving": 48,
+        "combined/rest": 44,
+        "combined/moving": 43
+      },
+      "worst_decile_s": 14.146450617284005,
+      "paired_vs_parent": {
+        "estimate": 0.21176697530864214,
+        "ci95": [
+          -0.311204957561729,
+          0.7386112075617288
+        ]
+      }
+    }
+  },
+  "combined_profiles": {
+    "rest/right-low": {
+      "releases": 18,
+      "v5_full60": 6,
+      "previous_primary_full60": 7,
+      "refined_primary_full60": 7,
+      "no_compliant_hold_among_15": [
+        "dev5-08-0001",
+        "dev5-08-0010",
+        "dev5-08-0013",
+        "dev5-08-0019",
+        "dev5-08-0022",
+        "dev5-08-0025",
+        "dev5-08-0028",
+        "dev5-08-0031",
+        "dev5-08-0034",
+        "dev5-08-0040"
+      ]
+    },
+    "rest/synthetic": {
+      "releases": 18,
+      "v5_full60": 18,
+      "previous_primary_full60": 18,
+      "refined_primary_full60": 18,
+      "no_compliant_hold_among_15": []
+    },
+    "rest/tip-low": {
+      "releases": 18,
+      "v5_full60": 18,
+      "previous_primary_full60": 18,
+      "refined_primary_full60": 18,
+      "no_compliant_hold_among_15": []
+    },
+    "moving/right-low": {
+      "releases": 18,
+      "v5_full60": 5,
+      "previous_primary_full60": 6,
+      "refined_primary_full60": 8,
+      "no_compliant_hold_among_15": [
+        "dev5-09-0004",
+        "dev5-09-0013",
+        "dev5-09-0016",
+        "dev5-09-0022",
+        "dev5-09-0025",
+        "dev5-09-0034",
+        "dev5-09-0037",
+        "dev5-09-0040",
+        "dev5-09-0049",
+        "dev5-09-0052"
+      ]
+    },
+    "moving/synthetic": {
+      "releases": 18,
+      "v5_full60": 18,
+      "previous_primary_full60": 18,
+      "refined_primary_full60": 18,
+      "no_compliant_hold_among_15": []
+    },
+    "moving/tip-low": {
+      "releases": 18,
+      "v5_full60": 17,
+      "previous_primary_full60": 17,
+      "refined_primary_full60": 17,
+      "no_compliant_hold_among_15": [
+        "dev5-09-0012"
+      ]
+    }
+  },
+  "timing_counterfactual": {
+    "original_release": [
+      {
+        "decision_ticks": [
+          0,
+          3,
+          6,
+          10,
+          16,
+          25,
+          38
+        ],
+        "pulse_tick": 6,
+        "time_s": 2.216666666666701,
+        "latched_low": false
+      },
+      {
+        "decision_ticks": [
+          0,
+          3,
+          5,
+          6,
+          8,
+          10,
+          12,
+          16,
+          25,
+          38
+        ],
+        "pulse_tick": 5,
+        "time_s": 60.0,
+        "latched_low": false
+      }
+    ],
+    "rotated_full60": [
+      [
+        6,
+        5
+      ]
+    ],
+    "rotated_trials": 56
+  },
+  "primary_followup": {
+    "long_releases": 60,
+    "full300": 56,
+    "mean300_s": 280.1069097222222,
+    "falls_after60": 0,
+    "pose_releases": 48,
+    "pose_replays": 240,
+    "pose_low_latches": 4,
+    "compliant_all_five": 39,
+    "pose_combined_moving_full60": 34
+  },
+  "timing_and_backends": {
+    "paired_backends_9s": {
+      "sequence": {
+        "both_held": 85,
+        "both_fell": 20,
+        "cpu_only_held": 2,
+        "gpu_only_held": 1
+      },
+      "v5": {
+        "both_held": 81,
+        "both_fell": 25,
+        "cpu_only_held": 2,
+        "gpu_only_held": 0
+      }
+    },
+    "directional_observation_spread": {
+      "0": {
+        "xy_span_mm": [
+          0.0,
+          0.0
+        ],
+        "velocity_span_mm_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "3": {
+        "xy_span_mm": [
+          0.2879972755908966,
+          0.29214389622211456
+        ],
+        "velocity_span_mm_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "5": {
+        "xy_span_mm": [
+          3.4844420850276947,
+          3.5576194524765015
+        ],
+        "velocity_span_mm_s": [
+          23.171135187149048,
+          23.65468740463257
+        ]
+      }
+    },
+    "compliant_switches": [
+      [
+        6,
+        "actor-first",
+        0
+      ],
+      [
+        6,
+        "script-first",
+        6
+      ],
+      [
+        6,
+        "script-first",
+        8
+      ],
+      [
+        6,
+        "script-first",
+        10
+      ],
+      [
+        6,
+        "script-first",
+        12
+      ],
+      [
+        6,
+        "script-first",
+        16
+      ],
+      [
+        6,
+        "script-first",
+        25
+      ],
+      [
+        6,
+        "script-first",
+        38
+      ],
+      [
+        6,
+        "script-first",
+        48
+      ]
+    ]
+  }
+}

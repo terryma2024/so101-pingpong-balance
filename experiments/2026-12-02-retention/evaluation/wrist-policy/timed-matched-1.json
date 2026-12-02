@@ -1,0 +1,101 @@
+{
+  "options": [
+    null,
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      16,
+      4
+    ],
+    [
+      16,
+      5
+    ],
+    [
+      16,
+      8
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      30,
+      4
+    ],
+    [
+      30,
+      5
+    ],
+    [
+      30,
+      8
+    ],
+    [
+      30,
+      12
+    ]
+  ],
+  "actor": "TimedChoice",
+  "tree": {
+    "feature": 12,
+    "threshold": 0.22766804695129442,
+    "left": {
+      "feature": 14,
+      "threshold": -0.02983635738492012,
+      "left": {
+        "feature": 13,
+        "threshold": -0.0002148747444152613,
+        "left": {
+          "action": 11
+        },
+        "right": {
+          "action": 0
+        }
+      },
+      "right": {
+        "feature": 0,
+        "threshold": -0.08065361082553868,
+        "left": {
+          "action": 0
+        },
+        "right": {
+          "action": 2
+        }
+      }
+    },
+    "right": {
+      "feature": 0,
+      "threshold": 0.10756732597947116,
+      "left": {
+        "feature": 13,
+        "threshold": 0.07087123394012453,
+        "left": {
+          "action": 9
+        },
+        "right": {
+          "action": 5
+        }
+      },
+      "right": {
+        "action": 4
+      }
+    }
+  },
+  "seed": 9821241,
+  "decision": 4
+}
