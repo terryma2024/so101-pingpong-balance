@@ -1,0 +1,6472 @@
+{
+  "candidate_count": 1080,
+  "shortlist": [
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.0,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 3.0428484928459842,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "0",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "0",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "0",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.2916666666666967,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "0",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.1166666666667067,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "0",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.947916666666664,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "0",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8145833333333311,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "0",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7791666666667025,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0003,
+        0.00045,
+        0.002,
+        0.35,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.046803489330776,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "1",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.283333333333364,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "1",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.2041666666667017,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "1",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.9895833333333797,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "1",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.8791666666667075,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "1",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9770833333333305,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "1",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8437499999999977,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "1",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5020833333333554,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.0,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.0481091586056217,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "2",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "2",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.577083333333347,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "2",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.8354166666667053,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "2",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7833333333333694,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "2",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9124999999999974,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "2",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8104166666666645,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "2",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5875000000000263,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        -0.35,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 3.1773820430848763,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "3",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "3",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "3",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.7562500000000347,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "3",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6500000000000294,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "3",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9374999999999973,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "3",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8145833333333311,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "3",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.566666666666692,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0003,
+        0.00045,
+        0.002,
+        0.35,
+        0.35,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.1775195208254368,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "4",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "4",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "4",
+          "spin": 0,
+          "held": false,
+          "duration_s": 3.0645833333333194,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "4",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.845833333333332,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "4",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.0124999999999977,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "4",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8708333333333309,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "4",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7416666666667007,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0003,
+        0.00045,
+        0.008,
+        0.35,
+        0.0,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 3.2241596949545204,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "5",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "5",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "5",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.2395833333333663,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "5",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.0354166666667113,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "5",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9979166666666638,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "5",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.845833333333331,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "5",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7916666666667032,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0002,
+        0.00035,
+        0.002,
+        0.0,
+        0.0,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 3.267018217538304,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "6",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.2395833333333663,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "6",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.3166666666666953,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "6",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.6854166666666979,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "6",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5020833333333554,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "6",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8562499999999976,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "6",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.743749999999998,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "6",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3895833333333498,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00015,
+        0.00024,
+        0.008,
+        0.0,
+        0.35,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.3072543166346384,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "7",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.2229166666667006,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "7",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.189583333333369,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "7",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.7875000000000363,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "7",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5937500000000266,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "7",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.839583333333331,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "7",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7416666666666647,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "7",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2875000000000114,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.0005,
+        0.35,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.32505780838652,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "8",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "8",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "8",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.031250000000045,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "8",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.9208333333333762,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "8",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.929166666666664,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "8",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8166666666666644,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "8",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4708333333333539,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0002,
+        0.00035,
+        0.008,
+        0.35,
+        0.35,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.364623732534362,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "9",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "9",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "9",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.2000000000000353,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "9",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.0833333333333752,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "9",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9916666666666638,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "9",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8479166666666643,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "9",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6041666666666938,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0002,
+        0.00035,
+        0.002,
+        0.0,
+        0.0,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.381119898433506,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "10",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.9020833333333753,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "10",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7979166666667035,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "10",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.5541666666666913,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "10",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.447916666666686,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "10",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8416666666666643,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "10",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7354166666666647,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "10",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3104166666666792,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0003,
+        0.00045,
+        0.008,
+        0.35,
+        -0.35,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 3.4176086596009188,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "11",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.9395833333333772,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "11",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.158333333333371,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "11",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.614583333333361,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "11",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5208333333333564,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "11",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8979166666666641,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "11",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7854166666666645,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "11",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4416666666666857,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0003,
+        0.00045,
+        0.008,
+        0.35,
+        0.0,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.4353331135369367,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "12",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.4541666666666875,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "12",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.5708333333333475,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "12",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.8708333333333738,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "12",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7854166666667028,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "12",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9666666666666639,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "12",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8354166666666644,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "12",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6125000000000276,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.454944146365863,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": true
+      },
+      "passed": true,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "13",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "13",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "13",
+          "spin": 0,
+          "held": false,
+          "duration_s": 3.204166666666645,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "13",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.9187499999999944,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "13",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.033333333333332,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "13",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8812499999999975,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "13",
+          "spin": 1,
+          "held": true,
+          "duration_s": 12.748728299047798,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0002,
+        0.00035,
+        0.002,
+        0.0,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.521961508707761,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "14",
+          "spin": 1,
+          "held": false,
+          "duration_s": 8.612499999999672,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "14",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.6791666666666747,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "14",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.0833333333333752,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "14",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.9250000000000431,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "14",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9020833333333308,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "14",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7791666666666646,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "14",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.52916666666669,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 3.5609514539646425,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": true
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "15",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "15",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "15",
+          "spin": 0,
+          "held": true,
+          "duration_s": 6.958576567983255,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "15",
+          "spin": 1,
+          "held": true,
+          "duration_s": 6.958576567983255,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "15",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.0770833333333343,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "15",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8979166666666641,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "15",
+          "spin": 1,
+          "held": true,
+          "duration_s": 12.748728299047798,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        -0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.736562404437374,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "16",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "16",
+          "spin": 1,
+          "held": false,
+          "duration_s": 3.2874999999999734,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "16",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.5875000000000263,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "16",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.518750000000023,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "16",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.922916666666664,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "16",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7958333333333312,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "16",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4750000000000207,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0002,
+        0.00035,
+        0.002,
+        0.0,
+        0.35,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 3.759129174401378,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "17",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "17",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "17",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.6770833333333415,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "17",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.100000000000041,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "17",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9124999999999974,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "17",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7791666666666646,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "17",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6125000000000276,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.00015,
+        0.00024,
+        0.008,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.7631812183867965,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "18",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6687500000000304,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "18",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6395833333333623,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "18",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.4312500000000186,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "18",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.304166666666679,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "18",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8166666666666644,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "18",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7166666666666648,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "18",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.1916666666666733,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0002,
+        0.00035,
+        0.008,
+        0.0,
+        -0.35,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 3.8122176586783403,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "19",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6562500000000298,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "19",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6729166666666972,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "19",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.3583333333333483,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "19",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2500000000000095,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "19",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.7958333333333312,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "19",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7062499999999982,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "19",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2229166666666749,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0003,
+        0.00045,
+        0.0005,
+        0.0,
+        0.0,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.8486612471340886,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "20",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.2604166666666985,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "20",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.0958333333333745,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "20",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.7187500000000329,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "20",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.633333333333362,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "20",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8249999999999977,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "20",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7416666666666647,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "20",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3750000000000158,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0002,
+        0.00035,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.8495374385986114,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "21",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7458333333333675,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "21",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7229166666666997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "21",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.5020833333333554,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "21",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.381250000000016,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "21",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8062499999999978,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "21",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7187499999999981,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "21",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2020833333333405,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0003,
+        0.00045,
+        0.002,
+        0.0,
+        -0.35,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 3.884535663985604,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "22",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.8520833333333728,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "22",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.8666666666667069,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "22",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.452083333333353,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "22",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3791666666666826,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "22",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.7874999999999979,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "22",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7020833333333315,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "22",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2541666666666764,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00015,
+        0.00024,
+        0.0005,
+        -0.35,
+        0.0,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 3.9273228216956557,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "23",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.8062500000000372,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "23",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7833333333333694,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "23",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.3562500000000148,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "23",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.152083333333338,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "23",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.7520833333333313,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "23",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.6687499999999983,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "23",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.1604166666666718,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0002,
+        0.00035,
+        0.008,
+        0.35,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 3.9359914755639367,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "24",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.8229166666667047,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "24",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7562500000000347,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "24",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.6312500000000285,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "24",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5541666666666913,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "24",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9041666666666641,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "24",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7874999999999979,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "24",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.352083333333348,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00015,
+        0.00024,
+        0.0005,
+        0.35,
+        0.0,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 4.002300005187856,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "25",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6750000000000307,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "25",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4895833333333548,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "25",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.6708333333333638,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "25",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.666666666666697,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "25",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8958333333333308,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "25",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7937499999999978,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "25",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.237500000000009,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.0005,
+        0.35,
+        0.35,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 4.224048682239592,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": true
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "26",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "26",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "26",
+          "spin": 0,
+          "held": false,
+          "duration_s": 4.893749999999883,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "26",
+          "spin": 1,
+          "held": false,
+          "duration_s": 4.241666666666586,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "26",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.05625,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "26",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8999999999999975,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "26",
+          "spin": 1,
+          "held": true,
+          "duration_s": 12.748728299047798,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00015,
+        0.00024,
+        0.002,
+        -0.35,
+        0.0,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 4.2359724919971296,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "27",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6645833333333635,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "27",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5416666666666907,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "27",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.3395833333333473,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "27",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.1395833333333374,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "27",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.737499999999998,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "27",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.666666666666665,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "27",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.1270833333333368,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        -0.35,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 4.322505763650323,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "28",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.814583333333371,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "28",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7645833333333685,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "28",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.4937500000000217,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "28",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4312500000000186,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "28",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.839583333333331,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "28",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7520833333333313,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "28",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.252083333333343,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0003,
+        0.00045,
+        0.008,
+        0.35,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 4.372022755475901,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "29",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "29",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "29",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.8604166666666644,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "29",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.6791666666666747,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "29",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.085416666666668,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "29",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.9041666666666641,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "29",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.189583333333369,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00015,
+        0.00024,
+        0.0005,
+        -0.35,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 4.426194610424164,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "30",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.2145833333333678,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "30",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.9250000000000431,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "30",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.6645833333333635,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "30",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3020833333333455,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "30",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.7833333333333312,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "30",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.6979166666666649,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "30",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2416666666666758,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0003,
+        0.00045,
+        0.008,
+        0.35,
+        -0.35,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 4.480770935489836,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "31",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7062500000000322,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "31",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6604166666666966,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "31",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.5208333333333564,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "31",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.452083333333353,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "31",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8916666666666642,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "31",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7854166666666645,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "31",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3020833333333455,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.00015,
+        0.00024,
+        0.0005,
+        -0.35,
+        0.35,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 4.708491039413985,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "32",
+          "spin": 1,
+          "held": false,
+          "duration_s": 3.2312499999999766,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "32",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.9604166666666587,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "32",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.8375000000000388,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "32",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3645833333333486,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "32",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8166666666666644,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "32",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7145833333333315,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "32",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3125000000000127,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0002,
+        0.00035,
+        0.0005,
+        -0.35,
+        0.0,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 4.740238524545203,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "33",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.777083333333369,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "33",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6458333333333626,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "33",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.4083333333333508,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "33",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.200000000000007,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "33",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.7458333333333313,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "33",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.6812499999999982,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "33",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.170833333333339,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.00015,
+        0.00024,
+        0.008,
+        -0.35,
+        -0.35,
+        0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 5.018698678970288,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "34",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.481250000000021,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "34",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4750000000000207,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "34",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.2062500000000074,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "34",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.0458333333333327,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "34",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.7479166666666647,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "34",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.6583333333333317,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "34",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.0937500000000018,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.00015,
+        0.00024,
+        0.0005,
+        0.35,
+        0.0,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 5.139415767734786,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "35",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6270833333333616,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "35",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4125000000000176,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "35",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.59583333333336,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "35",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.647916666666696,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "35",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9124999999999974,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "35",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8020833333333311,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "35",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2208333333333414,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.00015,
+        0.00024,
+        0.008,
+        0.0,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 5.547828247258571,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "36",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.4270833333333557,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "36",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.247916666666699,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "36",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.8354166666667053,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "36",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6875000000000313,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "36",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8708333333333309,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "36",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7604166666666646,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "36",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4270833333333517,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0002,
+        0.00035,
+        0.002,
+        0.35,
+        -0.35,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 5.68667319574996,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "37",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5125000000000226,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "37",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3750000000000158,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "37",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.4604166666666867,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "37",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4250000000000183,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "37",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8854166666666642,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "37",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7812499999999979,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "37",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.1833333333333396,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00015,
+        0.00024,
+        0.0005,
+        -0.35,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 5.976951558712957,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "38",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5375000000000238,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "38",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5458333333333576,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "38",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.218750000000008,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "38",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.118750000000003,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "38",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.7458333333333313,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "38",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.6645833333333316,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "38",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.0604166666666668,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.00015,
+        0.00024,
+        0.008,
+        0.35,
+        -0.35,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 6.077472850846671,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "39",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4229166666666848,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "39",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3083333333333458,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "39",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.3750000000000158,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "39",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3416666666666808,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "39",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8624999999999976,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "39",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.756249999999998,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "39",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.1437500000000043,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0002,
+        0.00035,
+        0.0005,
+        0.35,
+        0.0,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 7.139254046580277,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "40",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7166666666666994,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "40",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4770833333333542,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "40",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.6687500000000304,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "40",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7250000000000332,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "40",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9083333333333308,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "40",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8062499999999978,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "40",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.252083333333343,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00015,
+        0.00024,
+        0.0005,
+        0.35,
+        0.35,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 7.343341317862293,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "41",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.079166666666709,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "41",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6791666666666976,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "41",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.2395833333333663,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "41",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.2979166666666964,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "41",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9729166666666639,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "41",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.845833333333331,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "41",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3416666666666808,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0003,
+        0.00045,
+        0.0005,
+        0.35,
+        -0.35,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 7.389100557907949,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "42",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6208333333333613,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "42",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4645833333333536,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "42",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.5604166666666917,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "42",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5270833333333567,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "42",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8958333333333308,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "42",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7895833333333312,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "42",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2166666666666746,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0002,
+        0.00035,
+        0.0005,
+        0.35,
+        0.0,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 7.4158987358956745,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "43",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.8020833333333703,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "43",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5833333333333595,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "43",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.8354166666667053,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "43",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.8395833333333722,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "43",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9208333333333307,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "43",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8145833333333311,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "43",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2875000000000114,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00015,
+        0.00024,
+        0.0005,
+        0.35,
+        0.35,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 7.669012409164307,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "44",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.218750000000034,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "44",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.829166666666705,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "44",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.537500000000016,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "44",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.4520833333333543,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "44",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9916666666666638,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "44",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.858333333333331,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "44",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3833333333333495,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0003,
+        0.00045,
+        0.0005,
+        0.35,
+        -0.35,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 7.700184906677016,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "45",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5729166666666923,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "45",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3833333333333495,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "45",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.4791666666666876,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "45",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4708333333333539,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "45",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8729166666666642,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "45",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7791666666666646,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "45",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.1750000000000058,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.0005,
+        0.35,
+        -0.35,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 8.01394399733285,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "46",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6750000000000307,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "46",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4604166666666867,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "46",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.581250000000026,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "46",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.566666666666692,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "46",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8833333333333309,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "46",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7916666666666645,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "46",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2083333333333408,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 8.095663432941015,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": true
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "47",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "47",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "47",
+          "spin": 0,
+          "held": true,
+          "duration_s": 6.958576567983255,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "47",
+          "spin": 1,
+          "held": true,
+          "duration_s": 6.958576567983255,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "47",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.2395833333333424,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "47",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.9958333333333305,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "47",
+          "spin": 1,
+          "held": true,
+          "duration_s": 12.748728299047798,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.0,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 8.096295739968843,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": false,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "48",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "48",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.1645833333333706,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "48",
+          "spin": 0,
+          "held": false,
+          "duration_s": 3.060416666666653,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "48",
+          "spin": 1,
+          "held": false,
+          "duration_s": 3.11041666666665,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "48",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.0249999999999984,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "48",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8937499999999975,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "48",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5083333333333557,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 8.096476386645248,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": true
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "49",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "49",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "49",
+          "spin": 0,
+          "held": true,
+          "duration_s": 6.958576567983255,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "49",
+          "spin": 1,
+          "held": true,
+          "duration_s": 6.958576567983255,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "49",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.1625000000000052,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "49",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.9791666666666639,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "49",
+          "spin": 1,
+          "held": true,
+          "duration_s": 12.748728299047798,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        -0.35,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 8.097300906027852,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "50",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.8208333333333713,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "50",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.5895833333333598,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "50",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.6875000000000313,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "50",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6583333333333632,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "50",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9104166666666641,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "50",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8041666666666645,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "50",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2583333333333433,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0003,
+        0.00045,
+        0.008,
+        0.35,
+        0.35,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 8.097668660192937,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "51",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "51",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "51",
+          "spin": 0,
+          "held": true,
+          "duration_s": 6.958576567983255,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "51",
+          "spin": 1,
+          "held": true,
+          "duration_s": 6.958576567983255,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "51",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.152083333333338,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "51",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.9541666666666639,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "51",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7250000000000332,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.0,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 8.097799364821691,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": false,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "52",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "52",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.8791666666667075,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "52",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.5333333333333496,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "52",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.654166666666676,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "52",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.018749999999998,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "52",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8749999999999976,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "52",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4645833333333536,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0003,
+        0.00045,
+        0.008,
+        0.35,
+        0.0,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 8.098718726488135,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "53",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.3208333333333617,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "53",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.9229166666667097,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "53",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.2895833333333635,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "53",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.343750000000027,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "53",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9770833333333305,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "53",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8729166666666642,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "53",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4312500000000186,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0003,
+        0.00045,
+        0.008,
+        0.35,
+        0.35,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 8.099023779908451,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "54",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "54",
+          "spin": 1,
+          "held": false,
+          "duration_s": 3.458333333333297,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "54",
+          "spin": 0,
+          "held": true,
+          "duration_s": 6.958576567983255,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "54",
+          "spin": 1,
+          "held": true,
+          "duration_s": 6.958576567983255,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "54",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.100000000000002,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "54",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.9374999999999973,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "54",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.6791666666666976,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0002,
+        0.00035,
+        0.008,
+        0.35,
+        0.35,
+        -0.00035,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 8.101306727647128,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "55",
+          "spin": 1,
+          "held": false,
+          "duration_s": 3.0333333333333212,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "55",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.1458333333333717,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "55",
+          "spin": 0,
+          "held": false,
+          "duration_s": 3.2104166666666445,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "55",
+          "spin": 1,
+          "held": false,
+          "duration_s": 3.2312499999999766,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "55",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.0312499999999987,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "55",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8812499999999975,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "55",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4895833333333548,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0003,
+        0.00045,
+        0.008,
+        0.35,
+        0.0,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 8.101367455401013,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "56",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.4354166666666885,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "56",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.7083333333333657,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "56",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.0583333333333766,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "56",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.1354166666667056,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "56",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9666666666666639,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "56",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.839583333333331,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "56",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3833333333333495,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.04,
+        0.0002,
+        0.00035,
+        0.008,
+        0.35,
+        0.35,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 8.103352695246098,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": false,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "57",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "57",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.9083333333333756,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "57",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.70208333333334,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "57",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.93541666666666,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "57",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9999999999999971,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "57",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8749999999999976,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "57",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4541666666666864,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.0002,
+        0.00035,
+        0.008,
+        0.35,
+        -0.35,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 8.206952083012387,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": false,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "58",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.4833333333333545,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "58",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3083333333333458,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "58",
+          "spin": 0,
+          "held": false,
+          "duration_s": 1.381250000000016,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "58",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.3833333333333495,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "58",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.8645833333333309,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "58",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7604166666666646,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "58",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.166666666666672,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.00015,
+        0.00024,
+        0.008,
+        0.0,
+        0.35,
+        -0.00035,
+        0.0,
+        -1.0
+      ],
+      "training_score_mm": 8.835374086662071,
+      "checks": {
+        "center-brake-release": false,
+        "nov30-brake-release": false,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": false
+      },
+      "passed": false,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "59",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.58541666666668,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "59",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.9833333333333794,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "59",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.2979166666666964,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "59",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.166666666666704,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "59",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9124999999999974,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "59",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.7874999999999979,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "59",
+          "spin": 1,
+          "held": false,
+          "duration_s": 1.2437500000000092,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    },
+    {
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "training_score_mm": 8.044651887837105,
+      "checks": {
+        "center-brake-release": true,
+        "nov30-brake-release": true,
+        "center-brake-push": true,
+        "advanced-preload-push": true,
+        "pitch-passive-push": true
+      },
+      "passed": true,
+      "fixed_records": [
+        {
+          "name": "center-brake-release",
+          "model": "60",
+          "spin": 1,
+          "held": true,
+          "duration_s": 8.68,
+          "observed_s": [
+            8.68
+          ]
+        },
+        {
+          "name": "nov30-brake-release",
+          "model": "60",
+          "spin": 1,
+          "held": true,
+          "duration_s": 21.549999999999997,
+          "observed_s": [
+            21.549999999999997
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "60",
+          "spin": 0,
+          "held": false,
+          "duration_s": 2.266666666666698,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "center-brake-push",
+          "model": "60",
+          "spin": 1,
+          "held": false,
+          "duration_s": 2.050000000000044,
+          "observed_s": [
+            2.4792425709892996,
+            2.8792882839916274
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "60",
+          "spin": 0,
+          "held": false,
+          "duration_s": 0.9270833333333307,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "advanced-preload-push",
+          "model": "60",
+          "spin": 1,
+          "held": false,
+          "duration_s": 0.8062499999999978,
+          "observed_s": [
+            0.5448405960341915,
+            0.8448491970193572
+          ]
+        },
+        {
+          "name": "pitch-passive-push",
+          "model": "60",
+          "spin": 1,
+          "held": true,
+          "duration_s": 12.748728299047798,
+          "observed_s": [
+            12.748728299047798
+          ]
+        }
+      ]
+    }
+  ],
+  "passed_count": 2,
+  "ensemble": [
+    [
+      0.04,
+      0.00035,
+      0.0008,
+      0.002,
+      0.35,
+      0.35,
+      0.00035,
+      0.0,
+      0.0
+    ],
+    [
+      0.08,
+      0.00035,
+      0.0008,
+      0.002,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "moving_validation": [
+    {
+      "true_first_3mm_s": null,
+      "pred_first_3mm_s": 0.5165916240075603,
+      "true_delta_mm": [
+        -0.7386714523112801,
+        -0.8713479260040913
+      ],
+      "pred_delta_mm": [
+        -9.400529090985282,
+        -0.7160591092187292
+      ],
+      "name": "nov30-continuous-right-real",
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.10763714702229388,
+      "rmse_mm": 7.438807246703878,
+      "end_supported": true,
+      "end_mm": [
+        -1.9838279625482127,
+        2.5557290048501113
+      ],
+      "real_travel_mm": 1.1423146338077295,
+      "pred_travel_mm": 9.427761549718772
+    },
+    {
+      "true_first_3mm_s": null,
+      "pred_first_3mm_s": null,
+      "true_delta_mm": [
+        -0.7386714523112801,
+        -0.8713479260040913
+      ],
+      "pred_delta_mm": [
+        -0.11375348678525743,
+        0.0319916401843825
+      ],
+      "name": "nov30-continuous-right-real",
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.10873426901458855,
+      "rmse_mm": 1.5454226193094753,
+      "end_supported": true,
+      "end_mm": [
+        7.302947641651811,
+        3.303779754253223
+      ],
+      "real_travel_mm": 1.1423146338077295,
+      "pred_travel_mm": 0.11816649608704971
+    },
+    {
+      "true_first_3mm_s": 0.5588836279930547,
+      "pred_first_3mm_s": 0.514876615954563,
+      "true_delta_mm": [
+        -40.50890331294016,
+        -15.509179974756535
+      ],
+      "pred_delta_mm": [
+        -16.240132701805997,
+        -0.8042669387236334
+      ],
+      "name": "nov30-countergrade-real",
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.08400411762212039,
+      "rmse_mm": 10.141790367846285,
+      "end_supported": true,
+      "end_mm": [
+        -6.293932051093825,
+        1.7715913221571167
+      ],
+      "real_travel_mm": 43.37632892611503,
+      "pred_travel_mm": 16.26003553135701
+    },
+    {
+      "true_first_3mm_s": 0.5588836279930547,
+      "pred_first_3mm_s": null,
+      "true_delta_mm": [
+        -40.50890331294016,
+        -15.509179974756535
+      ],
+      "pred_delta_mm": [
+        -0.2616656396822883,
+        0.15353159944597206
+      ],
+      "name": "nov30-countergrade-real",
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.08306643465208648,
+      "rmse_mm": 19.790908457317688,
+      "end_supported": true,
+      "end_mm": [
+        9.684535011029883,
+        2.729389860326722
+      ],
+      "real_travel_mm": 43.37632892611503,
+      "pred_travel_mm": 0.30338236438326394
+    },
+    {
+      "true_first_3mm_s": null,
+      "pred_first_3mm_s": 0.5460206069983542,
+      "true_delta_mm": [
+        -0.09774281252012429,
+        -0.7811697451318764
+      ],
+      "pred_delta_mm": [
+        -9.550673257435866,
+        -1.5659789360936593
+      ],
+      "name": "nov30-finish-real",
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.07943074326680921,
+      "rmse_mm": 7.03715325046243,
+      "end_supported": true,
+      "end_mm": [
+        -1.9906734238485817,
+        2.042713712144445
+      ],
+      "real_travel_mm": 0.787260965696093,
+      "pred_travel_mm": 9.678204879965584
+    },
+    {
+      "true_first_3mm_s": null,
+      "pred_first_3mm_s": null,
+      "true_delta_mm": [
+        -0.09774281252012429,
+        -0.7811697451318764
+      ],
+      "pred_delta_mm": [
+        -0.030260075974490874,
+        0.012597432528154595
+      ],
+      "name": "nov30-finish-real",
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.07976867337123063,
+      "rmse_mm": 0.5964359563028095,
+      "end_supported": true,
+      "end_mm": [
+        7.529739757612793,
+        3.621290080766259
+      ],
+      "real_travel_mm": 0.787260965696093,
+      "pred_travel_mm": 0.03277754573306805
+    },
+    {
+      "true_first_3mm_s": null,
+      "pred_first_3mm_s": 0.5999870569212362,
+      "true_delta_mm": [
+        -0.1791118474797031,
+        0.05459224917484562
+      ],
+      "pred_delta_mm": [
+        -10.151770707119416,
+        1.0699052589494005
+      ],
+      "name": "nov30-handle-adjacent-real",
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.1160086926896278,
+      "rmse_mm": 7.260928062360642,
+      "end_supported": true,
+      "end_mm": [
+        -3.2551408368469392,
+        1.0690991424124792
+      ],
+      "real_travel_mm": 0.18724680925869167,
+      "pred_travel_mm": 10.207994208122154
+    },
+    {
+      "true_first_3mm_s": null,
+      "pred_first_3mm_s": null,
+      "true_delta_mm": [
+        -0.1791118474797031,
+        0.05459224917484562
+      ],
+      "pred_delta_mm": [
+        -0.02098422062302685,
+        0.02203933746494527
+      ],
+      "name": "nov30-handle-adjacent-real",
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.11629853067344545,
+      "rmse_mm": 0.4243772158866418,
+      "end_supported": true,
+      "end_mm": [
+        6.87564564964945,
+        0.02123322092802396
+      ],
+      "real_travel_mm": 0.18724680925869167,
+      "pred_travel_mm": 0.030431396797544565
+    },
+    {
+      "true_first_3mm_s": 0.7379523209528998,
+      "pred_first_3mm_s": null,
+      "true_delta_mm": [
+        22.05156309049184,
+        21.586765452918144
+      ],
+      "pred_delta_mm": [
+        -0.019596312322246234,
+        0.014645132956218027
+      ],
+      "name": "nov30-lifted-pulse-real",
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.08642741372933477,
+      "rmse_mm": 12.58784923793604,
+      "end_supported": true,
+      "end_mm": [
+        0.6774423685039928,
+        0.001176650415402242
+      ],
+      "real_travel_mm": 30.85870829204039,
+      "pred_travel_mm": 0.02446416513875597
+    },
+    {
+      "true_first_3mm_s": 0.7379523209528998,
+      "pred_first_3mm_s": null,
+      "true_delta_mm": [
+        22.05156309049184,
+        21.586765452918144
+      ],
+      "pred_delta_mm": [
+        0.022913755319352025,
+        0.05278635050355745
+      ],
+      "name": "nov30-lifted-pulse-real",
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.08579825690355636,
+      "rmse_mm": 12.552818987407262,
+      "end_supported": true,
+      "end_mm": [
+        0.719952436145591,
+        0.039317867962741664
+      ],
+      "real_travel_mm": 30.85870829204039,
+      "pred_travel_mm": 0.05754510389528855
+    },
+    {
+      "true_first_3mm_s": 0.8467186599737033,
+      "pred_first_3mm_s": 0.49468178499955684,
+      "true_delta_mm": [
+        -9.028472309769086,
+        1.964530645011564
+      ],
+      "pred_delta_mm": [
+        -11.335636910881536,
+        -0.13754729043412572
+      ],
+      "name": "nov30-middle-real",
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.07014553619080376,
+      "rmse_mm": 4.484745736543131,
+      "end_supported": true,
+      "end_mm": [
+        -1.3208583904160518,
+        2.805249812269468
+      ],
+      "real_travel_mm": 9.239734460657226,
+      "pred_travel_mm": 11.336471383655748
+    },
+    {
+      "true_first_3mm_s": 0.8467186599737033,
+      "pred_first_3mm_s": null,
+      "true_delta_mm": [
+        -9.028472309769086,
+        1.964530645011564
+      ],
+      "pred_delta_mm": [
+        -0.04558379461413331,
+        0.021388630304888245
+      ],
+      "name": "nov30-middle-real",
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.07128553225360632,
+      "rmse_mm": 4.148538326509247,
+      "end_supported": true,
+      "end_mm": [
+        9.96919472585135,
+        2.964185733008482
+      ],
+      "real_travel_mm": 9.239734460657226,
+      "pred_travel_mm": 0.050352317104008955
+    },
+    {
+      "true_first_3mm_s": 0.7138289309805259,
+      "pred_first_3mm_s": null,
+      "true_delta_mm": [
+        0.9980603343008738,
+        2.3574257378542143
+      ],
+      "pred_delta_mm": [
+        -1.899408706681454,
+        -0.1807621570258684
+      ],
+      "name": "nov30-middle-visual-real",
+      "parameters": [
+        0.04,
+        0.00035,
+        0.0008,
+        0.002,
+        0.35,
+        0.35,
+        0.00035,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.09184119930783798,
+      "rmse_mm": 2.246060031875977,
+      "end_supported": true,
+      "end_mm": [
+        8.212658633707763,
+        2.4868155458468086
+      ],
+      "real_travel_mm": 2.559996199294495,
+      "pred_travel_mm": 1.9079906688529582
+    },
+    {
+      "true_first_3mm_s": 0.7138289309805259,
+      "pred_first_3mm_s": null,
+      "true_delta_mm": [
+        0.9980603343008738,
+        2.3574257378542143
+      ],
+      "pred_delta_mm": [
+        -0.008912160679106051,
+        0.019785584765479758
+      ],
+      "name": "nov30-middle-visual-real",
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "before_rmse_mm": 0.09260972415788905,
+      "rmse_mm": 3.1861326832354853,
+      "end_supported": true,
+      "end_mm": [
+        10.103155179710111,
+        2.687363287638157
+      ],
+      "real_travel_mm": 2.559996199294495,
+      "pred_travel_mm": 0.021700137614360623
+    }
+  ]
+}

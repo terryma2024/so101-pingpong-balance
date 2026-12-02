@@ -1,0 +1,58 @@
+[
+  {
+    "name": "nov30-lifted-pulse-real",
+    "radius": 3.0,
+    "model": 0,
+    "spin": 0.0,
+    "delay": 0,
+    "policy": "recorded-drop",
+    "fall_s": null,
+    "through_s": 3.0,
+    "observed_remaining_s": [
+      1.713275031950325,
+      2.1632750319503247
+    ]
+  },
+  {
+    "name": "nov30-lifted-pulse-real",
+    "radius": 3.0,
+    "model": 0,
+    "spin": 1.0,
+    "delay": 0,
+    "policy": "recorded-drop",
+    "fall_s": null,
+    "through_s": 3.0,
+    "observed_remaining_s": [
+      1.713275031950325,
+      2.1632750319503247
+    ]
+  },
+  {
+    "name": "nov30-lifted-pulse-real",
+    "radius": 3.0,
+    "model": 1,
+    "spin": 0.0,
+    "delay": 0,
+    "policy": "recorded-drop",
+    "fall_s": null,
+    "through_s": 3.0,
+    "observed_remaining_s": [
+      1.713275031950325,
+      2.1632750319503247
+    ]
+  },
+  {
+    "name": "nov30-lifted-pulse-real",
+    "radius": 3.0,
+    "model": 1,
+    "spin": 1.0,
+    "delay": 0,
+    "policy": "recorded-drop",
+    "fall_s": null,
+    "through_s": 3.0,
+    "observed_remaining_s": [
+      1.713275031950325,
+      2.1632750319503247
+    ]
+  }
+]

@@ -1,0 +1,5159 @@
+{
+  "fixed_pass_counts": {
+    "center-brake-release": 172,
+    "nov30-brake-release": 119,
+    "center-brake-push": 0,
+    "advanced-preload-push": 172,
+    "pitch-passive-push": 41
+  },
+  "ranked": [
+    {
+      "model": 159,
+      "misses": 1,
+      "exact": true,
+      "worst": 0.9459851419785545,
+      "total": 0.9459851419785545,
+      "fall_midpoint_error": 0.1148499680497157,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9459851419785545,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.1625000000000374,
+        1.943750000000044
+      ]
+    },
+    {
+      "model": 114,
+      "misses": 1,
+      "exact": true,
+      "worst": 0.9459851419785545,
+      "total": 0.9459851419785545,
+      "fall_midpoint_error": 0.11797496804971552,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9459851419785545,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.168750000000037,
+        1.943750000000044
+      ]
+    },
+    {
+      "model": 84,
+      "misses": 1,
+      "exact": true,
+      "worst": 0.9543184753118883,
+      "total": 0.9543184753118883,
+      "fall_midpoint_error": 0.011724968049719342,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9543184753118883,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.00208333333338,
+        1.8979166666667084
+      ]
+    },
+    {
+      "model": 59,
+      "misses": 1,
+      "exact": true,
+      "worst": 0.9543184753118883,
+      "total": 0.9543184753118883,
+      "fall_midpoint_error": 0.12369169861695384,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9543184753118883,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.92916666666671,
+        1.700000000000032
+      ]
+    },
+    {
+      "model": 39,
+      "misses": 1,
+      "exact": true,
+      "worst": 0.9564018086452215,
+      "total": 0.9564018086452215,
+      "fall_midpoint_error": 0.015891634716385772,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9564018086452215,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.0104166666667127,
+        1.8979166666667084
+      ]
+    },
+    {
+      "model": 125,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.0043184753118908,
+      "total": 1.0043184753118908,
+      "fall_midpoint_error": 0.13776663471638417,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.0043184753118908,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.139583333333372,
+        2.012500000000046
+      ]
+    },
+    {
+      "model": 170,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.006401808645224,
+      "total": 1.006401808645224,
+      "fall_midpoint_error": 0.1398499680497174,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.006401808645224,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.1458333333333717,
+        2.0104166666667127
+      ]
+    },
+    {
+      "model": 126,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.0459851419785595,
+      "total": 1.0459851419785595,
+      "fall_midpoint_error": 0.18047496804971508,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.0459851419785595,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.195833333333369,
+        2.041666666666711
+      ]
+    },
+    {
+      "model": 171,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.05223514197856,
+      "total": 1.05223514197856,
+      "fall_midpoint_error": 0.18880830138304794,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.05223514197856,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.2125000000000346,
+        2.041666666666711
+      ]
+    },
+    {
+      "model": 36,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.1918184753119,
+      "total": 1.1918184753119,
+      "fall_midpoint_error": 0.07785836528361822,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.1918184753119,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.9083333333333756,
+        1.8125000000000375
+      ]
+    },
+    {
+      "model": 81,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.1939018086452338,
+      "total": 1.1939018086452338,
+      "fall_midpoint_error": 0.07056669861695108,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.1939018086452338,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.9166666666667094,
+        1.8187500000000378
+      ]
+    },
+    {
+      "model": 35,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.195985141978567,
+      "total": 1.195985141978567,
+      "fall_midpoint_error": 0.1216083652836204,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.195985141978567,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.8687500000000403,
+        1.7645833333333685
+      ]
+    },
+    {
+      "model": 80,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.195985141978567,
+      "total": 1.195985141978567,
+      "fall_midpoint_error": 0.1216083652836204,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.195985141978567,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.8687500000000403,
+        1.7645833333333685
+      ]
+    },
+    {
+      "model": 110,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.2230684753119014,
+      "total": 1.2230684753119014,
+      "fall_midpoint_error": 0.11380830138304865,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.2230684753119014,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.1750000000000367,
+        1.92916666666671
+      ]
+    },
+    {
+      "model": 155,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.2230684753119014,
+      "total": 1.2230684753119014,
+      "fall_midpoint_error": 0.11484996804971526,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.2230684753119014,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.17708333333337,
+        1.92916666666671
+      ]
+    },
+    {
+      "model": 21,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.3334851419785738,
+      "total": 1.3334851419785738,
+      "fall_midpoint_error": 0.000775031950282612,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.3334851419785738,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.0291666666667116,
+        1.8458333333333725
+      ]
+    },
+    {
+      "model": 66,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.3355684753119075,
+      "total": 1.3355684753119075,
+      "fall_midpoint_error": 0.000775031950282612,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.3355684753119075,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.0291666666667116,
+        1.8458333333333725
+      ]
+    },
+    {
+      "model": 10,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.395985141978577,
+      "total": 1.395985141978577,
+      "fall_midpoint_error": 0.06431669861695277,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.395985141978577,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.033333333333378,
+        1.714583333333366
+      ]
+    },
+    {
+      "model": 55,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.395985141978577,
+      "total": 1.395985141978577,
+      "fall_midpoint_error": 0.06535836528361938,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.395985141978577,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.031250000000045,
+        1.714583333333366
+      ]
+    },
+    {
+      "model": 20,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.406401808645244,
+      "total": 1.406401808645244,
+      "fall_midpoint_error": 0.1778583652836232,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.406401808645244,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.8583333333333731,
+        1.66250000000003
+      ]
+    },
+    {
+      "model": 65,
+      "misses": 1,
+      "exact": true,
+      "worst": 1.4126518086452444,
+      "total": 1.4126518086452444,
+      "fall_midpoint_error": 0.18202503195029007,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4126518086452444,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.8500000000000394,
+        1.66250000000003
+      ]
+    },
+    {
+      "model": 129,
+      "misses": 1,
+      "exact": false,
+      "worst": 0.7147351419785428,
+      "total": 0.7147351419785428,
+      "fall_midpoint_error": 0.4638083013830323,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.7147351419785428,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.4625000000000203,
+        2.341666666666694
+      ]
+    },
+    {
+      "model": 174,
+      "misses": 1,
+      "exact": false,
+      "worst": 0.7168184753118765,
+      "total": 0.7168184753118765,
+      "fall_midpoint_error": 0.4648499680496989,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.7168184753118765,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.4645833333333536,
+        2.341666666666694
+      ]
+    },
+    {
+      "model": 215,
+      "misses": 1,
+      "exact": false,
+      "worst": 0.773068475311879,
+      "total": 0.773068475311879,
+      "fall_midpoint_error": 0.5565166347163604,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.773068475311879,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.595833333333346,
+        2.3937500000000242
+      ]
+    },
+    {
+      "model": 260,
+      "misses": 1,
+      "exact": false,
+      "worst": 0.7793184753118796,
+      "total": 0.7793184753118796,
+      "fall_midpoint_error": 0.5710999680496929,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.7793184753118796,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.6187500000000115,
+        2.400000000000024
+      ]
+    },
+    {
+      "model": 82,
+      "misses": 1,
+      "exact": false,
+      "worst": 0.8480684753118828,
+      "total": 0.8480684753118828,
+      "fall_midpoint_error": 0.4033916347163691,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.8480684753118828,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.389583333333358,
+        2.29375000000003
+      ]
+    },
+    {
+      "model": 37,
+      "misses": 1,
+      "exact": false,
+      "worst": 0.8480684753118828,
+      "total": 0.8480684753118828,
+      "fall_midpoint_error": 0.4106833013830353,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.8480684753118828,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.4041666666666903,
+        2.29375000000003
+      ]
+    },
+    {
+      "model": 216,
+      "misses": 1,
+      "exact": false,
+      "worst": 0.8564018086452165,
+      "total": 0.8564018086452165,
+      "fall_midpoint_error": 0.6200583013830234,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.8564018086452165,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.683333333333341,
+        2.4333333333333553
+      ]
+    },
+    {
+      "model": 261,
+      "misses": 1,
+      "exact": false,
+      "worst": 0.8564018086452165,
+      "total": 0.8564018086452165,
+      "fall_midpoint_error": 0.6627666347163543,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.8564018086452165,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.768750000000003,
+        2.4333333333333553
+      ]
+    },
+    {
+      "model": 200,
+      "misses": 1,
+      "exact": false,
+      "worst": 0.9793184753118895,
+      "total": 0.9793184753118895,
+      "fall_midpoint_error": 0.6544333013830215,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9793184753118895,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.789583333333335,
+        2.3958333333333575
+      ]
+    },
+    {
+      "model": 245,
+      "misses": 1,
+      "exact": false,
+      "worst": 0.9876518086452233,
+      "total": 0.9876518086452233,
+      "fall_midpoint_error": 0.6596416347163545,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9876518086452233,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.800000000000001,
+        2.3958333333333575
+      ]
+    },
+    {
+      "model": 100,
+      "misses": 1,
+      "exact": false,
+      "worst": 1.1605684753118988,
+      "total": 1.1605684753118988,
+      "fall_midpoint_error": 0.5023499680496968,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.1605684753118988,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.7437500000000044,
+        2.137500000000039
+      ]
+    },
+    {
+      "model": 145,
+      "misses": 1,
+      "exact": false,
+      "worst": 1.1605684753118988,
+      "total": 1.1605684753118988,
+      "fall_midpoint_error": 0.5065166347163632,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.1605684753118988,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.752083333333337,
+        2.137500000000039
+      ]
+    },
+    {
+      "model": 111,
+      "misses": 1,
+      "exact": false,
+      "worst": 1.1689018086452325,
+      "total": 1.1689018086452325,
+      "fall_midpoint_error": 0.3096416347163744,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.1689018086452325,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.3875000000000246,
+        2.108333333333374
+      ]
+    },
+    {
+      "model": 156,
+      "misses": 1,
+      "exact": false,
+      "worst": 1.1709851419785657,
+      "total": 1.1709851419785657,
+      "fall_midpoint_error": 0.31484996804970744,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.1709851419785657,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.3958333333333575,
+        2.110416666666707
+      ]
+    },
+    {
+      "model": 69,
+      "misses": 1,
+      "exact": false,
+      "worst": 1.2043184753119007,
+      "total": 1.2043184753119007,
+      "fall_midpoint_error": 0.24869169861696006,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.2043184753119007,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.7520833333333679,
+        1.6270833333333616
+      ]
+    },
+    {
+      "model": 24,
+      "misses": 1,
+      "exact": false,
+      "worst": 1.206401808645234,
+      "total": 1.206401808645234,
+      "fall_midpoint_error": 0.24973336528362666,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.206401808645234,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.7500000000000344,
+        1.6270833333333616
+      ]
+    },
+    {
+      "model": 57,
+      "misses": 2,
+      "exact": true,
+      "worst": 0.9501518086452214,
+      "total": 1.5827949065702884,
+      "fall_midpoint_error": 0.12734996804971277,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9501518086452214,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.6326430979250671
+      },
+      "recorded_falls_s": [
+        2.2333333333333667,
+        1.8979166666667084
+      ]
+    },
+    {
+      "model": 12,
+      "misses": 2,
+      "exact": true,
+      "worst": 0.9522351419785551,
+      "total": 1.62507832794207,
+      "fall_midpoint_error": 0.12005830138304652,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9522351419785551,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.6728431859635149
+      },
+      "recorded_falls_s": [
+        2.218750000000034,
+        1.8979166666667084
+      ]
+    },
+    {
+      "model": 14,
+      "misses": 2,
+      "exact": true,
+      "worst": 0.9605684753118888,
+      "total": 1.1758496836020154,
+      "fall_midpoint_error": 0.13202503195028759,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9605684753118888,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.21528120829012642
+      },
+      "recorded_falls_s": [
+        1.9125000000000425,
+        1.700000000000032
+      ]
+    },
+    {
+      "model": 232,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.0501518086452264,
+      "total": 1.953410133365704,
+      "fall_midpoint_error": 0.06276663471638178,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.0501518086452264,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9032583247204775
+      },
+      "recorded_falls_s": [
+        2.1270833333333727,
+        1.8750000000000406
+      ]
+    },
+    {
+      "model": 187,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.0501518086452264,
+      "total": 1.9604369780228317,
+      "fall_midpoint_error": 0.05964163471638195,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.0501518086452264,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9102851693776052
+      },
+      "recorded_falls_s": [
+        2.120833333333373,
+        1.8750000000000406
+      ]
+    },
+    {
+      "model": 234,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.0876518086452283,
+      "total": 1.9886223234773386,
+      "fall_midpoint_error": 0.1216083652836204,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.0876518086452283,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9009705148321103
+      },
+      "recorded_falls_s": [
+        1.9166666666667094,
+        1.7166666666666994
+      ]
+    },
+    {
+      "model": 189,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.0876518086452283,
+      "total": 1.9995711279430957,
+      "fall_midpoint_error": 0.11848336528362036,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.0876518086452283,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9119193192978675
+      },
+      "recorded_falls_s": [
+        1.9229166666667097,
+        1.7166666666666994
+      ]
+    },
+    {
+      "model": 67,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.1751518086452326,
+      "total": 1.9478415547367618,
+      "fall_midpoint_error": 0.052858365283618314,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.1751518086452326,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.7726897460915292
+      },
+      "recorded_falls_s": [
+        2.020833333333379,
+        1.7500000000000344
+      ]
+    },
+    {
+      "model": 22,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.1751518086452326,
+      "total": 2.0782467183736837,
+      "fall_midpoint_error": 0.05390003195028492,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.1751518086452326,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9030949097284512
+      },
+      "recorded_falls_s": [
+        2.0187500000000456,
+        1.7500000000000344
+      ]
+    },
+    {
+      "model": 317,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.2126518086452345,
+      "total": 2.1211394131105514,
+      "fall_midpoint_error": 0.029433301383048116,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.2126518086452345,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9084876044653167
+      },
+      "recorded_falls_s": [
+        2.102083333333374,
+        1.833333333333372
+      ]
+    },
+    {
+      "model": 319,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.25223514197857,
+      "total": 2.160722746443887,
+      "fall_midpoint_error": 0.19765003195029096,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.25223514197857,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9084876044653167
+      },
+      "recorded_falls_s": [
+        1.829166666666705,
+        1.6520833333333629
+      ]
+    },
+    {
+      "model": 242,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.285568475311905,
+      "total": 2.1909511949287235,
+      "fall_midpoint_error": 0.17473336528362293,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.285568475311905,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9053827196168184
+      },
+      "recorded_falls_s": [
+        1.8458333333333725,
+        1.681250000000031
+      ]
+    },
+    {
+      "model": 168,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.362651808645242,
+      "total": 2.2559418188521194,
+      "fall_midpoint_error": 0.16276663471638098,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.362651808645242,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8932900102068776
+      },
+      "recorded_falls_s": [
+        2.237500000000033,
+        1.9645833333333784
+      ]
+    },
+    {
+      "model": 123,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.362651808645242,
+      "total": 2.2636223234773523,
+      "fall_midpoint_error": 0.1304749680497166,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.362651808645242,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9009705148321103
+      },
+      "recorded_falls_s": [
+        2.168750000000037,
+        1.9687500000000453
+      ]
+    },
+    {
+      "model": 256,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.3668184753119088,
+      "total": 2.249649926029108,
+      "fall_midpoint_error": 0.21431669861695846,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.3668184753119088,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.882831450717199
+      },
+      "recorded_falls_s": [
+        1.7729166666667022,
+        1.6750000000000307
+      ]
+    },
+    {
+      "model": 230,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.3939018086452437,
+      "total": 2.274118619490023,
+      "fall_midpoint_error": 0.003391634716380265,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.3939018086452437,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8802168108447793
+      },
+      "recorded_falls_s": [
+        2.100000000000041,
+        1.7833333333333694
+      ]
+    },
+    {
+      "model": 185,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.3939018086452437,
+      "total": 2.2987942832859836,
+      "fall_midpoint_error": 0.0002666347163804428,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.3939018086452437,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9048924746407397
+      },
+      "recorded_falls_s": [
+        2.0937500000000413,
+        1.7833333333333694
+      ]
+    },
+    {
+      "model": 96,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.4147351419785776,
+      "total": 2.3186471266671598,
+      "fall_midpoint_error": 0.0960999680497141,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4147351419785776,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9039119846885824
+      },
+      "recorded_falls_s": [
+        2.1812500000000363,
+        1.8875000000000413
+      ]
+    },
+    {
+      "model": 141,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.4168184753119113,
+      "total": 2.3097816555347364,
+      "fall_midpoint_error": 0.09714163471638071,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4168184753119113,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8929631802228252
+      },
+      "recorded_falls_s": [
+        2.1833333333333695,
+        1.8875000000000413
+      ]
+    },
+    {
+      "model": 315,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.4209851419785782,
+      "total": 2.3252239566512127,
+      "fall_midpoint_error": 0.0570250319502843,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4209851419785782,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9042388146726348
+      },
+      "recorded_falls_s": [
+        2.0083333333333795,
+        1.7541666666667013
+      ]
+    },
+    {
+      "model": 270,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.4209851419785782,
+      "total": 2.330780066380105,
+      "fall_midpoint_error": 0.0570250319502843,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4209851419785782,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9097949244015265
+      },
+      "recorded_falls_s": [
+        2.0083333333333795,
+        1.7541666666667013
+      ]
+    },
+    {
+      "model": 241,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.4459851419785794,
+      "total": 2.343523941978139,
+      "fall_midpoint_error": 0.19035836528362382,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4459851419785794,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8975387999995594
+      },
+      "recorded_falls_s": [
+        1.8250000000000381,
+        1.6708333333333638
+      ]
+    },
+    {
+      "model": 33,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.4709851419785807,
+      "total": 2.3760410316113467,
+      "fall_midpoint_error": 0.11952503195028696,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4709851419785807,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.905055889632766
+      },
+      "recorded_falls_s": [
+        1.9020833333333753,
+        1.7354166666667004
+      ]
+    },
+    {
+      "model": 78,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.4730684753119139,
+      "total": 2.3701170303353947,
+      "fall_midpoint_error": 0.1164000319502867,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4730684753119139,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8970485550234808
+      },
+      "recorded_falls_s": [
+        1.9062500000000422,
+        1.7375000000000338
+      ]
+    },
+    {
+      "model": 108,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.4939018086452487,
+      "total": 2.4002650182142244,
+      "fall_midpoint_error": 0.20964163471637787,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4939018086452487,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9063632095689758
+      },
+      "recorded_falls_s": [
+        2.341666666666694,
+        1.9541666666667112
+      ]
+    },
+    {
+      "model": 51,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.5751518086452525,
+      "total": 2.4715467037006285,
+      "fall_midpoint_error": 0.14869169861695508,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5751518086452525,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8963948950553758
+      },
+      "recorded_falls_s": [
+        1.8916666666667081,
+        1.6875000000000313
+      ]
+    },
+    {
+      "model": 6,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.58556847531192,
+      "total": 2.493565834801158,
+      "fall_midpoint_error": 0.14556669861695481,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.58556847531192,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.907997359489238
+      },
+      "recorded_falls_s": [
+        1.8979166666667084,
+        1.6875000000000313
+      ]
+    },
+    {
+      "model": 63,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.6105684753119212,
+      "total": 2.5149707049765824,
+      "fall_midpoint_error": 0.11952503195028696,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.6105684753119212,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9044022296646611
+      },
+      "recorded_falls_s": [
+        1.9375000000000437,
+        1.700000000000032
+      ]
+    },
+    {
+      "model": 18,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.6105684753119212,
+      "total": 2.520526814705474,
+      "fall_midpoint_error": 0.12473336528362045,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.6105684753119212,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9099583393935528
+      },
+      "recorded_falls_s": [
+        1.9270833333333766,
+        1.700000000000032
+      ]
+    },
+    {
+      "model": 138,
+      "misses": 2,
+      "exact": true,
+      "worst": 1.7043184753119256,
+      "total": 2.6136231547373736,
+      "fall_midpoint_error": 0.03723336528362231,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.7043184753119256,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9093046794254478
+      },
+      "recorded_falls_s": [
+        2.1145833333333734,
+        1.6875000000000313
+      ]
+    },
+    {
+      "model": 157,
+      "misses": 2,
+      "exact": false,
+      "worst": 0.9126518086452196,
+      "total": 1.6802756899839362,
+      "fall_midpoint_error": 0.6085999680496907,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9126518086452196,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.7676238813387167
+      },
+      "recorded_falls_s": [
+        2.8499999999999983,
+        2.2437500000000328
+      ]
+    },
+    {
+      "model": 112,
+      "misses": 2,
+      "exact": false,
+      "worst": 0.9189018086452201,
+      "total": 1.8172576836049106,
+      "fall_midpoint_error": 0.6085999680496907,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9189018086452201,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8983558749596906
+      },
+      "recorded_falls_s": [
+        2.8520833333333315,
+        2.2416666666666996
+      ]
+    },
+    {
+      "model": 349,
+      "misses": 2,
+      "exact": false,
+      "worst": 0.9244972931167814,
+      "total": 1.726732435095329,
+      "fall_midpoint_error": 0.5148499680496961,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9244972931167814,
+        "center-brake-push": 0.8022351419785476,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        2.5104166666666843,
+        2.3958333333333575
+      ]
+    },
+    {
+      "model": 345,
+      "misses": 2,
+      "exact": false,
+      "worst": 0.9855684753118901,
+      "total": 1.858268196523463,
+      "fall_midpoint_error": 0.2690166347163767,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9855684753118901,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8726997212115729
+      },
+      "recorded_falls_s": [
+        2.304166666666696,
+        2.110416666666707
+      ]
+    },
+    {
+      "model": 300,
+      "misses": 2,
+      "exact": false,
+      "worst": 0.9855684753118901,
+      "total": 1.8795121454868726,
+      "fall_midpoint_error": 0.2638083013830437,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 0.9855684753118901,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8939436701749826
+      },
+      "recorded_falls_s": [
+        2.29375000000003,
+        2.110416666666707
+      ]
+    },
+    {
+      "model": 346,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.0376518086452258,
+      "total": 1.9064295700481693,
+      "fall_midpoint_error": 0.3075583013830412,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.0376518086452258,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8687777614029434
+      },
+      "recorded_falls_s": [
+        2.354166666666693,
+        2.137500000000039
+      ]
+    },
+    {
+      "model": 331,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.095985141978562,
+      "total": 1.984536117416679,
+      "fall_midpoint_error": 0.44089163471636694,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.095985141978562,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8885509754381169
+      },
+      "recorded_falls_s": [
+        2.5312500000000164,
+        2.227083333333367
+      ]
+    },
+    {
+      "model": 330,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.1272351419785638,
+      "total": 2.0192178322492316,
+      "fall_midpoint_error": 0.2846416347163758,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.1272351419785638,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8919826902706678
+      },
+      "recorded_falls_s": [
+        2.3583333333333596,
+        2.0875000000000417
+      ]
+    },
+    {
+      "model": 285,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.1272351419785638,
+      "total": 2.0291861467628314,
+      "fall_midpoint_error": 0.2835999680497092,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.1272351419785638,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9019510047842677
+      },
+      "recorded_falls_s": [
+        2.3562500000000264,
+        2.0875000000000417
+      ]
+    },
+    {
+      "model": 259,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.1939018086452338,
+      "total": 2.1268097746158436,
+      "fall_midpoint_error": 0.23827503195029287,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.93290796597061,
+        "center-brake-push": 1.1939018086452338,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.7500000000000344,
+        1.6500000000000294
+      ]
+    },
+    {
+      "model": 213,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.2001518086452339,
+      "total": 2.09654670370061,
+      "fall_midpoint_error": 0.6731833013830204,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.2001518086452339,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8963948950553758
+      },
+      "recorded_falls_s": [
+        2.8791666666666633,
+        2.343750000000027
+      ]
+    },
+    {
+      "model": 186,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.262651808645237,
+      "total": 2.162478418533164,
+      "fall_midpoint_error": 0.5773499680496925,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.262651808645237,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8998266098879266
+      },
+      "recorded_falls_s": [
+        2.787500000000002,
+        2.2437500000000328
+      ]
+    },
+    {
+      "model": 231,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.2647351419785702,
+      "total": 2.153122702424661,
+      "fall_midpoint_error": 0.591933301383025,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.2647351419785702,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8883875604460907
+      },
+      "recorded_falls_s": [
+        2.81875,
+        2.2416666666666996
+      ]
+    },
+    {
+      "model": 142,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.3105684753119062,
+      "total": 2.216768269888856,
+      "fall_midpoint_error": 0.300775031950296,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.3105684753119062,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9061997945769495
+      },
+      "recorded_falls_s": [
+        1.7229166666666997,
+        1.552083333333358
+      ]
+    },
+    {
+      "model": 97,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.3105684753119062,
+      "total": 2.223468284561931,
+      "fall_midpoint_error": 0.3018166986169628,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.3105684753119062,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9128998092500249
+      },
+      "recorded_falls_s": [
+        1.7208333333333663,
+        1.552083333333358
+      ]
+    },
+    {
+      "model": 255,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.329318475311907,
+      "total": 2.212313341021132,
+      "fall_midpoint_error": 0.2507750319502935,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.329318475311907,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8829948657092253
+      },
+      "recorded_falls_s": [
+        1.7375000000000338,
+        1.6375000000000288
+      ]
+    },
+    {
+      "model": 210,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.3314018086452402,
+      "total": 2.234169888389639,
+      "fall_midpoint_error": 0.24869169861696006,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.3314018086452402,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9027680797443988
+      },
+      "recorded_falls_s": [
+        1.7416666666667007,
+        1.6375000000000288
+      ]
+    },
+    {
+      "model": 144,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.3418184753119076,
+      "total": 2.2458938749925164,
+      "fall_midpoint_error": 0.42265003195030215,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.3418184753119076,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9040753996806086
+      },
+      "recorded_falls_s": [
+        1.5833333333333595,
+        1.447916666666686
+      ]
+    },
+    {
+      "model": 99,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.3418184753119076,
+      "total": 2.2560256044981424,
+      "fall_midpoint_error": 0.4216083652836353,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.3418184753119076,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9142071291862347
+      },
+      "recorded_falls_s": [
+        1.585416666666693,
+        1.447916666666686
+      ]
+    },
+    {
+      "model": 169,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.3439018086452412,
+      "total": 2.2800000298362693,
+      "fall_midpoint_error": 0.40598336528363466,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9360982211910279,
+        "center-brake-push": 1.3439018086452412,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.5687500000000254,
+        1.495833333333355
+      ]
+    },
+    {
+      "model": 165,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.45848514197858,
+      "total": 2.345401967496435,
+      "fall_midpoint_error": 0.3986916986169675,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.45848514197858,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8869168255178547
+      },
+      "recorded_falls_s": [
+        1.581250000000026,
+        1.4979166666666885
+      ]
+    },
+    {
+      "model": 120,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.45848514197858,
+      "total": 2.3653385965236344,
+      "fall_midpoint_error": 0.3986916986169675,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.45848514197858,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9068534545450544
+      },
+      "recorded_falls_s": [
+        1.581250000000026,
+        1.4979166666666885
+      ]
+    },
+    {
+      "model": 152,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.4605684753119137,
+      "total": 2.3690560797772307,
+      "fall_midpoint_error": 0.3924416986169672,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4605684753119137,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9084876044653167
+      },
+      "recorded_falls_s": [
+        1.6083333333333607,
+        1.4833333333333545
+      ]
+    },
+    {
+      "model": 79,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.4605684753119137,
+      "total": 2.398890207717172,
+      "fall_midpoint_error": 0.5216083652836403,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9383217324052585,
+        "center-brake-push": 1.4605684753119137,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.0
+      },
+      "recorded_falls_s": [
+        1.452083333333353,
+        1.381250000000016
+      ]
+    },
+    {
+      "model": 240,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.4709851419785807,
+      "total": 2.3706483368744813,
+      "fall_midpoint_error": 0.2851500319502953,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4709851419785807,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8996631948959004
+      },
+      "recorded_falls_s": [
+        1.7229166666666997,
+        1.5833333333333595
+      ]
+    },
+    {
+      "model": 195,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.4709851419785807,
+      "total": 2.3802898214040287,
+      "fall_midpoint_error": 0.2851500319502953,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4709851419785807,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9093046794254478
+      },
+      "recorded_falls_s": [
+        1.7229166666666997,
+        1.5833333333333595
+      ]
+    },
+    {
+      "model": 166,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.4793184753119144,
+      "total": 2.366888960797874,
+      "fall_midpoint_error": 0.3580666986169654,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4793184753119144,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8875704854859596
+      },
+      "recorded_falls_s": [
+        1.6229166666666948,
+        1.5375000000000238
+      ]
+    },
+    {
+      "model": 153,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.4980684753119151,
+      "total": 2.399365820128078,
+      "fall_midpoint_error": 0.23151663471637574,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.4980684753119151,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9012973448161626
+      },
+      "recorded_falls_s": [
+        2.3958333333333575,
+        1.943750000000044
+      ]
+    },
+    {
+      "model": 52,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5064018086452489,
+      "total": 2.4152162430946182,
+      "fall_midpoint_error": 0.4789000319503047,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5064018086452489,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9088144344493692
+      },
+      "recorded_falls_s": [
+        1.5250000000000232,
+        1.3937500000000167
+      ]
+    },
+    {
+      "model": 7,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5064018086452489,
+      "total": 2.422406502743772,
+      "fall_midpoint_error": 0.4778583652836381,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5064018086452489,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9160046940985231
+      },
+      "recorded_falls_s": [
+        1.5270833333333567,
+        1.3937500000000167
+      ]
+    },
+    {
+      "model": 54,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5105684753119162,
+      "total": 2.4172585148649444,
+      "fall_midpoint_error": 0.5809833652836434,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5105684753119162,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9066900395530282
+      },
+      "recorded_falls_s": [
+        1.4125000000000176,
+        1.3020833333333455
+      ]
+    },
+    {
+      "model": 9,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5105684753119162,
+      "total": 2.4275536593625966,
+      "fall_midpoint_error": 0.5768166986169765,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5105684753119162,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9169851840506805
+      },
+      "recorded_falls_s": [
+        1.4208333333333514,
+        1.3020833333333455
+      ]
+    },
+    {
+      "model": 151,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5668184753119188,
+      "total": 2.46860606510416,
+      "fall_midpoint_error": 0.3518166986169653,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5668184753119188,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9017875897922415
+      },
+      "recorded_falls_s": [
+        1.6437500000000291,
+        1.52916666666669
+      ]
+    },
+    {
+      "model": 140,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5689018086452524,
+      "total": 2.4525503343225825,
+      "fall_midpoint_error": 0.2903583652836288,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5689018086452524,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8836485256773302
+      },
+      "recorded_falls_s": [
+        1.762500000000035,
+        1.533333333333357
+      ]
+    },
+    {
+      "model": 95,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5689018086452524,
+      "total": 2.477879658086648,
+      "fall_midpoint_error": 0.2914000319502954,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5689018086452524,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9089778494413954
+      },
+      "recorded_falls_s": [
+        1.7604166666667016,
+        1.533333333333357
+      ]
+    },
+    {
+      "model": 75,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5793184753119194,
+      "total": 2.4699938456463775,
+      "fall_midpoint_error": 0.5091083652836397,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5793184753119194,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8906753703344579
+      },
+      "recorded_falls_s": [
+        1.4625000000000201,
+        1.3958333333333501
+      ]
+    },
+    {
+      "model": 30,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5793184753119194,
+      "total": 2.4892768147054722,
+      "fall_midpoint_error": 0.5101500319503065,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5793184753119194,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9099583393935528
+      },
+      "recorded_falls_s": [
+        1.4604166666666867,
+        1.3958333333333501
+      ]
+    },
+    {
+      "model": 76,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5814018086452526,
+      "total": 2.4727308389478155,
+      "fall_midpoint_error": 0.46744169861697094,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5814018086452526,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8913290303025629
+      },
+      "recorded_falls_s": [
+        1.5083333333333557,
+        1.433333333333352
+      ]
+    },
+    {
+      "model": 227,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5897351419785863,
+      "total": 2.503778856172795,
+      "fall_midpoint_error": 0.4976500319503059,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5897351419785863,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9140437141942085
+      },
+      "recorded_falls_s": [
+        1.5166666666666895,
+        1.3645833333333486
+      ]
+    },
+    {
+      "model": 62,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.5939018086452537,
+      "total": 2.50500405298299,
+      "fall_midpoint_error": 0.5424416986169747,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.5939018086452537,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9111022443377365
+      },
+      "recorded_falls_s": [
+        1.4562500000000198,
+        1.3354166666666805
+      ]
+    },
+    {
+      "model": 150,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.6022351419785874,
+      "total": 2.5054934666990647,
+      "fall_midpoint_error": 0.43931669861696965,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.6022351419785874,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9032583247204775
+      },
+      "recorded_falls_s": [
+        1.5604166666666917,
+        1.4375000000000189
+      ]
+    },
+    {
+      "model": 105,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.6022351419785874,
+      "total": 2.514971536236586,
+      "fall_midpoint_error": 0.43931669861696965,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.6022351419785874,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9127363942579987
+      },
+      "recorded_falls_s": [
+        1.5604166666666917,
+        1.4375000000000189
+      ]
+    },
+    {
+      "model": 61,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.6626518086452569,
+      "total": 2.567054038309918,
+      "fall_midpoint_error": 0.4643166986169709,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.6626518086452569,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9044022296646611
+      },
+      "recorded_falls_s": [
+        1.52916666666669,
+        1.418750000000018
+      ]
+    },
+    {
+      "model": 137,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.7105684753119261,
+      "total": 2.627226829378554,
+      "fall_midpoint_error": 0.6236916986169787,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.7105684753119261,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9166583540666281
+      },
+      "recorded_falls_s": [
+        1.3770833333333492,
+        1.252083333333343
+      ]
+    },
+    {
+      "model": 50,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.7126518086452593,
+      "total": 2.6007125391072976,
+      "fall_midpoint_error": 0.4768166986169715,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.7126518086452593,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8880607304620383
+      },
+      "recorded_falls_s": [
+        1.552083333333358,
+        1.370833333333349
+      ]
+    },
+    {
+      "model": 5,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.7126518086452593,
+      "total": 2.624734542935153,
+      "fall_midpoint_error": 0.47473336528363785,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.7126518086452593,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9120827342898937
+      },
+      "recorded_falls_s": [
+        1.5562500000000248,
+        1.370833333333349
+      ]
+    },
+    {
+      "model": 225,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.7168184753119262,
+      "total": 2.6269402296975053,
+      "fall_midpoint_error": 0.47473336528363785,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.7168184753119262,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.910121754385579
+      },
+      "recorded_falls_s": [
+        1.5416666666666907,
+        1.385416666666683
+      ]
+    },
+    {
+      "model": 180,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.7168184753119262,
+      "total": 2.632496339426397,
+      "fall_midpoint_error": 0.47473336528363785,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.7168184753119262,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9156778641144707
+      },
+      "recorded_falls_s": [
+        1.5416666666666907,
+        1.385416666666683
+      ]
+    },
+    {
+      "model": 60,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.7230684753119263,
+      "total": 2.628778024912797,
+      "fall_midpoint_error": 0.5497333652836416,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.7230684753119263,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9057095496008708
+      },
+      "recorded_falls_s": [
+        1.4416666666666857,
+        1.3354166666666805
+      ]
+    },
+    {
+      "model": 15,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.7230684753119263,
+      "total": 2.638582924434371,
+      "fall_midpoint_error": 0.5549416986169753,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.7230684753119263,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9155144491224445
+      },
+      "recorded_falls_s": [
+        1.4312500000000186,
+        1.3354166666666805
+      ]
+    },
+    {
+      "model": 48,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.8043184753119306,
+      "total": 2.7165646245938504,
+      "fall_midpoint_error": 0.2799416986169616,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.8043184753119306,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.91224614928192
+      },
+      "recorded_falls_s": [
+        1.8083333333333707,
+        1.5083333333333557
+      ]
+    },
+    {
+      "model": 47,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.8189018086452649,
+      "total": 2.737684557608234,
+      "fall_midpoint_error": 0.7174416986169834,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.8189018086452649,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.918782748962969
+      },
+      "recorded_falls_s": [
+        1.2729166666666774,
+        1.1687500000000055
+      ]
+    },
+    {
+      "model": 135,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.8272351419785986,
+      "total": 2.7402983662206495,
+      "fall_midpoint_error": 0.593483365283644,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.8272351419785986,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9130632242420511
+      },
+      "recorded_falls_s": [
+        1.4125000000000176,
+        1.2770833333333442
+      ]
+    },
+    {
+      "model": 90,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.8272351419785986,
+      "total": 2.745364230973463,
+      "fall_midpoint_error": 0.5924416986169772,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.8272351419785986,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9181290889948641
+      },
+      "recorded_falls_s": [
+        1.414583333333351,
+        1.2770833333333442
+      ]
+    },
+    {
+      "model": 45,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.9251518086452686,
+      "total": 2.8401760127916345,
+      "fall_midpoint_error": 0.6882750319503153,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.9251518086452686,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9150242041463659
+      },
+      "recorded_falls_s": [
+        1.3062500000000123,
+        1.1937500000000068
+      ]
+    },
+    {
+      "model": 0,
+      "misses": 2,
+      "exact": false,
+      "worst": 1.9251518086452686,
+      "total": 2.8458955375125523,
+      "fall_midpoint_error": 0.6882750319503153,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.0,
+        "center-brake-push": 1.9251518086452686,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9207437288672837
+      },
+      "recorded_falls_s": [
+        1.3062500000000123,
+        1.1937500000000068
+      ]
+    },
+    {
+      "model": 212,
+      "misses": 3,
+      "exact": true,
+      "worst": 1.073068475311894,
+      "total": 2.911338541980367,
+      "fall_midpoint_error": 0.0710999680497173,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9343580819798909,
+        "center-brake-push": 1.073068475311894,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9039119846885824
+      },
+      "recorded_falls_s": [
+        2.091666666666708,
+        1.9270833333333766
+      ]
+    },
+    {
+      "model": 257,
+      "misses": 3,
+      "exact": true,
+      "worst": 1.0834851419785614,
+      "total": 2.8953684338914933,
+      "fall_midpoint_error": 0.07005830138305069,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.919083526682133,
+        "center-brake-push": 1.0834851419785614,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.892799765230799
+      },
+      "recorded_falls_s": [
+        2.089583333333375,
+        1.9270833333333766
+      ]
+    },
+    {
+      "model": 272,
+      "misses": 3,
+      "exact": true,
+      "worst": 1.2126518086452345,
+      "total": 3.036314273151197,
+      "fall_midpoint_error": 0.03151663471638133,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9112529002320165,
+        "center-brake-push": 1.2126518086452345,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9124095642739463
+      },
+      "recorded_falls_s": [
+        2.1062500000000406,
+        1.833333333333372
+      ]
+    },
+    {
+      "model": 122,
+      "misses": 3,
+      "exact": true,
+      "worst": 1.2418184753119026,
+      "total": 3.0867404458425556,
+      "fall_midpoint_error": 0.18723336528362355,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9377416860015462,
+        "center-brake-push": 1.2418184753119026,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9071802845291069
+      },
+      "recorded_falls_s": [
+        1.8041666666667038,
+        1.6979166666666985
+      ]
+    },
+    {
+      "model": 167,
+      "misses": 3,
+      "exact": true,
+      "worst": 1.2501518086452363,
+      "total": 3.074277931792993,
+      "fall_midpoint_error": 0.18827503195029038,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9269141531322495,
+        "center-brake-push": 1.2501518086452363,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.897211970015507
+      },
+      "recorded_falls_s": [
+        1.8020833333333703,
+        1.6979166666666985
+      ]
+    },
+    {
+      "model": 274,
+      "misses": 3,
+      "exact": true,
+      "worst": 1.2543184753119032,
+      "total": 3.0927191284670927,
+      "fall_midpoint_error": 0.19765003195029096,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9251740139211123,
+        "center-brake-push": 1.2543184753119032,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9132266392340773
+      },
+      "recorded_falls_s": [
+        1.829166666666705,
+        1.6520833333333629
+      ]
+    },
+    {
+      "model": 197,
+      "misses": 3,
+      "exact": true,
+      "worst": 1.285568475311905,
+      "total": 3.1246114844065,
+      "fall_midpoint_error": 0.17265003195028972,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9282675947409114,
+        "center-brake-push": 1.285568475311905,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9107754143536838
+      },
+      "recorded_falls_s": [
+        1.8500000000000394,
+        1.681250000000031
+      ]
+    },
+    {
+      "model": 211,
+      "misses": 3,
+      "exact": true,
+      "worst": 1.3709851419785757,
+      "total": 3.1395210428533007,
+      "fall_midpoint_error": 0.22056669861695855,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.8691995359628769,
+        "center-brake-push": 1.3709851419785757,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.899336364911848
+      },
+      "recorded_falls_s": [
+        1.7687500000000353,
+        1.666666666666697
+      ]
+    },
+    {
+      "model": 196,
+      "misses": 3,
+      "exact": true,
+      "worst": 1.4459851419785794,
+      "total": 3.2780587321171986,
+      "fall_midpoint_error": 0.19035836528362382,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9265274555297744,
+        "center-brake-push": 1.4459851419785794,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9055461346088446
+      },
+      "recorded_falls_s": [
+        1.8250000000000381,
+        1.6708333333333638
+      ]
+    },
+    {
+      "model": 93,
+      "misses": 3,
+      "exact": true,
+      "worst": 1.7064018086452588,
+      "total": 3.5432188646083524,
+      "fall_midpoint_error": 0.04556669861695517,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.923917246713069,
+        "center-brake-push": 1.7064018086452588,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9128998092500249
+      },
+      "recorded_falls_s": [
+        2.0937500000000413,
+        1.6916666666666982
+      ]
+    },
+    {
+      "model": 304,
+      "misses": 3,
+      "exact": false,
+      "worst": 0.9300077339520485,
+      "total": 2.625532886137474,
+      "fall_midpoint_error": 0.50443330138303,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9300077339520485,
+        "center-brake-push": 0.8022351419785476,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8932900102068776
+      },
+      "recorded_falls_s": [
+        2.489583333333352,
+        2.3958333333333575
+      ]
+    },
+    {
+      "model": 334,
+      "misses": 3,
+      "exact": false,
+      "worst": 0.973068475311889,
+      "total": 2.7813792454576425,
+      "fall_midpoint_error": 0.4190166347163682,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9128963650425348,
+        "center-brake-push": 0.973068475311889,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8954144051032186
+      },
+      "recorded_falls_s": [
+        2.4520833333333543,
+        2.2625000000000317
+      ]
+    },
+    {
+      "model": 289,
+      "misses": 3,
+      "exact": false,
+      "worst": 0.973068475311889,
+      "total": 2.8045551460738105,
+      "fall_midpoint_error": 0.4210999680497014,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9264307811291558,
+        "center-brake-push": 0.973068475311889,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.905055889632766
+      },
+      "recorded_falls_s": [
+        2.4562500000000207,
+        2.2625000000000317
+      ]
+    },
+    {
+      "model": 301,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.0501518086452264,
+      "total": 2.796538420528394,
+      "fall_midpoint_error": 0.2950583013830419,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.8570185614849194,
+        "center-brake-push": 1.0501518086452264,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8893680503982481
+      },
+      "recorded_falls_s": [
+        2.3354166666666942,
+        2.131250000000039
+      ]
+    },
+    {
+      "model": 286,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.1043184753118958,
+      "total": 2.9174237167891177,
+      "fall_midpoint_error": 0.42734996804970105,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9158932714617151,
+        "center-brake-push": 1.1043184753118958,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.897211970015507
+      },
+      "recorded_falls_s": [
+        2.508333333333351,
+        2.2229166666667006
+      ]
+    },
+    {
+      "model": 214,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.1939018086452338,
+      "total": 3.0351182290047207,
+      "fall_midpoint_error": 0.23827503195029287,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9386117556071146,
+        "center-brake-push": 1.1939018086452338,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9026046647523726
+      },
+      "recorded_falls_s": [
+        1.7500000000000344,
+        1.6500000000000294
+      ]
+    },
+    {
+      "model": 271,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.3001518086452388,
+      "total": 3.128128267175675,
+      "fall_midpoint_error": 0.24089163471637698,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9227571539056443,
+        "center-brake-push": 1.3001518086452388,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9052193046247922
+      },
+      "recorded_falls_s": [
+        2.383333333333358,
+        1.9750000000000456
+      ]
+    },
+    {
+      "model": 316,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.306401808645239,
+      "total": 3.112527863497401,
+      "fall_midpoint_error": 0.24089163471637698,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9056457849961309,
+        "center-brake-push": 1.306401808645239,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9004802698560315
+      },
+      "recorded_falls_s": [
+        2.383333333333358,
+        1.9750000000000456
+      ]
+    },
+    {
+      "model": 244,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.3439018086452412,
+      "total": 3.173784263296112,
+      "fall_midpoint_error": 0.36640003195029913,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9266241299303932,
+        "center-brake-push": 1.3439018086452412,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9032583247204775
+      },
+      "recorded_falls_s": [
+        1.6208333333333613,
+        1.5229166666666898
+      ]
+    },
+    {
+      "model": 199,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.3439018086452412,
+      "total": 3.190915798345753,
+      "fall_midpoint_error": 0.36640003195029913,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9354215003866968,
+        "center-brake-push": 1.3439018086452412,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9115924893138151
+      },
+      "recorded_falls_s": [
+        1.6208333333333613,
+        1.5229166666666898
+      ]
+    },
+    {
+      "model": 124,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.3439018086452412,
+      "total": 3.191717138221471,
+      "fall_midpoint_error": 0.40702503195030126,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9411252900232013,
+        "center-brake-push": 1.3439018086452412,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9066900395530282
+      },
+      "recorded_falls_s": [
+        1.566666666666692,
+        1.495833333333355
+      ]
+    },
+    {
+      "model": 77,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.406401808645244,
+      "total": 3.2373962452926435,
+      "fall_midpoint_error": 0.3570250319502988,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9311678267594731,
+        "center-brake-push": 1.406401808645244,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.8998266098879266
+      },
+      "recorded_falls_s": [
+        1.629166666666695,
+        1.533333333333357
+      ]
+    },
+    {
+      "model": 32,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.4084851419785775,
+      "total": 3.259642384959724,
+      "fall_midpoint_error": 0.3580666986169654,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9405452436194891,
+        "center-brake-push": 1.4084851419785775,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9106119993616576
+      },
+      "recorded_falls_s": [
+        1.6270833333333616,
+        1.533333333333357
+      ]
+    },
+    {
+      "model": 107,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.462651808645247,
+      "total": 3.309417012981813,
+      "fall_midpoint_error": 0.39348336528363403,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.932231245166279,
+        "center-brake-push": 1.462651808645247,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9145339591702871
+      },
+      "recorded_falls_s": [
+        1.6062500000000273,
+        1.4833333333333545
+      ]
+    },
+    {
+      "model": 34,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.462651808645247,
+      "total": 3.315892208684824,
+      "fall_midpoint_error": 0.5257750319503072,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9434454756380507,
+        "center-brake-push": 1.462651808645247,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9097949244015265
+      },
+      "recorded_falls_s": [
+        1.4437500000000192,
+        1.381250000000016
+      ]
+    },
+    {
+      "model": 121,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.4814018086452476,
+      "total": 3.257913121181603,
+      "fall_midpoint_error": 0.3580666986169654,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.8737432327919564,
+        "center-brake-push": 1.4814018086452476,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9027680797443988
+      },
+      "recorded_falls_s": [
+        1.6229166666666948,
+        1.5375000000000238
+      ]
+    },
+    {
+      "model": 109,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.485568475311915,
+      "total": 3.3388476712721316,
+      "fall_midpoint_error": 0.5226500319503071,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9384184068058771,
+        "center-brake-push": 1.485568475311915,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9148607891543397
+      },
+      "recorded_falls_s": [
+        1.4625000000000201,
+        1.3687500000000155
+      ]
+    },
+    {
+      "model": 154,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.4876518086452482,
+      "total": 3.3244094497687473,
+      "fall_midpoint_error": 0.5236916986169737,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9303944315545234,
+        "center-brake-push": 1.4876518086452482,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9063632095689758
+      },
+      "recorded_falls_s": [
+        1.4604166666666867,
+        1.3687500000000155
+      ]
+    },
+    {
+      "model": 106,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.5605684753119187,
+      "total": 3.399784214288796,
+      "fall_midpoint_error": 0.3528583652836319,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9299110595514297,
+        "center-brake-push": 1.5605684753119187,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9093046794254478
+      },
+      "recorded_falls_s": [
+        1.6416666666666957,
+        1.52916666666669
+      ]
+    },
+    {
+      "model": 183,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.5751518086452525,
+      "total": 3.4032799253601884,
+      "fall_midpoint_error": 0.5179749680496955,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9189868522815142,
+        "center-brake-push": 1.5751518086452525,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9091412644334216
+      },
+      "recorded_falls_s": [
+        2.922916666666661,
+        1.9895833333333797
+      ]
+    },
+    {
+      "model": 31,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.5834851419785863,
+      "total": 3.366461882548869,
+      "fall_midpoint_error": 0.46744169861697094,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.8764501160092804,
+        "center-brake-push": 1.5834851419785863,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.906526624561002
+      },
+      "recorded_falls_s": [
+        1.5083333333333557,
+        1.433333333333352
+      ]
+    },
+    {
+      "model": 182,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.5876518086452531,
+      "total": 3.4299881675550425,
+      "fall_midpoint_error": 0.4997333652836391,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9242072699149252,
+        "center-brake-push": 1.5876518086452531,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9181290889948641
+      },
+      "recorded_falls_s": [
+        1.5125000000000226,
+        1.3645833333333486
+      ]
+    },
+    {
+      "model": 17,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.5939018086452537,
+      "total": 3.4459149225071712,
+      "fall_midpoint_error": 0.5393166986169746,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9355181747873156,
+        "center-brake-push": 1.5939018086452537,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9164949390746019
+      },
+      "recorded_falls_s": [
+        1.4625000000000201,
+        1.3354166666666805
+      ]
+    },
+    {
+      "model": 64,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.6105684753119212,
+      "total": 3.452514158342349,
+      "fall_midpoint_error": 0.6236916986169787,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.933294663573085,
+        "center-brake-push": 1.6105684753119212,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.908651019457343
+      },
+      "recorded_falls_s": [
+        1.3562500000000148,
+        1.2729166666666774
+      ]
+    },
+    {
+      "model": 19,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.6105684753119212,
+      "total": 3.469369416136104,
+      "fall_midpoint_error": 0.6226500319503121,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9408352668213452,
+        "center-brake-push": 1.6105684753119212,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9179656740028379
+      },
+      "recorded_falls_s": [
+        1.3583333333333483,
+        1.2729166666666774
+      ]
+    },
+    {
+      "model": 229,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.618901808645255,
+      "total": 3.455896025546345,
+      "fall_midpoint_error": 0.5986916986169775,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9229505027068817,
+        "center-brake-push": 1.618901808645255,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9140437141942085
+      },
+      "recorded_falls_s": [
+        1.3916666666666833,
+        1.2875000000000114
+      ]
+    },
+    {
+      "model": 184,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.618901808645255,
+      "total": 3.4720127057789036,
+      "fall_midpoint_error": 0.5986916986169775,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9341647331786535,
+        "center-brake-push": 1.618901808645255,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9189461639549953
+      },
+      "recorded_falls_s": [
+        1.3916666666666833,
+        1.2875000000000114
+      ]
+    },
+    {
+      "model": 181,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.6355684753119224,
+      "total": 3.479822587149673,
+      "fall_midpoint_error": 0.2914000319502954,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9318445475638041,
+        "center-brake-push": 1.6355684753119224,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9124095642739463
+      },
+      "recorded_falls_s": [
+        1.7395833333333672,
+        1.5541666666666913
+      ]
+    },
+    {
+      "model": 226,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.6376518086452556,
+      "total": 3.466949333057872,
+      "fall_midpoint_error": 0.2914000319502954,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9217904098994572,
+        "center-brake-push": 1.6376518086452556,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9075071145131594
+      },
+      "recorded_falls_s": [
+        1.7395833333333672,
+        1.5541666666666913
+      ]
+    },
+    {
+      "model": 16,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.6668184753119237,
+      "total": 3.512099198774284,
+      "fall_midpoint_error": 0.46848336528363776,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9331979891724662,
+        "center-brake-push": 1.6668184753119237,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9120827342898937
+      },
+      "recorded_falls_s": [
+        1.5208333333333564,
+        1.418750000000018
+      ]
+    },
+    {
+      "model": 92,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.7064018086452588,
+      "total": 3.556089853057785,
+      "fall_midpoint_error": 0.6257750319503121,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9289443155452425,
+        "center-brake-push": 1.7064018086452588,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9207437288672837
+      },
+      "recorded_falls_s": [
+        1.3729166666666823,
+        1.252083333333343
+      ]
+    },
+    {
+      "model": 139,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.72515180864526,
+      "total": 3.569334296057061,
+      "fall_midpoint_error": 0.7007750319503159,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9276875483371991,
+        "center-brake-push": 1.72515180864526,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9164949390746019
+      },
+      "recorded_falls_s": [
+        1.2833333333333445,
+        1.1916666666666733
+      ]
+    },
+    {
+      "model": 94,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.72515180864526,
+      "total": 3.584327690264391,
+      "fall_midpoint_error": 0.7007750319503159,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9374516627996899,
+        "center-brake-push": 1.72515180864526,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9217242188194412
+      },
+      "recorded_falls_s": [
+        1.2833333333333445,
+        1.1916666666666733
+      ]
+    },
+    {
+      "model": 91,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.7272351419785936,
+      "total": 3.5773240827183925,
+      "fall_midpoint_error": 0.4330666986169691,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9352281515854594,
+        "center-brake-push": 1.7272351419785936,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9148607891543397
+      },
+      "recorded_falls_s": [
+        1.581250000000026,
+        1.4291666666666851
+      ]
+    },
+    {
+      "model": 136,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.7293184753119268,
+      "total": 3.5657144688076206,
+      "fall_midpoint_error": 0.4330666986169691,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9259474091260622,
+        "center-brake-push": 1.7293184753119268,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9104485843696314
+      },
+      "recorded_falls_s": [
+        1.581250000000026,
+        1.4291666666666851
+      ]
+    },
+    {
+      "model": 3,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.8064018086452638,
+      "total": 3.6498638954975524,
+      "fall_midpoint_error": 0.28306669861696165,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9277842227378179,
+        "center-brake-push": 1.8064018086452638,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9156778641144707
+      },
+      "recorded_falls_s": [
+        1.8020833333333703,
+        1.5083333333333557
+      ]
+    },
+    {
+      "model": 2,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.8230684753119313,
+      "total": 3.6785177350621137,
+      "fall_midpoint_error": 0.7174416986169834,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.93290796597061,
+        "center-brake-push": 1.8230684753119313,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9225412937795723
+      },
+      "recorded_falls_s": [
+        1.2729166666666774,
+        1.1687500000000055
+      ]
+    },
+    {
+      "model": 46,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.8272351419785982,
+      "total": 3.669659313177578,
+      "fall_midpoint_error": 0.5403583652836412,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9295243619489549,
+        "center-brake-push": 1.8272351419785982,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9128998092500249
+      },
+      "recorded_falls_s": [
+        1.4604166666666867,
+        1.3354166666666805
+      ]
+    },
+    {
+      "model": 1,
+      "misses": 3,
+      "exact": false,
+      "worst": 1.831401808645265,
+      "total": 3.686975687466834,
+      "fall_midpoint_error": 0.5351500319503077,
+      "fixed_normalized_excess": {
+        "center-brake-release": 0.0,
+        "nov30-brake-release": 0.9379350348027836,
+        "center-brake-push": 1.831401808645265,
+        "advanced-preload-push": 0.0,
+        "pitch-passive-push": 0.9176388440187855
+      },
+      "recorded_falls_s": [
+        1.4708333333333539,
+        1.3354166666666805
+      ]
+    }
+  ],
+  "selected": [
+    159,
+    114
+  ],
+  "interventions": [
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "encoder-fixed",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "encoder-fixed",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "encoder-fixed",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "encoder-fixed",
+      "time_s": 2.168750000000037,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "encoder-fixed",
+      "time_s": 2.168750000000037,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "encoder-fixed",
+      "time_s": 2.168750000000037,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "3178475",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "7492001",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "9634623",
+      "time_s": 60.0,
+      "held": true,
+      "stop": "position"
+    }
+  ],
+  "conditioned_interventions": [
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "encoder-fixed",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "3178475",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "7492001",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "9634623",
+      "time_s": 2.4750000000000196,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2091,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "encoder-fixed",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "3178475",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "7492001",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "9634623",
+      "time_s": 2.4645833333333536,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2091,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "encoder-fixed",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "3178475",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "7492001",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "9634623",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "3178475",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "7492001",
+      "time_s": 2.295833333333363,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2096,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "9634623",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "3178475",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "7492001",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "9634623",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.283333333333364,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2096,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "3178475",
+      "time_s": 2.283333333333364,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2096,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "7492001",
+      "time_s": 2.277083333333364,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2096,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "9634623",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "encoder-fixed",
+      "time_s": 2.168750000000037,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 2.168750000000037,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "3178475",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "7492001",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "9634623",
+      "time_s": 2.4812500000000193,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2091,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "encoder-fixed",
+      "time_s": 2.168750000000037,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 2.168750000000037,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "3178475",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "7492001",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "9634623",
+      "time_s": 2.4750000000000196,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2091,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "encoder-fixed",
+      "time_s": 2.168750000000037,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 2.168750000000037,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "3178475",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "7492001",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "9634623",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "hold-register",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "parent",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "3178475",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "7492001",
+      "time_s": 2.295833333333363,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2096,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "9634623",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "hold-register",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "parent",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "3178475",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "7492001",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "9634623",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "encoder-fixed",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "hold-register",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "parent",
+      "time_s": 2.283333333333364,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2096,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "3178475",
+      "time_s": 2.283333333333364,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2096,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "7492001",
+      "time_s": 2.277083333333364,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2096,
+        2348
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "9634623",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ]
+    }
+  ]
+}

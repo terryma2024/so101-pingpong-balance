@@ -1,0 +1,224 @@
+[
+  {
+    "name": "center-brake-release",
+    "model": "baseline",
+    "spin": 1,
+    "held": true,
+    "duration_s": 8.68,
+    "observed_s": [
+      8.68
+    ]
+  },
+  {
+    "name": "center-brake-release",
+    "model": "fit-plane",
+    "spin": 1,
+    "held": false,
+    "duration_s": 2.283333333333364,
+    "observed_s": [
+      8.68
+    ]
+  },
+  {
+    "name": "center-brake-release",
+    "model": "fit-relief",
+    "spin": 1,
+    "held": true,
+    "duration_s": 8.68,
+    "observed_s": [
+      8.68
+    ]
+  },
+  {
+    "name": "nov30-brake-release",
+    "model": "baseline",
+    "spin": 1,
+    "held": true,
+    "duration_s": 21.549999999999997,
+    "observed_s": [
+      21.549999999999997
+    ]
+  },
+  {
+    "name": "nov30-brake-release",
+    "model": "fit-plane",
+    "spin": 1,
+    "held": false,
+    "duration_s": 2.2041666666667017,
+    "observed_s": [
+      21.549999999999997
+    ]
+  },
+  {
+    "name": "nov30-brake-release",
+    "model": "fit-relief",
+    "spin": 1,
+    "held": true,
+    "duration_s": 21.549999999999997,
+    "observed_s": [
+      21.549999999999997
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "model": "baseline",
+    "spin": 0,
+    "held": false,
+    "duration_s": 2.266666666666698,
+    "observed_s": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "model": "baseline",
+    "spin": 1,
+    "held": false,
+    "duration_s": 2.050000000000044,
+    "observed_s": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "model": "fit-plane",
+    "spin": 0,
+    "held": false,
+    "duration_s": 1.9895833333333797,
+    "observed_s": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "model": "fit-plane",
+    "spin": 1,
+    "held": false,
+    "duration_s": 1.8791666666667075,
+    "observed_s": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "model": "fit-relief",
+    "spin": 0,
+    "held": false,
+    "duration_s": 2.2916666666666967,
+    "observed_s": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "center-brake-push",
+    "model": "fit-relief",
+    "spin": 1,
+    "held": false,
+    "duration_s": 2.1166666666667067,
+    "observed_s": [
+      2.4792425709892996,
+      2.8792882839916274
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "model": "baseline",
+    "spin": 0,
+    "held": false,
+    "duration_s": 0.9270833333333307,
+    "observed_s": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "model": "baseline",
+    "spin": 1,
+    "held": false,
+    "duration_s": 0.8062499999999978,
+    "observed_s": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "model": "fit-plane",
+    "spin": 0,
+    "held": false,
+    "duration_s": 0.9770833333333305,
+    "observed_s": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "model": "fit-plane",
+    "spin": 1,
+    "held": false,
+    "duration_s": 0.8437499999999977,
+    "observed_s": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "model": "fit-relief",
+    "spin": 0,
+    "held": false,
+    "duration_s": 0.947916666666664,
+    "observed_s": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "advanced-preload-push",
+    "model": "fit-relief",
+    "spin": 1,
+    "held": false,
+    "duration_s": 0.8145833333333311,
+    "observed_s": [
+      0.5448405960341915,
+      0.8448491970193572
+    ]
+  },
+  {
+    "name": "pitch-passive-push",
+    "model": "baseline",
+    "spin": 1,
+    "held": true,
+    "duration_s": 12.748728299047798,
+    "observed_s": [
+      12.748728299047798
+    ]
+  },
+  {
+    "name": "pitch-passive-push",
+    "model": "fit-plane",
+    "spin": 1,
+    "held": false,
+    "duration_s": 1.5020833333333554,
+    "observed_s": [
+      12.748728299047798
+    ]
+  },
+  {
+    "name": "pitch-passive-push",
+    "model": "fit-relief",
+    "spin": 1,
+    "held": false,
+    "duration_s": 1.7791666666667025,
+    "observed_s": [
+      12.748728299047798
+    ]
+  }
+]

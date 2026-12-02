@@ -1,0 +1,672 @@
+{
+  "training": [
+    "nov30-direct-right-real",
+    "nov30-direct-extended-real",
+    "nov30-paired-hold-real"
+  ],
+  "validation": [
+    "nov30-continuous-right-real",
+    "nov30-countergrade-real",
+    "nov30-finish-real",
+    "nov30-handle-adjacent-real",
+    "nov30-lifted-pulse-real",
+    "nov30-middle-real",
+    "nov30-middle-visual-real"
+  ],
+  "ensemble": [
+    [
+      0.08,
+      0.0003,
+      0.00045,
+      0.002,
+      0.35,
+      0.0
+    ],
+    [
+      0.04,
+      0.0003,
+      0.00045,
+      0.008,
+      0.35,
+      0.0
+    ],
+    [
+      0.04,
+      0.00015,
+      0.00024,
+      0.008,
+      0.0,
+      0.35
+    ]
+  ],
+  "results": {
+    "baseline": {
+      "parameters": [
+        0.08,
+        0.00035,
+        0.0008,
+        0.002,
+        0.0,
+        0.0
+      ],
+      "train_mm": 7.8389613004609044,
+      "validation_mm": 6.034947749424087,
+      "clips": {
+        "nov30-continuous-right-real": {
+          "true_first_3mm_s": null,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            -0.7386714523112801,
+            -0.8713479260040913
+          ],
+          "pred_delta_mm": [
+            -0.11375348678525743,
+            0.0319916401843825
+          ],
+          "name": "nov30-continuous-right-real",
+          "parameters": [
+            0.08,
+            0.00035,
+            0.0008,
+            0.002,
+            0.0,
+            0.0
+          ],
+          "before_rmse_mm": 0.10873426901458855,
+          "rmse_mm": 1.5454226193094753,
+          "end_supported": true,
+          "end_mm": [
+            7.302947641651811,
+            3.303779754253223
+          ],
+          "real_travel_mm": 1.1423146338077295,
+          "pred_travel_mm": 0.11816649608704971
+        },
+        "nov30-countergrade-real": {
+          "true_first_3mm_s": 0.5588836279930547,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            -40.50890331294016,
+            -15.509179974756535
+          ],
+          "pred_delta_mm": [
+            -0.2616656396822883,
+            0.15353159944597206
+          ],
+          "name": "nov30-countergrade-real",
+          "parameters": [
+            0.08,
+            0.00035,
+            0.0008,
+            0.002,
+            0.0,
+            0.0
+          ],
+          "before_rmse_mm": 0.08306643465208648,
+          "rmse_mm": 19.790908457317688,
+          "end_supported": true,
+          "end_mm": [
+            9.684535011029883,
+            2.729389860326722
+          ],
+          "real_travel_mm": 43.37632892611503,
+          "pred_travel_mm": 0.30338236438326394
+        },
+        "nov30-direct-extended-real": {
+          "true_first_3mm_s": 0.7041096600005403,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            -25.54436248590605,
+            5.925143233936637
+          ],
+          "pred_delta_mm": [
+            -0.12161219484670838,
+            0.051673401608479
+          ],
+          "name": "nov30-direct-extended-real",
+          "parameters": [
+            0.08,
+            0.00035,
+            0.0008,
+            0.002,
+            0.0,
+            0.0
+          ],
+          "before_rmse_mm": 0.10932475805762168,
+          "rmse_mm": 12.01570005146259,
+          "end_supported": true,
+          "end_mm": [
+            10.509734919576598,
+            3.8290122592145615
+          ],
+          "real_travel_mm": 26.22254330064171,
+          "pred_travel_mm": 0.13213503081781502
+        },
+        "nov30-direct-right-real": {
+          "true_first_3mm_s": null,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            -0.12912550322440097,
+            -0.23641172942978983
+          ],
+          "pred_delta_mm": [
+            -0.05238206474820295,
+            0.014681246185077157
+          ],
+          "name": "nov30-direct-right-real",
+          "parameters": [
+            0.08,
+            0.00035,
+            0.0008,
+            0.002,
+            0.0,
+            0.0
+          ],
+          "before_rmse_mm": 0.1818497038378501,
+          "rmse_mm": 0.2689742396724955,
+          "end_supported": true,
+          "end_mm": [
+            10.184318153985059,
+            2.778624142727537
+          ],
+          "real_travel_mm": 0.2693768761325644,
+          "pred_travel_mm": 0.054400548681348505
+        },
+        "nov30-finish-real": {
+          "true_first_3mm_s": null,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            -0.09774281252012429,
+            -0.7811697451318764
+          ],
+          "pred_delta_mm": [
+            -0.030260075974490874,
+            0.012597432528154595
+          ],
+          "name": "nov30-finish-real",
+          "parameters": [
+            0.08,
+            0.00035,
+            0.0008,
+            0.002,
+            0.0,
+            0.0
+          ],
+          "before_rmse_mm": 0.07976867337123063,
+          "rmse_mm": 0.5964359563028095,
+          "end_supported": true,
+          "end_mm": [
+            7.529739757612793,
+            3.621290080766259
+          ],
+          "real_travel_mm": 0.787260965696093,
+          "pred_travel_mm": 0.03277754573306805
+        },
+        "nov30-handle-adjacent-real": {
+          "true_first_3mm_s": null,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            -0.1791118474797031,
+            0.05459224917484562
+          ],
+          "pred_delta_mm": [
+            -0.02098422062302685,
+            0.02203933746494527
+          ],
+          "name": "nov30-handle-adjacent-real",
+          "parameters": [
+            0.08,
+            0.00035,
+            0.0008,
+            0.002,
+            0.0,
+            0.0
+          ],
+          "before_rmse_mm": 0.11629853067344545,
+          "rmse_mm": 0.4243772158866418,
+          "end_supported": true,
+          "end_mm": [
+            6.87564564964945,
+            0.02123322092802396
+          ],
+          "real_travel_mm": 0.18724680925869167,
+          "pred_travel_mm": 0.030431396797544565
+        },
+        "nov30-lifted-pulse-real": {
+          "true_first_3mm_s": 0.7379523209528998,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            22.05156309049184,
+            21.586765452918144
+          ],
+          "pred_delta_mm": [
+            0.022913755319352025,
+            0.05278635050355745
+          ],
+          "name": "nov30-lifted-pulse-real",
+          "parameters": [
+            0.08,
+            0.00035,
+            0.0008,
+            0.002,
+            0.0,
+            0.0
+          ],
+          "before_rmse_mm": 0.08579825690355636,
+          "rmse_mm": 12.552818987407262,
+          "end_supported": true,
+          "end_mm": [
+            0.719952436145591,
+            0.039317867962741664
+          ],
+          "real_travel_mm": 30.85870829204039,
+          "pred_travel_mm": 0.05754510389528855
+        },
+        "nov30-middle-real": {
+          "true_first_3mm_s": 0.8467186599737033,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            -9.028472309769086,
+            1.964530645011564
+          ],
+          "pred_delta_mm": [
+            -0.04558379461413331,
+            0.021388630304888245
+          ],
+          "name": "nov30-middle-real",
+          "parameters": [
+            0.08,
+            0.00035,
+            0.0008,
+            0.002,
+            0.0,
+            0.0
+          ],
+          "before_rmse_mm": 0.07128553225360632,
+          "rmse_mm": 4.148538326509247,
+          "end_supported": true,
+          "end_mm": [
+            9.96919472585135,
+            2.964185733008482
+          ],
+          "real_travel_mm": 9.239734460657226,
+          "pred_travel_mm": 0.050352317104008955
+        },
+        "nov30-middle-visual-real": {
+          "true_first_3mm_s": 0.7138289309805259,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            0.9980603343008738,
+            2.3574257378542143
+          ],
+          "pred_delta_mm": [
+            -0.008912160679106051,
+            0.019785584765479758
+          ],
+          "name": "nov30-middle-visual-real",
+          "parameters": [
+            0.08,
+            0.00035,
+            0.0008,
+            0.002,
+            0.0,
+            0.0
+          ],
+          "before_rmse_mm": 0.09260972415788905,
+          "rmse_mm": 3.1861326832354853,
+          "end_supported": true,
+          "end_mm": [
+            10.103155179710111,
+            2.687363287638157
+          ],
+          "real_travel_mm": 2.559996199294495,
+          "pred_travel_mm": 0.021700137614360623
+        },
+        "nov30-paired-hold-real": {
+          "true_first_3mm_s": 0.8968208669684827,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            -26.97431266229566,
+            8.617219461926254
+          ],
+          "pred_delta_mm": [
+            -0.09477157639845579,
+            0.059824777520963934
+          ],
+          "name": "nov30-paired-hold-real",
+          "parameters": [
+            0.08,
+            0.00035,
+            0.0008,
+            0.002,
+            0.0,
+            0.0
+          ],
+          "before_rmse_mm": 0.3258973002331336,
+          "rmse_mm": 11.232209610247628,
+          "end_supported": true,
+          "end_mm": [
+            8.452745701493386,
+            -2.3971852544490506
+          ],
+          "real_travel_mm": 28.317309456554742,
+          "pred_travel_mm": 0.11207433113108985
+        }
+      }
+    },
+    "best": {
+      "parameters": [
+        0.08,
+        0.0003,
+        0.00045,
+        0.002,
+        0.35,
+        0.0
+      ],
+      "train_mm": 2.841337974365459,
+      "validation_mm": 6.122642491690596,
+      "clips": {
+        "nov30-continuous-right-real": {
+          "true_first_3mm_s": null,
+          "pred_first_3mm_s": 0.828648729948327,
+          "true_delta_mm": [
+            -0.7386714523112801,
+            -0.8713479260040913
+          ],
+          "pred_delta_mm": [
+            -3.0718218152197476,
+            0.9418518278571719
+          ],
+          "name": "nov30-continuous-right-real",
+          "parameters": [
+            0.08,
+            0.0003,
+            0.00045,
+            0.002,
+            0.35,
+            0.0
+          ],
+          "before_rmse_mm": 0.1095733235796224,
+          "rmse_mm": 2.789001310208756,
+          "end_supported": true,
+          "end_mm": [
+            4.344879313217321,
+            4.213639941926012
+          ],
+          "real_travel_mm": 1.1423146338077295,
+          "pred_travel_mm": 3.2129696746309078
+        },
+        "nov30-countergrade-real": {
+          "true_first_3mm_s": 0.5588836279930547,
+          "pred_first_3mm_s": 0.5588836279930547,
+          "true_delta_mm": [
+            -40.50890331294016,
+            -15.509179974756535
+          ],
+          "pred_delta_mm": [
+            -12.658199963809446,
+            3.7723113645184467
+          ],
+          "name": "nov30-countergrade-real",
+          "parameters": [
+            0.08,
+            0.0003,
+            0.00045,
+            0.002,
+            0.35,
+            0.0
+          ],
+          "before_rmse_mm": 0.08365663588162725,
+          "rmse_mm": 13.26898524486099,
+          "end_supported": true,
+          "end_mm": [
+            -2.7119993130972753,
+            6.348169625399197
+          ],
+          "real_travel_mm": 43.37632892611503,
+          "pred_travel_mm": 13.208344307847993
+        },
+        "nov30-direct-extended-real": {
+          "true_first_3mm_s": 0.7041096600005403,
+          "pred_first_3mm_s": 0.6160578120034188,
+          "true_delta_mm": [
+            -25.54436248590605,
+            5.925143233936637
+          ],
+          "pred_delta_mm": [
+            -19.51084334139077,
+            8.001693796420765
+          ],
+          "name": "nov30-direct-extended-real",
+          "parameters": [
+            0.08,
+            0.0003,
+            0.00045,
+            0.002,
+            0.35,
+            0.0
+          ],
+          "before_rmse_mm": 0.1095011432160667,
+          "rmse_mm": 2.8592490251606892,
+          "end_supported": true,
+          "end_mm": [
+            -8.879496226967465,
+            11.779032654026848
+          ],
+          "real_travel_mm": 26.22254330064171,
+          "pred_travel_mm": 21.08791387273694
+        },
+        "nov30-direct-right-real": {
+          "true_first_3mm_s": null,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            -0.12912550322440097,
+            -0.23641172942978983
+          ],
+          "pred_delta_mm": [
+            -0.2646004128897932,
+            0.05506566421868708
+          ],
+          "name": "nov30-direct-right-real",
+          "parameters": [
+            0.08,
+            0.0003,
+            0.00045,
+            0.002,
+            0.35,
+            0.0
+          ],
+          "before_rmse_mm": 0.18099576977890458,
+          "rmse_mm": 0.26448107511223096,
+          "end_supported": true,
+          "end_mm": [
+            9.972099805843468,
+            2.819008560761147
+          ],
+          "real_travel_mm": 0.2693768761325644,
+          "pred_travel_mm": 0.2702695060070489
+        },
+        "nov30-finish-real": {
+          "true_first_3mm_s": null,
+          "pred_first_3mm_s": 0.7220815940527245,
+          "true_delta_mm": [
+            -0.09774281252012429,
+            -0.7811697451318764
+          ],
+          "pred_delta_mm": [
+            -4.9710942743446935,
+            1.0743227926271839
+          ],
+          "name": "nov30-finish-real",
+          "parameters": [
+            0.08,
+            0.0003,
+            0.00045,
+            0.002,
+            0.35,
+            0.0
+          ],
+          "before_rmse_mm": 0.08016626910390809,
+          "rmse_mm": 3.801793275606524,
+          "end_supported": true,
+          "end_mm": [
+            2.5889055592425905,
+            4.683015440865288
+          ],
+          "real_travel_mm": 0.787260965696093,
+          "pred_travel_mm": 5.085857621599416
+        },
+        "nov30-handle-adjacent-real": {
+          "true_first_3mm_s": null,
+          "pred_first_3mm_s": 0.5999870569212362,
+          "true_delta_mm": [
+            -0.1791118474797031,
+            0.05459224917484562
+          ],
+          "pred_delta_mm": [
+            -8.646357698916585,
+            3.8267689992513896
+          ],
+          "name": "nov30-handle-adjacent-real",
+          "parameters": [
+            0.08,
+            0.0003,
+            0.00045,
+            0.002,
+            0.35,
+            0.0
+          ],
+          "before_rmse_mm": 0.1164958958762515,
+          "rmse_mm": 6.141884435998024,
+          "end_supported": true,
+          "end_mm": [
+            -1.749727828644108,
+            3.8259628827144683
+          ],
+          "real_travel_mm": 0.18724680925869167,
+          "pred_travel_mm": 9.455350994608587
+        },
+        "nov30-lifted-pulse-real": {
+          "true_first_3mm_s": 0.7379523209528998,
+          "pred_first_3mm_s": null,
+          "true_delta_mm": [
+            22.05156309049184,
+            21.586765452918144
+          ],
+          "pred_delta_mm": [
+            -0.03236169134393885,
+            0.1621387434871033
+          ],
+          "name": "nov30-lifted-pulse-real",
+          "parameters": [
+            0.08,
+            0.0003,
+            0.00045,
+            0.002,
+            0.35,
+            0.0
+          ],
+          "before_rmse_mm": 0.08649033725132897,
+          "rmse_mm": 12.532124408810242,
+          "end_supported": true,
+          "end_mm": [
+            0.6646769894823001,
+            0.14867026094628752
+          ],
+          "real_travel_mm": 30.85870829204039,
+          "pred_travel_mm": 0.165336781165647
+        },
+        "nov30-middle-real": {
+          "true_first_3mm_s": 0.8467186599737033,
+          "pred_first_3mm_s": 0.5827423259615898,
+          "true_delta_mm": [
+            -9.028472309769086,
+            1.964530645011564
+          ],
+          "pred_delta_mm": [
+            -5.8388840268886435,
+            2.6029665008713456
+          ],
+          "name": "nov30-middle-real",
+          "parameters": [
+            0.08,
+            0.0003,
+            0.00045,
+            0.002,
+            0.35,
+            0.0
+          ],
+          "before_rmse_mm": 0.0719904791942706,
+          "rmse_mm": 2.2105113925646496,
+          "end_supported": true,
+          "end_mm": [
+            4.17589449357684,
+            5.545763603574939
+          ],
+          "real_travel_mm": 9.239734460657226,
+          "pred_travel_mm": 6.3928085599456015
+        },
+        "nov30-middle-visual-real": {
+          "true_first_3mm_s": 0.7138289309805259,
+          "pred_first_3mm_s": 0.625838846899569,
+          "true_delta_mm": [
+            0.9980603343008738,
+            2.3574257378542143
+          ],
+          "pred_delta_mm": [
+            -5.118165635149217,
+            1.5443506740424455
+          ],
+          "name": "nov30-middle-visual-real",
+          "parameters": [
+            0.08,
+            0.0003,
+            0.00045,
+            0.002,
+            0.35,
+            0.0
+          ],
+          "before_rmse_mm": 0.09278826311997025,
+          "rmse_mm": 2.1141973737849793,
+          "end_supported": true,
+          "end_mm": [
+            4.99390170524,
+            4.211928376915123
+          ],
+          "real_travel_mm": 2.559996199294495,
+          "pred_travel_mm": 5.3460862762620796
+        },
+        "nov30-paired-hold-real": {
+          "true_first_3mm_s": 0.8968208669684827,
+          "pred_first_3mm_s": 0.8968208669684827,
+          "true_delta_mm": [
+            -26.97431266229566,
+            8.617219461926254
+          ],
+          "pred_delta_mm": [
+            -12.53032497472394,
+            9.536287256392301
+          ],
+          "name": "nov30-paired-hold-real",
+          "parameters": [
+            0.08,
+            0.0003,
+            0.00045,
+            0.002,
+            0.35,
+            0.0
+          ],
+          "before_rmse_mm": 0.32589963190097854,
+          "rmse_mm": 5.400283822823458,
+          "end_supported": true,
+          "end_mm": [
+            -3.9828076968320967,
+            7.079277224422286
+          ],
+          "real_travel_mm": 28.317309456554742,
+          "pred_travel_mm": 15.746422406649094
+        }
+      }
+    }
+  }
+}

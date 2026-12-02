@@ -1,0 +1,1948 @@
+{
+  "training": [
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.5270833333333567,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "goal": [
+        2076,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.4083333333333508,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "goal": [
+        2076,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.5270833333333567,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "goal": [
+        2076,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.4083333333333508,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "goal": [
+        2076,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.5270833333333567,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "goal": [
+        2076,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.4083333333333508,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "goal": [
+        2076,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.5270833333333567,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "goal": [
+        2076,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.4083333333333508,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "goal": [
+        2076,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.5270833333333567,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "goal": [
+        2076,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.4083333333333508,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2348
+      ],
+      "goal": [
+        2076,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.381250000000016,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2354
+      ],
+      "goal": [
+        2076,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.300000000000012,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2083,
+        2354
+      ],
+      "goal": [
+        2076,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2080,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2080,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2080,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2080,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2080,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2080,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2080,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2080,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2080,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2080,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.6104166666666941,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2354
+      ],
+      "goal": [
+        2080,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.533333333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2354
+      ],
+      "goal": [
+        2080,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2085,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2085,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2085,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2085,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2085,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2085,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2085,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2085,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2085,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2085,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.6104166666666941,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2354
+      ],
+      "goal": [
+        2085,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.533333333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2354
+      ],
+      "goal": [
+        2085,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2090,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2090,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2090,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2090,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2090,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2090,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2090,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2090,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2090,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2090,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.6104166666666941,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2354
+      ],
+      "goal": [
+        2090,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.533333333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2354
+      ],
+      "goal": [
+        2090,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2093,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2093,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2093,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2093,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2093,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2093,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2093,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2093,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2093,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2093,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.6104166666666941,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2354
+      ],
+      "goal": [
+        2093,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.533333333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2354
+      ],
+      "goal": [
+        2093,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2096,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2096,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2096,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2096,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2096,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2096,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2096,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2096,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.1625000000000374,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2096,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.943750000000044,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2348
+      ],
+      "goal": [
+        2096,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.6104166666666941,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2354
+      ],
+      "goal": [
+        2096,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.533333333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2089,
+        2354
+      ],
+      "goal": [
+        2096,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.402083333333357,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.7062500000000322,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2354
+      ],
+      "goal": [
+        2101,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.66250000000003,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2354
+      ],
+      "goal": [
+        2101,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.9333333333333769,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2348
+      ],
+      "goal": [
+        2106,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.9937500000000465,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2348
+      ],
+      "goal": [
+        2106,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.9333333333333769,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2348
+      ],
+      "goal": [
+        2106,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.9937500000000465,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2348
+      ],
+      "goal": [
+        2106,
+        2319
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.9333333333333769,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2348
+      ],
+      "goal": [
+        2106,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.9937500000000465,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2348
+      ],
+      "goal": [
+        2106,
+        2325
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.9333333333333769,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2348
+      ],
+      "goal": [
+        2106,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.9937500000000465,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2348
+      ],
+      "goal": [
+        2106,
+        2335
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.9333333333333769,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2348
+      ],
+      "goal": [
+        2106,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.9937500000000465,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2348
+      ],
+      "goal": [
+        2106,
+        2345
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.6270833333333616,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2354
+      ],
+      "goal": [
+        2106,
+        2354
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 159,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 1.6500000000000294,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2100,
+        2354
+      ],
+      "goal": [
+        2106,
+        2354
+      ]
+    }
+  ],
+  "selected": [
+    2101,
+    2314
+  ],
+  "validation": [
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 1,
+      "policy": "target",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 0.0,
+      "delay": 2,
+      "policy": "target",
+      "time_s": 2.4041666666666903,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 0,
+      "policy": "target",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 1,
+      "policy": "target",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2314
+      ]
+    },
+    {
+      "name": "nov30-lifted-pulse-real",
+      "radius": 3.0,
+      "model": 114,
+      "spin": 1.0,
+      "delay": 2,
+      "policy": "target",
+      "time_s": 2.331250000000028,
+      "held": false,
+      "stop": "position",
+      "last_encoder": [
+        2094,
+        2348
+      ],
+      "goal": [
+        2101,
+        2314
+      ]
+    }
+  ]
+}
