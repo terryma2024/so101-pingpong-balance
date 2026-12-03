@@ -1,0 +1,626 @@
+{
+  "g2-082": {
+    "1": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 12.837835896116328,
+        "cpu_s": 1.0916666666666683,
+        "gpu_s": 1.0666666666666667,
+        "both_in_window": false
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 12.443898751978814,
+        "cpu_s": 1.1104166666666693,
+        "gpu_s": 1.0875,
+        "both_in_window": false
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 12.966323874726665,
+        "cpu_s": 1.089583333333335,
+        "gpu_s": 1.0666666666666667,
+        "both_in_window": false
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 12.402494050069855,
+        "cpu_s": 1.1104166666666693,
+        "gpu_s": 1.0875,
+        "both_in_window": false
+      }
+    ],
+    "2": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 5.625359331021012,
+        "cpu_s": 0.9020833333333308,
+        "gpu_s": 0.88125,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 4.130018996463032,
+        "cpu_s": 0.852083333333331,
+        "gpu_s": 0.8354166666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 3.971866088343726,
+        "cpu_s": 0.8416666666666643,
+        "gpu_s": 0.8270833333333333,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 5.3228758129466005,
+        "cpu_s": 0.9020833333333308,
+        "gpu_s": 0.88125,
+        "both_in_window": true
+      }
+    ]
+  },
+  "g2-037": {
+    "1": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 10.874986713609493,
+        "cpu_s": 1.1145833333333361,
+        "gpu_s": 1.08125,
+        "both_in_window": false
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 10.328425519094894,
+        "cpu_s": 1.133333333333337,
+        "gpu_s": 1.1020833333333333,
+        "both_in_window": false
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 10.927593645527109,
+        "cpu_s": 1.118750000000003,
+        "gpu_s": 1.08125,
+        "both_in_window": false
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 10.245320442218965,
+        "cpu_s": 1.137500000000004,
+        "gpu_s": 1.1,
+        "both_in_window": false
+      }
+    ],
+    "2": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 7.495734284348416,
+        "cpu_s": 0.852083333333331,
+        "gpu_s": 0.8375,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 6.766355918227485,
+        "cpu_s": 0.8208333333333311,
+        "gpu_s": 0.8083333333333333,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 6.759322383690656,
+        "cpu_s": 0.8062499999999978,
+        "gpu_s": 0.79375,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 7.324961659533576,
+        "cpu_s": 0.8562499999999976,
+        "gpu_s": 0.8458333333333333,
+        "both_in_window": true
+      }
+    ]
+  },
+  "g1-070": {
+    "1": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 16.450736069475873,
+        "cpu_s": 1.0625000000000002,
+        "gpu_s": 1.0416666666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 16.40333822334115,
+        "cpu_s": 1.0812500000000012,
+        "gpu_s": 1.0583333333333333,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 16.856335935122736,
+        "cpu_s": 1.0604166666666668,
+        "gpu_s": 1.0354166666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 16.105564196599587,
+        "cpu_s": 1.0833333333333346,
+        "gpu_s": 1.0604166666666666,
+        "both_in_window": true
+      }
+    ],
+    "2": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 4.5355078986610335,
+        "cpu_s": 0.8416666666666643,
+        "gpu_s": 0.8145833333333333,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 3.5783566962521642,
+        "cpu_s": 0.8020833333333311,
+        "gpu_s": 0.7833333333333333,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 3.50063026864019,
+        "cpu_s": 0.7937499999999978,
+        "gpu_s": 0.7729166666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 4.393531144740862,
+        "cpu_s": 0.839583333333331,
+        "gpu_s": 0.81875,
+        "both_in_window": true
+      }
+    ]
+  },
+  "g2-025": {
+    "1": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 15.623384594944978,
+        "cpu_s": 1.05625,
+        "gpu_s": 1.025,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 14.969224107040347,
+        "cpu_s": 1.066666666666667,
+        "gpu_s": 1.0416666666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 15.837608074991255,
+        "cpu_s": 1.0499999999999996,
+        "gpu_s": 1.025,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 14.852164470882693,
+        "cpu_s": 1.066666666666667,
+        "gpu_s": 1.04375,
+        "both_in_window": true
+      }
+    ],
+    "2": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 7.603303868416395,
+        "cpu_s": 0.8874999999999975,
+        "gpu_s": 0.86875,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 6.961051559271255,
+        "cpu_s": 0.8437499999999977,
+        "gpu_s": 0.8333333333333334,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 6.946704531014535,
+        "cpu_s": 0.833333333333331,
+        "gpu_s": 0.8208333333333333,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 7.371976931382231,
+        "cpu_s": 0.8791666666666642,
+        "gpu_s": 0.8666666666666667,
+        "both_in_window": true
+      }
+    ]
+  },
+  "g1-054": {
+    "1": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 15.77361139607088,
+        "cpu_s": 1.0750000000000008,
+        "gpu_s": 1.0458333333333334,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 15.941114542750244,
+        "cpu_s": 1.089583333333335,
+        "gpu_s": 1.0604166666666666,
+        "both_in_window": false
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 16.264320542676252,
+        "cpu_s": 1.0750000000000008,
+        "gpu_s": 1.0520833333333333,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 14.969935777786596,
+        "cpu_s": 1.0916666666666683,
+        "gpu_s": 1.0625,
+        "both_in_window": false
+      }
+    ],
+    "2": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 5.51046328419681,
+        "cpu_s": 0.8666666666666643,
+        "gpu_s": 0.8520833333333333,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 4.683365609958948,
+        "cpu_s": 0.8249999999999977,
+        "gpu_s": 0.8125,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 4.626855212957809,
+        "cpu_s": 0.8145833333333311,
+        "gpu_s": 0.8020833333333334,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 5.446322468001768,
+        "cpu_s": 0.8687499999999976,
+        "gpu_s": 0.8479166666666667,
+        "both_in_window": true
+      }
+    ]
+  },
+  "g2-030": {
+    "1": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 17.116782761104098,
+        "cpu_s": 1.0604166666666668,
+        "gpu_s": 1.0375,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 16.652863923787166,
+        "cpu_s": 1.0791666666666677,
+        "gpu_s": 1.0541666666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 17.271528488347833,
+        "cpu_s": 1.0604166666666668,
+        "gpu_s": 1.0333333333333332,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 16.528624153400173,
+        "cpu_s": 1.0770833333333343,
+        "gpu_s": 1.05625,
+        "both_in_window": true
+      }
+    ],
+    "2": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 5.899178937087485,
+        "cpu_s": 0.8687499999999976,
+        "gpu_s": 0.84375,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 5.217875070752589,
+        "cpu_s": 0.833333333333331,
+        "gpu_s": 0.8166666666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 5.173203953788459,
+        "cpu_s": 0.8229166666666644,
+        "gpu_s": 0.8104166666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 5.754161295105173,
+        "cpu_s": 0.8708333333333309,
+        "gpu_s": 0.85,
+        "both_in_window": true
+      }
+    ]
+  },
+  "g1-060": {
+    "1": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 11.04313565029666,
+        "cpu_s": 1.1291666666666702,
+        "gpu_s": 1.10625,
+        "both_in_window": false
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 10.266332724236833,
+        "cpu_s": 1.1583333333333383,
+        "gpu_s": 1.1229166666666666,
+        "both_in_window": false
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 11.07210356192432,
+        "cpu_s": 1.1291666666666702,
+        "gpu_s": 1.09375,
+        "both_in_window": false
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 10.261406426524756,
+        "cpu_s": 1.1500000000000046,
+        "gpu_s": 1.1229166666666666,
+        "both_in_window": false
+      }
+    ],
+    "2": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 4.796397215499901,
+        "cpu_s": 0.8041666666666645,
+        "gpu_s": 0.7854166666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 4.732127616506261,
+        "cpu_s": 0.7770833333333312,
+        "gpu_s": 0.7541666666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 4.921767017107421,
+        "cpu_s": 0.7729166666666646,
+        "gpu_s": 0.7541666666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 4.9805534146810455,
+        "cpu_s": 0.8062499999999978,
+        "gpu_s": 0.7958333333333333,
+        "both_in_window": true
+      }
+    ]
+  },
+  "g2-074": {
+    "1": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 17.82625956569061,
+        "cpu_s": 1.0062499999999974,
+        "gpu_s": 0.9854166666666666,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 17.232925931885234,
+        "cpu_s": 1.0291666666666652,
+        "gpu_s": 1.0020833333333332,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 18.022428218855875,
+        "cpu_s": 1.0104166666666643,
+        "gpu_s": 0.9895833333333334,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 17.045260640437256,
+        "cpu_s": 1.0249999999999984,
+        "gpu_s": 1.0020833333333332,
+        "both_in_window": true
+      }
+    ],
+    "2": [
+      {
+        "mu": 0.04,
+        "spin": 0,
+        "reserved": false,
+        "rmse": 5.591562872240532,
+        "cpu_s": 0.8374999999999977,
+        "gpu_s": 0.8145833333333333,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 1,
+        "reserved": false,
+        "rmse": 5.036537004659635,
+        "cpu_s": 0.8104166666666645,
+        "gpu_s": 0.7875,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.04,
+        "spin": 1,
+        "reserved": true,
+        "rmse": 4.97144857886805,
+        "cpu_s": 0.7979166666666645,
+        "gpu_s": 0.7791666666666667,
+        "both_in_window": true
+      },
+      {
+        "mu": 0.06,
+        "spin": 0,
+        "reserved": true,
+        "rmse": 5.390943764587446,
+        "cpu_s": 0.839583333333331,
+        "gpu_s": 0.8312499999999999,
+        "both_in_window": true
+      }
+    ]
+  }
+}

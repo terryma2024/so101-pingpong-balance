@@ -41,7 +41,11 @@ def archived(out, workers, pol, filename, *, case_ids=None):
     for row in entries:
         for name, cfg in pol:
             recipe = row["recipe"].copy()
-            for key in ("empty_pitch_ready_gap", "empty_release_roll"):
+            for key in (
+                "empty_pitch_ready_gap",
+                "empty_release_roll",
+                "empty_release_pitch",
+            ):
                 if key in cfg:
                     recipe[key] = cfg[key]
             tasks.append((row["case"], recipe, name))

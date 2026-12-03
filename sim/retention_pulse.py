@@ -69,14 +69,27 @@ class PulseEnv(RetentionEnv):
             or "empty_pitch_waypoint" in options
             or "empty_pitch_ready_gap" in options
             or options.get("empty_stepped_pitch")
+            or "empty_pitch_lift_offset" in options
             or shift_lift
         ):
             from sim.retention_preposition import prepare_release
 
+            empty_delay = options.get("empty_pitch_delay_ticks", delay)
+            if not isinstance(empty_delay, (int, np.integer)) or empty_delay not in (
+                0,
+                1,
+                2,
+            ):
+                raise ValueError("invalid empty pitch lag")
+            if empty_delay != delay:
+                self.pitch_queue = deque([int(self.goal[1])] * empty_delay)
             self.preparation = prepare_release(
                 self,
                 options.get(
-                    "empty_wrist_directions", (0, -1) if shift_lift else (0, 0)
+                    "empty_wrist_directions",
+                    (0, -1)
+                    if shift_lift or "empty_pitch_lift_offset" in options
+                    else (0, 0),
                 ),
                 LOADED_PULSE,
                 options.get("empty_pitch_fit"),
@@ -87,7 +100,10 @@ class PulseEnv(RetentionEnv):
                 options.get("empty_stepped_pitch", False),
                 options.get("empty_pitch_waypoint"),
                 options.get("empty_pitch_ready_gap"),
+                options.get("empty_pitch_lift_offset"),
             )
+            if empty_delay != delay:
+                self.pitch_queue = deque([int(self.goal[1])] * delay)
             info["preparation"] = self.preparation
         return self.obs(), info
 

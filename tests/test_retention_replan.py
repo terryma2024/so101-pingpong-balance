@@ -5,6 +5,7 @@ import numpy as np
 from sim.retention_replan import (
     FEATURES,
     PositionOpening,
+    PreparedReturnGate,
     ReleaseDisplacement,
     VisualReplan,
 )
@@ -108,3 +109,22 @@ class ReplanTest(unittest.TestCase):
             self.assertEqual(
                 ctrl.apply(tick, self.state(age, x), [1, -1]), [1, expected]
             )
+
+    def test_prepared_return_gate_uses_motion_and_recovers_original_target(self):
+        cfg = {"axes": ["return", "free"], "threshold_mm": 0, "lead_s": 0.25}
+        obs = self.state(0.05, -3)
+        obs[11] = 8 / 3
+        obs[5] = -8 / 12
+        g = PreparedReturnGate(cfg)
+        self.assertEqual(g.apply(0, obs, [1, 1]), [0, 1])
+        obs[2] = -0.2
+        obs[6] = 2 / 32
+        self.assertEqual(g.apply(1, obs, [1, 1]), [1, 1])
+        obs[2] = 0.2
+        self.assertEqual(g.apply(2, obs, [1, 1]), [-1, 1])
+        for v, pitch, travel in [(0, 0, -8), (4, 8, -8), (0, 8, -2)]:
+            first = self.state(0.05, -3, velocity=v)
+            first[[11, 5]] = [pitch / 3, travel / 12]
+            fresh = PreparedReturnGate(cfg)
+            self.assertEqual(fresh.apply(0, first, [1, 1]), [1, 1])
+            self.assertEqual(fresh.apply(1, obs, [1, 1]), [1, 1])

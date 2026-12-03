@@ -89,6 +89,45 @@ class PositionOpening:
         return ordinary
 
 
+class PreparedReturnGate:
+    """Recover the prepared wrist targets until the camera sees a return toward the handle or left."""
+
+    def __init__(self, config):
+        self.axes = tuple(config["axes"])
+        self.threshold = float(config["threshold_mm"])
+        self.lead = float(config["lead_s"])
+        if (
+            len(self.axes) != 2
+            or any(mode not in ("free", "hold", "return") for mode in self.axes)
+            or not -40 < self.threshold < 40
+            or not 0 <= self.lead <= 1
+        ):
+            raise ValueError("invalid prepared return feedback")
+        self.goals = None
+
+    def apply(self, tick, obs, action):
+        if obs[9] <= 0 or not 0 <= obs[8] <= 0.2:
+            return action
+        relative_goal = np.rint(obs[6:8] * 32)
+        if (
+            tick == 0
+            and not np.any(obs[2:4])
+            and 2344 + round(obs[11] * 3) >= 2351
+            and round(obs[5] * 12) <= -4
+        ):
+            self.goals = relative_goal.copy()
+        if self.goals is not None:
+            velocity = obs[2:4] * 80
+            projection = obs[:2] * 40 + (self.lead + obs[8]) * velocity
+            for axis, mode in enumerate(self.axes):
+                returning = velocity[axis] < 0 and projection[axis] <= self.threshold
+                if mode == "hold" or (mode == "return" and not returning):
+                    action[axis] = (
+                        np.clip(self.goals[axis] - relative_goal[axis], -2, 2) / 2
+                    )
+        return action
+
+
 class VisualReplan:
     def __init__(self, config):
         self.start, self.period, self.end = config["ticks"]

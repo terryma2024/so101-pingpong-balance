@@ -277,6 +277,55 @@ class EmptyWristPreparationTest(unittest.TestCase):
                 ),
             )
 
+    def test_partial_empty_lift_replays_bounded_steps_and_restores_loaded_lag(self):
+        e = self.env
+        opt = dict(
+            self.options,
+            group="warp",
+            start_counts=[2103, 2352],
+            hold_counts=[2097, 2352],
+            empty_release_pitch=2319,
+            empty_pitch_fit=[3, 32, 0, 30, 0.4],
+            empty_pitch_delay_ticks=1,
+        )
+        e.reset(seed=1, options=dict(opt, empty_wrist_directions=[0, 0]))
+        local = self.ball_state()
+        targets = []
+        command = e._command_wrist
+
+        def record(action):
+            step = command(action)
+            targets.append(e.goal[1])
+            return step
+
+        e._command_wrist = record
+        e.reset(seed=1, options=dict(opt, empty_pitch_lift_offset=3))
+        self.assertEqual(min(targets), min(LOADED_PULSE) + 3)
+        self.assertLessEqual(max(abs(np.diff(targets))), 2)
+        np.testing.assert_array_equal(np.rint(e.enc), [2103, 2340])
+        np.testing.assert_allclose(self.ball_state(), local, atol=2e-12, rtol=0)
+        self.assertEqual(list(e.pitch_queue), [2319, 2319])
+        with self.assertRaisesRegex(ValueError, "pre-release wrist protection"):
+            e.reset(seed=1, options=dict(opt, empty_pitch_lift_offset=0))
+        for offset in (-1, 9, 2.5):
+            with self.assertRaisesRegex(ValueError, "invalid shifted empty lift"):
+                e.reset(seed=1, options=dict(opt, empty_pitch_lift_offset=offset))
+
+    def test_recorded_settled_hold_only_adjusts_inconsistent_threshold(self):
+        opt = dict(
+            self.options,
+            group="warp",
+            start_counts=[2103, 2316],
+            hold_counts=[2097, 2318],
+        )
+        e = self.env
+        e.reset(seed=1, options=dict(opt, settled_hold=True))
+        self.assertEqual(e.pars[0, 1], 3)
+        e.step([0, 0])
+        np.testing.assert_array_equal(e.enc, e.start)
+        e.reset(seed=1, options=opt)
+        self.assertEqual(e.pars[0, 1], 2)
+
     def test_alternative_empty_fit_preserves_the_loaded_parameters(self):
         e = self.env
         e.reset(seed=42, options=self.options)

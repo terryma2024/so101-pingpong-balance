@@ -1,0 +1,1590 @@
+{
+  "1": {
+    "parent-0,0,0": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.36941471298924766,
+      "rmse_mm": 24.023272776947646,
+      "score_mm": 60.77821339168162
+    },
+    "parent-0,1,-1": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.4449355463225832,
+      "rmse_mm": 15.080667151300625,
+      "score_mm": 59.34955793299171
+    },
+    "parent-1,1,-1": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.2259251296559106,
+      "rmse_mm": 15.858290653834445,
+      "score_mm": 38.33672595134996
+    },
+    "local-00": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.1267063796559165,
+      "rmse_mm": 28.493571514036134,
+      "score_mm": 140.59529518225526
+    },
+    "local-01": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 21.06660739591487,
+      "score_mm": 161.90271290949548
+    },
+    "local-02": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.16655012965590926,
+      "rmse_mm": 18.63356843621099,
+      "score_mm": 35.20448429211889
+    },
+    "local-03": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 31.705395193150615,
+      "score_mm": 172.54150070673123
+    },
+    "local-04": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 29.49362956158256,
+      "score_mm": 170.32973507516317
+    },
+    "local-05": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.1313938796559082,
+      "rmse_mm": 14.276813340177576,
+      "score_mm": 27.349855842501988
+    },
+    "local-06": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.16186262965590997,
+      "rmse_mm": 36.53597465387448,
+      "score_mm": 52.64050739597133
+    },
+    "local-07": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 38.84866091439479,
+      "score_mm": 179.6847664279754
+    },
+    "local-08": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 33.29075673830775,
+      "score_mm": 33.29075673830775
+    },
+    "local-09": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 32.43160856640619,
+      "score_mm": 173.2677140799868
+    },
+    "local-10": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.22826887965591072,
+      "rmse_mm": 14.604836301905898,
+      "score_mm": 37.31646315632699
+    },
+    "local-11": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.08972721298924063,
+      "rmse_mm": 17.64894272259392,
+      "score_mm": 26.5763575465972
+    },
+    "local-12": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 32.83318666121255,
+      "score_mm": 173.66929217479316
+    },
+    "local-13": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.1491022129892494,
+      "rmse_mm": 18.708657127039174,
+      "score_mm": 133.03865567235584
+    },
+    "local-14": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.10066471298924073,
+      "rmse_mm": 16.59417064727622,
+      "score_mm": 26.609812736838784
+    },
+    "local-15": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 38.88918157659462,
+      "score_mm": 179.72528709017524
+    },
+    "local-16": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 22.537598002651265,
+      "score_mm": 163.37370351623187
+    },
+    "local-17": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 4,
+      "distance_s": 0.0017937824139763747,
+      "rmse_mm": 30.809973518939685,
+      "score_mm": 30.98844601552207
+    },
+    "local-18": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.2058730463225787,
+      "rmse_mm": 36.38629074429643,
+      "score_mm": 56.86964272162009
+    },
+    "local-19": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 30.59084957160588,
+      "score_mm": 171.42695508518648
+    },
+    "local-20": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.2129042963225705,
+      "rmse_mm": 25.695624097769198,
+      "score_mm": 146.37361502551374
+    },
+    "local-21": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 28.826942839620617,
+      "score_mm": 28.826942839620617
+    },
+    "local-22": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 4,
+      "distance_s": 0.012181314827953177,
+      "rmse_mm": 20.866817030131173,
+      "score_mm": 22.0787977319497
+    },
+    "local-23": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 36.178558346139695,
+      "score_mm": 36.178558346139695
+    },
+    "local-24": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.5696751296559196,
+      "rmse_mm": 25.373929461831985,
+      "score_mm": 82.053793105497
+    },
+    "local-25": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.1519667963225754,
+      "rmse_mm": 18.177913886504374,
+      "score_mm": 33.29786005499985
+    },
+    "local-26": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.10405012965590732,
+      "rmse_mm": 26.00957346014299,
+      "score_mm": 36.36204779856913
+    },
+    "local-27": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 34.168487536775714,
+      "score_mm": 175.00459305035633
+    },
+    "local-28": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.11212304632257447,
+      "rmse_mm": 20.49712521887743,
+      "score_mm": 31.65281491997832
+    },
+    "local-29": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 15.853036758263027,
+      "score_mm": 156.68914227184362
+    },
+    "local-30": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 38.75030542687992,
+      "score_mm": 179.58641094046052
+    },
+    "local-31": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 30.379673869261197,
+      "score_mm": 171.2157793828418
+    },
+    "local-32": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.359518879655914,
+      "rmse_mm": 20.82429620956988,
+      "score_mm": 56.59465025070258
+    },
+    "local-33": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.24102929632257805,
+      "rmse_mm": 25.67444696319168,
+      "score_mm": 49.65567229409865
+    },
+    "local-34": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.16576887965590936,
+      "rmse_mm": 28.967649290860656,
+      "score_mm": 45.46083462780004
+    },
+    "local-35": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 31.175110525902035,
+      "score_mm": 172.01121603948263
+    },
+    "local-36": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.2629042963225785,
+      "rmse_mm": 28.1661139701848,
+      "score_mm": 54.32379383221036
+    },
+    "local-37": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.17306054632257595,
+      "rmse_mm": 19.918032662586864,
+      "score_mm": 37.13670284323243
+    },
+    "local-38": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.7509251296559254,
+      "rmse_mm": 18.91865159007633,
+      "score_mm": 93.63199563443845
+    },
+    "local-39": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.9136855463225896,
+      "rmse_mm": 36.61691492369694,
+      "score_mm": 127.52411708650038
+    },
+    "local-40": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 28.48430926865685,
+      "score_mm": 169.32041478223746
+    },
+    "local-41": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.11290429632257445,
+      "rmse_mm": 19.656810672212554,
+      "score_mm": 30.890230892281963
+    },
+    "local-42": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 22.361198811690222,
+      "score_mm": 22.361198811690222
+    },
+    "local-43": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 36.355337771037725,
+      "score_mm": 177.19144328461834
+    },
+    "local-44": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.4683730463225836,
+      "rmse_mm": 17.335487726539185,
+      "score_mm": 63.93629407728589
+    },
+    "local-45": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 43.25446610313974,
+      "score_mm": 184.09057161672035
+    },
+    "local-46": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 36.234493360675835,
+      "score_mm": 177.07059887425643
+    },
+    "local-47": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.1582167963225705,
+      "rmse_mm": 18.01181203240211,
+      "score_mm": 133.24866663235028
+    },
+    "local-48": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.21889387965591048,
+      "rmse_mm": 20.807629788012598,
+      "score_mm": 42.58649041481142
+    },
+    "local-49": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 25.408844817736792,
+      "score_mm": 166.2449503313174
+    },
+    "local-50": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.05326887965590604,
+      "rmse_mm": 23.942183292857965,
+      "score_mm": 29.242173898330208
+    },
+    "local-51": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.1069147129892411,
+      "rmse_mm": 30.763119214971905,
+      "score_mm": 41.40060545628266
+    },
+    "local-52": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.06316471298923998,
+      "rmse_mm": 28.510923851257253,
+      "score_mm": 34.795501030330804
+    },
+    "local-53": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.1988417963225766,
+      "rmse_mm": 17.81862051864031,
+      "score_mm": 37.60239782524708
+    },
+    "local-54": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.8535292963225933,
+      "rmse_mm": 25.715412997733402,
+      "score_mm": 110.63736519996121
+    },
+    "local-55": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.07410221298924055,
+      "rmse_mm": 32.660762678843184,
+      "score_mm": 40.03356712347607
+    },
+    "local-56": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 21.873991329599416,
+      "score_mm": 21.873991329599416
+    },
+    "local-57": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 40.14730635892254,
+      "score_mm": 180.98341187250315
+    },
+    "local-58": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 32.18363967770377,
+      "score_mm": 173.0197451912844
+    },
+    "local-59": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 33.00740559853489,
+      "score_mm": 173.8435111121155
+    },
+    "local-60": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 26.302062672819286,
+      "score_mm": 167.1381681863999
+    },
+    "local-61": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.5014459629892518,
+      "rmse_mm": 14.697604704696557,
+      "score_mm": 64.58900302511074
+    },
+    "local-62": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.1501438796559087,
+      "rmse_mm": 19.605211683463732,
+      "score_mm": 34.54378664103266
+    },
+    "local-63": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.6256647129892545,
+      "rmse_mm": 27.890713793335156,
+      "score_mm": 90.14126462974423
+    },
+    "local-64": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 34.14320598530268,
+      "score_mm": 174.97931149888328
+    },
+    "local-65": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.27201887965591165,
+      "rmse_mm": 13.951720083088269,
+      "score_mm": 41.01625599974654
+    },
+    "local-66": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 35.174537412085186,
+      "score_mm": 176.0106429256658
+    },
+    "local-67": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 2,
+      "distance_s": 0.06058968057526423,
+      "rmse_mm": 32.54367130626818,
+      "score_mm": 38.57204546979089
+    },
+    "local-68": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 35.08315923986517,
+      "score_mm": 35.08315923986517
+    },
+    "local-69": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.26889387965590733,
+      "rmse_mm": 33.73170934463663,
+      "score_mm": 60.48532318542039
+    },
+    "local-70": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 22.279599798724444,
+      "score_mm": 163.11570531230504
+    },
+    "local-71": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 18.985262072846815,
+      "score_mm": 159.8213675864274
+    },
+    "local-72": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.0522272129892518,
+      "rmse_mm": 26.326787379417592,
+      "score_mm": 131.01820157263805
+    },
+    "local-73": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.397800129655904,
+      "rmse_mm": 22.512233754713655,
+      "score_mm": 161.58644750500784
+    },
+    "local-74": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.1532688796559088,
+      "rmse_mm": 22.31886233451229,
+      "score_mm": 37.56835936795531
+    },
+    "local-75": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 33.109858171001555,
+      "score_mm": 173.94596368458215
+    },
+    "local-76": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.2915501296559038,
+      "rmse_mm": 19.931517921985616,
+      "score_mm": 148.43438109256113
+    },
+    "local-77": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 23.61956169786759,
+      "score_mm": 164.4556672114482
+    },
+    "local-78": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 41.36017193633364,
+      "score_mm": 182.19627744991425
+    },
+    "local-79": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 28.751994080518614,
+      "score_mm": 169.58809959409922
+    },
+    "local-80": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.9027480463225819,
+      "rmse_mm": 40.85754627290056,
+      "score_mm": 130.67652117014396
+    },
+    "local-81": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 45.661752673280375,
+      "score_mm": 186.49785818686098
+    },
+    "local-82": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 21.249903155704718,
+      "score_mm": 162.08600866928532
+    },
+    "local-83": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 46.34071046993,
+      "score_mm": 187.1768159835106
+    },
+    "local-84": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.21290429632257704,
+      "rmse_mm": 25.133555537033494,
+      "score_mm": 46.31648218507367
+    },
+    "local-85": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.9129042963225917,
+      "rmse_mm": 19.20385419575963,
+      "score_mm": 110.03332583959478
+    },
+    "local-86": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.635560546322588,
+      "rmse_mm": 19.2853976674488,
+      "score_mm": 82.52053507745913
+    },
+    "local-87": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.1517063796559091,
+      "rmse_mm": 32.51473981963491,
+      "score_mm": 47.60877581514092
+    },
+    "local-88": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 30.205300461123002,
+      "score_mm": 171.0414059747036
+    },
+    "local-89": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.06889387965590657,
+      "rmse_mm": 19.155284411648672,
+      "score_mm": 26.00988539649136
+    },
+    "local-90": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 34.79430435640495,
+      "score_mm": 175.63040986998556
+    },
+    "local-91": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 34.63896938736152,
+      "score_mm": 175.47507490094213
+    },
+    "local-92": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.06733137965590641,
+      "rmse_mm": 25.48701761426509,
+      "score_mm": 32.18615756117072
+    },
+    "local-93": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 3,
+      "distance_s": 0.0732635902876343,
+      "rmse_mm": 28.770335353508454,
+      "score_mm": 36.0597009785386
+    },
+    "local-94": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 25.92820003850756,
+      "score_mm": 166.76430555208816
+    },
+    "local-95": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 41.756362503214525,
+      "score_mm": 182.59246801679512
+    }
+  },
+  "2": {
+    "parent-0,0,0": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 1,
+      "distance_s": 0.06250695590376013,
+      "rmse_mm": 9.420819253913894,
+      "score_mm": 18.44946823407415
+    },
+    "parent-0,1,-1": {
+      "joint_pass": 1,
+      "cpu_pass": 1,
+      "gpu_pass": 2,
+      "distance_s": 0.04055556374078077,
+      "rmse_mm": 7.604492682636561,
+      "score_mm": 13.462431913780563
+    },
+    "parent-1,1,-1": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 4,
+      "distance_s": 0.0011180588296452743,
+      "rmse_mm": 6.751868049933768,
+      "score_mm": 6.913363047827734
+    },
+    "local-00": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 4,
+      "distance_s": 0.00867014216297858,
+      "rmse_mm": 9.010979401927443,
+      "score_mm": 10.263314747103196
+    },
+    "local-01": {
+      "joint_pass": 1,
+      "cpu_pass": 1,
+      "gpu_pass": 2,
+      "distance_s": 0.050190980407447766,
+      "rmse_mm": 9.246896454368919,
+      "score_mm": 16.496597507906976
+    },
+    "local-02": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.16827431865191872,
+      "rmse_mm": 11.008825666587015,
+      "score_mm": 35.314756638861645
+    },
+    "local-03": {
+      "joint_pass": 3,
+      "cpu_pass": 3,
+      "gpu_pass": 4,
+      "distance_s": 3.8196081489305644e-05,
+      "rmse_mm": 10.305696443665918,
+      "score_mm": 10.311213573834847
+    },
+    "local-04": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 3.6929601762811335,
+      "score_mm": 3.6929601762811335
+    },
+    "local-05": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 5.719494661956563,
+      "score_mm": 5.719494661956563
+    },
+    "local-06": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 17.874595717321043,
+      "score_mm": 244.81352499328528
+    },
+    "local-07": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 3.128886057854014,
+      "score_mm": 3.128886057854014
+    },
+    "local-08": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 13.251174324644223,
+      "score_mm": 240.19010360060847
+    },
+    "local-09": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 3.7446427954645563,
+      "score_mm": 3.7446427954645563
+    },
+    "local-10": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 9.297638777473644,
+      "score_mm": 9.297638777473644
+    },
+    "local-11": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5310347353185838,
+      "rmse_mm": 14.417211324168216,
+      "score_mm": 235.56340220422229
+    },
+    "local-12": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.1680139019852523,
+      "rmse_mm": 14.31354803803983,
+      "score_mm": 38.58186382592547
+    },
+    "local-13": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 6.154853324478786,
+      "score_mm": 6.154853324478786
+    },
+    "local-14": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.0677534853185831,
+      "rmse_mm": 8.441378471851293,
+      "score_mm": 18.227848269961072
+    },
+    "local-15": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.907597235318587,
+      "rmse_mm": 17.080114479150478,
+      "score_mm": 148.17555393187374
+    },
+    "local-16": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 2,
+      "distance_s": 0.022809034325957822,
+      "rmse_mm": 8.096967697139146,
+      "score_mm": 11.391557259660319
+    },
+    "local-17": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.065409735318591,
+      "rmse_mm": 11.78793212129964,
+      "score_mm": 165.67817331377398
+    },
+    "local-18": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 16.388550794641553,
+      "score_mm": 243.32748007060582
+    },
+    "local-19": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 7.563716177786435,
+      "score_mm": 7.563716177786435
+    },
+    "local-20": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 6.669380354302799,
+      "score_mm": 6.669380354302799
+    },
+    "local-21": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 7.468046635233155,
+      "score_mm": 234.4069759111974
+    },
+    "local-22": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.3297326519852504,
+      "rmse_mm": 10.763654023687362,
+      "score_mm": 202.83330737102332
+    },
+    "local-23": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 14.024641716181769,
+      "score_mm": 240.96357099214603
+    },
+    "local-24": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 2,
+      "distance_s": 0.015517367659291167,
+      "rmse_mm": 8.627656430045826,
+      "score_mm": 10.869020829674238
+    },
+    "local-25": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.2328576519852538,
+      "rmse_mm": 9.214637130967395,
+      "score_mm": 42.84913383172104
+    },
+    "local-26": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.0940555686519169,
+      "rmse_mm": 10.158030361723432,
+      "score_mm": 23.74363378312503
+    },
+    "local-27": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 2.852016842883603,
+      "score_mm": 2.852016842883603
+    },
+    "local-28": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.37270140198525814,
+      "rmse_mm": 8.04291000443444,
+      "score_mm": 61.87676072209635
+    },
+    "local-29": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.11436806865191743,
+      "rmse_mm": 9.647584159514565,
+      "score_mm": 26.167171963260365
+    },
+    "local-30": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 9.778801415161514,
+      "score_mm": 9.778801415161514
+    },
+    "local-31": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 23.60154133775131,
+      "score_mm": 250.54047061371557
+    },
+    "local-32": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 5.541658411428214,
+      "score_mm": 5.541658411428214
+    },
+    "local-33": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.07921181865191669,
+      "rmse_mm": 9.577938272931082,
+      "score_mm": 21.019476184158094
+    },
+    "local-34": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 11.588355791136529,
+      "score_mm": 238.5272850671008
+    },
+    "local-35": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 6.276115970705025,
+      "score_mm": 6.276115970705025
+    },
+    "local-36": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.2661909853185882,
+      "rmse_mm": 11.627736197870954,
+      "score_mm": 50.07697650042024
+    },
+    "local-37": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.3479618186519238,
+      "rmse_mm": 10.683762864125317,
+      "score_mm": 60.94417106482949
+    },
+    "local-38": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 5.3814155986283865,
+      "score_mm": 5.3814155986283865
+    },
+    "local-39": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.1391076519852512,
+      "rmse_mm": 14.677060167379171,
+      "score_mm": 34.77009048808263
+    },
+    "local-40": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 6.424694517422984,
+      "score_mm": 6.424694517422984
+    },
+    "local-41": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 2,
+      "distance_s": 0.015777784325957833,
+      "rmse_mm": 7.195188014323251,
+      "score_mm": 9.47416759834069
+    },
+    "local-42": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.9318159853185934,
+      "rmse_mm": 7.554526866558826,
+      "score_mm": 142.14817846746254
+    },
+    "local-43": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 3.0086454472755486,
+      "score_mm": 3.0086454472755486
+    },
+    "local-44": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 4.580520122359125,
+      "score_mm": 4.580520122359125
+    },
+    "local-45": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 27.642337962308943,
+      "score_mm": 254.5812672382732
+    },
+    "local-46": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 10.8616094421747,
+      "score_mm": 10.8616094421747
+    },
+    "local-47": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 10.706129222515827,
+      "score_mm": 10.706129222515827
+    },
+    "local-48": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 4,
+      "distance_s": 0.0008576421629786085,
+      "rmse_mm": 4.861006632124767,
+      "score_mm": 4.984886445629706
+    },
+    "local-49": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 5.107996427266686,
+      "score_mm": 5.107996427266686
+    },
+    "local-50": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.06723265198524975,
+      "rmse_mm": 8.599585818876843,
+      "score_mm": 18.310825248208566
+    },
+    "local-51": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 14.50847952772289,
+      "score_mm": 241.44740880368715
+    },
+    "local-52": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 13.75599631349076,
+      "score_mm": 240.694925589455
+    },
+    "local-53": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 4,
+      "distance_s": 0.004763892162978595,
+      "rmse_mm": 7.216322496276795,
+      "score_mm": 7.904430075617141
+    },
+    "local-54": {
+      "joint_pass": 1,
+      "cpu_pass": 1,
+      "gpu_pass": 2,
+      "distance_s": 0.022586813740780462,
+      "rmse_mm": 7.793002496873996,
+      "score_mm": 11.05549400517507
+    },
+    "local-55": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 17.91784239448992,
+      "score_mm": 244.85677167045418
+    },
+    "local-56": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.20707640198525318,
+      "rmse_mm": 8.4809027267937,
+      "score_mm": 38.39149617303355
+    },
+    "local-57": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 10.899960625227193,
+      "score_mm": 10.899960625227193
+    },
+    "local-58": {
+      "joint_pass": 3,
+      "cpu_pass": 3,
+      "gpu_pass": 3,
+      "distance_s": 0.020909725496312467,
+      "rmse_mm": 12.272692743547838,
+      "score_mm": 15.292941755007952
+    },
+    "local-59": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 4.938183229826156,
+      "score_mm": 4.938183229826156
+    },
+    "local-60": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 7.117888376683863,
+      "score_mm": 7.117888376683863
+    },
+    "local-61": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.17218056865191902,
+      "rmse_mm": 10.352748893936077,
+      "score_mm": 35.22290763204616
+    },
+    "local-62": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 4,
+      "distance_s": 0.0016388921629786057,
+      "rmse_mm": 6.902452275935984,
+      "score_mm": 7.139177642608004
+    },
+    "local-63": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 4,
+      "distance_s": 0.0037222254963119317,
+      "rmse_mm": 7.943553873952738,
+      "score_mm": 8.481200715736975
+    },
+    "local-64": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 2.6088738318181175,
+      "score_mm": 2.6088738318181175
+    },
+    "local-65": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 5.340200859398002,
+      "score_mm": 5.340200859398002
+    },
+    "local-66": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 4,
+      "distance_s": 0.0021597254963119372,
+      "rmse_mm": 12.062565359128625,
+      "score_mm": 12.3745210945787
+    },
+    "local-67": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 18.078628514464206,
+      "score_mm": 245.01755779042847
+    },
+    "local-68": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 10.560193820494842,
+      "score_mm": 237.4991230964591
+    },
+    "local-69": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 14.37198728822424,
+      "score_mm": 241.3109165641885
+    },
+    "local-70": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 15.28502917086739,
+      "score_mm": 242.22395844683166
+    },
+    "local-71": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 10.706933775790866,
+      "score_mm": 10.706933775790866
+    },
+    "local-72": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.09379515198525039,
+      "rmse_mm": 11.470982192390236,
+      "score_mm": 25.01897042940283
+    },
+    "local-73": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 5.422050581637509,
+      "score_mm": 5.422050581637509
+    },
+    "local-74": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 1,
+      "distance_s": 0.06641320590376018,
+      "rmse_mm": 10.025468168594912,
+      "score_mm": 19.618344914590587
+    },
+    "local-75": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 3.758144063244165,
+      "score_mm": 3.758144063244165
+    },
+    "local-76": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 7.221556233230755,
+      "score_mm": 7.221556233230755
+    },
+    "local-77": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 8.936200314502926,
+      "score_mm": 8.936200314502926
+    },
+    "local-78": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 19.677798863120856,
+      "score_mm": 246.61672813908513
+    },
+    "local-79": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 4.1043740651102425,
+      "score_mm": 4.1043740651102425
+    },
+    "local-80": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.3352014019852505,
+      "rmse_mm": 18.14485686881755,
+      "score_mm": 211.00442908832312
+    },
+    "local-81": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 6.644934584873127,
+      "score_mm": 6.644934584873127
+    },
+    "local-82": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 8.559489630432674,
+      "score_mm": 8.559489630432674
+    },
+    "local-83": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 27.41843685422112,
+      "score_mm": 254.35736613018537
+    },
+    "local-84": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.26462848531858796,
+      "rmse_mm": 11.002444776447405,
+      "score_mm": 49.22599397266249
+    },
+    "local-85": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 5.5514001689274615,
+      "score_mm": 5.5514001689274615
+    },
+    "local-86": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 4.926360278574794,
+      "score_mm": 4.926360278574794
+    },
+    "local-87": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.45629515198526094,
+      "rmse_mm": 11.133395252582394,
+      "score_mm": 77.04172015912245
+    },
+    "local-88": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 6.19069568063878,
+      "score_mm": 6.19069568063878
+    },
+    "local-89": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 2.9505673628607814,
+      "score_mm": 2.9505673628607814
+    },
+    "local-90": {
+      "joint_pass": 2,
+      "cpu_pass": 2,
+      "gpu_pass": 2,
+      "distance_s": 0.007184034325957864,
+      "rmse_mm": 15.959383945061383,
+      "score_mm": 16.997062444240928
+    },
+    "local-91": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 2.8806540257310234,
+      "score_mm": 2.8806540257310234
+    },
+    "local-92": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.1253055686519269,
+      "rmse_mm": 12.607564528711888,
+      "score_mm": 175.14929813066288
+    },
+    "local-93": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.5711389019852504,
+      "rmse_mm": 14.465497463096344,
+      "score_mm": 241.4044267390606
+    },
+    "local-94": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 11.931402751633312,
+      "score_mm": 11.931402751633312
+    },
+    "local-95": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 4.262061616763328,
+      "score_mm": 4.262061616763328
+    }
+  }
+}

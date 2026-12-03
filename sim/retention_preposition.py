@@ -18,6 +18,7 @@ def prepare_release(
     stepped_pitch=False,
     pitch_waypoint=None,
     pitch_ready_gap=None,
+    pitch_lift_offset=None,
 ):
     """Move from the original hold, preserve its guards, and release in tray coordinates."""
     if len(directions) != 2 or any(x not in (-1, 0, 1) for x in directions):
@@ -59,6 +60,7 @@ def prepare_release(
     if (
         pitch_ready_gap is None
         and pitch_waypoint is None
+        and pitch_lift_offset is None
         and not (roll or pitch or align_high_pitch or stepped_pitch)
         and np.array_equal(release_hold, hold)
     ):
@@ -82,17 +84,23 @@ def prepare_release(
     # Empty-tray records cover the endpoints. Keep the low pitch excursion short.
     r = {-1: 2076, 0: hold[0], 1: 2106}[roll]
     p = {-1: 2315, 0: hold[1], 1: 2352}[pitch]
-    if align_high_pitch:
-        # Historical launches at higher readbacks can keep the entire lift inside
-        # the ordinary pitch band while retaining the original encoder protection.
-        offset = int(env.start[1]) - 2344
+    if align_high_pitch or pitch_lift_offset is not None:
+        available = int(env.start[1]) - 2344
+        offset = available if align_high_pitch else pitch_lift_offset
         if (
             pitch != -1
-            or offset <= 0
-            or min(pulse) + offset < RetentionEnv.goal_low[1]
+            or available <= 0
+            or (align_high_pitch and pitch_lift_offset is not None)
+            or not isinstance(offset, (int, np.integer))
+            or not 0 <= offset <= available
+            or (align_high_pitch and min(pulse) + offset < RetentionEnv.goal_low[1])
             or p + offset > env.goal_high[1]
         ):
-            raise ValueError("shifted empty lift must stay in the ordinary pitch range")
+            if align_high_pitch:
+                raise ValueError(
+                    "shifted empty lift must stay in the ordinary pitch range"
+                )
+            raise ValueError("invalid shifted empty lift for this starting pitch")
         pulse = tuple(level + offset for level in pulse)
         p += offset
     target = np.array([r, p])

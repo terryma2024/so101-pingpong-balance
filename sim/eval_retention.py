@@ -266,6 +266,7 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
                     "empty_pitch_waypoint",
                     "empty_release_pitch",
                     "empty_pitch_ready_gap",
+                    "empty_pitch_lift_offset",
                 ):
                     if key in config:
                         LEVEL_POLICIES.setdefault(label, {})[key] = config[key]

@@ -1,0 +1,40 @@
+{
+  "1": {
+    "shape": "local-56",
+    "train": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 21.873991329599416,
+      "score_mm": 21.873991329599416
+    },
+    "held": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 0.20707640198525318,
+      "rmse_mm": 8.4809027267937,
+      "score_mm": 38.39149617303355
+    }
+  },
+  "2": {
+    "shape": "local-64",
+    "train": {
+      "joint_pass": 4,
+      "cpu_pass": 4,
+      "gpu_pass": 4,
+      "distance_s": 0.0,
+      "rmse_mm": 2.6088738318181175,
+      "score_mm": 2.6088738318181175
+    },
+    "held": {
+      "joint_pass": 0,
+      "cpu_pass": 0,
+      "gpu_pass": 0,
+      "distance_s": 1.4155084629892372,
+      "rmse_mm": 34.14320598530268,
+      "score_mm": 174.97931149888328
+    }
+  }
+}

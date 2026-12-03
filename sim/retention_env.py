@@ -162,6 +162,10 @@ class RetentionEnv(BalanceEnv):
             # Residual variations bracket historical roll/pitch fits; fixed throughout this placement.
             self.pars[:2] += rng.integers(-1, 2, (2, 2))
             self.pars[4] *= rng.uniform(0.83, 1.15, 2)
+        if opt.get("settled_hold", False):
+            gap = self.goal - self.enc
+            self.pars[0] = np.maximum(self.pars[0], gap + 1)
+            self.pars[1] = np.maximum(self.pars[1], 1 - gap)
         self.pars[4] *= opt.get("motor_rate_factor", 1.0)
         dq = pose - self.ref_pose
         self.pose_grade = self.base_grade + [dq[4], -sum(dq[1:4])]

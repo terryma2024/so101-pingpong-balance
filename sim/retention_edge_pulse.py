@@ -7,7 +7,12 @@ import numpy as np
 from sim.retention_feedback import Feedback
 from sim.retention_forecast import fit_velocity
 from sim.retention_pulse import LOADED_PULSE
-from sim.retention_replan import PositionOpening, ReleaseDisplacement, VisualReplan
+from sim.retention_replan import (
+    PositionOpening,
+    PreparedReturnGate,
+    ReleaseDisplacement,
+    VisualReplan,
+)
 from sim.retention_wrist_response import WristResponse
 
 
@@ -298,6 +303,11 @@ class EdgePulseFeedback:
             if "wrist_response" in config
             else None
         )
+        self.prepared_return = (
+            PreparedReturnGate(config["prepared_return_gate"])
+            if "prepared_return_gate" in config
+            else None
+        )
         self.position_opening = (
             PositionOpening(
                 config["position_opening"],
@@ -499,6 +509,8 @@ class EdgePulseFeedback:
             action = self.visual_replan.apply(tick, obs, action)
         if self.release_displacement is not None and self.started is None:
             action = self.release_displacement.apply(tick, obs, action)
+        if self.prepared_return is not None and self.started is None:
+            action = self.prepared_return.apply(tick, obs, action)
         return action
 
     def ready_pulse_entry(self, obs):
