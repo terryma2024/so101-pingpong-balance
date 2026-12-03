@@ -6,7 +6,7 @@ import mujoco_warp as mjw
 import numpy as np
 import warp as wp
 
-from sim.retention_env import BALL_STOP_RADIUS_MM, COUNT, HZ
+from sim.retention_env import BALL_STOP_RADIUS_MM, HZ
 
 
 @wp.kernel
@@ -392,8 +392,8 @@ class WarpRelease:
                 continue
             a = w._pulse_action(actions[i], start_pulses[i])
             move = w._command_wrist(a)
-            targets[i, [4, 3]] += COUNT * (w.enc - w.start)
-            targets[i, -2:] = move * COUNT * HZ
+            targets[i, [4, 3]] += w.wrist_radians_per_count * (w.enc - w.start)
+            targets[i, -2:] = move * w.wrist_radians_per_count * HZ
             w.enc += move
         self.targets.assign(targets)
         s, d = self.source, self.data

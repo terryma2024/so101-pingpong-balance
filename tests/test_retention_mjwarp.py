@@ -10,6 +10,42 @@ import numpy as np
     "optional MJWarp CUDA test",
 )
 class CudaRetentionTest(unittest.TestCase):
+    def test_roll_gain_scales_gpu_motion_for_each_world(self):
+        from sim.retention_env import COUNT, HZ
+        from sim.retention_mjwarp import WarpRelease
+        from sim.retention_pulse import PulseEnv
+
+        worlds = [PulseEnv(), PulseEnv()]
+        gains = [0.92, 1.17]
+        for env, gain in zip(worlds, gains, strict=True):
+            self.addCleanup(env.close)
+            env.reset(
+                seed=4,
+                options={
+                    "group": "nominal",
+                    "roll_angle_gain": gain,
+                    "start_counts": [2089, 2344],
+                    "hold_counts": [2093, 2344],
+                },
+            )
+        batch = WarpRelease(worlds[0], 1, worlds[1:])
+        for _ in range(7):
+            before = [w.enc[0] for w in batch.worlds]
+            batch.step([[1, 0], [1, 0]], [False, False])
+            targets = batch.targets.numpy()
+            for j, w in enumerate(batch.worlds):
+                self.assertAlmostEqual(
+                    targets[j, 4] - w.q0[4],
+                    (before[j] - w.start[0]) * gains[j] * COUNT,
+                    places=6,
+                )
+                self.assertAlmostEqual(
+                    targets[j, -2],
+                    (w.enc[0] - before[j]) * gains[j] * COUNT * HZ,
+                    places=6,
+                )
+        self.assertGreater(batch.worlds[0].enc[0] - 2089, 2)
+
     def test_fixed_and_pulsed_worlds_do_not_share_motor_or_contact_state(self):
         from sim.retention_mjwarp import WarpRelease
         from sim.retention_pulse import PulseEnv

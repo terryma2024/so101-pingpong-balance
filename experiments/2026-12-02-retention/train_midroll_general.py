@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from itertools import product
 from pathlib import Path
 
@@ -84,7 +85,14 @@ def scores(rows):
 def main(out, workers):
     base = read(out.parent / "surveyed-tip6/general-base-policy.json")
     fit = read(out / "high-roll-records.json")
-    bank = population(base)
+    train_population(
+        out, workers, population(base), partial(cases, fit=fit), TRAIN, SCREEN, CHECK
+    )
+
+
+def train_population(
+    out, workers, bank, sample, train_seeds, screen_seeds, check_seeds
+):
     directory = out / "general"
     directory.mkdir(exist_ok=True)
     for k, v in bank.items():
@@ -103,17 +111,17 @@ def main(out, workers):
             return rows
 
         short = {}
-        for seed in TRAIN:
+        for seed in train_seeds:
             labels = ["base", *(k for k in bank if k.startswith(str(seed) + "-"))]
-            sc = scores(batch(cases(seed, 36, 5, fit), labels, f"train-{seed}"))
+            sc = scores(batch(sample(seed, 36, 5), labels, f"train-{seed}"))
             short[seed] = [
                 "base",
                 *sorted([k for k in sc if k != "base"], key=sc.get, reverse=True)[:3],
             ]
         keys = list(dict.fromkeys(k for ks in short.values() for k in ks))
         val = [
-            scores(batch(cases(seed, 36, 8, fit), keys, f"select-{seed}"))
-            for seed in SCREEN
+            scores(batch(sample(seed, 36, 8), keys, f"select-{seed}"))
+            for seed in screen_seeds
         ]
         chosen = {}
         for seed, ks in short.items():
@@ -133,8 +141,8 @@ def main(out, workers):
             {"chosen": chosen, "shortlist": short, "screen": val},
         )
         final = list(dict.fromkeys(["base", *(k for k in chosen.values() if k)]))
-        for seed in CHECK:
-            batch(cases(seed, 36, 60, fit), final, f"check-{seed}")
+        for seed in check_seeds:
+            batch(sample(seed, 36, 60), final, f"check-{seed}")
         dev = [
             c
             for c in ev.cases("dev6", 72, 60, True)

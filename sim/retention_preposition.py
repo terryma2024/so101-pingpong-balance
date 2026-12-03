@@ -3,7 +3,7 @@
 import mujoco
 import numpy as np
 
-from sim.retention_env import COUNT, RetentionEnv
+from sim.retention_env import RetentionEnv
 
 
 def prepare_release(
@@ -182,7 +182,7 @@ def prepare_release(
     v = slice(env.ball_vadr, env.ball_vadr + 3)
     spin = slice(env.ball_vadr + 3, env.ball_vadr + 6)
     local_ball = basis0.T @ (d.qpos[q] - c0)
-    d.qpos[env.q_adr[[4, 3]]] += COUNT * (env.enc - before)
+    d.qpos[env.q_adr[[4, 3]]] += env.wrist_radians_per_count * (env.enc - before)
     mujoco.mj_forward(m, d)
     c1, basis1 = frame()
     rotation = basis1 @ basis0.T

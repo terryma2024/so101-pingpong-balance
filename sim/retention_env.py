@@ -149,6 +149,12 @@ class RetentionEnv(BalanceEnv):
         pose = np.asarray(opt.get("joints_deg", pose))
         raw = np.asarray(opt.get("start_counts", raw))
         self.start = raw.copy()
+        roll_gain = float(opt.get("roll_angle_gain", 1.0))
+        if not np.isfinite(roll_gain) or roll_gain <= 0:
+            raise ValueError("expected a finite positive roll angle gain")
+        # Optical sweeps constrain surface rotation per encoder count, independently
+        # of register deadband and readback. Both axes retain their original guards.
+        self.wrist_radians_per_count = COUNT * np.array([roll_gain, 1.0])
         self.enc = raw.astype(float)
         self.plateau = self.enc.copy()
         self.roll_follow = opt.get("roll_follow_counts")
@@ -460,9 +466,11 @@ class RetentionEnv(BalanceEnv):
         movement = self._command_wrist(action)
         axes = self.v_adr[[4, 3]]
         d.qpos[self.q_adr] = self.q0
-        d.qpos[self.q_adr[[4, 3]]] += COUNT * (self.enc - self.start)
+        d.qpos[self.q_adr[[4, 3]]] += self.wrist_radians_per_count * (
+            self.enc - self.start
+        )
         d.qvel[: self.ball_vadr] = 0
-        d.qvel[axes] = movement * COUNT * HZ
+        d.qvel[axes] = movement * self.wrist_radians_per_count * HZ
         self.enc += movement
         start_time = self.tick / HZ
         if self.nudge and self.nudge_state is None and start_time >= self.nudge[0]:

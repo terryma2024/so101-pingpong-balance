@@ -24,6 +24,24 @@ class EmptyWristPreparationTest(unittest.TestCase):
             "start_counts": [2089, 2344],
         }
 
+    def test_optical_roll_gain_changes_orientation_and_preserves_motor_readback(self):
+        env = self.env
+        opt = dict(self.options, group="nominal", empty_release_roll=2079)
+        paths = []
+        for gain in (1.0, 0.92):
+            env.reset(seed=42, options=dict(opt, roll_angle_gain=gain))
+            path = []
+            for tick in range(12):
+                path.append((env.enc.copy(), env.d.qpos[env.q_adr].copy() - env.q0))
+                env.step([1, 0])
+            paths.append(path)
+        for (motor, nominal), (other, scaled) in zip(*paths, strict=True):
+            np.testing.assert_array_equal(motor, other)
+            self.assertAlmostEqual(scaled[4], 0.92 * nominal[4], places=7)
+            self.assertAlmostEqual(scaled[3], nominal[3], places=7)
+        self.assertGreater(abs(paths[0][0][1][4]), COUNT)
+        self.assertGreater(abs(paths[0][-1][0][0] - paths[0][0][0][0]), 2)
+
     def test_rolling_delay_holds_two_samples_and_resets_at_next_release(self):
         options = dict(
             self.options,
