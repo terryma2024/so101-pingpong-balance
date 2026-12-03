@@ -17,6 +17,20 @@ dist/
 *.mp4
 *.tmp
 
+# Experiment rollouts, evaluation outputs and intermediate training checkpoints
+/experiments/**/*.jsonl
+/experiments/**/*.jsonl.gz
+/experiments/**/*.json.gz
+/experiments/**/*.log
+/experiments/**/evaluation/**/*.json
+/experiments/**/evaluation/**/*.csv
+/experiments/**/evaluation/**/*.npz
+/experiments/**/candidate-*.pt
+/experiments/**/last.pt
+/experiments/**/log.csv
+!/experiments/**/evaluation/**/*-inputs.json
+!/experiments/**/evaluation/**/recordings.json
+
 # Your own arm's home pose (hardware.pose_guide)
 /hardware/home.json
 

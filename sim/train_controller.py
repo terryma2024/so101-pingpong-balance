@@ -37,6 +37,13 @@ def main():
     p.add_argument("--brake-prior", action="store_true", help="initialize the retention actor from archived speed-brake decisions")
     p.add_argument("--measured-domain", action="store_true", help="include measured seven-point fan profiles in retention training")
     p.add_argument("--motion-residual", action="store_true", help="PPO adjustments to the speed brake with uncertain breakaway")
+    p.add_argument("--fan-recovery", action="store_true", help="five-axis PPO on the measured fan with a push after rest")
+    p.add_argument("--recovery-step-rad", type=float, default=0.004, help="maximum per-axis increment for fan-recovery PPO")
+    p.add_argument("--recorded-camera", action="store_true", help="replay measured wrist-camera timing and position noise in fan-recovery")
+    p.add_argument("--training-contact-speed", choices=["tray", "world"], default="tray", help="reference frame for rolling resistance during five-axis training")
+    p.add_argument("--mjwarp-worlds", type=int, help="simulate this many five-axis recovery worlds in parallel on CUDA")
+    p.add_argument("--initial-std", type=float, default=0.5, help="initial PPO action exploration standard deviation")
+    p.add_argument("--init-controller", type=Path, help="initialize five-axis recovery PPO with original-format network weights")
     p.add_argument("--retention", action="store_true", help="two-wrist physical fan retention task")
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--envs-per-worker", type=int, default=4)
@@ -46,11 +53,11 @@ def main():
     p.add_argument("--reward-scale", type=float, default=0.1, help="rewards are multiplied by this for learning (logs stay unscaled)")
     p.add_argument("--ent-coef", type=float, default=0.0)
     p.add_argument("--no-domain-rand", action="store_true")
-    p.add_argument("--max-latency", type=int, default=2, help="randomized control latency 0..N extra steps")
-    p.add_argument("--act-hist", type=int, default=1, help="past actions in the obs")
+    p.add_argument("--max-latency", type=int, default=None, help="randomized control latency 0..N extra steps")
+    p.add_argument("--act-hist", type=int, default=None, help="past actions in the obs")
     p.add_argument("--home-penalty", type=float, default=0.0, help="reward -= this * sum(((q - home)/20deg)^2): keeps the arm near home")
     p.add_argument("--servo-rand", action="store_true", help="randomize servo stiffness, damping and force limit per episode")
-    p.add_argument("--ball-noise", type=float, default=0.0, help="estimator-like error on the ball obs, scale U(0.5, 1.5) x this per episode (1 = as measured)")
+    p.add_argument("--ball-noise", type=float, default=None, help="estimator-like error on the ball obs, scale U(0.5, 1.5) x this per episode (1 = as measured)")
     p.add_argument("--grip-rot", type=float, default=0.0, help="paddle grip angle (real grip: -90 = blade seen edge-on by the wrist camera)")
     p.add_argument("--session-center", help="local fan session .npz: recorded home, holding goals, elbow equilibrium and fitted wrist")
     p.add_argument("--measured-mount", action="store_true", help="use the laser-constrained fan mount and fitted camera with --session-center")
@@ -80,18 +87,41 @@ def main():
         a.iters = a.iters or ckpt["args"]["iters"]
         if ckpt["iter"] >= a.iters:
             raise SystemExit(f"already at iteration {ckpt['iter']} of {a.iters}; pass a larger --iters to train further")
+    if a.act_hist is None:
+        a.act_hist = 3 if a.fan_recovery else 1
+    if a.max_latency is None:
+        a.max_latency = 4 if a.fan_recovery else 2
+    if a.ball_noise is None:
+        a.ball_noise = 0.12 if a.fan_recovery else 0.
     if a.residual_tilt_deg is not None and not 0 <= a.residual_tilt_deg < 45:
         p.error("--residual-tilt-deg must be in [0, 45)")
     if a.session_center and (not Path(a.session_center).is_file() or a.grip_rot != 0):
         p.error("--session-center requires a readable local session file and --grip-rot 0")
     if a.measured_mount and not a.session_center:
         p.error("--measured-mount requires --session-center")
+    if a.mjwarp_worlds is not None and (not a.fan_recovery or a.mjwarp_worlds < 1 or dev.type != "cuda"):
+        p.error("--mjwarp-worlds requires --fan-recovery, CUDA and a positive world count")
+    if a.recorded_camera and (not a.fan_recovery or a.ball_noise <= 0):
+        p.error("--recorded-camera requires --fan-recovery and a positive --ball-noise")
     a.iters = a.iters or 500
     start_it = ckpt["iter"] if ckpt else 0
+    if a.fan_recovery:
+        if a.retention or a.session_center or a.residual_tilt_deg is not None or a.grip_rot:
+            p.error("--fan-recovery uses its own measured poses and the five-axis action space")
+        if not 0 < a.recovery_step_rad <= 0.04:
+            p.error("--recovery-step-rad must be positive and at most the original 0.04 radians")
+        a.action_scale = a.recovery_step_rad
+    if a.init_controller:
+        if not a.fan_recovery:
+            p.error("--init-controller requires --fan-recovery")
+        a.init_controller = str(a.init_controller)
     (run_dir / "args.json").write_text(json.dumps(vars(a), indent=1))
 
     session_settings = dict(tray="fan", wrist_model="my_follower", session_center=a.session_center,
                             session_elbow_bias=True) if a.session_center else {}
+    if a.fan_recovery:
+        session_settings.update(fan_recovery=True, action_scale=a.action_scale, recorded_camera=a.recorded_camera,
+                                contact_speed=a.training_contact_speed)
     if a.brake_prior and not (a.retention and a.measured_domain):
         p.error("--brake-prior requires --retention --measured-domain")
     if a.motion_residual:
@@ -104,12 +134,27 @@ def main():
         if not a.retention:
             p.error("--measured-domain requires --retention")
         session_settings["measured_domain"] = True
-    env = VecBalanceEnv(a.workers, a.envs_per_worker, retention=a.retention, seed=a.seed * 1000 + start_it * 50, domain_rand=not a.no_domain_rand,
-                        max_latency=a.max_latency, act_hist=a.act_hist, grip_rot_deg=a.grip_rot,
-                        home_penalty=a.home_penalty, servo_rand=a.servo_rand, ball_noise=a.ball_noise,
-                        residual_tilt_deg=a.residual_tilt_deg, measured_mount=a.measured_mount, **session_settings)
+    if a.mjwarp_worlds:
+        from sim.fan_recovery_warp import FanRecoveryWarp
+        env = FanRecoveryWarp(a.mjwarp_worlds, seed=a.seed*1000 + start_it*50,
+                              training=True, act_hist=a.act_hist, ball_noise=a.ball_noise,
+                              max_latency=a.max_latency, action_scale=a.action_scale,
+                              recorded_camera=a.recorded_camera, contact_speed=a.training_contact_speed)
+    else:
+        env = VecBalanceEnv(a.workers, a.envs_per_worker, retention=a.retention, seed=a.seed * 1000 + start_it * 50, domain_rand=not a.no_domain_rand,
+                            max_latency=a.max_latency, act_hist=a.act_hist, grip_rot_deg=a.grip_rot,
+                            home_penalty=a.home_penalty, servo_rand=a.servo_rand, ball_noise=a.ball_noise,
+                            residual_tilt_deg=a.residual_tilt_deg, measured_mount=a.measured_mount, **session_settings)
     N, T = env.n_envs, a.steps
-    ac = ActorCritic(env.obs_dim, env.act_dim).to(dev)
+    print(f"PPO on {dev}, {N} worlds, {T*N} samples/update, physics={'MJWarp' if a.mjwarp_worlds else 'native MuJoCo'}", flush=True)
+    if not np.isfinite(a.initial_std) or a.initial_std <= 0:
+        p.error("--initial-std must be finite and positive")
+    ac = ActorCritic(env.obs_dim, env.act_dim, init_std=a.initial_std).to(dev)
+    if a.init_controller and not ckpt:
+        # Transfer the policy mean. The previous value function and exploration
+        # variance describe a different reward and task.
+        source = torch.load(a.init_controller, map_location=dev, weights_only=True)["model"]
+        ac.actor.load_state_dict({k.removeprefix("actor."): v for k, v in source.items() if k.startswith("actor.")})
     if a.brake_prior and not ckpt:
         from sim.retention_prior import initialize
         print(f"Initial brake distillation loss {initialize(ac.actor,a.seed,dev):.4f}",flush=True)
@@ -209,7 +254,7 @@ def main():
             if recent and row["success"] >= best and len(recent) >= 100:
                 best = row["success"]
                 save(dict(model=ac.state_dict(), args=vars(a), iter=it, steps=total), run_dir / "best.pt")
-            if a.retention:
+            if a.retention or a.fan_recovery:
                 save(dict(model=ac.state_dict(), args=vars(a), iter=it, steps=total),
                      run_dir / f"candidate-{it:04d}.pt")
             save(dict(model=ac.state_dict(), opt=opt.state_dict(), args=vars(a), iter=it, steps=total, best=best), run_dir / "last.pt")

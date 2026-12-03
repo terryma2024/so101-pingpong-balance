@@ -5,7 +5,7 @@
 
 Sequence: clamp the mounted tray -> hold the current arm pose -> move home -> wait until the ball is on the blade for 5 frames ->
 control. If the ball is lost (--lost), the estimate leaves --max-ball or a target leaves --max-dev, it holds still and waits for the ball again.
-Joint mapping: sim offset (rad) = radians(real_deg - home_deg); targets move by action * 0.04 rad per step, as in the sim.
+Joint mapping: sim offset (rad) = radians(real_deg - home_deg); each checkpoint uses its training action scale (0.04 rad for published weights).
 Each run is logged to logs/real_<time>.npz.
 """
 import argparse
@@ -104,6 +104,7 @@ class BalanceLoop:
 
     def __init__(self, controller, estimator, matrix, initial_target, limits):
         self.controller = controller
+        self.action_scale = getattr(controller, "train_args", {}).get("action_scale", ACTION_SCALE)
         self.estimator = estimator
         self.matrix = matrix
         self.limits = limits
@@ -134,7 +135,7 @@ class BalanceLoop:
         else:
             obs = np.concatenate([b, joint_state, joint_velocity, self.history.ravel()]).astype(np.float32)
             action = controller_action(self.controller, obs)
-            proposed = self.target + action * ACTION_SCALE
+            proposed = self.target + action * self.action_scale
             if not np.any(np.abs(np.degrees(proposed)) > self.limits.max_dev):
                 self.target = proposed
                 self.history = np.roll(self.history, 1, axis=0)

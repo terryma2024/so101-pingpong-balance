@@ -29,6 +29,12 @@ def _worker(conn, env_kwargs, seeds, retention=False):
             )
             for _ in seeds
         ]
+    elif env_kwargs.get("fan_recovery"):
+        from sim.fan_recovery import FanRecoveryEnv
+
+        envs = [FanRecoveryEnv(training=True, **{
+            k: env_kwargs[k] for k in ("act_hist", "max_latency", "ball_noise", "action_scale", "recorded_camera", "contact_speed")
+        }) for _ in seeds]
     else:
         envs = [BalanceEnv(obs_mode="controller", **env_kwargs) for _ in seeds]
     ret = np.zeros(len(envs))

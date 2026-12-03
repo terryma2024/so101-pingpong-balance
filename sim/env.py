@@ -389,14 +389,20 @@ class BalanceEnv(gym.Env):
             self._noisy_ball()
         return self._obs(), self._info()
 
-    def step(self, action):
+    def _set_action_target(self, action):
         a = np.clip(np.asarray(action, np.float64), -1, 1)
         self._delay_buf.append(a)
         a_applied = self._delay_buf.pop(0)
         self._q_target = np.clip(self._q_target + a_applied * self.action_scale, self.q_lo, self.q_hi)
         self.d.ctrl[self.act_ids] = self._q_target
-        for _ in range(self.n_substeps):
-            mujoco.mj_step(self.m, self.d)
+        return a
+
+    def step(self, action):
+        a = self._set_action_target(action)
+        mujoco.mj_step(self.m, self.d, nstep=self.n_substeps)
+        return self._step_result(a)
+
+    def _step_result(self, a):
         self.t += 1
 
         u, w, h, speed = self.ball_in_blade()

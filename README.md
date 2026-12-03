@@ -1,5 +1,7 @@
 # SO-101 ping-pong ball balancing
 
+本项目当前训练 SO-101 在四瓣扇上受推后回中并持续留球。下方动图及其 10 秒成绩来自原作者的标准球拍实验。本机的训练与评测见[四瓣扇五轴 PPO](#四瓣扇停稳轻推后的五轴-ppo)。
+
 A low-cost [SO-101](https://github.com/TheRobotStudio/SO-ARM100) arm balances a ping-pong ball on a table-tennis paddle. **The wrist camera is its
 only sensor for the ball**; the rest is the arm's own joint readings. The controller is trained with PPO in MuJoCo and runs unchanged on the real arm.
 
@@ -75,6 +77,46 @@ Add `--wandb` for logging (after `uv sync --extra wandb`, plus `--extra hardware
 `--residual-tilt-deg 0.5` 表示每回合分别为左右、柄尖两个方向采样 ±0.5° 以内的初始坡度，其中 20% 的回合从水平开始。重力方向在整回合固定，策略从球与关节观测中获得反馈。运行水平对照时换一个训练名并设为 `--residual-tilt-deg 0`。省略倾角选项时使用模型原始重力方向。默认从头训练。
 
 `--measured-mount` 载入本机激光测距约束的扇托位置和九点拟合的腕相机位姿。PPO 使用球状态训练。下列离线评测可单独检验腕相机对闭环的影响。
+
+### 四瓣扇停稳轻推后的五轴 PPO
+
+本机的目标是在仿真和实物四瓣扇上，让球停稳后再受轻推，通过五轴连续控制带动扇面调平，使球回到中心并继续留住。策略每秒输出 30 次肩旋转、肩抬升、肘屈伸、腕俯仰、腕滚转五个目标增量。夹爪保持夹紧。真机记录提供装夹、起始五轴姿态、扇面坡度、接触参数以及腕视数据的收帧间隔和延迟。策略只读取可在真机上获得的球位、滤波球速、五轴关节状态及最近三拍动作。
+
+在有 CUDA 和 MJWarp 的主机上，下面的配置从随机权重开始训练。112 个世界共享一份 PPO 网络，每次更新采集 3,584 个控制步。每个世界中的五轴都受位置舵机和物理动力学驱动。
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m sim.train_controller \
+  --fan-recovery --mjwarp-worlds 112 --recorded-camera --training-contact-speed world --name five-axis-ppo-fan-repro \
+  --iters 450 --steps 32 --recovery-step-rad 0.009 --initial-std 0.18 \
+  --lr 0.00025 --gamma 0.997 --lam 0.97 --save-every 25 --seed 4286
+```
+
+仿真用真值判定停稳和打分。球在中心 10 mm 内连续一秒，路径不足 2 mm，最后 0.2 秒的平均位移速率低于 2 mm/s 时才施加轻推。策略在训练和部署时都看不到推球时刻或方向。成功要求球受推后确实离开中心、回到圈内并在结束时再次停稳，推后至少观察 5 秒，全程留球且通过 60 mm 球位和关节行程检查。评测中从放球起持续控制，全部起点都计入分母。加 `--start-settled` 可单独测量球已在扇面静置满一秒时的接管效果。
+
+这份[五轴 PPO 权重](weights/fan_recovery_5axis.pt)来自上述配置的第 450 次更新，共 1,612,800 步。训练时按球在世界坐标系的速度计算滚阻。独立评测按球相对运动扇面的切向速度计算滚阻，并更换接触模型、姿态、推球方向和相机种子。运行以下命令可打开 MuJoCo 演示或在原生 CPU MuJoCo 上复算。交互窗口中按 `1` 可沿扇面随机方向轻推一次，左上角显示推球速度和球距中心的距离。加 `--manual-push` 后由按键触发轻推，可在同一回合多次按键。`P` 暂停或继续，`R` 重置当前场景，`N` 切到下一场。省略 `--manual-push` 时，环境会在首次停稳后自动轻推一次。
+
+```sh
+.venv/bin/python -m sim.view_controller --controller weights/fan_recovery_5axis.pt --start-settled --manual-push
+.venv/bin/python -m sim.eval_fan_recovery weights/fan_recovery_5axis.pt \
+  outputs/five-axis-recovery/holdout-active.json --split holdout \
+  --modes ppo fixed freeze freeze-wrist freeze-roll freeze-pitch
+.venv/bin/python -m sim.eval_fan_recovery weights/fan_recovery_5axis.pt \
+  outputs/five-axis-recovery/holdout-settled.json --split holdout --start-settled
+.venv/bin/python -m sim.eval_fan_recovery weights/fan_recovery_5axis.pt \
+  outputs/five-axis-recovery/holdout-repeated.json --split holdout --horizon 60 --pushes 3
+```
+
+每项独立评测覆盖 64 种条件，由 2 个接触模型、2 个起始姿态、8 个推球方向和 2 档推球速度（35、62 mm/s）组合而成。下表各列都以全部 64 次为分母。“完成回中”要求每次计划的轻推都发生，且球在每次受推后离开中心圈，又返回并停稳。
+
+| 五轴 PPO 评测 | 收到全部计划轻推 | 全程留球并通过行程检查 | 完成回中 |
+|---|---:|---:|---:|
+| 球已停稳时接管，单推，15 秒 | 64/64 | 64/64 | 45/64 |
+| 从放球起接管，单推，15 秒 | 58/64 | 64/64 | 28/64 |
+| 从放球起接管，计划三推，60 秒 | 39/64 | 64/64 | 17/64 |
+
+在球已停稳的单推评测中，推后冻结腕部俯仰和滚转目标、其余三轴继续由 PPO 控制，严格回中为 0/64。从放球起接管时，同样冻结腕部两轴后为 6/64，单独冻结滚转为 7/64，单独冻结俯仰为 25/64。
+
+本机真机验收待接入。真机五轴入口为 `hardware.run_real --from-current --controller weights/fan_recovery_5axis.pt`，动作幅度从权重读取，每轴每拍最大 0.009 rad。现场准备、相机和串口参数见下文“从本轮停球姿态启动动态平衡”。
 
 ### 本机 Real2Sim 离线验收
 

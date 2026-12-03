@@ -14,6 +14,10 @@ def load_controller(path) -> ActorCritic:
     ac.load_state_dict(ck["model"])
     ac.act_hist = (obs_dim - 14) // 5  # the env must be built with this act_hist so controller_obs() has the right size
     ac.train_args = ck.get("args", {})  # the env settings it was trained with (latency, servo randomization, ball noise, grip)
+    if ac.train_args.get("fan_recovery"):
+        scale = ac.train_args.get("action_scale", float("nan"))
+        if not isinstance(scale, (int, float)) or not 0 < scale <= 0.04:
+            raise ValueError("invalid five-axis recovery action scale in checkpoint")
     return ac.eval()
 
 

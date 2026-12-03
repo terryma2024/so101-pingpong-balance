@@ -116,7 +116,7 @@ class CurrentPoseStartTest(unittest.TestCase):
             stack.enter_context(patch("sys.argv", args))
             mock("SOFollower", return_value=robot)
             mock("open_camera", return_value=cam)
-            mock("load_controller", return_value=MagicMock(act_hist=3))
+            mock("load_controller", return_value=MagicMock(act_hist=3, train_args={}))
             mock("load_est")
             calibrated_cm = np.array([1., 1.])
             raw_cm = np.linalg.solve(matrix[:2].T, calibrated_cm - matrix[2])
@@ -215,7 +215,7 @@ class CurrentPoseStartTest(unittest.TestCase):
         from types import SimpleNamespace
         run = self.run
         limits = SimpleNamespace(lost=1, max_ball=2, max_dev=2)
-        model = MagicMock(act_hist=2)
+        model = MagicMock(act_hist=2, train_args={})
         matrix = np.eye(3, 2)
         matrix[2] = [0, 3]
         zeroed_matrix = matrix.copy()
@@ -233,6 +233,20 @@ class CurrentPoseStartTest(unittest.TestCase):
             np.testing.assert_allclose(loops[0].target, 0)
             np.testing.assert_allclose(loops[1].target, .1 * run.ACTION_SCALE)
             self.assertTrue(results[1].send)
+
+    def test_five_axis_checkpoint_uses_its_training_scale_for_every_joint(self):
+        from types import SimpleNamespace
+        settings = SimpleNamespace(lost=1, max_dev=25, max_ball=6)
+        model = SimpleNamespace(act_hist=3, train_args={"action_scale": .009})
+        est = MagicMock()
+        est.update.return_value = np.zeros(4)
+        loop = self.run.BalanceLoop(model, est, None, np.zeros(5), settings)
+        action = np.array([.3, -.2, .5, -.6, .1])
+        with patch.object(self.run, "controller_action", return_value=action):
+            for _ in range(6):
+                step = loop.step(np.array([.2, 0, 1, 1]), np.zeros(5), np.zeros(5))
+        self.assertTrue(step.send)
+        np.testing.assert_allclose(loop.target, action * .009)
 
     def test_tilt_feedback_returns_to_marked_goals_across_restarts(self):
         from types import SimpleNamespace
