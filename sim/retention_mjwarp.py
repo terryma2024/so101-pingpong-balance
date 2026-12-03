@@ -298,6 +298,7 @@ class WarpRelease:
                 "truth",
                 "samples",
                 "pitch_queue",
+                "roll_queue",
             ):
                 setattr(world, name, deepcopy(getattr(source, name)))
             self.worlds.append(world)

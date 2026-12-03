@@ -53,7 +53,7 @@ def forward(points, pose, focal):
     return CENTER + focal * xyz[:, :2] / xyz[:, 2:]
 
 
-def solve(uv, focal, grip=GRIP):
+def solve(uv, focal, grip=GRIP, translation=None):
     x = np.array([-0.5, 0.34, -0.80])
     x /= np.linalg.norm(x)
     z = np.cross(x, [0.85, 0.22, -0.46])
@@ -67,9 +67,11 @@ def solve(uv, focal, grip=GRIP):
         grip_residual = (forward(HANDLE, p, focal)[0] - grip) / 2.5
         return np.r_[distances, grip_residual]
 
+    if translation is None:
+        translation = [18, -91, 0.86 * focal]
     p = least_squares(
         residual,
-        [*a, 18, -91, 0.86 * focal],
+        [*a, *translation],
         loss="soft_l1",
         max_nfev=120,
         x_scale=[1, 1, 1, 50, 50, 100],

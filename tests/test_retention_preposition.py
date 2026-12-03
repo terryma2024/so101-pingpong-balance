@@ -24,6 +24,46 @@ class EmptyWristPreparationTest(unittest.TestCase):
             "start_counts": [2089, 2344],
         }
 
+    def test_rolling_delay_holds_two_samples_and_resets_at_next_release(self):
+        options = dict(
+            self.options,
+            group="nominal",
+            start_counts=[2103, 2352],
+            hold_counts=[2097, 2352],
+            roll_delay_ticks=2,
+            roll_motor_fit=[8, 8, 5, 7, 0.45],
+        )
+        for _ in range(2):
+            self.env.reset(seed=2, options=options)
+            for _ in range(2):
+                self.env.step([-1, 0])
+                self.assertEqual(self.env.enc[0], 2103)
+            self.env.step([-1, 0])
+            self.assertAlmostEqual(self.env.enc[0], 2103 - 0.45)
+            self.assertEqual(self.env.goal[0], 2091)
+
+    def test_roll_waypoint_changes_the_readback_before_a_matched_goal(self):
+        opt = dict(
+            self.options,
+            group="nominal",
+            start_counts=[2103, 2352],
+            hold_counts=[2097, 2352],
+            empty_release_roll=2099,
+        )
+        self.env.reset(seed=8, options=opt)
+        first = self.env.enc.copy()
+        self.env.reset(seed=8, options=dict(opt, empty_roll_waypoint=2085))
+        self.assertEqual(self.env.goal[0], 2099)
+        self.assertLess(self.env.enc[0], first[0] - 3)
+        self.assertAlmostEqual(self.env.enc[1], first[1])
+        with self.assertRaises(ValueError):
+            self.env.reset(
+                seed=8,
+                options=dict(
+                    opt, empty_wrist_directions=[-1, 0], empty_roll_waypoint=2085
+                ),
+            )
+
     def ball_state(self):
         e = self.env
         c, n, u, w = e.blade_frame()

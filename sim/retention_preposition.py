@@ -19,6 +19,7 @@ def prepare_release(
     pitch_waypoint=None,
     pitch_ready_gap=None,
     pitch_lift_offset=None,
+    roll_waypoint=None,
 ):
     """Move from the original hold, preserve its guards, and release in tray coordinates."""
     if len(directions) != 2 or any(x not in (-1, 0, 1) for x in directions):
@@ -26,6 +27,14 @@ def prepare_release(
     if not 0 <= pitch_retained <= 1:
         raise ValueError("settled pitch fraction must lie between zero and one")
     roll, pitch = directions
+    if roll_waypoint is not None and (
+        roll != 0
+        or not isinstance(roll_waypoint, (int, np.integer))
+        or not env.goal_low[0] <= roll_waypoint <= env.goal_high[0]
+    ):
+        raise ValueError(
+            "expected an ordinary roll waypoint without a directional roll request"
+        )
     if pitch_ready_gap is not None and (
         not isinstance(pitch_ready_gap, (int, np.integer))
         or not 0 <= pitch_ready_gap <= 16
@@ -58,7 +67,8 @@ def prepare_release(
     if env.tick or env.hold_reason or env.pulse_start is not None:
         raise ValueError("preparation requires a fresh admissible release")
     if (
-        pitch_ready_gap is None
+        roll_waypoint is None
+        and pitch_ready_gap is None
         and pitch_waypoint is None
         and pitch_lift_offset is None
         and not (roll or pitch or align_high_pitch or stepped_pitch)
@@ -82,7 +92,11 @@ def prepare_release(
             raise ValueError(f"pre-release wrist protection: {env.hold_reason}")
 
     # Empty-tray records cover the endpoints. Keep the low pitch excursion short.
-    r = {-1: 2076, 0: hold[0], 1: 2106}[roll]
+    r = (
+        roll_waypoint
+        if roll_waypoint is not None
+        else {-1: 2076, 0: hold[0], 1: 2106}[roll]
+    )
     p = {-1: 2315, 0: hold[1], 1: 2352}[pitch]
     if align_high_pitch or pitch_lift_offset is not None:
         available = int(env.start[1]) - 2344

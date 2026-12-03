@@ -1,0 +1,210 @@
+[
+  {
+    "id": "table/table-1@wrist/j2-066/0.04/0/refit/refit/0.5",
+    "group": "warp",
+    "moving": true,
+    "family": 0,
+    "policy": "fixed",
+    "time_s": 300,
+    "censored": true,
+    "guard_s": null,
+    "stop": null,
+    "writes": 0,
+    "end_mm": [
+      4.548046082864763,
+      10.161597009793157
+    ],
+    "last_supported_xy_mm": [
+      4.548003437141026,
+      10.161601186617387
+    ],
+    "true_guard_s": null,
+    "stop_s": null,
+    "patch_crossed": false,
+    "nudge_state": null,
+    "pulse_tick": null,
+    "low_ticks": 0,
+    "latched_low": false,
+    "admitted": true,
+    "preparation": {
+      "encoder": [
+        2103.0,
+        2346.0
+      ],
+      "initial": [
+        2103.0,
+        2352.0
+      ],
+      "ticks": 118
+    },
+    "recipe": "selected",
+    "gpu": {
+      "time_s": 176.87083333333334,
+      "censored": false,
+      "guard_s": 176.4,
+      "stop": "position",
+      "pulse_tick": null,
+      "low_ticks": 0,
+      "latched_low": false
+    }
+  },
+  {
+    "id": "table/table-1@wrist/j2-066/0.04/0/refit/refit/0.5",
+    "group": "warp",
+    "moving": true,
+    "family": 0,
+    "policy": "active",
+    "time_s": 300,
+    "censored": true,
+    "guard_s": null,
+    "stop": null,
+    "writes": 0,
+    "end_mm": [
+      4.548046082864763,
+      10.161597009793157
+    ],
+    "entry_brake": false,
+    "pulse_entry": false,
+    "response_views": [
+      null,
+      null
+    ],
+    "last_supported_xy_mm": [
+      4.548003437141026,
+      10.161601186617387
+    ],
+    "true_guard_s": null,
+    "stop_s": null,
+    "patch_crossed": false,
+    "nudge_state": null,
+    "pulse_tick": null,
+    "low_ticks": 0,
+    "latched_low": false,
+    "admitted": true,
+    "preparation": {
+      "encoder": [
+        2103.0,
+        2346.0
+      ],
+      "initial": [
+        2103.0,
+        2352.0
+      ],
+      "ticks": 118
+    },
+    "recipe": "selected",
+    "gpu": {
+      "time_s": 176.87083333333334,
+      "censored": false,
+      "guard_s": 176.4,
+      "stop": "position",
+      "pulse_tick": null,
+      "low_ticks": 0,
+      "latched_low": false
+    }
+  },
+  {
+    "id": "table/table-1@wrist/j2-066/0.04/1/refit/refit/0.5",
+    "group": "warp",
+    "moving": true,
+    "family": 0,
+    "policy": "fixed",
+    "time_s": 300,
+    "censored": true,
+    "guard_s": null,
+    "stop": null,
+    "writes": 0,
+    "end_mm": [
+      4.588341050733496,
+      10.153798688042619
+    ],
+    "last_supported_xy_mm": [
+      4.588310142969141,
+      10.153805044091992
+    ],
+    "true_guard_s": null,
+    "stop_s": null,
+    "patch_crossed": false,
+    "nudge_state": null,
+    "pulse_tick": null,
+    "low_ticks": 0,
+    "latched_low": false,
+    "admitted": true,
+    "preparation": {
+      "encoder": [
+        2103.0,
+        2346.0
+      ],
+      "initial": [
+        2103.0,
+        2352.0
+      ],
+      "ticks": 118
+    },
+    "recipe": "selected",
+    "gpu": {
+      "time_s": 176.72083333333333,
+      "censored": false,
+      "guard_s": 176.2,
+      "stop": "position",
+      "pulse_tick": null,
+      "low_ticks": 0,
+      "latched_low": false
+    }
+  },
+  {
+    "id": "table/table-1@wrist/j2-066/0.04/1/refit/refit/0.5",
+    "group": "warp",
+    "moving": true,
+    "family": 0,
+    "policy": "active",
+    "time_s": 300,
+    "censored": true,
+    "guard_s": null,
+    "stop": null,
+    "writes": 0,
+    "end_mm": [
+      4.588341050733496,
+      10.153798688042619
+    ],
+    "entry_brake": false,
+    "pulse_entry": false,
+    "response_views": [
+      null,
+      null
+    ],
+    "last_supported_xy_mm": [
+      4.588310142969141,
+      10.153805044091992
+    ],
+    "true_guard_s": null,
+    "stop_s": null,
+    "patch_crossed": false,
+    "nudge_state": null,
+    "pulse_tick": null,
+    "low_ticks": 0,
+    "latched_low": false,
+    "admitted": true,
+    "preparation": {
+      "encoder": [
+        2103.0,
+        2346.0
+      ],
+      "initial": [
+        2103.0,
+        2352.0
+      ],
+      "ticks": 118
+    },
+    "recipe": "selected",
+    "gpu": {
+      "time_s": 176.72083333333333,
+      "censored": false,
+      "guard_s": 176.2,
+      "stop": "position",
+      "pulse_tick": null,
+      "low_ticks": 0,
+      "latched_low": false
+    }
+  }
+]

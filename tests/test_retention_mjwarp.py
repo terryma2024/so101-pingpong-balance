@@ -24,10 +24,12 @@ class CudaRetentionTest(unittest.TestCase):
                 "start_mm": [0, 0],
                 "velocity_mm_s": [0, 0],
                 "hold_counts": [2093, 2315],
+                "roll_delay_ticks": 2,
                 "horizon": 1.0,
             },
         )
         batch = WarpRelease(source, 2)
+        self.assertIsNot(batch.worlds[0].roll_queue, batch.worlds[1].roll_queue)
         for tick in range(30):
             batch.step([[0, 0], [0, 0]], [False, tick == 0])
         first, second = batch.worlds

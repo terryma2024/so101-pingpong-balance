@@ -9,6 +9,22 @@ from sim.retention_wrist_response import STROKES, WristResponse
 
 
 class EdgePulseTest(unittest.TestCase):
+    def test_pitch_rise_limit_applies_after_the_cold_opening(self):
+        cfg = {
+            "enabled": False,
+            "pulse_gate": [10, 0.35, 4, -2],
+            "parameters": INITIAL.tolist(),
+            "position_opening": {"action": 5},
+            "ordinary_pitch_rise_limit": 12,
+        }
+        for gap, expected in [(10, 1), (11, 0.5), (12, 0), (13, -0.5)]:
+            obs = np.zeros(48)
+            obs[7], obs[9], obs[11] = gap / 32, 1, (2316 - 2344) / 3
+            actor = EdgePulseFeedback(cfg)
+            np.testing.assert_equal(actor.step(obs), [1, expected])
+        with self.assertRaises(ValueError):
+            EdgePulseFeedback(dict(cfg, ordinary_pitch_rise_limit=13))
+
     def test_leftward_entry_keeps_original_brake_on_each_tick(self):
         base = {
             "enabled": True,

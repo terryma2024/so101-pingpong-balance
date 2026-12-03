@@ -44,6 +44,7 @@ def archived(out, workers, pol, filename, *, case_ids=None):
             for key in (
                 "empty_pitch_ready_gap",
                 "empty_release_roll",
+                "empty_roll_waypoint",
                 "empty_release_pitch",
             ):
                 if key in cfg:

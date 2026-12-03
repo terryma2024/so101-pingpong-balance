@@ -266,6 +266,14 @@ class EdgePulseFeedback:
     def __init__(self, config):
         self.brake = Feedback(np.array(config["parameters"], dtype=float, copy=True))
         self.enabled = bool(config["enabled"])
+        self.pitch_rise_limit = config.get("ordinary_pitch_rise_limit")
+        if self.pitch_rise_limit is not None and (
+            not isinstance(self.pitch_rise_limit, int)
+            or not 0 <= self.pitch_rise_limit <= 12
+        ):
+            raise ValueError(
+                "expected an ordinary pitch rise limit of zero to twelve counts"
+            )
         self.trigger, self.lead, self.clearance, self.roll_bias = config["pulse_gate"]
         if (
             not np.isfinite(config["pulse_gate"]).all()
@@ -474,6 +482,13 @@ class EdgePulseFeedback:
         self.brake.step(obs)
 
     def step(self, obs):
+        action = self._feedback_step(obs)
+        if self.pitch_rise_limit is not None and self.started is None:
+            remaining = self.pitch_rise_limit - round(obs[7] * 32)
+            action[1] = min(action[1], np.clip(remaining, -2, 2) / 2)
+        return action
+
+    def _feedback_step(self, obs):
         tick = self.tick
         if tick == 0 and self.prefer_ready_pulse:
             self.pulse_entry = self.ready_pulse_entry(obs)

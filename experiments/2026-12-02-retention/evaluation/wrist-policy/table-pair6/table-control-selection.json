@@ -1,0 +1,865 @@
+{
+  "split": {
+    "train": [
+      "t1-065",
+      "t2-069"
+    ],
+    "val": [
+      "t2-011",
+      "t2-072"
+    ],
+    "test": [
+      "t2-065",
+      "t2-003",
+      "t1-031"
+    ],
+    "tip": [
+      "g1-070",
+      "path-060"
+    ]
+  },
+  "chosen": {
+    "0": {
+      "recipe": "2328-None-2097-0",
+      "prepare": {
+        "empty_wrist_directions": [
+          0,
+          0
+        ],
+        "empty_release_pitch": 2328,
+        "empty_release_roll": 2097
+      },
+      "actor": "4-3",
+      "config": {
+        "kind": "prepared-edge-pulse-v1",
+        "parameters": [
+          5.313156316701151,
+          0.2906384568761507,
+          0.2580132786811019,
+          0.04322572445967344,
+          0.1151036472499675,
+          0.02182837698182039,
+          2.116353781267313,
+          2.1736800746095115,
+          9.428512422737434,
+          3.4760047835693273,
+          0.9660086218977688,
+          -2.741156778103118
+        ],
+        "enabled": true,
+        "pulse_gate": [
+          14.62826969501559,
+          0.32006023258043653,
+          11.552843180182878,
+          -4.209563722923132
+        ],
+        "empty_wrist_directions": [
+          0,
+          -1
+        ],
+        "require_motion_frames": true,
+        "roll_during_pulse": [
+          -8,
+          6
+        ],
+        "lateral_stroke": [
+          12,
+          15,
+          0.65,
+          24,
+          0,
+          2320,
+          9,
+          -18,
+          2354
+        ],
+        "lateral_roll_lead": 3,
+        "lateral_decision": {
+          "tick": 0,
+          "feature": 0,
+          "threshold": 12,
+          "above": false
+        },
+        "settled_first_stroke": [
+          18,
+          12,
+          0.8,
+          8,
+          -24,
+          2320,
+          8,
+          0,
+          2354
+        ],
+        "ordinary_axis_hold": {
+          "axis": "pitch",
+          "ticks": 22,
+          "coordinate": "right",
+          "min_mm": -1000,
+          "max_mm": 14
+        },
+        "wrist_response": {
+          "ticks": [
+            6,
+            21
+          ],
+          "first": {
+            "feature": 6,
+            "threshold": 3.0,
+            "left": {
+              "feature": 0,
+              "threshold": -7.585401773452759,
+              "left": {
+                "action": 6
+              },
+              "right": {
+                "action": 3
+              }
+            },
+            "right": {
+              "feature": 1,
+              "threshold": 8.514166831970215,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 3
+              }
+            }
+          },
+          "second": [
+            {
+              "feature": 5,
+              "threshold": -6.0,
+              "left": {
+                "feature": 2,
+                "threshold": 10.218282604217526,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 4
+                }
+              },
+              "right": {
+                "feature": 1,
+                "threshold": 6.108219861984253,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 1
+                }
+              }
+            },
+            {
+              "feature": 10,
+              "threshold": 7.0,
+              "left": {
+                "feature": 0,
+                "threshold": -7.674284863471985,
+                "left": {
+                  "action": 4
+                },
+                "right": {
+                  "action": 0
+                }
+              },
+              "right": {
+                "action": 1
+              }
+            },
+            {
+              "feature": 4,
+              "threshold": 0.0,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "feature": 2,
+                "threshold": 42.339622497558594,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 1
+                }
+              }
+            },
+            {
+              "feature": 0,
+              "threshold": 13.94477868080139,
+              "left": {
+                "feature": 5,
+                "threshold": -8.0,
+                "left": {
+                  "action": 4
+                },
+                "right": {
+                  "action": 0
+                }
+              },
+              "right": {
+                "feature": 3,
+                "threshold": -3.846020817756653,
+                "left": {
+                  "action": 6
+                },
+                "right": {
+                  "action": 6
+                }
+              }
+            },
+            {
+              "feature": 5,
+              "threshold": -6.0,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "feature": 1,
+                "threshold": 6.108219861984253,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 1
+                }
+              }
+            },
+            {
+              "feature": 0,
+              "threshold": 1.5898321866989136,
+              "left": {
+                "feature": 2,
+                "threshold": 0.9726702451705928,
+                "left": {
+                  "action": 4
+                },
+                "right": {
+                  "action": 4
+                }
+              },
+              "right": {
+                "feature": 1,
+                "threshold": 3.854875922203064,
+                "left": {
+                  "action": 4
+                },
+                "right": {
+                  "action": 6
+                }
+              }
+            },
+            {
+              "feature": 10,
+              "threshold": 7.0,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 1
+              }
+            },
+            {
+              "feature": 0,
+              "threshold": 13.94477868080139,
+              "left": {
+                "feature": 0,
+                "threshold": 5.44025249481201,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 4
+                }
+              },
+              "right": {
+                "feature": 1,
+                "threshold": 5.905924558639526,
+                "left": {
+                  "action": 6
+                },
+                "right": {
+                  "action": 6
+                }
+              }
+            },
+            {
+              "feature": 4,
+              "threshold": 0.0,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "feature": 2,
+                "threshold": 42.339622497558594,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 1
+                }
+              }
+            }
+          ],
+          "entry_speed_mm_s": 5.313156316701151
+        },
+        "prefer_ready_pulse": true,
+        "leftward_entry_brake": true,
+        "position_opening": {
+          "action": 3
+        },
+        "position_opening_settings": {
+          "ticks": 4
+        }
+      },
+      "validation": [
+        [
+          [
+            "2328-None-2097-0",
+            "4-3"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2097-0",
+            "4-5"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2097-0",
+            "12-3"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2097-0",
+            "12-5"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2097-0",
+            "24-3"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2097-0",
+            "24-5"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2101-0",
+            "4-3"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2101-0",
+            "4-5"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2101-0",
+            "12-3"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2101-0",
+            "12-5"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2101-0",
+            "24-3"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2101-0",
+            "24-5"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2106-0",
+            "4-3"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2106-0",
+            "4-5"
+          ],
+          1.389062499999996
+        ],
+        [
+          [
+            "2328-None-2097-0",
+            "active"
+          ],
+          1.3309895833333296
+        ],
+        [
+          [
+            "2328-None-2101-0",
+            "active"
+          ],
+          1.3309895833333296
+        ],
+        [
+          [
+            "2328-None-2106-0",
+            "active"
+          ],
+          1.3309895833333296
+        ],
+        [
+          [
+            "recorded",
+            "active"
+          ],
+          1.1604166666666635
+        ]
+      ]
+    },
+    "1": {
+      "recipe": "2314-3-2095-0",
+      "prepare": {
+        "empty_wrist_directions": [
+          0,
+          -1
+        ],
+        "empty_release_pitch": 2314,
+        "empty_release_roll": 2095,
+        "empty_pitch_lift_offset": 3
+      },
+      "actor": "24-1",
+      "config": {
+        "kind": "prepared-edge-pulse-v1",
+        "parameters": [
+          5.313156316701151,
+          0.2906384568761507,
+          0.2580132786811019,
+          0.04322572445967344,
+          0.1151036472499675,
+          0.02182837698182039,
+          2.116353781267313,
+          2.1736800746095115,
+          9.428512422737434,
+          3.4760047835693273,
+          0.9660086218977688,
+          -2.741156778103118
+        ],
+        "enabled": true,
+        "pulse_gate": [
+          14.62826969501559,
+          0.32006023258043653,
+          11.552843180182878,
+          -4.209563722923132
+        ],
+        "empty_wrist_directions": [
+          0,
+          -1
+        ],
+        "require_motion_frames": true,
+        "roll_during_pulse": [
+          -8,
+          6
+        ],
+        "lateral_stroke": [
+          12,
+          15,
+          0.65,
+          24,
+          0,
+          2320,
+          9,
+          -18,
+          2354
+        ],
+        "lateral_roll_lead": 3,
+        "lateral_decision": {
+          "tick": 0,
+          "feature": 0,
+          "threshold": 12,
+          "above": false
+        },
+        "settled_first_stroke": [
+          18,
+          12,
+          0.8,
+          8,
+          -24,
+          2320,
+          8,
+          0,
+          2354
+        ],
+        "ordinary_axis_hold": {
+          "axis": "pitch",
+          "ticks": 22,
+          "coordinate": "right",
+          "min_mm": -1000,
+          "max_mm": 14
+        },
+        "wrist_response": {
+          "ticks": [
+            6,
+            21
+          ],
+          "first": {
+            "feature": 6,
+            "threshold": 3.0,
+            "left": {
+              "feature": 0,
+              "threshold": -7.585401773452759,
+              "left": {
+                "action": 6
+              },
+              "right": {
+                "action": 3
+              }
+            },
+            "right": {
+              "feature": 1,
+              "threshold": 8.514166831970215,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 3
+              }
+            }
+          },
+          "second": [
+            {
+              "feature": 5,
+              "threshold": -6.0,
+              "left": {
+                "feature": 2,
+                "threshold": 10.218282604217526,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 4
+                }
+              },
+              "right": {
+                "feature": 1,
+                "threshold": 6.108219861984253,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 1
+                }
+              }
+            },
+            {
+              "feature": 10,
+              "threshold": 7.0,
+              "left": {
+                "feature": 0,
+                "threshold": -7.674284863471985,
+                "left": {
+                  "action": 4
+                },
+                "right": {
+                  "action": 0
+                }
+              },
+              "right": {
+                "action": 1
+              }
+            },
+            {
+              "feature": 4,
+              "threshold": 0.0,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "feature": 2,
+                "threshold": 42.339622497558594,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 1
+                }
+              }
+            },
+            {
+              "feature": 0,
+              "threshold": 13.94477868080139,
+              "left": {
+                "feature": 5,
+                "threshold": -8.0,
+                "left": {
+                  "action": 4
+                },
+                "right": {
+                  "action": 0
+                }
+              },
+              "right": {
+                "feature": 3,
+                "threshold": -3.846020817756653,
+                "left": {
+                  "action": 6
+                },
+                "right": {
+                  "action": 6
+                }
+              }
+            },
+            {
+              "feature": 5,
+              "threshold": -6.0,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "feature": 1,
+                "threshold": 6.108219861984253,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 1
+                }
+              }
+            },
+            {
+              "feature": 0,
+              "threshold": 1.5898321866989136,
+              "left": {
+                "feature": 2,
+                "threshold": 0.9726702451705928,
+                "left": {
+                  "action": 4
+                },
+                "right": {
+                  "action": 4
+                }
+              },
+              "right": {
+                "feature": 1,
+                "threshold": 3.854875922203064,
+                "left": {
+                  "action": 4
+                },
+                "right": {
+                  "action": 6
+                }
+              }
+            },
+            {
+              "feature": 10,
+              "threshold": 7.0,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 1
+              }
+            },
+            {
+              "feature": 0,
+              "threshold": 13.94477868080139,
+              "left": {
+                "feature": 0,
+                "threshold": 5.44025249481201,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 4
+                }
+              },
+              "right": {
+                "feature": 1,
+                "threshold": 5.905924558639526,
+                "left": {
+                  "action": 6
+                },
+                "right": {
+                  "action": 6
+                }
+              }
+            },
+            {
+              "feature": 4,
+              "threshold": 0.0,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "feature": 2,
+                "threshold": 42.339622497558594,
+                "left": {
+                  "action": 0
+                },
+                "right": {
+                  "action": 1
+                }
+              }
+            }
+          ],
+          "entry_speed_mm_s": 5.313156316701151
+        },
+        "prefer_ready_pulse": true,
+        "leftward_entry_brake": true,
+        "position_opening": {
+          "action": 1
+        },
+        "position_opening_settings": {
+          "ticks": 24
+        }
+      },
+      "validation": [
+        [
+          [
+            "2314-3-2095-0",
+            "24-1"
+          ],
+          10.537500000000023
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "24-6"
+          ],
+          10.537500000000023
+        ],
+        [
+          [
+            "2314-3-2097-0",
+            "active"
+          ],
+          6.698958333333362
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "12-1"
+          ],
+          6.684635416666694
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "12-6"
+          ],
+          6.684635416666694
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "4-1"
+          ],
+          6.681510416666695
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "4-5"
+          ],
+          6.681510416666695
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "4-6"
+          ],
+          6.681510416666695
+        ],
+        [
+          [
+            "2314-3-2106-0",
+            "active"
+          ],
+          6.676822916666697
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "active"
+          ],
+          6.671354166666696
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "4-3"
+          ],
+          6.671354166666696
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "4-4"
+          ],
+          6.671354166666696
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "4-9"
+          ],
+          6.671354166666696
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "12-4"
+          ],
+          6.671354166666696
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "12-9"
+          ],
+          6.671354166666696
+        ],
+        [
+          [
+            "2314-3-2095-0",
+            "24-4"
+          ],
+          6.671354166666696
+        ],
+        [
+          [
+            "recorded",
+            "active"
+          ],
+          2.3184895833333696
+        ]
+      ]
+    }
+  }
+}

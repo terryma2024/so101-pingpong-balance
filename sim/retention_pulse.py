@@ -65,6 +65,7 @@ class PulseEnv(RetentionEnv):
         if options and (
             "empty_wrist_directions" in options
             or "empty_release_roll" in options
+            or "empty_roll_waypoint" in options
             or "empty_release_pitch" in options
             or "empty_pitch_waypoint" in options
             or "empty_pitch_ready_gap" in options
@@ -101,6 +102,7 @@ class PulseEnv(RetentionEnv):
                 options.get("empty_pitch_waypoint"),
                 options.get("empty_pitch_ready_gap"),
                 options.get("empty_pitch_lift_offset"),
+                options.get("empty_roll_waypoint"),
             )
             if empty_delay != delay:
                 self.pitch_queue = deque([int(self.goal[1])] * delay)

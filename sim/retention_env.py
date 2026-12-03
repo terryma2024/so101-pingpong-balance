@@ -157,7 +157,22 @@ class RetentionEnv(BalanceEnv):
         ):
             raise ValueError("invalid roll continuation threshold")
         self.goal = np.array(opt.get("hold_counts", [2093, 2319]), dtype=int)
+        roll_delay = opt.get("roll_delay_ticks", 0)
+        if not isinstance(roll_delay, (int, np.integer)) or roll_delay not in (0, 1, 2):
+            raise ValueError("expected roll lag of zero, one or two ticks")
+        self.roll_queue = deque([int(self.goal[0])] * roll_delay)
         self.pars = self.motor.copy()
+        if "roll_motor_fit" in opt:
+            fit = np.asarray(opt["roll_motor_fit"], dtype=float)
+            if (
+                fit.shape != (5,)
+                or not np.isfinite(fit).all()
+                or np.any(fit[:2] <= fit[2:4])
+                or np.any(fit[2:4] < 0)
+                or not 0 < fit[4] <= 1
+            ):
+                raise ValueError("invalid roll breakaway, slack or rate")
+            self.pars[:, 0] = fit
         if error:
             # Residual variations bracket historical roll/pitch fits; fixed throughout this placement.
             self.pars[:2] += rng.integers(-1, 2, (2, 2))
@@ -398,6 +413,9 @@ class RetentionEnv(BalanceEnv):
         return supported, floor
 
     def _wrist_motion(self, new_goal):
+        if self.roll_queue:
+            self.roll_queue.append(int(new_goal[0]))
+            new_goal = np.array([self.roll_queue.popleft(), new_goal[1]])
         pos, neg, sp, sn, rate = self.pars
         gap = new_goal - self.plateau
         plateau = np.where(

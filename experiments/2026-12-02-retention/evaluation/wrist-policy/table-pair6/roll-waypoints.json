@@ -1,0 +1,809 @@
+{
+  "current": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_release_roll": 2097,
+    "empty_pitch_lift_offset": 3
+  },
+  "direct-2079-2089": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2089
+  },
+  "direct-2079-2093": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2093
+  },
+  "direct-2079-2095": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2095
+  },
+  "direct-2079-2099": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2099
+  },
+  "direct-2079-2103": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2103
+  },
+  "direct-2079-2106": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2106
+  },
+  "direct-2083-2089": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2089
+  },
+  "direct-2083-2093": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2093
+  },
+  "direct-2083-2095": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2095
+  },
+  "direct-2083-2099": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2099
+  },
+  "direct-2083-2103": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2103
+  },
+  "direct-2083-2106": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2106
+  },
+  "direct-2085-2089": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2089
+  },
+  "direct-2085-2093": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2093
+  },
+  "direct-2085-2095": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2095
+  },
+  "direct-2085-2099": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2099
+  },
+  "direct-2085-2103": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2103
+  },
+  "direct-2085-2106": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2106
+  },
+  "direct-2087-2089": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2089
+  },
+  "direct-2087-2093": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2093
+  },
+  "direct-2087-2095": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2095
+  },
+  "direct-2087-2099": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2099
+  },
+  "direct-2087-2103": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2103
+  },
+  "direct-2087-2106": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2106
+  },
+  "direct-2089-2089": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2089
+  },
+  "direct-2089-2093": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2093
+  },
+  "direct-2089-2095": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2095
+  },
+  "direct-2089-2099": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2099
+  },
+  "direct-2089-2103": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2103
+  },
+  "direct-2089-2106": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2106
+  },
+  "direct-2091-2089": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2089
+  },
+  "direct-2091-2093": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2093
+  },
+  "direct-2091-2095": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2095
+  },
+  "direct-2091-2099": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2099
+  },
+  "direct-2091-2103": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2103
+  },
+  "direct-2091-2106": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2106
+  },
+  "direct-2093-2089": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2089
+  },
+  "direct-2093-2093": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2093
+  },
+  "direct-2093-2095": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2095
+  },
+  "direct-2093-2099": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2099
+  },
+  "direct-2093-2103": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2103
+  },
+  "direct-2093-2106": {
+    "empty_wrist_directions": [
+      0,
+      0
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2106
+  },
+  "lift-2079-2089": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2089,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2079-2093": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2093,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2079-2095": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2095,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2079-2099": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2099,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2079-2103": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2103,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2079-2106": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2079,
+    "empty_release_roll": 2106,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2083-2089": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2089,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2083-2093": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2093,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2083-2095": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2095,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2083-2099": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2099,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2083-2103": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2103,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2083-2106": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2083,
+    "empty_release_roll": 2106,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2085-2089": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2089,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2085-2093": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2093,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2085-2095": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2095,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2085-2099": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2099,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2085-2103": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2103,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2085-2106": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2085,
+    "empty_release_roll": 2106,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2087-2089": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2089,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2087-2093": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2093,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2087-2095": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2095,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2087-2099": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2099,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2087-2103": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2103,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2087-2106": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2087,
+    "empty_release_roll": 2106,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2089-2089": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2089,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2089-2093": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2093,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2089-2095": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2095,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2089-2099": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2099,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2089-2103": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2103,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2089-2106": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2089,
+    "empty_release_roll": 2106,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2091-2089": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2089,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2091-2093": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2093,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2091-2095": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2095,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2091-2099": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2099,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2091-2103": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2103,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2091-2106": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2091,
+    "empty_release_roll": 2106,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2093-2089": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2089,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2093-2093": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2093,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2093-2095": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2095,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2093-2099": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2099,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2093-2103": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2103,
+    "empty_pitch_lift_offset": 3
+  },
+  "lift-2093-2106": {
+    "empty_wrist_directions": [
+      0,
+      -1
+    ],
+    "empty_release_pitch": 2314,
+    "empty_roll_waypoint": 2093,
+    "empty_release_roll": 2106,
+    "empty_pitch_lift_offset": 3
+  }
+}

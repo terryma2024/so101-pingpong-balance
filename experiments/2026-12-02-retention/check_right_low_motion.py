@@ -113,7 +113,13 @@ def fit_launch_velocity(env, opt, t, xy, count):
         step = np.linalg.lstsq(jac, -error, rcond=None)[0]
         for factor in (1, 0.5, 0.25, 0.125):
             test = v + factor * step
-            if np.linalg.norm(residual(test)) < np.linalg.norm(error) - 0.0001:
+            try:
+                trial = residual(test)
+            except RuntimeError as exc:
+                if str(exc) != "ball fell within forecast window":
+                    raise
+                continue
+            if np.linalg.norm(trial) < np.linalg.norm(error) - 0.0001:
                 v = test
                 break
         else:
