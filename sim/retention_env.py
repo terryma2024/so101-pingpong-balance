@@ -326,6 +326,9 @@ class RetentionEnv(BalanceEnv):
         self.patch = opt.get("slip_patch")
         self.patch_crossed = False
         self.nudge = opt.get("nudge")
+        self.nudge_spin_ratio = float(opt.get("nudge_spin_ratio", 1.0))
+        if not 0 <= self.nudge_spin_ratio <= 1:
+            raise ValueError("nudge_spin_ratio must be between zero and one")
         self.nudge_state = None
         self.occlusion = opt.get("occlusion")
         self.first_true_guard = self.stop_time = None
@@ -480,10 +483,10 @@ class RetentionEnv(BalanceEnv):
             pre_speed = np.linalg.norm(self.truth[-1] - self.truth[-7]) * HZ / 6
             self.nudge_state = "stationary" if pre_speed < 2 else "moving"
             d.qvel[self.ball_vadr : self.ball_vadr + 3] += delta
-            # Pure rolling impulse in world coordinates, adapted to the free-joint local angular coordinates.
+            # Express the angular impulse in the free joint’s local coordinates.
             orientation = d.xmat[self.ball_body].reshape(3, 3)
             d.qvel[self.ball_vadr + 3 : self.ball_vadr + 6] += (
-                orientation.T @ np.cross(n, delta) / self.ball_radius
+                self.nudge_spin_ratio * (orientation.T @ np.cross(n, delta)) / self.ball_radius
             )
         # Recompute surface-relative ball velocity for rolling resistance during wrist travel.
         # Use individual substeps near the rim and while support is uncertain.

@@ -46,6 +46,39 @@ class CudaRetentionTest(unittest.TestCase):
                 )
         self.assertGreater(batch.worlds[0].enc[0] - 2089, 2)
 
+    def test_push_spin_matches_cpu_for_each_gpu_world(self):
+        from sim.retention_mjwarp import WarpRelease
+        from sim.retention_pulse import PulseEnv
+
+        sources = []
+        for ratio in (0.0, 0.5, 1.0):
+            env = PulseEnv()
+            self.addCleanup(env.close)
+            env.reset(
+                seed=77,
+                options={
+                    "group": "nominal",
+                    "grade_deg": [0, 0],
+                    "start_mm": [0, 0],
+                    "velocity_mm_s": [0, 0],
+                    "start_counts": [2089, 2344],
+                    "hold_counts": [2089, 2344],
+                    "nudge": (0.4, 60, 0),
+                    "nudge_spin_ratio": ratio,
+                },
+            )
+            sources.append(env)
+        batch = WarpRelease(sources[0], 1, sources[1:])
+        for _ in range(19):
+            batch.step([[0, 0]] * 3, [False] * 3)
+            for env in sources:
+                env.step([0, 0])
+        for env, world in zip(sources, batch.worlds, strict=True):
+            self.assertEqual(world.nudge_state, "stationary")
+            np.testing.assert_allclose(world.truth[-1], env.truth[-1], atol=0.2, rtol=0)
+        displacement = [w.truth[-1][0] for w in batch.worlds]
+        self.assertTrue(displacement[0] < displacement[1] < displacement[2])
+
     def test_fixed_and_pulsed_worlds_do_not_share_motor_or_contact_state(self):
         from sim.retention_mjwarp import WarpRelease
         from sim.retention_pulse import PulseEnv

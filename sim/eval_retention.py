@@ -305,6 +305,16 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
             if config["kind"] == "one-loaded-pulse-v1" and single_pulse:
                 PULSES[label] = (PulseController, config["gains"])
                 continue
+            if config["kind"] == "rolling-window-residual-v1" and single_pulse:
+                from sim.retention_rolling_window import RollingController
+
+                PULSES[label] = (RollingController, config)
+                LEVEL_POLICIES[label] = {
+                    key: config[key]
+                    for key in ("empty_release_roll", "empty_release_pitch")
+                    if key in config
+                }
+                continue
             if config["kind"] == "robust-launch-pulse-v1" and single_pulse:
                 PULSES[label] = (RobustPulseController, config["gains"])
                 continue

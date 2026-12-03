@@ -20,6 +20,7 @@ def _nudge(
     adr: int,
     radius: float,
     local_deltas: wp.array[wp.vec3],
+    spin_ratios: wp.array[float],
 ):
     w = wp.tid()
     delta = body_mat[w, grip] * local_deltas[w]
@@ -27,7 +28,7 @@ def _nudge(
     angular = wp.transpose(body_mat[w, ball]) * wp.cross(normal, delta) / radius
     for j in range(3):
         velocity[w, adr + j] += delta[j]
-        velocity[w, adr + 3 + j] += angular[j]
+        velocity[w, adr + 3 + j] += spin_ratios[w] * angular[j]
 
 
 @wp.kernel
@@ -298,6 +299,10 @@ class WarpRelease:
             dtype=wp.vec4,
         )
         self.has_nudge = any(s.nudge for s in sources)
+        if self.has_nudge:
+            self.nudge_spin_ratios = wp.array(
+                [s.nudge_spin_ratio for s in lanes], dtype=float
+            )
         self._init_worlds(lanes)
         self.broadphase = None
         if rigid:
@@ -495,6 +500,7 @@ class WarpRelease:
                         int(s.ball_vadr),
                         s.ball_radius,
                         wp.array(impulses, dtype=wp.vec3),
+                        self.nudge_spin_ratios,
                     ],
                 )
         self.advance_physics()
