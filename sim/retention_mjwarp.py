@@ -156,6 +156,8 @@ def _record(
     flags: wp.array2d[int],
     status: wp.array2d[int],
     overflow: wp.array[int],
+    nacon: wp.array[int],
+    capacity: int,
     last_xy: wp.array[wp.vec2],
     loss_xy: wp.array[wp.vec2],
     guard_squared: float,
@@ -165,6 +167,8 @@ def _record(
     t = status[w, 0]
     p = xyz[w]
     status[w, 5] = status[w, 5] | overflow[w]
+    if nacon[0] > capacity:
+        status[w, 5] = status[w, 5] | int(mjw.OverflowType.NARROWPHASE)
     if status[w, 3] == 0:
         if p[0] * p[0] + p[1] * p[1] >= guard_squared and status[w, 2] < 0:
             status[w, 2] = t
@@ -181,7 +185,9 @@ def _record(
 class WarpRelease:
     """Run compatible releases together, with a separate contact model per world."""
 
-    def __init__(self, source, candidates, additional_sources=()):
+    def __init__(
+        self, source, candidates, additional_sources=(), *, certify_pairs=False
+    ):
         sources = [source, *additional_sources]
         if candidates < 1 or any(
             s.tick != 0 or s.support_ids != source.support_ids for s in sources
@@ -197,10 +203,35 @@ class WarpRelease:
             source.m,
             batch_sizes={"geom_friction": size, "body_quat": size, "geom_dataid": size},
         )
+        # The retention model has rigid links, position actuators, and no
+        # MuJoCo sensors. Its delayed camera consumes tray-frame ball state.
+        rigid = certify_pairs and not any(
+            (
+                source.m.ntendon,
+                source.m.nflex,
+                source.m.nsensor,
+                source.m.neq,
+                source.m.opt.enableflags,
+                source.m.opt.integrator != 0,
+            )
+        )
+        if rigid:
+            # The speculative buffer has a full-capacity retry. Keep overflow
+            # flags for validation and report the replay once at batch level.
+            self.model.opt.warn_overflow &= ~int(
+                mjw.OverflowType.BROADPHASE
+                | mjw.OverflowType.NARROWPHASE
+                | mjw.OverflowType.NEFC
+                | mjw.OverflowType.CCD
+            )
         # Dense tessellations can put hundreds of candidate facets under one sphere.
         capacity = getattr(source, "warp_contact_capacity", 64)
         self.data = mjw.put_data(
-            source.m, source.d, nworld=size, nconmax=capacity, njmax=384
+            source.m,
+            source.d,
+            nworld=size,
+            nconmax=min(capacity, 8) if rigid else capacity,
+            njmax=48 if rigid else 384,
         )
         # The default single-precision tolerance leaves measurable drift for this 2.75 g ball.
         self.model.opt.tolerance.fill_(1e-10)
@@ -268,16 +299,46 @@ class WarpRelease:
         )
         self.has_nudge = any(s.nudge for s in sources)
         self._init_worlds(lanes)
+        self.broadphase = None
+        if rigid:
+            from sim.retention_broadphase import RetentionBroadphase
+            from sim.retention_tree import SmallTree
+
+            self.broadphase = RetentionBroadphase(self.model, sources, candidates)
+
+            self.tree = SmallTree(source.m, sources)
         # Capture one physical step and reuse it sixteen times per 30 Hz decision.
         with wp.ScopedCapture(device=self.device) as capture:
-            self._geometry()
-            self._friction()
-            mjw.step1(self.model, self.data)
+            if rigid:
+                # Compute poses and velocities once for friction and dynamics.
+                # Collision must see the updated friction before constraints are built.
+                m, d = self.model, self.data
+                mjw.kinematics(m, d)
+                self.tree.inertia(m, d)
+                mjw.factor_m(m, d)
+                if not self.tree.simple_servos:
+                    mjw.transmission(m, d)
+                self.tree.velocity(m, d)
+                self._friction()
+                self._collide()
+                mjw.make_constraint(m, d)
+            else:
+                self._geometry()
+                self._friction()
+                mjw.step1(self.model, self.data)
             self._support(1)
-            mjw.step2(self.model, self.data)
+            if rigid and self.tree.simple_servos:
+                self.tree.step2(self.model, self.data)
+            else:
+                mjw.step2(self.model, self.data)
         self.substep = capture.graph
         with wp.ScopedCapture(device=self.device) as tick:
-            mjw.fwd_position(self.model, self.data)
+            if rigid:
+                mjw.kinematics(self.model, self.data)
+                self.tree.centers(self.model, self.data)
+                self._collide()
+            else:
+                mjw.fwd_position(self.model, self.data)
             self._state()
             self._support(0)
         self.graph = tick.graph
@@ -306,6 +367,12 @@ class WarpRelease:
         initial[:, 1:3] = -1
         self.status.assign(initial)
         self.done = np.zeros(self.size, bool)
+
+    def _collide(self):
+        if self.broadphase is None:
+            mjw.collision(self.model, self.data)
+        else:
+            self.broadphase.collide(self.data)
 
     def _geometry(self):
         mjw.kinematics(self.model, self.data)
@@ -375,6 +442,8 @@ class WarpRelease:
                 self.flags,
                 self.status,
                 d.overflow,
+                d.nacon,
+                d.naconmax,
                 self.last_xy,
                 self.loss_xy,
                 float(RETENTION_GUARD_RADIUS_MM**2),
@@ -428,21 +497,7 @@ class WarpRelease:
                         wp.array(impulses, dtype=wp.vec3),
                     ],
                 )
-        self._launch(
-            _command,
-            self.size,
-            [
-                self.data.qpos,
-                self.data.qvel,
-                self.targets,
-                self.qids,
-                self.vids,
-                int(self.source.ball_vadr),
-            ],
-        )
-        for _ in range(self.source.n_substeps):
-            wp.capture_launch(self.substep)
-        wp.capture_launch(self.graph)
+        self.advance_physics()
         state = self.status.numpy()
         xy = self.xyz.numpy()
         lost_worlds = state[:, 3].astype(bool)
@@ -481,3 +536,27 @@ class WarpRelease:
             self.done[i] = bool(lost or (t * dt >= w.horizon_s - 1e-8 and support))
             if t * dt > w.horizon_s + 2 and not self.done[i]:
                 raise RuntimeError("unresolved terminal support")
+
+    def advance_physics(self):
+        """Apply staged joint targets and integrate one 30 Hz control interval."""
+        self.apply_targets()
+        self.integrate()
+
+    def apply_targets(self):
+        self._launch(
+            _command,
+            self.size,
+            [
+                self.data.qpos,
+                self.data.qvel,
+                self.targets,
+                self.qids,
+                self.vids,
+                int(self.source.ball_vadr),
+            ],
+        )
+
+    def integrate(self):
+        for _ in range(self.source.n_substeps):
+            wp.capture_launch(self.substep)
+        wp.capture_launch(self.graph)

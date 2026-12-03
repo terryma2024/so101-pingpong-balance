@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import logging
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import nullcontext
 from copy import copy
@@ -79,12 +80,16 @@ def warp_population(
     releases, population, scenes_per_batch=8, *, source_env=None, actor_type=None
 ):
     """Group by collision topology and restore candidate-by-release score order."""
+    from sim.retention_device_population import device_scores as score_population
     from sim.retention_mjwarp import WarpRelease
 
     if source_env is None:
         source_env = env
     if actor_type is None:
         actor_type = controller_type
+    if actor_type in (PulseController, LaunchPulseController, RobustPulseController):
+        for gains in population:
+            actor_type(gains)  # Validate the same policy contract on both backends.
     scores = np.empty((len(population), len(releases), 2))
     groups = {}
     for index, case in enumerate(releases):
@@ -96,7 +101,37 @@ def warp_population(
         for offset in range(0, len(group), scenes_per_batch):
             chunk = group[offset : offset + scenes_per_batch]
             indices, sources = zip(*chunk)
-            batch = WarpRelease(sources[0], len(population), sources[1:])
+            batched = actor_type in (
+                PulseController,
+                LaunchPulseController,
+                RobustPulseController,
+            ) and all(
+                not w.nudge
+                and not w.occlusion
+                and not w.roll_queue
+                and w.roll_follow is None
+                and w.preparation is None
+                and len(w.samples) == 1
+                for w in sources
+            )
+            batch = WarpRelease(
+                sources[0],
+                len(population),
+                sources[1:],
+                certify_pairs=batched and len(sources) * len(population) >= 64,
+            )
+            if batched:
+                result = score_population(batch, sources, population)
+                if result is None:
+                    logging.getLogger(__name__).info(
+                        "Replaying %d worlds using full MJWarp collisions and capacity",
+                        batch.size,
+                    )
+                    del batch
+                    batch = WarpRelease(sources[0], len(population), sources[1:])
+                    result = score_population(batch, sources, population)
+                scores[:, indices] = result
+                continue
             controllers = [actor_type(gains) for _ in sources for gains in population]
             finish_batch(batch, controllers)
             for i, index in enumerate(indices):

@@ -137,3 +137,127 @@ class CudaRetentionTest(unittest.TestCase):
         self.assertEqual(actual.guard_s, ref.guard_s)
         self.assertLess(actual.guard_s, actual.fall_s)
         self.assertAlmostEqual(actual.fall_s, ref.fall_s, delta=1 / 30)
+
+    def test_analytic_contacts_and_full_collision_agree_on_fresh_releases(self):
+        from sim.retention_mjwarp import WarpRelease
+        from sim.retention_pulse import PulseEnv
+
+        for group in ("nominal", "warp"):
+            env = PulseEnv(measured_domain=True)
+            self.addCleanup(env.close)
+            env.reset(
+                seed=30,
+                options={
+                    "group": group,
+                    "start_mm": [12, 5],
+                    "velocity_mm_s": [10, 12],
+                    "horizon": 0.5,
+                },
+            )
+            fast = WarpRelease(env, 2, certify_pairs=True)
+            full = WarpRelease(env, 2)
+            for tick in range(8):
+                for batch in (fast, full):
+                    batch.step([[0.5, 0.0], [0.0, 0.0]], [False, False])
+                self.assertFalse(fast.broadphase.outside.numpy()[0])
+                np.testing.assert_array_equal(
+                    fast.status.numpy()[:, 3:5], full.status.numpy()[:, 3:5]
+                )
+                np.testing.assert_allclose(
+                    fast.xyz.numpy(), full.xyz.numpy(), atol=0.15, rtol=0
+                )
+                np.testing.assert_allclose(
+                    fast.data.qpos.numpy()[:, :6],
+                    full.data.qpos.numpy()[:, :6],
+                    atol=2e-5,
+                    rtol=0,
+                )
+
+    def test_speculative_population_discards_uncertified_run(self):
+        from unittest.mock import patch
+
+        from sim import train_retention_pulse as training
+        from sim.retention_device_population import device_scores
+        from sim.retention_pulse import ROBUST_START, PulseEnv, RobustPulseController
+
+        env = PulseEnv(measured_domain=True)
+        self.addCleanup(env.close)
+        cases = [{"seed": 84, "options": {"group": "nominal", "horizon": 0.2}}]
+        rejected = []
+
+        def violate_certificate(batch, sources, policy):
+            if batch.broadphase is not None:
+                batch.broadphase.bounds.zero_()
+            result = device_scores(batch, sources, policy)
+            rejected.append(result is None)
+            return result
+
+        with patch(
+            "sim.retention_device_population.device_scores",
+            side_effect=violate_certificate,
+        ):
+            result = training.warp_population(
+                cases,
+                [ROBUST_START] * 64,
+                source_env=env,
+                actor_type=RobustPulseController,
+            )
+        self.assertEqual(rejected, [True, False])
+        np.testing.assert_allclose(result[:, 0, 0], 0.2)
+        np.testing.assert_array_equal(result[:, 0, 1], 0)
+
+    def test_hull_face_edge_and_floor_distances_match_native_geometry(self):
+        import mujoco
+
+        from sim.retention_mjwarp import WarpRelease
+        from sim.retention_pulse import PulseEnv
+
+        env = PulseEnv()
+        self.addCleanup(env.close)
+        env.reset(seed=43, options={"group": "nominal"})
+        batch = WarpRelease(env, 1, certify_pairs=True)
+        self.assertIsNotNone(batch.broadphase.spheres)
+        m, d = env.m, env.d
+        g = min(env.support_ids)
+        mesh = m.geom_dataid[g]
+        first = m.mesh_polyadr[mesh]
+        ns = m.mesh_polynormal[first : first + m.mesh_polynum[mesh]]
+        up = d.site_xmat[env.face_site].reshape(3, 3)[:, 2]
+        rot = d.geom_xmat[g].reshape(3, 3)
+        face = first + np.argmax(ns @ rot.T @ up)
+        offset = m.mesh_polyvertadr[face]
+        ids = m.mesh_polyvert[offset : offset + m.mesh_polyvertnum[face]]
+        points = m.mesh_vert[m.mesh_vertadr[mesh] + ids]
+        center = points.mean(axis=0)
+        edge = points[:2].mean(axis=0)
+        outward = edge - center
+        outward /= np.linalg.norm(outward)
+        radius = env.ball_radius
+        normal = m.mesh_polynormal[face]
+        checks = [
+            (g, d.geom_xpos[g] + rot @ (center + 0.95 * radius * normal)),
+            (
+                g,
+                d.geom_xpos[g]
+                + rot @ (edge + radius * (0.4 * outward + 0.85 * normal)),
+            ),
+            (
+                env.floor_geom,
+                np.array([1.0, 1.0, d.geom_xpos[env.floor_geom, 2] + radius - 0.001]),
+            ),
+        ]
+        for geom, position in checks:
+            d.qpos[env.ball_qadr : env.ball_qadr + 3] = position
+            mujoco.mj_forward(m, d)
+            expected = mujoco.mj_geomDistance(m, d, geom, env.ball_geom, 1.0, None)
+            self.assertLess(expected, 0)
+            poses = batch.data.geom_xpos.numpy()
+            poses[0, env.ball_geom] = position
+            batch.data.geom_xpos.assign(poses)
+            batch.broadphase.spheres.collide(batch.data)
+            size = batch.data.nacon.numpy()[0]
+            pairs = np.sort(batch.data.contact.geom.numpy()[:size], axis=1)
+            match = np.all(pairs == sorted((geom, env.ball_geom)), axis=1)
+            self.assertEqual(match.sum(), 1)
+            actual = batch.data.contact.dist.numpy()[:size][match][0]
+            self.assertAlmostEqual(actual, expected, delta=0.0001)

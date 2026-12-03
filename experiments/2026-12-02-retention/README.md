@@ -111,6 +111,8 @@ study=experiments/2026-12-02-retention
 
 固定策略和释放种子做了六组逐拍对照。两个后端对四次留满 6 秒、两次掉球的判断一致，三个触发 40 mm 停令的时刻也相同。一次复合扰动掉球的时刻相差 0.042 秒；在实测翘曲扇面上，同一时刻的球心位置最多相差 12.63 mm。GPU 采用单精度求解，每个物理步更新滚阻；CPU 参考实现随接触状态每 1–4 步更新滚阻。正式成绩继续使用原 CPU 评测器。[逐释放对照](evaluation/mjwarp-parity.json)
 
+112 个世界的训练吞吐以及 CPU、MJWarp 两套评测器上的配对等效检验，见[性能与训练质量对照](evaluation/mjwarp112/README.md)。
+
 在装有 CUDA 的主机上可用以下命令复算训练。选择 `--backend mjwarp` 会要求使用 GPU，`--backend cpu` 使用历史参考实现。默认 `auto` 在已安装 MJWarp 且 CUDA 可用时选择 GPU。
 
 ```sh
