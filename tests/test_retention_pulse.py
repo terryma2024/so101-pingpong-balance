@@ -178,3 +178,59 @@ class SequenceDecisionTest(unittest.TestCase):
         for _ in range(20):
             policy.step(obs)
         self.assertIsNone(policy.started)
+
+
+class OutwardPulseTest(unittest.TestCase):
+    def test_camera_trigger_requires_fresh_outward_motion_at_the_staged_pitch(self):
+        from sim.retention_pulse import ROBUST_START
+        from sim.retention_rolling_window import OutwardPulseController
+
+        config = {
+            "base": ROBUST_START,
+            "weights": np.zeros(14),
+            "outward_pulse_min_mm_s": 4.0,
+            "outward_pulse_start_pitch_counts": [2344],
+        }
+        for age, radial, pitch_goal, expected in (
+            (0.05, 12, 2315, True),
+            (0.17, 12, 2315, False),
+            (0.05, -12, 2315, False),
+            (0.05, 12, 2316, False),
+        ):
+            with self.subTest(age=age, radial=radial, pitch_goal=pitch_goal):
+                policy = OutwardPulseController(config)
+                obs = np.zeros(48, dtype=np.float32)
+                obs[7:10] = [(2315 - 2344) / 32, 0.05, 1]
+                for _ in range(32):
+                    policy.step(obs)
+                self.assertIsNone(policy.started)
+                obs[[0, 2, 7, 8]] = [5 / 40, radial / 80, (pitch_goal - 2344) / 32, age]
+                policy.step(obs)
+                self.assertEqual(policy.started is not None, expected)
+
+    def test_uncalibrated_pose_uses_incumbent_with_original_observations(self):
+        from sim.retention_pulse import ROBUST_START
+        from sim.retention_rolling_window import (
+            OutwardPulseController,
+            RollingController,
+        )
+
+        original = {"base": ROBUST_START, "weights": np.ones(14)}
+        candidate = OutwardPulseController(
+            dict(
+                original,
+                motion_reference_mm=[6, -12],
+                motion_reference_start_pitch_counts=[2354, 2356],
+                outward_pulse_min_mm_s=4.0,
+                outward_pulse_start_pitch_counts=[2344],
+            )
+        )
+        ref = RollingController(original)
+        obs = np.zeros(48, dtype=np.float32)
+        obs[[3, 7, 8, 9, 11]] = [0.3, (2315 - 2348) / 32, 0.05, 1, (2348 - 2344) / 3]
+        for t in range(60):
+            obs[0] = 0.3 * np.sin(t * 0.2)
+            raw = obs.copy()
+            np.testing.assert_allclose(candidate.step(obs), ref.step(obs))
+            np.testing.assert_array_equal(obs, raw)
+            self.assertEqual(candidate.started, ref.started)

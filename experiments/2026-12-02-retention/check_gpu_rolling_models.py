@@ -60,6 +60,8 @@ def replay(name, record, duration, spins, params):
                     "grade_deg": env.base_grade + [dq[4], -sum(dq[1:4])] + p[4:6],
                     "shape": p[6:9],
                     "center_offset_m": p[9],
+                    "interior_tilt_m": p[10:12] if len(p) >= 12 else None,
+                    "local_relief_m": p[12:] if len(p) > 12 else None,
                     "contact": Contact(*p[:4]),
                     "start_counts": [2089, 2344],
                     "hold_counts": [2089, 2344],
@@ -125,14 +127,20 @@ def summarize(rows, models):
     return summaries
 
 
-def main(path):
-    with gzip.open(PRIOR / "refined/sweep.json.gz") as stream:
-        bank = json.load(stream)["candidates"]
-    params = {
-        r["id"]: r["physics"]
-        for r in bank
-        if r["center-brake-push"]["pass"] and r["nov30-lifted-pulse-real"]["pass"]
-    }
+def main(path, *, outline_models=False):
+    if outline_models:
+        fit = json.loads(
+            (PRIOR.parent / "outline-control6/observed-grade-fit.json").read_bytes()
+        )
+        params = {key: fit["models"][key] for key in fit["accepted"]}
+    else:
+        with gzip.open(PRIOR / "refined/sweep.json.gz") as stream:
+            bank = json.load(stream)["candidates"]
+        params = {
+            r["id"]: r["physics"]
+            for r in bank
+            if r["center-brake-push"]["pass"] and r["nov30-lifted-pulse-real"]["pass"]
+        }
     rows = []
     for name, record, duration, spins in recordings():
         rows.extend(replay(name, record, duration, spins, params))
@@ -147,4 +155,10 @@ if __name__ == "__main__":
     parser.add_argument(
         "output", type=Path, help="Destination for the gzipped JSON report"
     )
-    main(parser.parse_args().output)
+    parser.add_argument(
+        "--outline-models",
+        action="store_true",
+        help="Replay the archived fan models with local height corrections",
+    )
+    args = parser.parse_args()
+    main(args.output, outline_models=args.outline_models)

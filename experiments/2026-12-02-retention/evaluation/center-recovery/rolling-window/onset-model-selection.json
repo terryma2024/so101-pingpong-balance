@@ -1,0 +1,453 @@
+{
+  "ranked": [
+    [
+      "752",
+      1.17
+    ],
+    [
+      "1194",
+      1.17
+    ],
+    [
+      "1317",
+      0.92
+    ],
+    [
+      "730",
+      1.0
+    ],
+    [
+      "1321",
+      1.0
+    ],
+    [
+      "1269",
+      1.0
+    ],
+    [
+      "1173",
+      1.0
+    ],
+    [
+      "151",
+      1.17
+    ],
+    [
+      "1078",
+      0.92
+    ],
+    [
+      "1024",
+      1.17
+    ],
+    [
+      "1272",
+      1.17
+    ],
+    [
+      "1095",
+      0.92
+    ]
+  ],
+  "held": [
+    {
+      "model": "752",
+      "driven": true,
+      "before_rmse": 0.1072100788036983,
+      "rmse": 2.219235596185283,
+      "pred_moved": true,
+      "real_moved": false,
+      "predicted_onset": {
+        "time_s": 1.4047186529496685,
+        "displacement_mm": [
+          -3.4889063285092465,
+          0.23731338155305037
+        ]
+      },
+      "observed_onset": null,
+      "gain": 1.17,
+      "name": "nov30-continuous-right-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": false,
+      "false": true
+    },
+    {
+      "model": "752",
+      "driven": true,
+      "before_rmse": 0.08431235805485296,
+      "rmse": 10.540320728012947,
+      "pred_moved": true,
+      "real_moved": true,
+      "predicted_onset": {
+        "time_s": 0.5588836279930547,
+        "displacement_mm": [
+          -4.013874729008982,
+          0.05685081916469725
+        ]
+      },
+      "observed_onset": {
+        "time_s": 0.5588836279930547,
+        "displacement_mm": [
+          -3.0372765606080634,
+          0.07637685673728356
+        ]
+      },
+      "gain": 1.17,
+      "name": "nov30-countergrade-real",
+      "loss": 0.006989172633423303,
+      "angle": 0.6290255370080973,
+      "dt": 0.0,
+      "miss": false,
+      "false": false
+    },
+    {
+      "model": "752",
+      "driven": true,
+      "before_rmse": 0.07933375765261545,
+      "rmse": 22.184706972192096,
+      "pred_moved": true,
+      "real_moved": false,
+      "predicted_onset": {
+        "time_s": 0.5460206069983542,
+        "displacement_mm": [
+          -4.948630355186883,
+          -0.045173105706228345
+        ]
+      },
+      "observed_onset": null,
+      "gain": 1.17,
+      "name": "nov30-finish-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": false,
+      "false": true
+    },
+    {
+      "model": "752",
+      "driven": true,
+      "before_rmse": 0.1159563772551052,
+      "rmse": 0.4177215231245789,
+      "pred_moved": false,
+      "real_moved": false,
+      "predicted_onset": null,
+      "observed_onset": null,
+      "gain": 1.17,
+      "name": "nov30-handle-adjacent-real",
+      "loss": 0,
+      "angle": null,
+      "dt": null,
+      "miss": false,
+      "false": false
+    },
+    {
+      "model": "752",
+      "driven": true,
+      "before_rmse": 0.08608153237932473,
+      "rmse": 12.547217572436242,
+      "pred_moved": false,
+      "real_moved": true,
+      "predicted_onset": null,
+      "observed_onset": {
+        "time_s": 0.7379523209528998,
+        "displacement_mm": [
+          2.589633158816099,
+          2.71795340290646
+        ]
+      },
+      "gain": 1.17,
+      "name": "nov30-lifted-pulse-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": true,
+      "false": false
+    },
+    {
+      "model": "752",
+      "driven": true,
+      "before_rmse": 0.0696776005477444,
+      "rmse": 13.267336545033952,
+      "pred_moved": true,
+      "real_moved": true,
+      "predicted_onset": {
+        "time_s": 0.49468178499955684,
+        "displacement_mm": [
+          -3.505204412393322,
+          -0.2011040697564268
+        ]
+      },
+      "observed_onset": {
+        "time_s": 0.8467186599737033,
+        "displacement_mm": [
+          -3.174590995379731,
+          -0.2959499748848202
+        ]
+      },
+      "gain": 1.17,
+      "name": "nov30-middle-real",
+      "loss": 0.3747296746565516,
+      "angle": 2.042351971416462,
+      "dt": -0.3520368749741465,
+      "miss": false,
+      "false": false
+    },
+    {
+      "model": "752",
+      "driven": true,
+      "before_rmse": 0.09148849602117559,
+      "rmse": 2.379819341142014,
+      "pred_moved": false,
+      "real_moved": true,
+      "predicted_onset": null,
+      "observed_onset": {
+        "time_s": 0.7138289309805259,
+        "displacement_mm": [
+          -4.133226355186196,
+          -0.5580514287422602
+        ]
+      },
+      "gain": 1.17,
+      "name": "nov30-middle-visual-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": true,
+      "false": false
+    }
+  ],
+  "loo": [
+    {
+      "model": "1317",
+      "driven": true,
+      "before_rmse": 0.10699188607552011,
+      "rmse": 6.118452624631916,
+      "pred_moved": true,
+      "real_moved": false,
+      "predicted_onset": {
+        "time_s": 1.0045934779336676,
+        "displacement_mm": [
+          -3.4989526233966672,
+          0.19502174600940414
+        ]
+      },
+      "observed_onset": null,
+      "gain": 0.92,
+      "name": "nov30-continuous-right-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": false,
+      "false": true
+    },
+    {
+      "model": "1317",
+      "driven": true,
+      "before_rmse": 0.08502508996479705,
+      "rmse": 11.143466343644146,
+      "pred_moved": true,
+      "real_moved": true,
+      "predicted_onset": {
+        "time_s": 0.514876615954563,
+        "displacement_mm": [
+          -3.1137460696726347,
+          -0.054876186119102055
+        ]
+      },
+      "observed_onset": {
+        "time_s": 0.5588836279930547,
+        "displacement_mm": [
+          -3.0372765606080634,
+          0.07637685673728356
+        ]
+      },
+      "gain": 0.92,
+      "name": "nov30-countergrade-real",
+      "loss": 0.07123092266719154,
+      "angle": 2.450151956582989,
+      "dt": -0.044007012038491666,
+      "miss": false,
+      "false": false
+    },
+    {
+      "model": "752",
+      "driven": true,
+      "before_rmse": 0.1097533109620284,
+      "rmse": 11.061082001516352,
+      "pred_moved": false,
+      "real_moved": true,
+      "predicted_onset": null,
+      "observed_onset": {
+        "time_s": 0.7041096600005403,
+        "displacement_mm": [
+          -4.860332593269447,
+          -0.543753460839298
+        ]
+      },
+      "gain": 0.92,
+      "name": "nov30-direct-extended-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": true,
+      "false": false
+    },
+    {
+      "model": "1317",
+      "driven": true,
+      "before_rmse": 0.1788761295008057,
+      "rmse": 15.706615852379452,
+      "pred_moved": true,
+      "real_moved": false,
+      "predicted_onset": {
+        "time_s": 0.5240728119388223,
+        "displacement_mm": [
+          -3.52466477095994,
+          -0.9386200294161802
+        ]
+      },
+      "observed_onset": null,
+      "gain": 0.92,
+      "name": "nov30-direct-right-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": false,
+      "false": true
+    },
+    {
+      "model": "1317",
+      "driven": true,
+      "before_rmse": 0.07929981323420951,
+      "rmse": 23.223229259303217,
+      "pred_moved": true,
+      "real_moved": false,
+      "predicted_onset": {
+        "time_s": 0.5460206069983542,
+        "displacement_mm": [
+          -5.427918855736194,
+          -0.14715150547337164
+        ]
+      },
+      "observed_onset": null,
+      "gain": 0.92,
+      "name": "nov30-finish-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": false,
+      "false": true
+    },
+    {
+      "model": "1317",
+      "driven": true,
+      "before_rmse": 0.11587857887213285,
+      "rmse": 0.4170746364978573,
+      "pred_moved": false,
+      "real_moved": false,
+      "predicted_onset": null,
+      "observed_onset": null,
+      "gain": 0.92,
+      "name": "nov30-handle-adjacent-real",
+      "loss": 0,
+      "angle": null,
+      "dt": null,
+      "miss": false,
+      "false": false
+    },
+    {
+      "model": "1317",
+      "driven": true,
+      "before_rmse": 0.08621119306000931,
+      "rmse": 12.577749435149997,
+      "pred_moved": false,
+      "real_moved": true,
+      "predicted_onset": null,
+      "observed_onset": {
+        "time_s": 0.7379523209528998,
+        "displacement_mm": [
+          2.589633158816099,
+          2.71795340290646
+        ]
+      },
+      "gain": 0.92,
+      "name": "nov30-lifted-pulse-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": true,
+      "false": false
+    },
+    {
+      "model": "752",
+      "driven": true,
+      "before_rmse": 0.0696776005477444,
+      "rmse": 4.124993909468134,
+      "pred_moved": false,
+      "real_moved": true,
+      "predicted_onset": null,
+      "observed_onset": {
+        "time_s": 0.8467186599737033,
+        "displacement_mm": [
+          -3.174590995379731,
+          -0.2959499748848202
+        ]
+      },
+      "gain": 0.92,
+      "name": "nov30-middle-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": true,
+      "false": false
+    },
+    {
+      "model": "1024",
+      "driven": true,
+      "before_rmse": 0.09135754482718354,
+      "rmse": 2.620650421172847,
+      "pred_moved": false,
+      "real_moved": true,
+      "predicted_onset": null,
+      "observed_onset": {
+        "time_s": 0.7138289309805259,
+        "displacement_mm": [
+          -4.133226355186196,
+          -0.5580514287422602
+        ]
+      },
+      "gain": 0.92,
+      "name": "nov30-middle-visual-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": true,
+      "false": false
+    },
+    {
+      "model": "1024",
+      "driven": true,
+      "before_rmse": 0.3275907477279112,
+      "rmse": 11.231330647348347,
+      "pred_moved": false,
+      "real_moved": true,
+      "predicted_onset": null,
+      "observed_onset": {
+        "time_s": 0.8968208669684827,
+        "displacement_mm": [
+          -4.3123213030123395,
+          0.2644435904221041
+        ]
+      },
+      "gain": 0.92,
+      "name": "nov30-paired-hold-real",
+      "loss": 3.0,
+      "angle": null,
+      "dt": null,
+      "miss": true,
+      "false": false
+    }
+  ]
+}

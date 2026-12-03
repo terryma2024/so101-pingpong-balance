@@ -249,6 +249,14 @@ ROBUST_LOW = np.r_[LAUNCH_LOW, [-32.0, -1.0, -1.5, 1.0, 4.0]]
 ROBUST_HIGH = np.r_[LAUNCH_HIGH, [32.0, 2.0, 1.5, 12.0, 16.0]]
 
 
+def loaded_pulse_fits(start_pitch, measured_pitch):
+    # Measured downward slack is 29 counts. Reserve two counts at each guard.
+    return (
+        abs(min(LOADED_PULSE) + 29 - start_pitch) + 2 <= 12
+        and abs(min(LOADED_PULSE) - measured_pitch) + 2 <= 42
+    )
+
+
 class RobustPulseController(LaunchPulseController):
     def __init__(self, parameters):
         values = np.asarray(parameters, dtype=float)
@@ -264,12 +272,7 @@ class RobustPulseController(LaunchPulseController):
         pos = obs[:2] * 40
         start_pitch = round(2344 + obs[11] * 3)
         measured_pitch = start_pitch + round(obs[5] * 12)
-        # Frozen pitch model's negative residual is 29 counts. Reserve two counts
-        # on both the encoder window and the tracking limit before using the waveform.
-        count_ok = (
-            abs(min(LOADED_PULSE) + 29 - start_pitch) + 2 <= 12
-            and abs(min(LOADED_PULSE) - measured_pitch) + 2 <= 42
-        )
+        count_ok = loaded_pulse_fits(start_pitch, measured_pitch)
         limited = not count_ok or (
             now - age < 0.15 and np.linalg.norm(pos) > self.robust[4]
         )
