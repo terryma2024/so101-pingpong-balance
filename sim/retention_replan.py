@@ -33,18 +33,60 @@ FEATURES = (
 )
 
 
-def check_tree(node):
+def check_tree(node, feature_count):
     if "feature" in node:
         if (
             not isinstance(node["feature"], int)
-            or not 0 <= node["feature"] < len(FEATURES)
+            or not 0 <= node["feature"] < feature_count
             or not np.isfinite(node["threshold"])
         ):
             raise ValueError("invalid replanning feature")
         for child in ("left", "right"):
-            check_tree(node[child])
+            check_tree(node[child], feature_count)
     elif not isinstance(node["action"], int) or not 0 <= node["action"] < len(COMMANDS):
         raise ValueError("invalid replanning command")
+
+
+class PositionOpening:
+    """Choose a short ordinary command from a stationary first view, with optional motion release."""
+
+    def __init__(self, tree, *, ticks=8, axes=(0, 1), motion_mm=None):
+        check_tree(tree, 2)
+        if not isinstance(ticks, int) or not 1 <= ticks <= 32:
+            raise ValueError("invalid opening duration")
+        if tuple(axes) not in ((0,), (1,), (0, 1)):
+            raise ValueError("invalid opening axes")
+        self.motion = None if motion_mm is None else np.asarray(motion_mm, dtype=float)
+        if self.motion is not None and (
+            self.motion.shape != (2,)
+            or not np.isfinite(self.motion).all()
+            or np.min(self.motion) <= 0
+        ):
+            raise ValueError("invalid opening displacement")
+        self.axes = tuple(axes)
+        self.end = ticks
+        self.tree = tree
+        self.command = 0
+        self.origin = None
+
+    def apply(self, tick, obs, ordinary):
+        if tick >= self.end or not (obs[9] > 0 and 0 <= obs[8] <= 0.20):
+            return ordinary
+        if tick == 0 and not np.any(obs[2:4]):
+            self.origin = obs[:2] * 40
+            self.command = select(self.tree, self.origin)
+        if (
+            self.command
+            and self.motion is not None
+            and tick / 30 - float(obs[8]) > 0
+            and np.any(np.abs(obs[:2] * 40 - self.origin) >= self.motion)
+        ):
+            self.command = 0
+        for axis in self.axes:
+            value = COMMANDS[self.command][axis]
+            if value is not None:
+                ordinary[axis] = value
+        return ordinary
 
 
 class VisualReplan:
@@ -58,7 +100,7 @@ class VisualReplan:
         ):
             raise ValueError("invalid replanning interval")
         self.tree = config["tree"]
-        check_tree(self.tree)
+        check_tree(self.tree, len(FEATURES))
         self.frames = deque(maxlen=4)
         self.initial = None
         self.active = False

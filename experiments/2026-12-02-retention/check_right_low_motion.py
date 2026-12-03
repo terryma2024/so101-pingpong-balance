@@ -79,12 +79,11 @@ def predict(env, opt, v, times):
     )
 
 
-def compare(env, clip, shape, contact, spin, count, relief_scale):
-    t, xy = np.array(clip["time_s"]), np.array(clip["xy_mm"])
+def fixed_pose_options(clip, shape, contact, spin, relief_scale):
     measured = clip.get("measured_profile", "right-low")
     chord = float(shape == measured + "-chord")
     grade, _ = measured_profile(measured, 0, 0)
-    opt = {
+    return {
         "group": "warp",
         "joints_deg": clip["joints_deg"],
         "profile": measured if shape else None,
@@ -94,11 +93,13 @@ def compare(env, clip, shape, contact, spin, count, relief_scale):
         "grade_deg": grade,
         "contact": Contact(*contact),
         "spin_ratio": spin,
-        "start_mm": xy[0],
+        "start_mm": clip["xy_mm"][0],
         "hold_counts": [2089, 2344],
         "start_counts": [2089, 2344],
     }
 
+
+def fit_launch_velocity(env, opt, t, xy, count):
     # The actual five-axis pose sets geometry. Identical internal readback/targets keep it fixed.
     def residual(vel):
         return (predict(env, opt, vel, t[:count])[1:] - xy[1:count]).ravel()
@@ -117,6 +118,14 @@ def compare(env, clip, shape, contact, spin, count, relief_scale):
                 break
         else:
             break
+    return v
+
+
+def compare(env, clip, shape, contact, spin, count, relief_scale):
+    t, xy = np.array(clip["time_s"]), np.array(clip["xy_mm"])
+    opt = fixed_pose_options(clip, shape, contact, spin, relief_scale)
+
+    v = fit_launch_velocity(env, opt, t, xy, count)
     last = count - 1
     when = t[last] + 0.15
     if when > t[-1]:

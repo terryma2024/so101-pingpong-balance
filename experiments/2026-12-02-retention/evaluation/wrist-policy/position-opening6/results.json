@@ -1,0 +1,1809 @@
+{
+  "dev_all": {
+    "base": {
+      "n": 720,
+      "held": 666,
+      "rescued": 0,
+      "lost": 0,
+      "seconds": 55.733955439814835,
+      "median": 60.0,
+      "delta_s": 0.0,
+      "uninterrupted": 617,
+      "low_latch": 0
+    },
+    "603881-d1-p0.7": {
+      "n": 720,
+      "held": 667,
+      "rescued": 1,
+      "lost": 0,
+      "seconds": 55.81544270833334,
+      "median": 60.0,
+      "delta_s": 0.0814872685185185,
+      "uninterrupted": 617,
+      "low_latch": 0
+    }
+  },
+  "dev_cells": {
+    "combined/static": {
+      "base": {
+        "n": 72,
+        "held": 65,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 54.94001736111111,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 55,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 72,
+        "held": 66,
+        "rescued": 1,
+        "lost": 0,
+        "seconds": 55.75483217592593,
+        "median": 60.0,
+        "delta_s": 0.8148148148148145,
+        "uninterrupted": 54,
+        "low_latch": 0
+      }
+    },
+    "combined/moving": {
+      "base": {
+        "n": 72,
+        "held": 49,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 41.36846064814816,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 36,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 72,
+        "held": 49,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 41.36927083333334,
+        "median": 60.0,
+        "delta_s": 0.0008101851851852255,
+        "uninterrupted": 36,
+        "low_latch": 0
+      }
+    },
+    "nominal/static": {
+      "base": {
+        "n": 72,
+        "held": 72,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 72,
+        "held": 72,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      }
+    },
+    "nominal/moving": {
+      "base": {
+        "n": 72,
+        "held": 72,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 72,
+        "held": 72,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      }
+    },
+    "repeatability/static": {
+      "base": {
+        "n": 72,
+        "held": 72,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 72,
+        "held": 72,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      }
+    },
+    "repeatability/moving": {
+      "base": {
+        "n": 72,
+        "held": 72,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 72,
+        "held": 72,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      }
+    },
+    "slippery/static": {
+      "base": {
+        "n": 72,
+        "held": 72,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 72,
+        "held": 72,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      }
+    },
+    "slippery/moving": {
+      "base": {
+        "n": 72,
+        "held": 71,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 59.215943287037035,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 69,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 72,
+        "held": 71,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 59.215943287037035,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 69,
+        "low_latch": 0
+      }
+    },
+    "warp/static": {
+      "base": {
+        "n": 72,
+        "held": 62,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 52.3656539351853,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 56,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 72,
+        "held": 62,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 52.36524884259271,
+        "median": 60.0,
+        "delta_s": -0.00040509259259261275,
+        "uninterrupted": 56,
+        "low_latch": 0
+      }
+    },
+    "warp/moving": {
+      "base": {
+        "n": 72,
+        "held": 59,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 49.44947916666667,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 41,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 72,
+        "held": 59,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 49.449131944444446,
+        "median": 60.0,
+        "delta_s": -0.00034722222222226414,
+        "uninterrupted": 42,
+        "low_latch": 0
+      }
+    }
+  },
+  "independent": {
+    "base": {
+      "n": 216,
+      "held": 157,
+      "rescued": 0,
+      "lost": 0,
+      "seconds": 44.04732831790125,
+      "median": 60.0,
+      "delta_s": 0.0,
+      "uninterrupted": 105,
+      "low_latch": 0
+    },
+    "603881-d1-p0.7": {
+      "n": 216,
+      "held": 158,
+      "rescued": 1,
+      "lost": 0,
+      "seconds": 44.309143518518525,
+      "median": 60.0,
+      "delta_s": 0.2618152006172838,
+      "uninterrupted": 107,
+      "low_latch": 0
+    }
+  },
+  "prepared_archive": {
+    "cpu": {
+      "base": {
+        "n": 12,
+        "held": 12,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 4,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 12,
+        "held": 12,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 4,
+        "low_latch": 0
+      }
+    },
+    "gpu": {
+      "base": {
+        "n": 12,
+        "held": 12,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 4,
+        "low_latch": 0
+      },
+      "603881-d1-p0.7": {
+        "n": 12,
+        "held": 12,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 60.0,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 4,
+        "low_latch": 0
+      }
+    }
+  },
+  "profile_independent": {
+    "ruler/moving": {
+      "base": {
+        "n": 144,
+        "held": 108,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 45.39910300925926,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 72,
+        "low_latch": 0
+      },
+      "fixed": {
+        "n": 144,
+        "held": 108,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 45.40175057870371,
+        "median": 60.0,
+        "delta_s": 0.0026475694444446055,
+        "uninterrupted": 72,
+        "low_latch": 0
+      }
+    },
+    "ruler/static": {
+      "base": {
+        "n": 144,
+        "held": 127,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 53.34192708333338,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 99,
+        "low_latch": 0
+      },
+      "fixed": {
+        "n": 144,
+        "held": 126,
+        "rescued": 0,
+        "lost": 1,
+        "seconds": 52.94765625000005,
+        "median": 60.0,
+        "delta_s": -0.39427083333333357,
+        "uninterrupted": 99,
+        "low_latch": 0
+      }
+    },
+    "camera/moving": {
+      "base": {
+        "n": 72,
+        "held": 46,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 38.881915509259265,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 26,
+        "low_latch": 0
+      },
+      "fixed": {
+        "n": 72,
+        "held": 46,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 38.882812500000014,
+        "median": 60.0,
+        "delta_s": 0.0008969907407408008,
+        "uninterrupted": 26,
+        "low_latch": 0
+      }
+    },
+    "camera/static": {
+      "base": {
+        "n": 72,
+        "held": 59,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 50.00801504629632,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 43,
+        "low_latch": 0
+      },
+      "fixed": {
+        "n": 72,
+        "held": 59,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 50.00801504629632,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 43,
+        "low_latch": 0
+      }
+    },
+    "ruler-matched/moving": {
+      "base": {
+        "n": 72,
+        "held": 45,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 38.05928819444445,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 31,
+        "low_latch": 0
+      },
+      "fixed": {
+        "n": 72,
+        "held": 45,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 38.064178240740745,
+        "median": 60.0,
+        "delta_s": 0.004890046296296598,
+        "uninterrupted": 31,
+        "low_latch": 0
+      }
+    },
+    "ruler-matched/static": {
+      "base": {
+        "n": 72,
+        "held": 56,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 47.48972800925935,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 45,
+        "low_latch": 0
+      },
+      "fixed": {
+        "n": 72,
+        "held": 56,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 47.48799189814824,
+        "median": 60.0,
+        "delta_s": -0.0017361111111111975,
+        "uninterrupted": 45,
+        "low_latch": 0
+      }
+    }
+  },
+  "profile_dev": {
+    "False": {
+      "base": {
+        "n": 72,
+        "held": 65,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 54.94001736111111,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 55,
+        "low_latch": 0
+      },
+      "fixed": {
+        "n": 72,
+        "held": 66,
+        "rescued": 1,
+        "lost": 0,
+        "seconds": 55.75483217592593,
+        "median": 60.0,
+        "delta_s": 0.8148148148148145,
+        "uninterrupted": 54,
+        "low_latch": 0
+      }
+    },
+    "True": {
+      "base": {
+        "n": 72,
+        "held": 49,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 41.36846064814816,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 36,
+        "low_latch": 0
+      },
+      "fixed": {
+        "n": 72,
+        "held": 49,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 41.36927083333334,
+        "median": 60.0,
+        "delta_s": 0.0008101851851852255,
+        "uninterrupted": 36,
+        "low_latch": 0
+      }
+    }
+  },
+  "loaded": {
+    "right-low/1": {
+      "cpu": {
+        "passive": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.737673611111109,
+          "median": 0.7479166666666647,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "base": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.737673611111109,
+          "median": 0.7479166666666647,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "fixed": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.737673611111109,
+          "median": 0.7479166666666647,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "held_opening": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.737673611111109,
+          "median": 0.7479166666666647,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      },
+      "gpu": {
+        "passive": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7222222222222223,
+          "median": 0.7322916666666666,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "base": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7223090277777778,
+          "median": 0.7322916666666666,
+          "delta_s": 8.680555555555525e-05,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "fixed": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7223958333333335,
+          "median": 0.7322916666666666,
+          "delta_s": 0.0001736111111111105,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "held_opening": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7225694444444445,
+          "median": 0.7322916666666666,
+          "delta_s": 0.000347222222222221,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      }
+    },
+    "right-low/2": {
+      "cpu": {
+        "passive": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7448784722222204,
+          "median": 0.7479166666666647,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "base": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7448784722222204,
+          "median": 0.7479166666666647,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "fixed": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7448784722222204,
+          "median": 0.7479166666666647,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "held_opening": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7448784722222204,
+          "median": 0.7479166666666647,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      },
+      "gpu": {
+        "passive": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7305555555555555,
+          "median": 0.7395833333333334,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "base": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7305555555555555,
+          "median": 0.7395833333333334,
+          "delta_s": -4.625929269271485e-18,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "fixed": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7305555555555555,
+          "median": 0.7395833333333334,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "held_opening": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7305555555555555,
+          "median": 0.7395833333333334,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      }
+    },
+    "tip-low/1": {
+      "cpu": {
+        "passive": {
+          "n": 24,
+          "held": 2,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 6.562065972222249,
+          "median": 1.6604166666666966,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "base": {
+          "n": 24,
+          "held": 2,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 6.562065972222249,
+          "median": 1.6604166666666966,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "fixed": {
+          "n": 24,
+          "held": 2,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 6.562065972222249,
+          "median": 1.6604166666666966,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "held_opening": {
+          "n": 24,
+          "held": 2,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 6.562065972222249,
+          "median": 1.6604166666666966,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      },
+      "gpu": {
+        "passive": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.6394965277777775,
+          "median": 1.5656249999999998,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "base": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.6392361111111111,
+          "median": 1.5656249999999998,
+          "delta_s": -0.00026041666666667035,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "fixed": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.6390624999999999,
+          "median": 1.5625,
+          "delta_s": -0.00043402777777777163,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "held_opening": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.6394965277777775,
+          "median": 1.5656249999999998,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      }
+    },
+    "tip-low/2": {
+      "cpu": {
+        "passive": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1664930555555615,
+          "median": 1.1427083333333377,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "base": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1664930555555615,
+          "median": 1.1427083333333377,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "fixed": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1664930555555615,
+          "median": 1.1427083333333377,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "held_opening": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.2045138888888967,
+          "median": 1.1427083333333377,
+          "delta_s": 0.038020833333335224,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      },
+      "gpu": {
+        "passive": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1100694444444443,
+          "median": 1.1010416666666667,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "base": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1100694444444443,
+          "median": 1.1010416666666667,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "fixed": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1100694444444443,
+          "median": 1.1010416666666667,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "held_opening": {
+          "n": 24,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1325520833333333,
+          "median": 1.1010416666666667,
+          "delta_s": 0.022482638888888896,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      }
+    }
+  },
+  "loaded_held": {
+    "cpu": {
+      "base": {
+        "n": 64,
+        "held": 2,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 2.947265625000009,
+        "median": 0.9135416666666649,
+        "delta_s": 0.0,
+        "uninterrupted": 0,
+        "low_latch": 0
+      },
+      "held_opening": {
+        "n": 64,
+        "held": 2,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 2.9615234375000092,
+        "median": 0.9135416666666649,
+        "delta_s": 0.01425781250000071,
+        "uninterrupted": 0,
+        "low_latch": 0
+      }
+    },
+    "gpu": {
+      "base": {
+        "n": 64,
+        "held": 0,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 1.0871419270833333,
+        "median": 0.8895833333333334,
+        "delta_s": 0.0,
+        "uninterrupted": 0,
+        "low_latch": 0
+      },
+      "held_opening": {
+        "n": 64,
+        "held": 0,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 1.095703125,
+        "median": 0.8895833333333334,
+        "delta_s": 0.008561197916666673,
+        "uninterrupted": 0,
+        "low_latch": 0
+      }
+    }
+  },
+  "pretilt-held": {
+    "right-low": {
+      "cpu": {
+        "original/fixed": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7295572916666647,
+          "median": 0.7302083333333313,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7295572916666647,
+          "median": 0.7302083333333313,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.785937499999998,
+          "median": 0.7802083333333312,
+          "delta_s": 0.05638020833333313,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.785937499999998,
+          "median": 0.7802083333333312,
+          "delta_s": 0.05638020833333313,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      },
+      "gpu": {
+        "original/fixed": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7161458333333334,
+          "median": 0.7125,
+          "delta_s": 9.765625000000139e-05,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7160481770833333,
+          "median": 0.7125,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7685221354166666,
+          "median": 0.7645833333333333,
+          "delta_s": 0.05247395833333333,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7686197916666666,
+          "median": 0.7645833333333333,
+          "delta_s": 0.05257161458333333,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      }
+    },
+    "tip-low": {
+      "cpu": {
+        "original/fixed": {
+          "n": 64,
+          "held": 4,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 5.164973958333353,
+          "median": 1.5354166666666904,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 64,
+          "held": 4,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 5.164973958333353,
+          "median": 1.5354166666666904,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 64,
+          "held": 42,
+          "rescued": 38,
+          "lost": 0,
+          "seconds": 40.02994791666667,
+          "median": 60.0,
+          "delta_s": 34.86497395833332,
+          "uninterrupted": 31,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 64,
+          "held": 49,
+          "rescued": 45,
+          "lost": 0,
+          "seconds": 46.81656901041681,
+          "median": 60.0,
+          "delta_s": 41.651595052083465,
+          "uninterrupted": 31,
+          "low_latch": 0
+        }
+      },
+      "gpu": {
+        "original/fixed": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.4584635416666667,
+          "median": 1.43125,
+          "delta_s": 0.00013020833333333634,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.458333333333333,
+          "median": 1.43125,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 64,
+          "held": 34,
+          "rescued": 34,
+          "lost": 0,
+          "seconds": 32.73304036458333,
+          "median": 60.0,
+          "delta_s": 31.274707031250003,
+          "uninterrupted": 22,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 64,
+          "held": 40,
+          "rescued": 40,
+          "lost": 0,
+          "seconds": 38.23326822916667,
+          "median": 60.0,
+          "delta_s": 36.77493489583333,
+          "uninterrupted": 22,
+          "low_latch": 0
+        }
+      }
+    }
+  },
+  "side-confirmed": {
+    "right-low": {
+      "cpu": {
+        "original/fixed": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.654557291666665,
+          "median": 0.666666666666665,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.654557291666665,
+          "median": 0.666666666666665,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7018554687499982,
+          "median": 0.7083333333333315,
+          "delta_s": 0.04729817708333317,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.7018554687499982,
+          "median": 0.7083333333333315,
+          "delta_s": 0.04729817708333317,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      },
+      "gpu": {
+        "original/fixed": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.6401041666666667,
+          "median": 0.6479166666666667,
+          "delta_s": -0.0002604166666666675,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.6403645833333333,
+          "median": 0.6479166666666667,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.68623046875,
+          "median": 0.6916666666666667,
+          "delta_s": 0.04586588541666667,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 64,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 0.6860026041666667,
+          "median": 0.6916666666666667,
+          "delta_s": 0.045638020833333334,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      }
+    }
+  },
+  "pretilt-long": {
+    "tip-low": {
+      "cpu": {
+        "original/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.4872395833333547,
+          "median": 1.4677083333333538,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.4872395833333547,
+          "median": 1.4677083333333538,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 16,
+          "held": 10,
+          "rescued": 10,
+          "lost": 0,
+          "seconds": 188.12864583333334,
+          "median": 300.0,
+          "delta_s": 186.64140625,
+          "uninterrupted": 7,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 16,
+          "held": 12,
+          "rescued": 12,
+          "lost": 0,
+          "seconds": 225.44661458333334,
+          "median": 300.0,
+          "delta_s": 223.95937499999997,
+          "uninterrupted": 7,
+          "low_latch": 0
+        }
+      },
+      "gpu": {
+        "original/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.3950520833333333,
+          "median": 1.3822916666666667,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.3950520833333333,
+          "median": 1.3822916666666667,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 16,
+          "held": 9,
+          "rescued": 9,
+          "lost": 0,
+          "seconds": 169.440625,
+          "median": 300.0,
+          "delta_s": 168.04557291666669,
+          "uninterrupted": 4,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 16,
+          "held": 10,
+          "rescued": 10,
+          "lost": 0,
+          "seconds": 188.144921875,
+          "median": 300.0,
+          "delta_s": 186.74986979166667,
+          "uninterrupted": 2,
+          "low_latch": 0
+        }
+      }
+    }
+  },
+  "mobile-tip": {
+    "tip-low": {
+      "cpu": {
+        "original/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1554687500000058,
+          "median": 1.1770833333333393,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1554687500000058,
+          "median": 1.1770833333333393,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.4385416666666857,
+          "median": 1.4625000000000201,
+          "delta_s": 0.2830729166666799,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.4644531250000203,
+          "median": 1.4625000000000201,
+          "delta_s": 0.30898437500001447,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      },
+      "gpu": {
+        "original/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1184895833333333,
+          "median": 1.1364583333333333,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1184895833333333,
+          "median": 1.1364583333333333,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.3635416666666667,
+          "median": 1.3895833333333334,
+          "delta_s": 0.24505208333333334,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.3858072916666666,
+          "median": 1.3895833333333334,
+          "delta_s": 0.26731770833333335,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      }
+    }
+  },
+  "mobile-pretilt": {
+    "tip-low": {
+      "cpu": {
+        "original/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1554687500000058,
+          "median": 1.1770833333333393,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1554687500000058,
+          "median": 1.1770833333333393,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "previous/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.4385416666666857,
+          "median": 1.4625000000000201,
+          "delta_s": 0.2830729166666799,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "previous/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.4644531250000203,
+          "median": 1.4625000000000201,
+          "delta_s": 0.30898437500001447,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.6809895833333595,
+          "median": 1.7041666666666988,
+          "delta_s": 0.5255208333333535,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.6809895833333595,
+          "median": 1.7041666666666988,
+          "delta_s": 0.5255208333333535,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      },
+      "gpu": {
+        "original/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1184895833333333,
+          "median": 1.1364583333333333,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "original/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.1184895833333333,
+          "median": 1.1364583333333333,
+          "delta_s": 0.0,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "previous/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.3638020833333333,
+          "median": 1.3895833333333334,
+          "delta_s": 0.24531250000000002,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "previous/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.3860677083333335,
+          "median": 1.3895833333333334,
+          "delta_s": 0.267578125,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/fixed": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.5515625,
+          "median": 1.5885416666666665,
+          "delta_s": 0.4330729166666667,
+          "uninterrupted": 0,
+          "low_latch": 0
+        },
+        "trained/active": {
+          "n": 16,
+          "held": 0,
+          "rescued": 0,
+          "lost": 0,
+          "seconds": 1.551953125,
+          "median": 1.5885416666666665,
+          "delta_s": 0.4334635416666667,
+          "uninterrupted": 0,
+          "low_latch": 0
+        }
+      }
+    }
+  },
+  "pretilt_axes": {
+    "cpu": {
+      "fixed": {
+        "n": 16,
+        "held": 10,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 188.12864583333334,
+        "median": 300.0,
+        "delta_s": 0.0,
+        "uninterrupted": 7,
+        "low_latch": 0
+      },
+      "roll": {
+        "n": 16,
+        "held": 10,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 188.12864583333334,
+        "median": 300.0,
+        "delta_s": 0.0,
+        "uninterrupted": 7,
+        "low_latch": 0
+      },
+      "pitch": {
+        "n": 16,
+        "held": 12,
+        "rescued": 2,
+        "lost": 0,
+        "seconds": 225.4881510416667,
+        "median": 300.0,
+        "delta_s": 37.35950520833333,
+        "uninterrupted": 7,
+        "low_latch": 0
+      },
+      "both": {
+        "n": 16,
+        "held": 12,
+        "rescued": 2,
+        "lost": 0,
+        "seconds": 225.44661458333334,
+        "median": 300.0,
+        "delta_s": 37.31796875,
+        "uninterrupted": 7,
+        "low_latch": 0
+      }
+    },
+    "gpu": {
+      "fixed": {
+        "n": 16,
+        "held": 9,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 169.440625,
+        "median": 300.0,
+        "delta_s": 0.0,
+        "uninterrupted": 4,
+        "low_latch": 0
+      },
+      "roll": {
+        "n": 16,
+        "held": 9,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 169.44036458333335,
+        "median": 300.0,
+        "delta_s": -0.0002604166666666796,
+        "uninterrupted": 2,
+        "low_latch": 0
+      },
+      "pitch": {
+        "n": 16,
+        "held": 10,
+        "rescued": 1,
+        "lost": 0,
+        "seconds": 188.17122395833331,
+        "median": 300.0,
+        "delta_s": 18.73059895833333,
+        "uninterrupted": 4,
+        "low_latch": 0
+      },
+      "both": {
+        "n": 16,
+        "held": 10,
+        "rescued": 1,
+        "lost": 0,
+        "seconds": 188.14479166666666,
+        "median": 300.0,
+        "delta_s": 18.704166666666666,
+        "uninterrupted": 2,
+        "low_latch": 0
+      }
+    }
+  },
+  "axes_recheck_max_s": {
+    "cpu": 0.0,
+    "gpu": 0.002083333333333437
+  },
+  "mobile_strokes": {
+    "cpu": {
+      "prior": {
+        "n": 16,
+        "held": 0,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 1.6809895833333595,
+        "median": 1.7041666666666988,
+        "delta_s": 0.0,
+        "uninterrupted": 0,
+        "low_latch": 0
+      },
+      "trained": {
+        "n": 16,
+        "held": 0,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 1.6809895833333595,
+        "median": 1.7041666666666988,
+        "delta_s": 0.0,
+        "uninterrupted": 0,
+        "low_latch": 0
+      }
+    },
+    "gpu": {
+      "prior": {
+        "n": 16,
+        "held": 0,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 1.551953125,
+        "median": 1.5885416666666665,
+        "delta_s": 0.0,
+        "uninterrupted": 0,
+        "low_latch": 0
+      },
+      "trained": {
+        "n": 16,
+        "held": 0,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 1.551953125,
+        "median": 1.5885416666666665,
+        "delta_s": 0.0,
+        "uninterrupted": 0,
+        "low_latch": 0
+      }
+    }
+  },
+  "pretilt_transfer": {
+    "False": {
+      "prior": {
+        "n": 144,
+        "held": 123,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 51.5925636574074,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 104,
+        "low_latch": 1
+      },
+      "prior-fit": {
+        "n": 144,
+        "held": 128,
+        "rescued": 5,
+        "lost": 0,
+        "seconds": 53.86935763888895,
+        "median": 60.0,
+        "delta_s": 2.2767939814815485,
+        "uninterrupted": 110,
+        "low_latch": 0
+      },
+      "trained": {
+        "n": 144,
+        "held": 100,
+        "rescued": 0,
+        "lost": 23,
+        "seconds": 42.59143518518509,
+        "median": 60.0,
+        "delta_s": -9.001128472222309,
+        "uninterrupted": 76,
+        "low_latch": 1
+      }
+    },
+    "True": {
+      "prior": {
+        "n": 144,
+        "held": 101,
+        "rescued": 0,
+        "lost": 0,
+        "seconds": 42.59752604166667,
+        "median": 60.0,
+        "delta_s": 0.0,
+        "uninterrupted": 64,
+        "low_latch": 0
+      },
+      "prior-fit": {
+        "n": 144,
+        "held": 108,
+        "rescued": 7,
+        "lost": 0,
+        "seconds": 45.44994212962963,
+        "median": 60.0,
+        "delta_s": 2.8524160879629603,
+        "uninterrupted": 65,
+        "low_latch": 0
+      },
+      "trained": {
+        "n": 144,
+        "held": 82,
+        "rescued": 0,
+        "lost": 19,
+        "seconds": 34.88661747685185,
+        "median": 60.0,
+        "delta_s": -7.710908564814812,
+        "uninterrupted": 55,
+        "low_latch": 0
+      }
+    }
+  },
+  "transfer_rejected": {
+    "prior": 0,
+    "prior-fit": 0,
+    "trained": 0
+  }
+}

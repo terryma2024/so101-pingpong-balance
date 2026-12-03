@@ -1,0 +1,28 @@
+{
+  "right-low": [
+    {
+      "profile_relief_factor": 0.5,
+      "chord_fraction": 0.0
+    },
+    {
+      "profile_relief_factor": 0.5,
+      "chord_fraction": 1.0
+    }
+  ],
+  "tip-low": [
+    {
+      "center_offset_m": 0.0,
+      "interior_tilt_m": [
+        0.0,
+        -0.00049
+      ]
+    },
+    {
+      "center_offset_m": 0.0002532486012449911,
+      "interior_tilt_m": [
+        0.0002532486012449911,
+        -0.0002532486012449911
+      ]
+    }
+  ]
+}

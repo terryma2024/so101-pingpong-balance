@@ -488,6 +488,7 @@ class EdgePulseTest(unittest.TestCase):
         actor = EdgePulseFeedback(
             dict(
                 config,
+                position_opening={"action": 9},
                 visual_replan={"ticks": [2, 2, 10], "tree": {"action": 5}},
                 release_displacement={
                     "right_mm": 0.6,

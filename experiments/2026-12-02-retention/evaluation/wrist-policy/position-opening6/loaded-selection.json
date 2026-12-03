@@ -1,0 +1,672 @@
+{
+  "1": {
+    "chosen": "32-4",
+    "geometry": {
+      "right-low": [
+        "smooth-measured",
+        "smooth-weaker"
+      ],
+      "tip-low": [
+        "0,0,0",
+        "0,0,-1"
+      ]
+    },
+    "trained_on": 1,
+    "test_on": 2,
+    "policy": {
+      "kind": "prepared-edge-pulse-v1",
+      "parameters": [
+        5.313156316701151,
+        0.2906384568761507,
+        0.2580132786811019,
+        0.04322572445967344,
+        0.1151036472499675,
+        0.02182837698182039,
+        2.116353781267313,
+        2.1736800746095115,
+        9.428512422737434,
+        3.4760047835693273,
+        0.9660086218977688,
+        -2.741156778103118
+      ],
+      "enabled": true,
+      "pulse_gate": [
+        14.62826969501559,
+        0.32006023258043653,
+        11.552843180182878,
+        -4.209563722923132
+      ],
+      "empty_wrist_directions": [
+        0,
+        -1
+      ],
+      "require_motion_frames": true,
+      "roll_during_pulse": [
+        -8,
+        6
+      ],
+      "lateral_stroke": [
+        12,
+        15,
+        0.65,
+        24,
+        0,
+        2320,
+        9,
+        -18,
+        2354
+      ],
+      "lateral_roll_lead": 3,
+      "lateral_decision": {
+        "tick": 0,
+        "feature": 0,
+        "threshold": 12,
+        "above": false
+      },
+      "settled_first_stroke": [
+        18,
+        12,
+        0.8,
+        8,
+        -24,
+        2320,
+        8,
+        0,
+        2354
+      ],
+      "ordinary_axis_hold": {
+        "axis": "pitch",
+        "ticks": 22,
+        "coordinate": "right",
+        "min_mm": -1000,
+        "max_mm": 14
+      },
+      "wrist_response": {
+        "ticks": [
+          6,
+          21
+        ],
+        "first": {
+          "feature": 6,
+          "threshold": 3.0,
+          "left": {
+            "feature": 0,
+            "threshold": -7.585401773452759,
+            "left": {
+              "action": 6
+            },
+            "right": {
+              "action": 3
+            }
+          },
+          "right": {
+            "feature": 1,
+            "threshold": 8.514166831970215,
+            "left": {
+              "action": 0
+            },
+            "right": {
+              "action": 3
+            }
+          }
+        },
+        "second": [
+          {
+            "feature": 5,
+            "threshold": -6.0,
+            "left": {
+              "feature": 2,
+              "threshold": 10.218282604217526,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 4
+              }
+            },
+            "right": {
+              "feature": 1,
+              "threshold": 6.108219861984253,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 1
+              }
+            }
+          },
+          {
+            "feature": 10,
+            "threshold": 7.0,
+            "left": {
+              "feature": 0,
+              "threshold": -7.674284863471985,
+              "left": {
+                "action": 4
+              },
+              "right": {
+                "action": 0
+              }
+            },
+            "right": {
+              "action": 1
+            }
+          },
+          {
+            "feature": 4,
+            "threshold": 0.0,
+            "left": {
+              "action": 0
+            },
+            "right": {
+              "feature": 2,
+              "threshold": 42.339622497558594,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 1
+              }
+            }
+          },
+          {
+            "feature": 0,
+            "threshold": 13.94477868080139,
+            "left": {
+              "feature": 5,
+              "threshold": -8.0,
+              "left": {
+                "action": 4
+              },
+              "right": {
+                "action": 0
+              }
+            },
+            "right": {
+              "feature": 3,
+              "threshold": -3.846020817756653,
+              "left": {
+                "action": 6
+              },
+              "right": {
+                "action": 6
+              }
+            }
+          },
+          {
+            "feature": 5,
+            "threshold": -6.0,
+            "left": {
+              "action": 0
+            },
+            "right": {
+              "feature": 1,
+              "threshold": 6.108219861984253,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 1
+              }
+            }
+          },
+          {
+            "feature": 0,
+            "threshold": 1.5898321866989136,
+            "left": {
+              "feature": 2,
+              "threshold": 0.9726702451705928,
+              "left": {
+                "action": 4
+              },
+              "right": {
+                "action": 4
+              }
+            },
+            "right": {
+              "feature": 1,
+              "threshold": 3.854875922203064,
+              "left": {
+                "action": 4
+              },
+              "right": {
+                "action": 6
+              }
+            }
+          },
+          {
+            "feature": 10,
+            "threshold": 7.0,
+            "left": {
+              "action": 0
+            },
+            "right": {
+              "action": 1
+            }
+          },
+          {
+            "feature": 0,
+            "threshold": 13.94477868080139,
+            "left": {
+              "feature": 0,
+              "threshold": 5.44025249481201,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 4
+              }
+            },
+            "right": {
+              "feature": 1,
+              "threshold": 5.905924558639526,
+              "left": {
+                "action": 6
+              },
+              "right": {
+                "action": 6
+              }
+            }
+          },
+          {
+            "feature": 4,
+            "threshold": 0.0,
+            "left": {
+              "action": 0
+            },
+            "right": {
+              "feature": 2,
+              "threshold": 42.339622497558594,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 1
+              }
+            }
+          }
+        ],
+        "entry_speed_mm_s": 5.313156316701151
+      },
+      "prefer_ready_pulse": true,
+      "leftward_entry_brake": true,
+      "position_opening": {
+        "action": 4
+      },
+      "position_opening_settings": {
+        "ticks": 32
+      }
+    },
+    "scores": {
+      "base": 2.170377604166677,
+      "4-1": 2.170377604166677,
+      "4-2": 1.702083333333338,
+      "4-3": 1.8518880208333433,
+      "4-4": 2.170377604166677,
+      "4-5": 1.8518880208333433,
+      "4-6": 2.170377604166677,
+      "4-7": 1.6470703125000026,
+      "4-8": 1.702083333333338,
+      "4-9": 2.170377604166677,
+      "4-10": 2.170377604166677,
+      "4-11": 1.7921875000000074,
+      "12-1": 2.170377604166677,
+      "12-2": 1.4939453124999975,
+      "12-3": 1.8518880208333433,
+      "12-4": 2.170377604166677,
+      "12-5": 1.8518880208333433,
+      "12-6": 2.170377604166677,
+      "12-7": 1.470703124999997,
+      "12-8": 1.4939453124999975,
+      "12-9": 2.170377604166677,
+      "12-10": 2.170377604166677,
+      "12-11": 1.6568359375000021,
+      "32-1": 2.170377604166677,
+      "32-2": 1.4882161458333303,
+      "32-3": 1.8518880208333433,
+      "32-4": 2.614843750000007,
+      "32-5": 1.8518880208333433,
+      "32-6": 2.614843750000007,
+      "32-7": 1.4673828124999968,
+      "32-8": 1.495377604166664,
+      "32-9": 2.170377604166677,
+      "32-10": 2.170377604166677,
+      "32-11": 1.6037109374999998
+    }
+  },
+  "2": {
+    "chosen": "12-4",
+    "geometry": {
+      "right-low": [
+        "smooth-measured",
+        "chord-weaker"
+      ],
+      "tip-low": [
+        "0,0,0",
+        "1,1,-1"
+      ]
+    },
+    "trained_on": 2,
+    "test_on": 1,
+    "policy": {
+      "kind": "prepared-edge-pulse-v1",
+      "parameters": [
+        5.313156316701151,
+        0.2906384568761507,
+        0.2580132786811019,
+        0.04322572445967344,
+        0.1151036472499675,
+        0.02182837698182039,
+        2.116353781267313,
+        2.1736800746095115,
+        9.428512422737434,
+        3.4760047835693273,
+        0.9660086218977688,
+        -2.741156778103118
+      ],
+      "enabled": true,
+      "pulse_gate": [
+        14.62826969501559,
+        0.32006023258043653,
+        11.552843180182878,
+        -4.209563722923132
+      ],
+      "empty_wrist_directions": [
+        0,
+        -1
+      ],
+      "require_motion_frames": true,
+      "roll_during_pulse": [
+        -8,
+        6
+      ],
+      "lateral_stroke": [
+        12,
+        15,
+        0.65,
+        24,
+        0,
+        2320,
+        9,
+        -18,
+        2354
+      ],
+      "lateral_roll_lead": 3,
+      "lateral_decision": {
+        "tick": 0,
+        "feature": 0,
+        "threshold": 12,
+        "above": false
+      },
+      "settled_first_stroke": [
+        18,
+        12,
+        0.8,
+        8,
+        -24,
+        2320,
+        8,
+        0,
+        2354
+      ],
+      "ordinary_axis_hold": {
+        "axis": "pitch",
+        "ticks": 22,
+        "coordinate": "right",
+        "min_mm": -1000,
+        "max_mm": 14
+      },
+      "wrist_response": {
+        "ticks": [
+          6,
+          21
+        ],
+        "first": {
+          "feature": 6,
+          "threshold": 3.0,
+          "left": {
+            "feature": 0,
+            "threshold": -7.585401773452759,
+            "left": {
+              "action": 6
+            },
+            "right": {
+              "action": 3
+            }
+          },
+          "right": {
+            "feature": 1,
+            "threshold": 8.514166831970215,
+            "left": {
+              "action": 0
+            },
+            "right": {
+              "action": 3
+            }
+          }
+        },
+        "second": [
+          {
+            "feature": 5,
+            "threshold": -6.0,
+            "left": {
+              "feature": 2,
+              "threshold": 10.218282604217526,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 4
+              }
+            },
+            "right": {
+              "feature": 1,
+              "threshold": 6.108219861984253,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 1
+              }
+            }
+          },
+          {
+            "feature": 10,
+            "threshold": 7.0,
+            "left": {
+              "feature": 0,
+              "threshold": -7.674284863471985,
+              "left": {
+                "action": 4
+              },
+              "right": {
+                "action": 0
+              }
+            },
+            "right": {
+              "action": 1
+            }
+          },
+          {
+            "feature": 4,
+            "threshold": 0.0,
+            "left": {
+              "action": 0
+            },
+            "right": {
+              "feature": 2,
+              "threshold": 42.339622497558594,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 1
+              }
+            }
+          },
+          {
+            "feature": 0,
+            "threshold": 13.94477868080139,
+            "left": {
+              "feature": 5,
+              "threshold": -8.0,
+              "left": {
+                "action": 4
+              },
+              "right": {
+                "action": 0
+              }
+            },
+            "right": {
+              "feature": 3,
+              "threshold": -3.846020817756653,
+              "left": {
+                "action": 6
+              },
+              "right": {
+                "action": 6
+              }
+            }
+          },
+          {
+            "feature": 5,
+            "threshold": -6.0,
+            "left": {
+              "action": 0
+            },
+            "right": {
+              "feature": 1,
+              "threshold": 6.108219861984253,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 1
+              }
+            }
+          },
+          {
+            "feature": 0,
+            "threshold": 1.5898321866989136,
+            "left": {
+              "feature": 2,
+              "threshold": 0.9726702451705928,
+              "left": {
+                "action": 4
+              },
+              "right": {
+                "action": 4
+              }
+            },
+            "right": {
+              "feature": 1,
+              "threshold": 3.854875922203064,
+              "left": {
+                "action": 4
+              },
+              "right": {
+                "action": 6
+              }
+            }
+          },
+          {
+            "feature": 10,
+            "threshold": 7.0,
+            "left": {
+              "action": 0
+            },
+            "right": {
+              "action": 1
+            }
+          },
+          {
+            "feature": 0,
+            "threshold": 13.94477868080139,
+            "left": {
+              "feature": 0,
+              "threshold": 5.44025249481201,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 4
+              }
+            },
+            "right": {
+              "feature": 1,
+              "threshold": 5.905924558639526,
+              "left": {
+                "action": 6
+              },
+              "right": {
+                "action": 6
+              }
+            }
+          },
+          {
+            "feature": 4,
+            "threshold": 0.0,
+            "left": {
+              "action": 0
+            },
+            "right": {
+              "feature": 2,
+              "threshold": 42.339622497558594,
+              "left": {
+                "action": 0
+              },
+              "right": {
+                "action": 1
+              }
+            }
+          }
+        ],
+        "entry_speed_mm_s": 5.313156316701151
+      },
+      "prefer_ready_pulse": true,
+      "leftward_entry_brake": true,
+      "position_opening": {
+        "action": 4
+      },
+      "position_opening_settings": {
+        "ticks": 12
+      }
+    },
+    "scores": {
+      "base": 1.650520833333331,
+      "4-1": 1.650520833333331,
+      "4-2": 1.503580729166663,
+      "4-3": 1.6004557291666635,
+      "4-4": 1.650520833333331,
+      "4-5": 1.6004557291666635,
+      "4-6": 1.650520833333331,
+      "4-7": 1.467968749999996,
+      "4-8": 1.503580729166663,
+      "4-9": 1.650520833333331,
+      "4-10": 1.650520833333331,
+      "4-11": 1.5833984374999968,
+      "12-1": 1.650520833333331,
+      "12-2": 1.4082031249999964,
+      "12-3": 1.6004557291666635,
+      "12-4": 1.6582682291666648,
+      "12-5": 1.6004557291666635,
+      "12-6": 1.6582682291666648,
+      "12-7": 1.3744791666666631,
+      "12-8": 1.4082031249999964,
+      "12-9": 1.650520833333331,
+      "12-10": 1.650520833333331,
+      "12-11": 1.5228515624999963,
+      "32-1": 1.650520833333331,
+      "32-2": 1.4082031249999964,
+      "32-3": 1.6004557291666635,
+      "32-4": 1.6582682291666648,
+      "32-5": 1.6004557291666635,
+      "32-6": 1.6582682291666648,
+      "32-7": 1.3744791666666631,
+      "32-8": 1.4082031249999964,
+      "32-9": 1.650520833333331,
+      "32-10": 1.650520833333331,
+      "32-11": 1.5092447916666627
+    }
+  }
+}

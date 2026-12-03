@@ -7,7 +7,7 @@ import numpy as np
 from sim.retention_feedback import Feedback
 from sim.retention_forecast import fit_velocity
 from sim.retention_pulse import LOADED_PULSE
-from sim.retention_replan import ReleaseDisplacement, VisualReplan
+from sim.retention_replan import PositionOpening, ReleaseDisplacement, VisualReplan
 from sim.retention_wrist_response import WristResponse
 
 
@@ -298,6 +298,14 @@ class EdgePulseFeedback:
             if "wrist_response" in config
             else None
         )
+        self.position_opening = (
+            PositionOpening(
+                config["position_opening"],
+                **config.get("position_opening_settings", {}),
+            )
+            if "position_opening" in config
+            else None
+        )
         self.visual_replan = (
             VisualReplan(config["visual_replan"]) if "visual_replan" in config else None
         )
@@ -485,6 +493,8 @@ class EdgePulseFeedback:
             action = self.wrist_response.apply(tick, obs, action)
         if self.pitch_intercept is not None and self.started is None and tick < 24:
             self.intercept_handleward(tick, obs, action)
+        if self.position_opening is not None and self.started is None:
+            action = self.position_opening.apply(tick, obs, action)
         if self.visual_replan is not None and self.started is None:
             action = self.visual_replan.apply(tick, obs, action)
         if self.release_displacement is not None and self.started is None:

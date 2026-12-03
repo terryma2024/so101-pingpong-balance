@@ -2,7 +2,12 @@ import unittest
 
 import numpy as np
 
-from sim.retention_replan import FEATURES, ReleaseDisplacement, VisualReplan
+from sim.retention_replan import (
+    FEATURES,
+    PositionOpening,
+    ReleaseDisplacement,
+    VisualReplan,
+)
 
 
 class ReplanTest(unittest.TestCase):
@@ -69,3 +74,37 @@ class ReplanTest(unittest.TestCase):
         ctrl.apply(0, self.state(0.06, 10), [0, 0])
         ctrl.apply(1, self.state(0.21, 12), [0, 0])
         self.assertEqual(ctrl.apply(3, self.state(0.05, 14), [0, 0]), [0, 0])
+
+    def test_first_view_selects_and_expires_after_eight_ticks(self):
+        tree = {
+            "feature": 0,
+            "threshold": 5,
+            "left": {"action": 0},
+            "right": {"action": 9},
+        }
+        for x, selected in [(4, False), (6, True)]:
+            ctrl = PositionOpening(tree)
+            for tick in range(9):
+                result = ctrl.apply(
+                    tick, self.state(0.05, x if tick == 0 else -x), [1, -1]
+                )
+                self.assertEqual(result, [0, 0] if selected and tick < 8 else [1, -1])
+        for age, v, valid in [(0.21, 0, True), (0.03, 3, True), (0.03, 0, False)]:
+            ctrl = PositionOpening(tree)
+            ctrl.apply(0, self.state(age, 8, valid, v), [1, -1])
+            self.assertEqual(ctrl.apply(1, self.state(0.02, 8), [1, -1]), [1, -1])
+        with self.assertRaises(ValueError):
+            PositionOpening(dict(tree, feature=2))
+
+    def test_opening_releases_selected_axis_on_first_later_displacement(self):
+        ctrl = PositionOpening({"action": 9}, axes=[1], motion_mm=[0.6, 1.2])
+        for tick, age, x, expected in [
+            (0, 0.06, 10, 0),
+            (1, 0.06, 14, 0),
+            (2, 0.03, 10.4, 0),
+            (3, 0.04, 11, -1),
+            (4, 0.04, 10, -1),
+        ]:
+            self.assertEqual(
+                ctrl.apply(tick, self.state(age, x), [1, -1]), [1, expected]
+            )

@@ -1,0 +1,13 @@
+{
+  "selected": {
+    "352951": "base",
+    "603881": "603881-d1-p0.7",
+    "838349": "base"
+  },
+  "diagnostic_only": false,
+  "tested": [
+    "base",
+    "603881-d1-p0.7"
+  ],
+  "representative": "603881-d1-p0.7"
+}

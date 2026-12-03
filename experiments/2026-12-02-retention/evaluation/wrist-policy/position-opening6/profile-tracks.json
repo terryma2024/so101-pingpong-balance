@@ -1,0 +1,152 @@
+{
+  "left-low": {
+    "by_geometry": {
+      "chord-measured": [
+        4.226455946923446,
+        2.554605721600998
+      ],
+      "chord-stronger": [
+        2.4821057869276175,
+        6.1710089377904005
+      ],
+      "chord-weaker": [
+        6.845619086685112,
+        3.6609422319377964
+      ],
+      "plane": [
+        7.98972361077583,
+        4.759434894449043
+      ],
+      "smooth-measured": [
+        3.6277187552384498,
+        3.229332554254294
+      ],
+      "smooth-stronger": [
+        2.5133701859721445,
+        7.893900079506441
+      ],
+      "smooth-weaker": [
+        6.58353544909947,
+        3.4335142168722617
+      ]
+    },
+    "folds": [
+      {
+        "test_repeat": 2,
+        "selected": "chord-stronger",
+        "prior_short_selected": "smooth-stronger",
+        "held_rmse_mm": 6.1710089377904005,
+        "short_selected_mm": 7.893900079506441,
+        "nominal_mm": 3.229332554254294
+      },
+      {
+        "test_repeat": 1,
+        "selected": "chord-measured",
+        "prior_short_selected": "smooth-measured",
+        "held_rmse_mm": 4.226455946923446,
+        "short_selected_mm": 3.6277187552384498,
+        "nominal_mm": 3.6277187552384498
+      }
+    ]
+  },
+  "right-low": {
+    "by_geometry": {
+      "chord-measured": [
+        3.498372545301274,
+        3.6120524083085663
+      ],
+      "chord-stronger": [
+        6.485351486731293,
+        7.576076517815641
+      ],
+      "chord-weaker": [
+        1.6916100043664344,
+        0.7554139919396119
+      ],
+      "plane": [
+        4.536034392844679,
+        3.6638097620837864
+      ],
+      "smooth-measured": [
+        4.494263810478654,
+        4.947905315549396
+      ],
+      "smooth-stronger": [
+        7.566585378517149,
+        8.356457455750403
+      ],
+      "smooth-weaker": [
+        1.6127419768033844,
+        1.0552127632574504
+      ]
+    },
+    "folds": [
+      {
+        "test_repeat": 2,
+        "selected": "smooth-weaker",
+        "prior_short_selected": "smooth-weaker",
+        "held_rmse_mm": 1.0552127632574504,
+        "short_selected_mm": 1.0552127632574504,
+        "nominal_mm": 4.947905315549396
+      },
+      {
+        "test_repeat": 1,
+        "selected": "chord-weaker",
+        "prior_short_selected": "chord-weaker",
+        "held_rmse_mm": 1.6916100043664344,
+        "short_selected_mm": 1.6916100043664344,
+        "nominal_mm": 4.494263810478654
+      }
+    ]
+  },
+  "tip-low": {
+    "by_geometry": {
+      "chord-measured": [
+        34.34787130383139,
+        9.389388110771621
+      ],
+      "chord-stronger": [
+        36.91328738235481,
+        11.607740786411533
+      ],
+      "chord-weaker": [
+        27.87197082168243,
+        7.429561343433113
+      ],
+      "plane": [
+        23.70556339257935,
+        5.9135066667911005
+      ],
+      "smooth-measured": [
+        25.99777388939147,
+        10.677949673685209
+      ],
+      "smooth-stronger": [
+        28.506414434887525,
+        13.274318352619595
+      ],
+      "smooth-weaker": [
+        22.909856133091857,
+        8.275542884078746
+      ]
+    },
+    "folds": [
+      {
+        "test_repeat": 2,
+        "selected": "smooth-weaker",
+        "prior_short_selected": "smooth-weaker",
+        "held_rmse_mm": 8.275542884078746,
+        "short_selected_mm": 8.275542884078746,
+        "nominal_mm": 10.677949673685209
+      },
+      {
+        "test_repeat": 1,
+        "selected": "chord-weaker",
+        "prior_short_selected": "chord-weaker",
+        "held_rmse_mm": 27.87197082168243,
+        "short_selected_mm": 27.87197082168243,
+        "nominal_mm": 25.99777388939147
+      }
+    ]
+  }
+}
