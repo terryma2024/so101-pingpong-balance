@@ -6,7 +6,7 @@ import mujoco_warp as mjw
 import numpy as np
 import warp as wp
 
-from sim.retention_env import BALL_STOP_RADIUS_MM, HZ
+from sim.retention_env import HZ, RETENTION_GUARD_RADIUS_MM
 
 
 @wp.kernel
@@ -377,7 +377,7 @@ class WarpRelease:
                 d.overflow,
                 self.last_xy,
                 self.loss_xy,
-                float(BALL_STOP_RADIUS_MM**2),
+                float(RETENTION_GUARD_RADIUS_MM**2),
                 advance,
             ],
         )

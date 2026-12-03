@@ -516,7 +516,7 @@ class LivePitchTrial(unittest.TestCase):
         observer = Mock(weights=np.ones((3, 2)), zero=np.zeros(2))
         limit_at = 102.95
         observer.observe.side_effect = lambda *_: (
-            np.array([-14.0, 7.0] if now[0] < 101.5 else [30., 0.] if now[0] < limit_at else [30., 30.]),
+            np.array([-14.0, 7.0] if now[0] < 101.5 else [30., 0.] if now[0] < limit_at else [45., 45.]),
             None,
         )
 
@@ -543,7 +543,7 @@ class LivePitchTrial(unittest.TestCase):
                 patch.object(live, "wait_for_placement"),
                 patch.object(live, "baseline_and_review", side_effect=review),
                 patch.object(live, "save_capture") as save,
-                self.assertRaisesRegex(RuntimeError, "40 mm"),
+                self.assertRaisesRegex(RuntimeError, "60 mm"),
             ):
                 live.run(bus, {axis: Stream() for axis in ("side", "wrist")}, observer, ref, out)
             with np.load(out / "motor.npz") as record:
@@ -551,11 +551,11 @@ class LivePitchTrial(unittest.TestCase):
                 np.testing.assert_allclose(record["launch_hold_goal_deg"], pose + .02)
                 np.testing.assert_array_equal(record["launch_roll_pitch_counts"], [2092, 2373])
                 self.assertEqual(record["action_start_host_s"], float((out / "activation-host-s").read_text()))
-                self.assertIn("40 mm", str(record["reason"]))
+                self.assertIn("60 mm", str(record["reason"]))
                 self.assertGreater(np.sum(record["phase"] == "observe"), 2)
-                self.assertEqual(record["stop_radius_mm"], 40.)
+                self.assertEqual(record["stop_radius_mm"], 60.)
                 self.assertTrue(np.any(np.all(record["xy_mm"][record["phase"] != "observe"] == [30., 0.], axis=1)))
-                np.testing.assert_allclose(record["xy_mm"][-1], [30., 30.])
+                np.testing.assert_allclose(record["xy_mm"][-1], [45., 45.])
                 self.assertTrue(np.any(record["pitch_goal"] < 2353))
             self.assertLess(max(t for t, _, _ in writes), limit_at)
             self.assertEqual(save.call_args.kwargs["marker_source"], "activation")

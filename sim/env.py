@@ -118,7 +118,7 @@ class BalanceEnv(gym.Env):
                 order = [names.index(j) for j in ARM_JOINTS]
                 self.home_q = follower_angles(z["home_deg"][order])
                 self.session_hold = follower_angles(z["hold_goal_deg"][order])
-        self.m = self._load_model(light=(obs_mode == "controller") if light_model is None else light_model, grip_rot_deg=grip_rot_deg, tray=self.tray)
+        self.m = self._load_model(light=(obs_mode == "controller") if light_model is None else light_model, grip_rot_deg=grip_rot_deg, tray=self.tray, measured_mount=measured_mount)
         self.m.opt.timestep = 1.0 / 480.0
         self.n_substeps = 16
         self.d = mujoco.MjData(self.m)
@@ -188,11 +188,28 @@ class BalanceEnv(gym.Env):
         self.t = 0
 
     @staticmethod
-    def _load_model(light: bool, grip_rot_deg: float = 0.0, tray: str = "paddle", *, fan_spec=None):
+    def _load_model(light: bool, grip_rot_deg: float = 0.0, tray: str = "paddle", *, fan_spec=None, measured_mount=False):
         """light=True drops visual-only geoms, meshes, materials and textures (~15 MB less per env; collision geometry is untouched)."""
         if not light and grip_rot_deg == 0.0 and tray == "paddle":
             return mujoco.MjModel.from_xml_path(str(SCENE))
         spec = mujoco.MjSpec.from_file(str(SCENE))
+        if measured_mount:
+            # The fitted fan and optical extrinsics use a fan-aligned tool frame.
+            # The physical gripper assembly is clocked +90 degrees in that frame.
+            gripper = spec.body("gripper")
+            quarter_turn = np.array([2**-0.5, 0.0, 0.0, 2**-0.5])
+            for part in [*gripper.geoms, *gripper.sites, spec.body("moving_jaw_so101_v1"),
+                         spec.body("wrist_camera_mount")]:
+                x, y, z = part.pos
+                part.pos = [-y, x, z]
+                quat = np.empty(4)
+                mujoco.mju_mulQuat(quat, quarter_turn, part.quat)
+                part.quat = quat
+            x, y, z = gripper.ipos
+            gripper.ipos = [-y, x, z]
+            # XML supplies the symmetric inertia tensor as xx yy zz xy xz yz.
+            xx, yy, zz, xy, xz, yz = gripper.fullinertia
+            gripper.fullinertia = [yy, xx, zz, -xy, -yz, xz]
         if tray == "fan":
             spec.delete(spec.body("paddle"))
             fan = fan_spec if fan_spec is not None else mujoco.MjSpec.from_file(str(fan_tray.MODEL))

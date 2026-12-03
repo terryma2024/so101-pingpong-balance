@@ -30,11 +30,12 @@ class RimEnv(PulseEnv):
         self.rise = rise
         super().__init__()
 
-    def _load_model(self, light, grip_rot_deg, tray):
+    def _load_model(self, light, grip_rot_deg, tray, *, measured_mount=False):
         return BalanceEnv._load_model(
             light,
             grip_rot_deg,
             tray,
+            measured_mount=measured_mount,
             fan_spec=fan_spec(
                 self.rise,
                 self.width,

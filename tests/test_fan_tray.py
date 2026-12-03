@@ -63,6 +63,15 @@ class FanTrayTest(unittest.TestCase):
         q = np.deg2rad([0.571, -36.879, 15.692, 24.615, 3.912 - 90])
         for seed in (0, 1):
             env.reset(seed=seed, options={"initial_q": q})
+            gripper = env.d.body("gripper")
+            camera_offset = gripper.xmat.reshape(3, 3).T @ (
+                env.d.body("wrist_camera").xpos - gripper.xpos
+            )
+            self.assertLess(camera_offset[0], -0.06)
+            self.assertLess(abs(camera_offset[1]), 0.01)
+            np.testing.assert_allclose(
+                env.m.body("moving_jaw_so101_v1").pos, [-0.0188, 0.0202, -0.0234]
+            )
             delta = env.d.site("tray_fan_center").xpos - env.d.joint("wrist_flex").xanchor
             self.assertAlmostEqual(np.linalg.norm(delta[:2]), .224, places=5)
             np.testing.assert_allclose(env.m.cam_pos[env.cam_id], [-.05509071, .00559121, -.03356655], atol=1e-8)

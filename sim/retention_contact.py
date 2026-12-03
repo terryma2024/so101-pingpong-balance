@@ -82,7 +82,7 @@ def release(model, basis, start_mm, speed_mm_s, spin_ratio, horizon, contact):
                     supported = True
             if supported:
                 last_support = d.time
-            if guard is None and np.linalg.norm(rel[:2]) * 1000 >= fan_tray.BALL_STOP_RADIUS_MM:
+            if guard is None and np.linalg.norm(rel[:2]) * 1000 >= 40.0:  # Historical first_true_40mm_s metric.
                 guard = d.time
             excursion = max(excursion, np.linalg.norm(1000 * rel[:2] - start_mm))
             if hit_floor or rel[2] < -radius:

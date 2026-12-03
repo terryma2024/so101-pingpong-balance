@@ -266,7 +266,7 @@ class MovingFanTest(unittest.TestCase):
 
     def test_radial_guard_includes_boundary(self):
         env = self.env
-        env.reset(seed=7, options={"group": "nominal", "start_mm": [24.0, 32.0]})
+        env.reset(seed=7, options={"group": "nominal", "start_mm": [36.0, 48.0]})
         env.camera = (np.array([1 / 30]), np.array([0.0]), np.zeros((1, 2)))
         env.samples.clear()
         env.guard_s = env.hold_reason = None

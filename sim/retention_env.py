@@ -10,7 +10,8 @@ import numpy as np
 from gymnasium import spaces
 
 from sim.env import BalanceEnv, follower_angles
-from sim.fan_tray import BALL_STOP_RADIUS_MM, THICKNESS
+from sim.fan_tray import BALL_STOP_RADIUS_MM as RETENTION_GUARD_RADIUS_MM
+from sim.fan_tray import THICKNESS
 from sim.retention_contact import Contact
 from sim.retention_surface import fan_spec, measured_profile, set_shape, surface_height
 
@@ -85,8 +86,8 @@ class RetentionEnv(BalanceEnv):
     goal_high = (2106, 2354)
 
     @staticmethod
-    def _load_model(light, grip_rot_deg, tray):
-        return BalanceEnv._load_model(light, grip_rot_deg, tray, fan_spec=fan_spec())
+    def _load_model(light, grip_rot_deg, tray, *, measured_mount=False):
+        return BalanceEnv._load_model(light, grip_rot_deg, tray, measured_mount=measured_mount, fan_spec=fan_spec())
 
     def __init__(self, horizon=60.0, measured_domain=False, mirrored_profiles=False):
         super().__init__(tray="fan", wrist_model="my_follower", measured_mount=True)
@@ -379,7 +380,7 @@ class RetentionEnv(BalanceEnv):
                     times = np.array([s for s, _ in self.samples])
                     dt = times - times.mean()
                     self.est_v = dt @ np.stack([p for _, p in self.samples]) / (dt @ dt)
-                if self.guard_s is None and np.linalg.norm(xy) >= BALL_STOP_RADIUS_MM:
+                if self.guard_s is None and np.linalg.norm(xy) >= RETENTION_GUARD_RADIUS_MM:
                     self.guard_s = now
                     self.hold_reason = self.hold_reason or "position"
             self.frame += 1
@@ -510,7 +511,7 @@ class RetentionEnv(BalanceEnv):
                     1 - (1 - sliding_factor) * weight
                 )
                 m.geom_friction[self.ids, 2] *= 1 - (1 - rolling_factor) * weight
-            if self.first_true_guard is None and xy @ xy >= BALL_STOP_RADIUS_MM**2:
+            if self.first_true_guard is None and xy @ xy >= RETENTION_GUARD_RADIUS_MM**2:
                 self.first_true_guard = d.time
             supported, floor = self._ball_contacts(n)
             if supported:

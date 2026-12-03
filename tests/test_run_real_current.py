@@ -269,13 +269,13 @@ class CurrentPoseStartTest(unittest.TestCase):
         self.assertFalse(far.send)
         self.assertEqual(far.stop_reason, "ball centroid outside position limit")
 
-    def test_marked_center_40mm_radial_boundary(self):
+    def test_marked_center_60mm_radial_boundary(self):
         from types import SimpleNamespace
-        for cm, stopped in [((3., 0.), False), ((0., -3.99), False),
-                            ((4., 0.), True), ((-3., 3.), True)]:
+        for cm, stopped in [((4., 0.), False), ((0., -5.99), False),
+                            ((6., 0.), True), ((-4.5, 4.5), True)]:
             with self.subTest(cm=cm):
                 loop = self.run.TiltFeedbackLoop(
-                    np.eye(3), 0., [1., -1.], SimpleNamespace(max_ball=4., max_dev=2.)
+                    np.eye(3), 0., [1., -1.], SimpleNamespace(max_ball=8., max_dev=2.)
                 )
                 loop.armed = False
                 det = np.array([cm[0]+1., cm[1]-1., 1., 1.])
