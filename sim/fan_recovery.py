@@ -7,12 +7,15 @@ from functools import lru_cache
 
 import mujoco
 import numpy as np
+from sim.handover_observation import tracking_features, update_ball_average
+from gymnasium import spaces
 
 from sim.env import BalanceEnv, follower_angles
-from sim.fan_tray import BALL_STOP_RADIUS_MM
+from sim.fan_tray import BALL_STOP_RADIUS_MM, RETURN_RADIUS_MM
+from sim.fan_variations import GRID_X, GRID_Y, MODES, FanVariation
 from sim.retention_contact import Contact
 from sim.retention_env import DATA, ROOT, calibration
-from sim.retention_surface import fan_spec, set_shape, surface_height
+from sim.retention_surface import RELIEF, fan_spec, set_shape, surface_height
 
 
 @lru_cache
@@ -51,28 +54,39 @@ class RecoveryTrial:
         self.exited = False
         self.peak = 0.0
         self.push_start = None
+        self.center_samples = 0
+        self.longest_center_samples = 0
 
     def observe(self, xy):
         self.path.append(np.asarray(xy, dtype=float))
         if self.pushed:
             radius = np.linalg.norm(xy)
             self.peak = max(self.peak, radius)
-            self.exited |= bool(radius > 0.010)
+            self.exited |= bool(radius > RETURN_RADIUS_MM / 1000)
+            self.center_samples = self.center_samples + 1 if self.exited and radius <= RETURN_RADIUS_MM / 1000 else 0
+            self.longest_center_samples = max(self.center_samples, self.longest_center_samples)
 
     @property
-    def ready(self):
+    def longest_center_s(self):
+        return max(0, self.longest_center_samples - 1) / 30
+
+    def _settled_within(self, radius):
         if len(self.path) != 31:
             return False
         p = np.asarray(self.path)
         return bool(
-            np.all(np.sum(p * p, axis=1) <= 0.010**2)
+            np.all(np.sum(p * p, axis=1) <= radius**2)
             and np.linalg.norm(np.diff(p, axis=0), axis=1).sum() < 0.002
             and np.linalg.norm(p[-1] - p[-7]) < 0.0004
         )
 
     @property
+    def ready(self):
+        return self._settled_within(0.010)
+
+    @property
     def recovered(self):
-        return self.exited and self.ready
+        return self.exited and self._settled_within(RETURN_RADIUS_MM / 1000)
 
     def push(self):
         if self.pushed or not self.ready:
@@ -85,6 +99,7 @@ class RecoveryTrial:
         self.exited = False
         self.peak = 0.0
         self.path.clear()
+        self.center_samples = self.longest_center_samples = 0
 
 
 class FanRecoveryEnv(BalanceEnv):
@@ -108,6 +123,9 @@ class FanRecoveryEnv(BalanceEnv):
         training=False,
         recorded_camera=False,
         contact_speed="tray",
+        variations="none",
+        command_span_deg=0.,
+        tracking_obs=False,
     ):
         super().__init__(
             tray="fan",
@@ -125,7 +143,17 @@ class FanRecoveryEnv(BalanceEnv):
         if contact_speed not in ("tray", "world"):
             raise ValueError("expected tray-relative or world-frame contact speed")
         self.contact_speed = contact_speed
+        self.command_span = np.radians(command_span_deg)
+        self.tracking_obs = tracking_obs
+        if self.command_span:
+            if not self.action_scale <= self.command_span or not np.isfinite(self.command_span):
+                raise ValueError("command span must cover at least one action increment")
+            self.observation_space = spaces.Box(-np.inf, np.inf, (19 + 5 * act_hist + 7 * tracking_obs,), np.float32)
         self.training = training
+        if variations not in MODES:
+            raise ValueError(f"invalid variation mode {variations!r}")
+        self.variations = variations
+        self.variation_rng = np.random.default_rng()
         if recorded_camera and not ball_noise:
             raise ValueError(
                 "the recorded camera uses the noisy-position observation path"
@@ -146,7 +174,13 @@ class FanRecoveryEnv(BalanceEnv):
 
     @classmethod
     def for_controller(
-        cls, controller, *, max_steps, light_model=True, recorded_camera=False
+        cls,
+        controller,
+        *,
+        max_steps,
+        light_model=True,
+        recorded_camera=False,
+        variations=None,
     ):
         settings = controller.train_args
         return cls(
@@ -157,24 +191,45 @@ class FanRecoveryEnv(BalanceEnv):
             max_latency=settings.get("max_latency", 4),
             ball_noise=settings.get("ball_noise", 0.12),
             recorded_camera=recorded_camera or settings.get("recorded_camera", False),
+            command_span_deg=settings.get("command_span_deg", 0.),
+            tracking_obs=settings.get("tracking_obs", False),
+            variations=settings.get("fan_variations", "none")
+            if variations is None
+            else variations,
         )
 
     def reset(self, *, seed=None, options=None):
         if seed is not None:
             self.rng = np.random.default_rng(seed)
+            self.variation_rng = np.random.default_rng(
+                np.random.SeedSequence([seed, 7459])
+            )
         r = self.rng
         opt = options or {}
         self.automatic_push = opt.get("automatic_push", True)
         model = opt.get("model", r.choice([151, 1200]))
+        self.contact_model_id = int(model)
         self.pose = opt.get(
             "pose", r.choice(["nov30-paired-hold-real", "center-brake-release"])
         )
         q, hold, grades = self.poses[self.pose]
         self.home_q, self.session_hold = q, hold
+        self.encoder_origin = q
+        self.ball_average = np.zeros(2)
+        self.requested_offset = np.zeros(5)
+        self.variation = (
+            FanVariation.sample(self.variation_rng, self.variations)
+            if self.variations != "none"
+            else None
+        )
         p = self.models[model]
         self.contact_model = Contact(*p[:4])
         self.m.geom_friction[self.contact_ids, 0] = p[0]
         set_shape(self.m, self.contact_geoms, self.curved, *p[6:9], center_offset=p[9])
+        relief = None
+        if self.variation and self.variation.surface != "none":
+            relief = self.variation.height_grid()
+            self.m.hfield_data[:] += relief.ravel() / (2 * RELIEF)
         self._action_delay = int(r.integers(self.max_latency + 1))
         if self.recorded_camera:
             cameras = calibration()[-1]
@@ -185,9 +240,16 @@ class FanRecoveryEnv(BalanceEnv):
         super().reset(options={"initial_q": q, "hold_target": hold})
         c, n, u, w = self.blade_frame()
         sr, st = np.sin(np.radians(grades + p[4:6]))
-        self.m.opt.gravity[:] = -self.gravity_strength * (
+        gravity = -self.gravity_strength * (
             sr * u + st * w + np.sqrt(1 - sr * sr - st * st) * n
         )
+        xy = np.array(self.ball_in_blade()[:2])
+        actual_q = q
+        if self.variation:
+            gravity = self.variation.tilt_gravity(gravity)
+            actual_q = q + np.radians(self.variation.return_deg)
+            self.d.qpos[self.q_adr] = actual_q
+        self.m.opt.gravity[:] = gravity
         # Fit the static holding effort at the measured pose. All five joints then
         # evolve under MuJoCo's dynamic servos. No joint is prescribed kinematically.
         mujoco.mj_forward(self.m, self.d)
@@ -195,10 +257,13 @@ class FanRecoveryEnv(BalanceEnv):
         self.m.actuator_biasprm[self.act_ids, 0] = (
             self.d.qfrc_bias[self.v_adr]
             - self.d.qfrc_passive[self.v_adr]
-            - gain * (hold - q)
+            - gain * (hold - actual_q)
         )
-        xy = np.array(self.ball_in_blade()[:2])
+        c, n, u, w = self.blade_frame()
         dh = surface_height(*xy, *p[6:9], p[9])
+        if relief is not None:
+            row_heights = [np.interp(xy[0], GRID_X[0], row) for row in relief]
+            dh += np.interp(xy[1], GRID_Y[:, 0], row_heights)
         self.d.qpos[self.ball_qadr : self.ball_qadr + 3] = (
             c
             + xy[0] * u
@@ -213,6 +278,8 @@ class FanRecoveryEnv(BalanceEnv):
         self.trial = RecoveryTrial()
         self.trial.observe(xy)
         self.push_tick = None
+        # A balanced operator may wait after handover before providing the push.
+        self.earliest_push = int(self.variation_rng.integers(0, 91)) if self.training and self.command_span else 0
         # Some training episodes begin from an already-held ball. Evaluation
         # always observes the whole settling interval with the active policy.
         if opt.get("start_settled", False) or (self.training and r.random() < 0.65):
@@ -224,6 +291,7 @@ class FanRecoveryEnv(BalanceEnv):
             self.next_frame = 0.0
             self._fd.reset()
             self._noisy_ball()
+        self.encoder_origin = self.d.qpos[self.q_adr].copy()
         return self._obs(), self._info()
 
     def _noisy_ball(self):
@@ -265,14 +333,31 @@ class FanRecoveryEnv(BalanceEnv):
         self._apply_push(direction, speed)
 
     def _set_action_target(self, action):
+        if self.tracking_obs:
+            self.ball_average = update_ball_average(self.ball_average, self.last_observed_ball)
         trial = self.trial
-        if self.automatic_push and not trial.pushed and trial.ready:
+        if self.automatic_push and not trial.pushed and self.t >= self.earliest_push and trial.ready:
             trial.push()
             self._apply_push(self.direction, self.speed)
 
         self.previous_xy = trial.path[-1] if trial.path else None
         self.contact_model.apply(self.m, self.contact_ids, self._rolling_speed())
-        return super()._set_action_target(action)
+        issued = super()._set_action_target(action)
+        if self.command_span:
+            self.requested_offset += self.action_scale * issued
+        return issued
+
+    def controller_obs(self):
+        obs = super().controller_obs()
+        if self.tracking_obs:
+            self.last_observed_ball = obs[:2].copy()
+            measured = self.d.qpos[self.q_adr] - self.encoder_origin
+            obs[4:9] = measured / .2
+            obs = np.concatenate((obs, tracking_features(self.ball_average, np.degrees(self._q_target-self.session_hold),
+                                                         np.degrees(measured))))
+        if self.command_span:
+            return np.concatenate([obs, self.requested_offset / self.command_span]).astype(np.float32)
+        return obs
 
     def _rolling_speed(self):
         velocity = self.d.qvel[self.ball_vadr : self.ball_vadr + 3]

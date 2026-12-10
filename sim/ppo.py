@@ -21,14 +21,33 @@ def mlp(inp: int, out: int, hidden: int = 256, layers: int = 2, out_gain: float 
 class ActorCritic(nn.Module):
     """Separate actor and critic MLPs. Gaussian policy: the actor gives the mean, the std is a learned obs-independent parameter."""
 
-    def __init__(self, obs_dim: int = 19, act_dim: int = 5, hidden: int = 256, init_std: float = 0.5):
+    def __init__(self, obs_dim: int = 19, act_dim: int = 5, hidden: int = 256, init_std: float = 0.5, *,
+                 balanced_commands=False, increment_ratio=0.):
         super().__init__()
-        self.actor = mlp(obs_dim, act_dim, hidden, out_gain=0.01)  # near-zero first actions
+        self.balanced_commands = balanced_commands
+        self.increment_ratio = increment_ratio
+        self.actor = mlp(obs_dim - act_dim if balanced_commands and not increment_ratio else obs_dim,
+                         act_dim, hidden, out_gain=0.01)
         self.critic = mlp(obs_dim, 1, hidden, out_gain=1.0)
         self.log_std = nn.Parameter(torch.full((act_dim,), float(np.log(init_std))))
 
     def dist(self, obs):
-        return torch.distributions.Normal(self.actor(obs), self.log_std.exp())
+        if self.increment_ratio:
+            # The actor sees the pending five targets and chooses five increments
+            # directly. The remaining physical travel bounds the mean at each axis.
+            mean = (self.actor(obs) - self.actor(obs.new_zeros(obs.shape[-1]))).tanh()
+            command = obs[..., -5:]
+            mean = mean.clamp((-1. - command) * self.increment_ratio, (1. - command) * self.increment_ratio)
+        elif self.balanced_commands:
+            # The five extra observations are the commands already issued, in units
+            # of the allowed travel about the load-bearing goals. Output is still
+            # an increment at every tick, including when the command is in flight.
+            state, command = obs[..., :-5], obs[..., -5:]
+            neutral = self.actor(state.new_zeros(state.shape[-1]))
+            mean = (self.actor(state) - neutral).tanh() - command
+        else:
+            mean = self.actor(obs)
+        return torch.distributions.Normal(mean, self.log_std.exp())
 
     def value(self, obs):
         return self.critic(obs).squeeze(-1)

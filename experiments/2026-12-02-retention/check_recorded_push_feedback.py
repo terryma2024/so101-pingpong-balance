@@ -13,7 +13,7 @@ from historical_releases import launches
 from sim.retention_contact import Contact
 from sim.retention_mjwarp import WarpRelease
 from sim.retention_pulse import LOADED_PULSE, PulseEnv
-from sim.retention_rolling_window import OutwardPulseController, RollingController
+from sim.retention_rolling_window import ROLLING_CONTROLLERS
 
 
 def settled(path):
@@ -45,7 +45,20 @@ def summarize(path, tick):
     }
 
 
-def evaluate(model_id, physics, poses, vectors, config, horizon, seed):
+def evaluate(
+    model_id,
+    physics,
+    poses,
+    vectors,
+    config,
+    horizon,
+    seed,
+    *,
+    controller=None,
+    trace=False,
+    freeze_axis=None,
+    roll_angle_gain=1.0,
+):
     sources, tags = [], []
     for pose, placement in poses.items():
         for spin in (0.0, 0.5, 1.0):
@@ -67,6 +80,7 @@ def evaluate(model_id, physics, poses, vectors, config, horizon, seed):
                         for key in ("empty_release_roll", "empty_release_pitch")
                         if key in config
                     },
+                    roll_angle_gain=roll_angle_gain,
                     roll_delay_ticks=1,
                     pitch_delay_ticks=1,
                     nudge=(1e4, 0, 0),
@@ -80,12 +94,10 @@ def evaluate(model_id, physics, poses, vectors, config, horizon, seed):
                 for enabled in (True, False)
             )
     batch = WarpRelease(sources[0], len(vectors) * 2, sources[1:])
-    controller = {
-        "rolling-window-residual-v1": RollingController,
-        "rolling-window-outward-pulse-v1": OutwardPulseController,
-    }[config["kind"]]
+    controller = controller or ROLLING_CONTROLLERS[config["kind"]]
     policies = [controller(config) for _ in tags]
     paths = [[] for _ in tags]
+    traces = [[] for _ in tags] if trace else None
     pushed = [None] * batch.size
     travel = np.zeros((batch.size, 2))
     while not batch.done.all():
@@ -108,9 +120,31 @@ def evaluate(model_id, physics, poses, vectors, config, horizon, seed):
                 ):
                     world.nudge = (world.tick / 30, *vectors[motion])
                     pushed[i] = world.tick
+                if (
+                    traces is not None
+                    and pushed[i] is not None
+                    and world.tick - pushed[i] <= 90
+                ):
+                    traces[i].append(
+                        [
+                            *world.goal.tolist(),
+                            *np.rint(world.enc).astype(int).tolist(),
+                            *np.round(world.truth[-1], 4).tolist(),
+                        ]
+                    )
             act = live[i] and not world.hold_reason and (enabled or pushed[i] is None)
-            actions.append(policy.step(world.obs()) if act else (0, 0))
-            triggers.append(bool(act and policy.started == world.tick))
+            action = policy.step(world.obs()) if act else (0, 0)
+            if act and pushed[i] is not None and freeze_axis is not None:
+                action = np.array(action, copy=True)
+                action[freeze_axis] = 0
+            actions.append(action)
+            triggers.append(
+                bool(
+                    act
+                    and policy.started == world.tick
+                    and not (pushed[i] is not None and freeze_axis == 1)
+                )
+            )
         enc = np.stack([w.enc for w in batch.worlds])
         batch.step(actions, triggers)
         travel += (
@@ -139,6 +173,11 @@ def evaluate(model_id, physics, poses, vectors, config, horizon, seed):
             "encoder_travel": travel[i].tolist(),
             "pulse_tick": world.pulse_start,
             "result": summarize(path, pushed[i]),
+            **(
+                {"trace": traces[i][: max(0, len(path) - pushed[i])]}
+                if traces is not None and pushed[i] is not None
+                else {}
+            ),
         }
 
 
@@ -185,6 +224,16 @@ def main():
         action="store_true",
         help="Also replay the two held-out low-wrist starts",
     )
+    parser.add_argument(
+        "--trace",
+        action="store_true",
+        help="Save the first three post-push seconds: goal roll/pitch, encoder roll/pitch, true ball x/y (mm), at 30 Hz",
+    )
+    parser.add_argument(
+        "--freeze-axis",
+        choices=("roll", "pitch"),
+        help="Diagnostic: freeze this target starting at the true push tick",
+    )
     args = parser.parse_args()
     records = json.loads((PRIOR / "refined/recordings.json").read_text())
     vectors = {name: records[name]["v"] for name in MOTION}
@@ -202,11 +251,22 @@ def main():
     for seed in (773, 1553):
         for model in (1317, 1318):
             rows.extend(
-                evaluate(model, models[model], poses, vectors, config, 15, seed)
+                evaluate(
+                    model,
+                    models[model],
+                    poses,
+                    vectors,
+                    config,
+                    15,
+                    seed,
+                    trace=args.trace,
+                    freeze_axis={"roll": 0, "pitch": 1}.get(args.freeze_axis),
+                )
             )
     output = json.dumps(
         {
             "candidate": args.candidate.name,
+            **({"frozen_axis": args.freeze_axis} if args.freeze_axis else {}),
             "velocity_mm_s": vectors,
             "horizon_s": 15,
             "rows": rows,

@@ -9,6 +9,7 @@ Joint mapping: sim offset (rad) = radians(real_deg - home_deg); each checkpoint 
 Each run is logged to logs/real_<time>.npz.
 """
 import argparse
+import hashlib
 import json
 import select
 import sys
@@ -28,13 +29,17 @@ from lerobot.robots.so_follower.so_follower import SOFollower
 from hardware.wrist_pair import WristPairPredictor
 from hardware.camera import open_camera
 from hardware.grip import squeeze
+from hardware.handover_score import CenterDwell
 from hardware.init_tray import check_arm
 from hardware.pose_guide import JOINTS, TARGET, configure_arm
-from perception.detector import detect
+from hardware.servo_play import LoadedPositionServo
+from perception.detector import TrackedOrange, detect
+from perception.wrist_sphere import SpherePosition, project_features, sphere_pixels
 from perception.velocity import FdVel, ball_state
 from perception.estimator import EstRunner, load_est
-from sim.fan_tray import BALL_STOP_RADIUS_MM
+from sim.fan_tray import BALL_STOP_RADIUS_MM, RETURN_RADIUS_MM
 from sim.policies import load_controller, controller_action
+from sim.handover_observation import tracking_features, update_ball_average
 
 HZ, ACTION_SCALE = 30, 0.04
 LOCAL_VISION = ROOT / "hardware/my_follower_vision.json"
@@ -102,10 +107,14 @@ class BalanceStep(NamedTuple):
 class BalanceLoop:
     """One independent estimator, action history, and target accumulator."""
 
-    def __init__(self, controller, estimator, matrix, initial_target, limits):
+    def __init__(self, controller, estimator, matrix, initial_target, limits, *, centroid=None):
         self.controller = controller
         self.action_scale = getattr(controller, "train_args", {}).get("action_scale", ACTION_SCALE)
+        self.command_span = np.radians(getattr(controller, "train_args", {}).get("command_span_deg", 0.))
+        self.tracking_obs = getattr(controller, "train_args", {}).get("tracking_obs", False)
+        self.ball_average = np.zeros(2)
         self.estimator = estimator
+        self.centroid = centroid
         self.matrix = matrix
         self.limits = limits
         self.target = initial_target.copy()
@@ -114,38 +123,58 @@ class BalanceLoop:
         self.armed = True
         self.seen_run = self.lost = 0
 
-    def step(self, det, joint_state, joint_velocity):
-        raw = self.estimator.update(det)[:2]
-        b = ball_state(self.velocity, raw, det[3], self.matrix)
+    def step(self, det, joint_state, joint_velocity, *, camera_position_cm=None, register_change_deg=None):
+        seen = bool(det[3])
+        if camera_position_cm is not None:
+            raw = camera_position_cm / 8.
+            seen = seen and np.isfinite(raw).all()
+        elif self.centroid is None:
+            raw = self.estimator.update(det)[:2]
+        else:
+            homography, offset_cm = self.centroid
+            raw = (centroid_position(det, homography) + [0., offset_cm]) / 8
+            seen = seen and np.isfinite(raw).all()
+        b = ball_state(self.velocity, raw, seen, self.matrix)
         idle = np.zeros(5, np.float32)
         if self.armed:
-            on_blade = det[3] > 0 and abs(det[0] - 0.2) < 0.25
+            on_blade = seen and abs(det[0] - 0.2) < 0.25
             self.seen_run = self.seen_run + 1 if on_blade else 0
             if self.seen_run >= 5:
                 self.armed = False
                 self.lost = 0
             return BalanceStep(raw, b, idle, False, None)
 
-        self.lost = 0 if det[3] else self.lost + 1
+        self.lost = 0 if seen else self.lost + 1
         distance = np.hypot(*b[:2]) * 8
         if self.lost >= self.limits.lost:
             reason = f"ball not seen for {self.lost} frames"
+        elif camera_position_cm is not None and not seen:
+            return BalanceStep(raw, b, idle, False, None)
         elif distance >= self.limits.max_ball:
             reason = f"ball estimate {distance:.1f} cm from centre"
         else:
             obs = np.concatenate([b, joint_state, joint_velocity, self.history.ravel()]).astype(np.float32)
+            if self.tracking_obs:
+                obs = np.concatenate((obs, tracking_features(self.ball_average, register_change_deg,
+                                                             np.degrees(joint_state * .2))))
+            if self.command_span:
+                obs = np.concatenate([obs, self.target / self.command_span]).astype(np.float32)
             action = controller_action(self.controller, obs)
             proposed = self.target + action * self.action_scale
             if not np.any(np.abs(np.degrees(proposed)) > self.limits.max_dev):
                 self.target = proposed
                 self.history = np.roll(self.history, 1, axis=0)
                 self.history[0] = action
+                if self.tracking_obs:
+                    self.ball_average = update_ball_average(self.ball_average, b[:2])
                 return BalanceStep(raw, b, action, True, None)
             reason = f"joint target would exceed {self.limits.max_dev} deg: {np.round(np.degrees(proposed), 1)}"
         self.armed = True
         self.seen_run = 0
         self.history.fill(0)
-        self.estimator.reset()
+        self.ball_average.fill(0)
+        if self.estimator is not None:
+            self.estimator.reset()
         self.velocity.reset()
         return BalanceStep(raw, b, idle, False, reason)
 
@@ -317,6 +346,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--est", default=str(ROOT / "weights/estimator.pt"))
     ap.add_argument("--controller", default=str(ROOT / "weights/controller.pt"))
+    ap.add_argument("--centroid-ppo", action="store_true", help="feed the five-axis PPO the measured camera homography relative to this session's marked centre")
+    ap.add_argument("--sphere-camera", type=Path, help="session-specific full-resolution ball calibration for centroid PPO")
+    ap.add_argument("--mark-push", action="store_true", help="prompt for a gentle push after handover and timestamp Enter in the rollout log")
+    ap.add_argument("--servo-play", type=Path, help="five loaded encoder/register envelopes for tracking five-axis PPO targets")
+    ap.add_argument("--servo-register-limit", type=float, help="opt in to measured loaded tracking with at most five degrees of register travel")
     ap.add_argument("--tilt-feedback", action="store_true",
                     help="use bounded centroid feedback on wrist roll and elbow on my_follower")
     wrist_mode = ap.add_mutually_exclusive_group()
@@ -356,6 +390,13 @@ def main():
     ap.add_argument("--record", type=float, default=0, help="save the wrist camera (640x480) for this many seconds from the moment the arm is at home, "
                     "to logs/real_<time>.mp4; 0 = off")
     a = ap.parse_args()
+    if a.mark_push and not (a.from_current and not a.dry and a.observe_after > 0 and sys.stdin.isatty()):
+        ap.error("--mark-push requires a live timed --from-current rollout in an interactive terminal")
+    if a.servo_play and not (a.centroid_ppo and a.observe_after > 0):
+        ap.error("--servo-play requires a timed centroid PPO rollout")
+    if a.servo_register_limit is not None and not (a.servo_play and a.id == "my_follower"
+            and 0 < a.max_dev <= 3. and a.max_dev <= a.servo_register_limit <= 5.):
+        ap.error("loaded tracking requires --servo-play, my_follower, --max-dev <= 3 and a register limit <= 5")
 
     predict_pitch = a.wrist_pair or a.pitch_only
     wrist_feedback = a.roll_breakaway or predict_pitch
@@ -375,6 +416,8 @@ def main():
     if a.vision_calibration and not (a.dry or a.from_current):
         ap.error("--vision-calibration requires --dry or --from-current")
     calibration = a.vision_calibration or (LOCAL_VISION if (a.dry or a.from_current) and a.id == "my_follower" else None)
+    if a.centroid_ppo and not (a.from_current and a.physical_zero and calibration and not a.tilt_feedback):
+        ap.error("--centroid-ppo requires --from-current, --physical-zero and a vision calibration")
     if a.compare_centroid and not (a.dry and calibration):
         ap.error("--compare-centroid requires --dry and a vision calibration with a centroid homography")
     if a.compare_physical_zero and not (a.dry and calibration):
@@ -394,7 +437,7 @@ def main():
             matrix = np.array(data["matrix"], dtype=float)
             if data["transform"] != "[u_cm, w_cm, 1] @ matrix" or matrix.shape != (3, 2) or not np.isfinite(matrix).all():
                 raise ValueError("expected a finite 3 x 2 affine matrix in centimetres")
-            if a.compare_centroid or a.tilt_feedback:
+            if a.compare_centroid or a.tilt_feedback or a.centroid_ppo:
                 homography = np.asarray(data["centroid_homography"], dtype=float)
                 if homography.shape != (3, 3) or not np.isfinite(homography).all() or np.linalg.matrix_rank(homography) < 3:
                     raise ValueError("expected a finite full-rank 3 x 3 centroid_homography")
@@ -408,9 +451,9 @@ def main():
     zero_source = a.physical_zero or a.compare_physical_zero
     if zero_source:
         try:
+            if (a.tilt_feedback or a.centroid_ppo) and centroid_w_offset is None:
+                raise ValueError("需要本机球心映射的纵向零点")
             if a.tilt_feedback:
-                if centroid_w_offset is None:
-                    raise ValueError("需要本机球心映射的纵向零点")
                 with np.load(zero_source, allow_pickle=False) as marked:
                     if marked["joint_names"].tolist() != list(JOINTS):
                         raise ValueError("中心记录的关节顺序与本机不同")
@@ -422,7 +465,7 @@ def main():
                         if marked_home_deg.shape != (5,) or not np.isfinite(marked_home_deg).all():
                             raise ValueError("中心记录缺少有效实测角")
             physical_zero, zero_marker = load_physical_zero(
-                zero_source, matrix, homography=homography if a.tilt_feedback else None,
+                zero_source, matrix, homography=homography if a.tilt_feedback or a.centroid_ppo else None,
                 tip_offset=centroid_w_offset)
         except (ValueError, OSError, KeyError, EOFError) as exc:
             ap.error(f"invalid physical zero log {zero_source}: {exc}")
@@ -430,14 +473,39 @@ def main():
     if not 0 <= a.grip_load <= 100:
         ap.error("--grip-load must be between 0 and 100")
 
+    sphere_profile = None
+    if a.sphere_camera:
+        if not a.centroid_ppo:
+            ap.error("--sphere-camera requires --centroid-ppo")
+        try:
+            profile = json.loads(a.sphere_camera.read_text())
+            if Path(profile["zero_log"]).resolve() != Path(a.physical_zero).resolve():
+                raise ValueError("球轮廓参考必须与本轮配平标记匹配")
+            origin = np.asarray(profile["origin"], float)
+            metric = np.asarray(profile["mm_per_feature"], float)
+            centroid_delta_matrix = np.asarray(profile.get("centroid_delta_matrix", np.eye(2)), float)
+            if (origin.shape != (3,) or metric.shape != (3,2)
+                    or centroid_delta_matrix.shape != (2,2) or not np.isfinite(centroid_delta_matrix).all()
+                    or not np.isfinite(origin).all() or not np.isfinite(metric).all()):
+                raise ValueError("invalid sphere calibration")
+            sphere_profile = origin, metric
+            sphere_position = SpherePosition()
+        except (OSError, KeyError, ValueError) as exc:
+            ap.error(f"invalid sphere camera profile: {exc}")
     have_home = not a.from_current and Path(a.home).exists()
     if not (have_home or a.grip_only or a.from_current):
         raise SystemExit(f"no home pose at {a.home}: clamp the paddle with `--grip-only`, then run `uv run python -m hardware.pose_guide` (format: hardware/home_example.json)")
     home = np.array([json.load(open(a.home))[f"{j}.pos"] for j in JOINTS] if have_home else TARGET)  # no saved home yet: the sim home
     if not a.tilt_feedback:
         controller = load_controller(a.controller)
-        estimator_model = load_est(a.est)
-        est = EstRunner(estimator_model)
+        if a.centroid_ppo and not controller.train_args.get("fan_recovery"):
+            ap.error("--centroid-ppo requires a five-axis fan recovery checkpoint")
+        if controller.train_args.get("tracking_obs") and a.servo_register_limit is None:
+            ap.error("this loaded tracking checkpoint requires --servo-register-limit")
+        est = None
+        if not a.centroid_ppo:
+            estimator_model = load_est(a.est)
+            est = EstRunner(estimator_model)
     cap = None if a.grip_only and not a.dry else open_camera(a.cam)  # clamping the paddle needs no camera
     latest, stop = {}, [False]
 
@@ -544,11 +612,19 @@ def main():
         return tilt_test(a, robot, read, latest, est, home, bias, stop, cap, bus)
 
     initial_target = np.radians(q0 - home)
+    servo = None
+    if a.servo_play:
+        register_step = np.degrees(controller.train_args["action_scale"])
+        if a.servo_register_limit is not None:
+            register_step = min(.18, register_step)
+        servo = LoadedPositionServo.load(a.servo_play, JOINTS, home + bias, a.max_dev, register_step,
+                                         home=home, register_limit=a.servo_register_limit)
     if zero_source and not a.tilt_feedback:
-        shifted = matrix.copy()
+        shifted = np.eye(3, 2) if a.centroid_ppo else matrix.copy()
         shifted[2] -= physical_zero
     if not a.tilt_feedback:
-        primary = BalanceLoop(controller, est, shifted if a.physical_zero else matrix, initial_target, a)
+        primary = BalanceLoop(controller, est, shifted if a.physical_zero else matrix, initial_target, a,
+                              centroid=(homography, centroid_w_offset) if a.centroid_ppo else None)
     comparison = None
     if a.compare_physical_zero:
         comparison = BalanceLoop(controller, EstRunner(estimator_model), shifted, initial_target, a)
@@ -557,6 +633,12 @@ def main():
     episodes = []  # (seconds balanced, why it stopped)
     state_keys = ("t", "q", "tgt", "det", "est", "act", "mode")
     log = {k: [] for k in state_keys}
+    if sphere_profile is not None:
+        log["sphere_source"] = []
+    if servo:
+        log["register_goal_deg"] = []
+        if a.servo_register_limit is not None:
+            log["register_readback_deg"] = []
     if a.lateral_step_mm:
         log["setpoint_right_mm"] = []
     if matrix is not None:
@@ -574,7 +656,13 @@ def main():
     control_end = None
     last_command_s = np.nan
     markers = []
-    mark_with_enter = (a.compare_centroid or comparison is not None) and sys.stdin.isatty()
+    mark_with_enter = (a.compare_centroid or comparison is not None or a.mark_push) and sys.stdin.isatty()
+    detector = TrackedOrange() if a.centroid_ppo else detect
+    push_prompted = False
+    dwell = CenterDwell()
+    if a.observe_after:
+        log["command_sent"] = []
+    last_dwell_report = 0.
     if a.compare_centroid:
         log["centroid_uw_cm"] = []
         if centroid_w_offset is not None:
@@ -609,11 +697,32 @@ def main():
                     raise RuntimeError("检测到舵机卸力，停止控制。")
                 last_health = tick
             q = read()
+            if servo and a.servo_register_limit is not None and control_end is None:
+                if not np.isfinite(q).all() or np.any(np.abs(q-home) > a.max_dev):
+                    raise RuntimeError("五轴实测角超出本轮接管行程，停止发令")
+                current_goals = bus.sync_read("Goal_Position", JOINTS, num_retry=2)
+                register = np.array([current_goals[j] for j in JOINTS])
+                expected = home + bias if a.dry else servo.goal
+                if not np.isfinite(register).all() or np.any(np.abs(register - expected) > .19):
+                    raise RuntimeError("五轴持位寄存器回读与上一拍不符，停止发令")
             frame_time, frame = latest["f"]
             if a.observe_after and time.perf_counter() - frame_time > 0.25:
                 raise RuntimeError("腕相机超过 250 ms 没有新帧")
             img = cv2.cvtColor(cv2.resize(frame, (128, 96), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
-            det = detect(img); det[2] /= a.r_corr
+            det = detector(img)
+            camera_position_cm = None
+            if sphere_profile is not None:
+                circle = sphere_pixels(frame, det)
+                origin, metric = sphere_profile
+                circle_mm = (project_features(circle) - origin) @ metric
+                centroid_mm = (10. * centroid_position(det, homography)) @ centroid_delta_matrix
+                position_mm = sphere_position.update(circle_mm, centroid_mm, det, frame_time)
+                camera_position_cm = physical_zero + position_mm / 10.
+                if control_end is None:
+                    log["sphere_source"].append(sphere_position.source)
+                if not np.isfinite(camera_position_cm).all():
+                    det[3] = 0.
+            det[2] /= a.r_corr
             if rec is not None:
                 if tick - t_start < a.record:
                     rec.write(frame)
@@ -633,7 +742,9 @@ def main():
             if a.tilt_feedback:
                 step = primary.step(det, frame_time, tick, q[roll], q[pitch])
             else:
-                step = primary.step(det, joint_state, joint_velocity)
+                register_change = (register-(home+bias) if a.servo_register_limit is not None else None)
+                step = primary.step(det, joint_state, joint_velocity, camera_position_cm=camera_position_cm,
+                                    register_change_deg=register_change)
             raw, b, act = step.raw, step.state, step.action
             armed, tgt = primary.armed, primary.target
             if matrix is not None:
@@ -644,11 +755,22 @@ def main():
                 t0 = time.perf_counter()
                 if not a.dry:
                     print(f"\nCONTROL ON  (ball at u {b[0]*8:+.1f} w {b[1]*8:+.1f} cm)", flush=True)
+            if a.mark_push and not push_prompted and not armed and tick - t0 >= 4:
+                print(f"\n现在请沿扇面轻拨一次，然后移开手。球先越过 {RETURN_RADIUS_MM:g} mm，重新进圈后计回中时长。", flush=True)
+                push_prompted = True
+            goals = home + bias + np.degrees(tgt)
+            if servo:
+                if step.send:
+                    goals = servo.command(home + np.degrees(tgt), q)
+                log["register_goal_deg"].append(servo.goal.copy())
+                if a.servo_register_limit is not None:
+                    log["register_readback_deg"].append(register)
+            sent = False
             if step.send and not a.dry and (not a.observe_after or time.perf_counter() - t_start < a.seconds):
-                last_command_s = time.perf_counter() - t_start
-                goals = home + bias + np.degrees(tgt)
                 axes = primary.command_axes if a.tilt_feedback else range(len(JOINTS))
                 robot.send_action({f"{JOINTS[i]}.pos": float(goals[i]) for i in axes})
+                last_command_s = time.perf_counter() - t_start
+                sent = True
             if step.stop_reason:
                 episodes.append((time.perf_counter() - t0, step.stop_reason))
                 if a.observe_after:
@@ -657,6 +779,15 @@ def main():
                     print(f"进入只读观察，触发 HOLD：{why}", flush=True)
                 elif not a.dry:
                     print(f"\nHOLD after {episodes[-1][0]:.1f} s: {step.stop_reason}. Arm holds still. Put the ball back on the centre to restart (Ctrl+C to quit).", flush=True)
+            if a.mark_push and push_prompted:
+                old_exit = dwell.first_exit
+                radius_mm = np.linalg.norm(b[:2])*80. if sent and det[3] else np.nan
+                dwell.update(frame_time-t_start, radius_mm)
+                if old_exit is None and dwell.first_exit is not None:
+                    print(f"球已离开 {RETURN_RADIUS_MM:g} mm 中心区，现在由五轴 PPO 自行回中。", flush=True)
+                if dwell.first_exit is not None and tick - last_dwell_report >= 5:
+                    print(f"本轮只轻推一次，请继续让球自由运动。中心 {RETURN_RADIUS_MM:g} mm 内本段 {dwell.seconds:.1f} 秒，最长 {dwell.longest_seconds:.1f} 秒（需 >10 秒）。留球时长由录像复核。", flush=True)
+                    last_dwell_report = tick
             if comparison:
                 preview = comparison.step(det, joint_state, joint_velocity)
                 zero_cm = preview.state[:2] * 8 if det[3] else np.full(2, np.nan)
@@ -668,6 +799,7 @@ def main():
                 log["original_stop_reason"].append(step.stop_reason or "")
             if a.observe_after:
                 log["frame_s"].append(frame_time - t_start)
+                log["command_sent"].append(sent)
             if a.lateral_step_mm:
                 log["setpoint_right_mm"].append(primary.setpoint_right_mm)
             for k, v in zip(state_keys, (tick - t_start, q, np.degrees(tgt), det, b, act, armed)): log[k].append(v)
@@ -684,8 +816,10 @@ def main():
                     log["centered_centroid_uw_cm"].append(centroid_cm)
             if mark_with_enter and select.select([sys.stdin], [], [], 0)[0]:
                 command = sys.stdin.readline()
-                if command == "\n":
+                if command == "\n" and (not a.mark_push or (push_prompted and not markers)):
                     markers.append(tick - t_start)
+                    if a.mark_push:
+                        print(f"已标记轻推 {markers[-1]:.2f} s", flush=True)
                 elif not command:
                     mark_with_enter = False
             if a.dry and tick - last_print >= 1:
@@ -749,6 +883,17 @@ def main():
                         last_command_s=last_command_s)
     if a.physical_zero:
         metadata["control_input"] = "centroid_tilt_feedback" if a.tilt_feedback else "physical_zero"
+    if a.centroid_ppo:
+        metadata.update(control_input="centroid_five_axis_ppo", centroid_homography=homography,
+                        centroid_w_offset_cm=centroid_w_offset, start_host_s=t_start, controller=str(a.controller),
+                        controller_sha256=hashlib.sha256(Path(a.controller).read_bytes()).hexdigest())
+    if sphere_profile is not None:
+        metadata.update(sphere_camera=str(a.sphere_camera), sphere_origin=origin, sphere_mm_per_feature=metric,
+                        sphere_centroid_delta_matrix=centroid_delta_matrix)
+    if servo:
+        metadata.update(servo_play=str(a.servo_play), servo_lower_deg=servo.lower, servo_upper_deg=servo.upper,
+                        register_step_deg=servo.step, register_limit_deg=(servo.register_limit or servo.max_dev),
+                        encoder_limit_deg=(a.max_dev if servo.register_limit is not None else np.nan))
     if a.tilt_feedback:
         metadata.update(centroid_homography=homography, centroid_w_offset_cm=centroid_w_offset,
                         marked_hold_deg=marked_hold_deg)
@@ -759,8 +904,12 @@ def main():
             metadata.update(lateral_step_mm=a.lateral_step_mm, lateral_step_duration_s=3.)
         if a.pitch_only:
             metadata["control_input"] = "centroid_pitch_only"
-    if comparison or a.compare_centroid:
+    if comparison or a.compare_centroid or a.mark_push:
         metadata["marker_times_s"] = np.array(markers, dtype=float)
+    if a.mark_push:
+        metadata["marker_kind"] = "operator_after_push"
+        metadata["return_radius_mm"] = RETURN_RADIUS_MM
+        metadata["first_measured_excursion_s"] = dwell.first_exit if dwell.first_exit is not None else np.nan
     if comparison:
         for label, field in (("原控制", "original_stop_reason"), ("实物定零", "physical_zero_stop_reason")):
             first_hold = next(((t, reason) for t, reason in zip(log["t"], log[field]) if reason), None)

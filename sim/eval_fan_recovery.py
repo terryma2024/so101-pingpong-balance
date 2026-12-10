@@ -11,15 +11,20 @@ import numpy as np
 import torch
 
 from sim.fan_recovery import FanRecoveryEnv, RecoveryTrial
+from sim.fan_variations import MODES
+from sim.fan_tray import RETURN_RADIUS_MM
 from sim.policies import controller_action, load_controller
 
 
-def setup(checkpoint, horizon, recorded_camera):
+def setup(checkpoint, horizon, recorded_camera, variations=None):
     global actor, env
     torch.set_num_threads(1)
     actor = load_controller(checkpoint)
     env = FanRecoveryEnv.for_controller(
-        actor, max_steps=round(30 * horizon), recorded_camera=recorded_camera
+        actor,
+        max_steps=round(30 * horizon),
+        recorded_camera=recorded_camera,
+        variations=variations,
     )
 
 
@@ -46,7 +51,10 @@ def episode(job):
     center_ticks = 0
     first_return = None
     events = []
+    settled_tick = None
     while True:
+        if settled_tick is None and not env.trial.pushed and env.trial.ready:
+            settled_tick = env.t
         action = np.zeros(5) if mode == "fixed" else controller_action(actor, obs)
         if stopped_axes is not None and (env.trial.pushed or env.trial.ready):
             action[stopped_axes] = 0.0
@@ -54,7 +62,7 @@ def episode(job):
         current = env.d.qpos[env.q_adr]
         if info["pushed"]:
             travel += np.abs(current - previous)
-            center_ticks += info["dist"] <= 0.010
+            center_ticks += info["dist"] <= RETURN_RADIUS_MM / 1000
             if first_return is None and info["recovered"]:
                 first_return = (env.t - info["push_tick"]) / 30
         previous = current.copy()
@@ -78,7 +86,10 @@ def episode(job):
                             not term and info["recovered"] and elapsed >= 150
                         ),
                         "first_return_s": first_return,
+                        "longest_center_s": env.trial.longest_center_s,
                         "duration_s": elapsed / 30,
+                        "retained_from_settled_s": (env.t - int(bool(term)) - settled_tick) / 30
+                            if settled_tick is not None else None,
                     }
                 )
             if next_push and not final:
@@ -88,12 +99,14 @@ def episode(job):
                 env.trial = new_trial
                 env.direction += 3 * np.pi / 4
                 first_return = None
+                settled_tick = None
         if final:
             break
     recovered = len(events) == pushes and all(event["returned"] for event in events)
     return {
         "seed": int(seed),
         "model": int(model),
+        "variation": env.variation.record() if env.variation else None,
         "pose": pose,
         "angle_deg": np.degrees(angle),
         "speed_mm_s": speed * 1000,
@@ -103,6 +116,12 @@ def episode(job):
         "push_start_mm": info["push_start_mm"],
         "exited": any(event["exited"] for event in events),
         "recovered": recovered,
+        "passed_center_and_retention": len(events) == pushes and all(
+            e["exited"] and e["longest_center_s"] > 10.
+            and e["retained_from_settled_s"] is not None and e["retained_from_settled_s"] > 60.
+            for e in events
+        ),
+        "strict_over_60s": not term and len(events) == pushes and all(e["longest_center_s"] > 60. for e in events),
         "survived": not term,
         "pushes_received": len(events),
         "events": events,
@@ -122,6 +141,11 @@ def main():
     p.add_argument("controller", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--split", choices=["dev", "holdout"], default="dev")
+    p.add_argument(
+        "--fan-variations",
+        choices=MODES,
+        help="override checkpoint variations for matched evaluations",
+    )
     p.add_argument(
         "--pushes",
         type=int,
@@ -176,7 +200,7 @@ def main():
     with ProcessPoolExecutor(
         a.workers,
         initializer=setup,
-        initargs=(a.controller, a.horizon, a.recorded_camera),
+        initargs=(a.controller, a.horizon, a.recorded_camera, a.fan_variations),
     ) as pool:
         rows = list(pool.map(episode, jobs, chunksize=4))
     summary = {}
@@ -186,7 +210,7 @@ def main():
             n=len(group),
             **{
                 name: sum(r[name] for r in group)
-                for name in ("pushed", "exited", "survived", "recovered")
+                for name in ("pushed", "exited", "survived", "recovered", "strict_over_60s", "passed_center_and_retention")
             },
         )
     a.output.parent.mkdir(parents=True, exist_ok=True)
@@ -194,8 +218,13 @@ def main():
         json.dumps(
             {
                 "controller": str(a.controller),
+                "return_radius_mm": RETURN_RADIUS_MM,
                 "sha256": hashlib.sha256(a.controller.read_bytes()).hexdigest(),
                 "split": a.split,
+                "fan_variations": a.fan_variations
+                or load_controller(a.controller).train_args.get(
+                    "fan_variations", "none"
+                ),
                 "seed": a.seed,
                 "horizon_s": a.horizon,
                 "requested_pushes": a.pushes,

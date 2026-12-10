@@ -124,3 +124,31 @@ class OutwardPulseController(RollingController):
         ):
             self.started = tick
         return action
+
+
+class MotionGainController(RollingController):
+    """Scale per-axis commands for one second following observed motion."""
+
+    def __init__(self, config):
+        super().__init__(config)
+        self.gain = np.asarray(config["gain"], dtype=float)
+        if self.gain.shape != (2,) or not np.all((0 <= self.gain) & (self.gain <= 1)):
+            raise ValueError("expected two finite motion gains between zero and one")
+        self.remaining = 0
+
+    def step(self, obs):
+        tick = self.tick
+        action = super().step(obs)
+        if tick >= 24 and obs[8] < 0.15 and np.linalg.norm(obs[2:4] * 80) > 5:
+            self.remaining = 30
+        if self.remaining:
+            self.remaining -= 1
+            return action * self.gain
+        return action
+
+
+ROLLING_CONTROLLERS = {
+    "rolling-window-residual-v1": RollingController,
+    "rolling-window-outward-pulse-v1": OutwardPulseController,
+    "rolling-window-motion-gain-v1": MotionGainController,
+}

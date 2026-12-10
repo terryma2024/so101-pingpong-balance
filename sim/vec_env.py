@@ -32,9 +32,12 @@ def _worker(conn, env_kwargs, seeds, retention=False):
     elif env_kwargs.get("fan_recovery"):
         from sim.fan_recovery import FanRecoveryEnv
 
-        envs = [FanRecoveryEnv(training=True, **{
-            k: env_kwargs[k] for k in ("act_hist", "max_latency", "ball_noise", "action_scale", "recorded_camera", "contact_speed")
-        }) for _ in seeds]
+        keys = ("act_hist", "max_latency", "ball_noise", "action_scale", "recorded_camera", "contact_speed")
+        settings = {k: env_kwargs[k] for k in keys}
+        envs = [FanRecoveryEnv(training=True, variations=env_kwargs.get("variations", "none"),
+                               command_span_deg=env_kwargs.get("command_span_deg", 0.),
+                               tracking_obs=env_kwargs.get("tracking_obs", False), **settings)
+                for _ in seeds]
     else:
         envs = [BalanceEnv(obs_mode="controller", **env_kwargs) for _ in seeds]
     ret = np.zeros(len(envs))
@@ -84,6 +87,10 @@ class VecBalanceEnv:
             self.procs.append(p)
         self.per = envs_per_worker
         self.obs_dim, self.act_dim = 14 + 5 * env_kwargs.get("act_hist", 1), 5
+        if env_kwargs.get("command_span_deg"):
+            self.obs_dim += 5
+        if env_kwargs.get("tracking_obs"):
+            self.obs_dim += 7
 
         if retention:
             from sim.retention_env import OBS_DIM

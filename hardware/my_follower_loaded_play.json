@@ -1,0 +1,62 @@
+{
+  "source": "outputs/real-handover/empty-five-axis-1.npz",
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+  ],
+  "axes": {
+    "shoulder_pan": {
+      "lower_deg": -0.39439444711890215,
+      "upper_deg": 0.4221089239267011,
+      "follow": 0.6911410088251351,
+      "delay_ticks": 1,
+      "train_rmse_deg": 0.08463465811944783,
+      "holdout_rmse_deg": 0.0907251878334075,
+      "holdout_max_error_deg": 0.24122806856554657,
+      "holdout_fixed_rmse_deg": 1.0017372364129427
+    },
+    "shoulder_lift": {
+      "lower_deg": 0.09694906636105427,
+      "upper_deg": 2.89195217631136,
+      "follow": 0.9823121047066408,
+      "delay_ticks": 1,
+      "train_rmse_deg": 0.10549048124911542,
+      "holdout_rmse_deg": 0.26117787025568373,
+      "holdout_max_error_deg": 0.37837749401830933,
+      "holdout_fixed_rmse_deg": 1.5267591235340332
+    },
+    "elbow_flex": {
+      "lower_deg": 0.6184437595938911,
+      "upper_deg": 4.624024934570244,
+      "follow": 0.9762705577987488,
+      "delay_ticks": 2,
+      "train_rmse_deg": 0.06834814931142973,
+      "holdout_rmse_deg": 0.2610904923734294,
+      "holdout_max_error_deg": 0.2843778255279563,
+      "holdout_fixed_rmse_deg": 0.08197844468046851
+    },
+    "wrist_flex": {
+      "lower_deg": -0.050697665893627245,
+      "upper_deg": 2.6011286858143823,
+      "follow": 0.5915936720478825,
+      "delay_ticks": 1,
+      "train_rmse_deg": 0.07257307245516541,
+      "holdout_rmse_deg": 0.15956345284340284,
+      "holdout_max_error_deg": 0.22963449311270168,
+      "holdout_fixed_rmse_deg": 1.3117831999534377
+    },
+    "wrist_roll": {
+      "lower_deg": -0.602713555210509,
+      "upper_deg": 0.6662581577697249,
+      "follow": 0.528874885706384,
+      "delay_ticks": 1,
+      "train_rmse_deg": 0.13961359096736342,
+      "holdout_rmse_deg": 0.0975594533849359,
+      "holdout_max_error_deg": 0.27092491464235335,
+      "holdout_fixed_rmse_deg": 1.0642473556948882
+    }
+  }
+}

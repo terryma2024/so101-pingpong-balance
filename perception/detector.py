@@ -46,3 +46,33 @@ def detect(rgb: np.ndarray) -> np.ndarray:
     h, w = rgb.shape[:2]
     cx, cy = cen[k]
     return np.array([(cx - w / 2) / (w / 2), (cy - h / 2) / (h / 2), np.sqrt(area / np.pi) / 10, 1.0], np.float32)
+
+
+class TrackedOrange:
+    """Continue an established ball track across the observed exposure change."""
+    def __init__(self):
+        self.previous = None
+
+    def __call__(self, rgb):
+        result = detect(rgb)
+        if not result[3] and self.previous is not None:
+            hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+            n, labels, st, cen = cv2.connectedComponentsWithStats(_orange_mask(hsv), connectivity=8)
+            if n > 1:
+                area, w, h = st[1:, 4], st[1:, 2], st[1:, 3]
+                bright = cv2.inRange(hsv, (6, 140, 200), (20, 255, 255))
+                support = np.bincount(labels[bright != 0], minlength=n)[1:]
+                radius = np.sqrt(area / np.pi)
+                scale = np.array(rgb.shape[1::-1]) / 2.
+                prev_xy = (self.previous[:2] + 1.) * scale
+                dist = np.linalg.norm(cen[1:] - prev_xy, axis=1)
+                prev_r = 10. * self.previous[2]
+                valid = ((area >= MIN_AREA) & (area <= MAX_AREA) & (support >= .60 * area)
+                         & (area > .58 * w * h) & (np.maximum(w,h) < 1.65 * np.minimum(w,h))
+                         & (radius >= .7 * prev_r) & (radius <= 1.32 * prev_r) & (dist <= .8 * prev_r))
+                if valid.any():
+                    k = int(np.argmin(np.where(valid, dist, np.inf)))
+                    result = np.asarray([*(cen[1+k]/scale-1.), radius[k]/10., 1.], dtype=np.float32)
+        # No position extrapolation: every success has a visible orange component.
+        self.previous = result.copy() if result[3] else None
+        return result

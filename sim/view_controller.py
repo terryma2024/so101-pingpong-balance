@@ -11,6 +11,8 @@ from pathlib import Path
 from queue import SimpleQueue
 
 import glfw
+
+from sim.fan_tray import RETURN_RADIUS_MM
 import mujoco.viewer
 import numpy as np
 
@@ -39,12 +41,15 @@ if fan_recovery:
         p.error("recovery checkpoints already apply a measured-speed push after rest")
     if a.session_center or a.grip_rot not in (None, 0):
         p.error("recovery checkpoints use recorded four-lobe fan poses")
+    case_variations = None
     if a.cases:
         report = json.loads(a.cases.read_text())
+        case_variations = report.get("fan_variations")
         cases = [row for row in report["rows"] if row["mode"] == "ppo"]
         if not cases:
             p.error("the case report contains no PPO episodes")
-    env = FanRecoveryEnv.for_controller(ac, light_model=False, max_steps=float("inf") if a.manual_push else 450)
+    env = FanRecoveryEnv.for_controller(ac, light_model=False, max_steps=float("inf") if a.manual_push else 450,
+                                        variations=case_variations)
 else:
     if a.start_settled or a.manual_push or a.cases:
         p.error("--start-settled, --manual-push and --cases require a fan-recovery checkpoint")
@@ -52,6 +57,39 @@ else:
         a.grip_rot = 0. if a.session_center else -90.
     env = BalanceEnv(obs_mode="controller", domain_rand=a.rand, light_model=False, grip_rot_deg=a.grip_rot, act_hist=ac.act_hist,  # full visual model so the arm and paddle are drawn
                      session_center=a.session_center, max_latency=ta.get("max_latency", 2), servo_rand=ta.get("servo_rand", False), ball_noise=ta.get("ball_noise", 0.0))
+
+def fan_world_rows(env, seed):
+    rows = [
+        ("Start pose", env.pose),
+        ("Contact model / seed", f"{env.contact_model_id} / {seed}"),
+        ("Control delay", f"{env._action_delay} ticks  ({1000 * env._action_delay / 30:.0f} ms)"),
+    ]
+    variation = env.variation
+    if variation is None:
+        return rows + [("Environment variations", "Baseline")]
+
+    def angles(values):
+        return " / ".join(f"{angle:+.3f}" for angle in values) + " deg"
+
+    rows.extend([
+        ("Table: forward / left", angles(variation.table_deg)),
+        ("Return: pan / lift / elbow", angles(variation.return_deg[:3])),
+        ("Return: wrist pitch / roll", angles(variation.return_deg[3:])),
+    ])
+    shape = variation.record()
+    if shape["surface"] == "directional_sag":
+        rows.append(("Fan surface", f"Directional sag   -{shape['peak_mm']:.3f} mm"))
+        rows.append(("Sag direction (u toward w)", f"{shape['sag_direction_deg']:+.1f} deg"))
+    elif shape["surface"] in ("bump", "dip"):
+        bump = shape["surface"] == "bump"
+        u, w = shape["centre_mm"]
+        height = shape["peak_mm"] if bump else -shape["peak_mm"]
+        rows.append(("Fan surface", f"Local {shape['surface']}   {height:+.3f} mm"))
+        rows.append(("Centre u / w; width", f"{u:+.1f} / {w:+.1f} mm;  {shape['width_mm']:.1f} mm"))
+    else:
+        rows.append(("Fan surface", "Baseline"))
+    return rows
+
 
 def reset_episode(index):
     options = {"start_settled": a.start_settled, "automatic_push": not a.manual_push}
@@ -65,19 +103,34 @@ def reset_episode(index):
     if a.latency is not None:
         env._action_delay = a.latency
         env._delay_buf = [np.zeros(5)] * a.latency
-    return obs
+    return obs, fan_world_rows(env, seed) if fan_recovery else []
 
 
 index = 0
-obs = reset_episode(index)
-print(f"loaded {a.controller}; randomization {'on' if a.rand else 'off'}; latency {env._action_delay}")
+obs, world_rows = reset_episode(index)
+domain = env.variations if fan_recovery else ("on" if a.rand else "off")
+print(f"loaded {a.controller}; variations {domain}; latency {env._action_delay}")
 rng = np.random.default_rng(a.seed)
 push_rng = np.random.default_rng()
 keys = SimpleQueue()
-with mujoco.viewer.launch_passive(env.m, env.d, key_callback=keys.put if fan_recovery else None,
+viewer_options = None
+
+
+def fan_key(key):
+    # MuJoCo processes its native bindings before calling Python, under its
+    # render lock. Undo N's island colours here, before it draws the next frame.
+    if key == glfw.KEY_N and viewer_options is not None:
+        viewer_options.flags[mujoco.mjtVisFlag.mjVIS_ISLAND] = 0
+    keys.put(key)
+
+
+with mujoco.viewer.launch_passive(env.m, env.d, key_callback=fan_key if fan_recovery else None,
                                  show_left_ui=not fan_recovery, show_right_ui=not fan_recovery) as v:
     v.cam.lookat[:] = [0.41, 0.0, 0.30]; v.cam.distance = 0.9; v.cam.azimuth = 150; v.cam.elevation = -25
     if fan_recovery:
+        with v.lock():
+            viewer_options = v.opt
+            viewer_options.flags[mujoco.mjtVisFlag.mjVIS_ISLAND] = 0
         v.cam.lookat[:] = env.blade_frame()[0] + np.array([-.044, 0, -.024])
         v.cam.distance, v.cam.azimuth, v.cam.elevation = .53, 145, -42
     if a.show_tray_com:
@@ -102,7 +155,7 @@ with mujoco.viewer.launch_passive(env.m, env.d, key_callback=keys.put if fan_rec
             key = keys.get()
             if key in (glfw.KEY_R, glfw.KEY_N) or (ended and key in (glfw.KEY_1, glfw.KEY_KP_1)):
                 index += int(key == glfw.KEY_N)
-                obs = reset_episode(index)
+                obs, world_rows = reset_episode(index)
                 push_count, push_label = 0, ""
                 ended = paused = False
                 waiting = a.manual_push and a.start_settled
@@ -141,9 +194,16 @@ with mujoco.viewer.launch_passive(env.m, env.d, key_callback=keys.put if fan_rec
                 phase = "Balancing"
             case_label = f"{index % len(cases) + 1} / {len(cases)}" if cases else str(index + 1)
             radius = 1000 * np.linalg.norm(env.ball_in_blade()[:2])
+            rows = [
+                ("Five-axis PPO", f"World {case_label}"),
+                ("Ball to centre", f"{radius:.1f} mm  (goal <= {RETURN_RADIUS_MM:g} mm)"),
+                ("Last manual push", push_label or "-"),
+                ("Phase", phase),
+                *world_rows,
+                ("Keys", "1 push  /  P pause  /  R replay  /  N next"),
+            ]
             v.set_texts((mujoco.mjtFont.mjFONT_NORMAL, mujoco.mjtGridPos.mjGRID_TOPLEFT,
-                         "Five-axis PPO\nCase\nBall to centre (goal <= 10 mm)\nLast manual push\nPhase\n1 push   /   P pause   /   R replay   /   N next",
-                         f"\n{case_label}\n{radius:.1f} mm\n{push_label or '-'}\n{phase}"))
+                         "\n".join(label for label, _ in rows), "\n".join(value for _, value in rows)))
         v.sync()
         if te or tr:
             episodes += 1; successes += int(info["is_success"])
@@ -152,6 +212,6 @@ with mujoco.viewer.launch_passive(env.m, env.d, key_callback=keys.put if fan_rec
                 ended = True
             else:
                 index += 1
-                obs = reset_episode(index)
+                obs, world_rows = reset_episode(index)
                 push_count, push_label = 0, ""
         time.sleep(max(0, env.n_substeps * env.m.opt.timestep - (time.time() - t0)))

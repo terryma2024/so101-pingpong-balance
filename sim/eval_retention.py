@@ -23,6 +23,7 @@ from sim.retention_pulse import (
     RobustPulseController,
 )
 from sim.retention_residual import residual_increment
+from sim.retention_rolling_window import ROLLING_CONTROLLERS
 
 SPLITS = {
     "dev": 203100,
@@ -305,22 +306,8 @@ def init_worker(controllers, single_pulse=False, baseline_preparation=None):
             if config["kind"] == "one-loaded-pulse-v1" and single_pulse:
                 PULSES[label] = (PulseController, config["gains"])
                 continue
-            if (
-                config["kind"]
-                in ("rolling-window-residual-v1", "rolling-window-outward-pulse-v1")
-                and single_pulse
-            ):
-                from sim.retention_rolling_window import (
-                    OutwardPulseController,
-                    RollingController,
-                )
-
-                controller = (
-                    OutwardPulseController
-                    if config["kind"] == "rolling-window-outward-pulse-v1"
-                    else RollingController
-                )
-                PULSES[label] = (controller, config)
+            if single_pulse and config["kind"] in ROLLING_CONTROLLERS:
+                PULSES[label] = (ROLLING_CONTROLLERS[config["kind"]], config)
                 LEVEL_POLICIES[label] = {
                     key: config[key]
                     for key in ("empty_release_roll", "empty_release_pitch")

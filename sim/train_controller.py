@@ -38,7 +38,10 @@ def main():
     p.add_argument("--measured-domain", action="store_true", help="include measured seven-point fan profiles in retention training")
     p.add_argument("--motion-residual", action="store_true", help="PPO adjustments to the speed brake with uncertain breakaway")
     p.add_argument("--fan-recovery", action="store_true", help="five-axis PPO on the measured fan with a push after rest")
+    p.add_argument("--fan-variations", choices=["none", "all"], default="none",
+                   help="vary table tilt, same-target servo return and surface curvature together")
     p.add_argument("--recovery-step-rad", type=float, default=0.004, help="maximum per-axis increment for fan-recovery PPO")
+    p.add_argument("--command-span-deg", type=float, default=0., help="train a five-axis equilibrium policy around the handover holding goals")
     p.add_argument("--recorded-camera", action="store_true", help="replay measured wrist-camera timing and position noise in fan-recovery")
     p.add_argument("--training-contact-speed", choices=["tray", "world"], default="tray", help="reference frame for rolling resistance during five-axis training")
     p.add_argument("--mjwarp-worlds", type=int, help="simulate this many five-axis recovery worlds in parallel on CUDA")
@@ -105,6 +108,11 @@ def main():
         p.error("--recorded-camera requires --fan-recovery and a positive --ball-noise")
     a.iters = a.iters or 500
     start_it = ckpt["iter"] if ckpt else 0
+    if a.fan_variations != "none" and not a.fan_recovery:
+        p.error("--fan-variations requires --fan-recovery")
+    if a.command_span_deg and not (a.fan_recovery and np.isfinite(a.command_span_deg)
+                                   and np.radians(a.command_span_deg) >= a.recovery_step_rad):
+        p.error("--command-span-deg requires fan recovery and must cover one action increment")
     if a.fan_recovery:
         if a.retention or a.session_center or a.residual_tilt_deg is not None or a.grip_rot:
             p.error("--fan-recovery uses its own measured poses and the five-axis action space")
@@ -121,7 +129,7 @@ def main():
                             session_elbow_bias=True) if a.session_center else {}
     if a.fan_recovery:
         session_settings.update(fan_recovery=True, action_scale=a.action_scale, recorded_camera=a.recorded_camera,
-                                contact_speed=a.training_contact_speed)
+                                contact_speed=a.training_contact_speed, variations=a.fan_variations, command_span_deg=a.command_span_deg)
     if a.brake_prior and not (a.retention and a.measured_domain):
         p.error("--brake-prior requires --retention --measured-domain")
     if a.motion_residual:
@@ -139,7 +147,8 @@ def main():
         env = FanRecoveryWarp(a.mjwarp_worlds, seed=a.seed*1000 + start_it*50,
                               training=True, act_hist=a.act_hist, ball_noise=a.ball_noise,
                               max_latency=a.max_latency, action_scale=a.action_scale,
-                              recorded_camera=a.recorded_camera, contact_speed=a.training_contact_speed)
+                              recorded_camera=a.recorded_camera, contact_speed=a.training_contact_speed,
+                              variations=a.fan_variations, command_span_deg=a.command_span_deg)
     else:
         env = VecBalanceEnv(a.workers, a.envs_per_worker, retention=a.retention, seed=a.seed * 1000 + start_it * 50, domain_rand=not a.no_domain_rand,
                             max_latency=a.max_latency, act_hist=a.act_hist, grip_rot_deg=a.grip_rot,
@@ -149,7 +158,8 @@ def main():
     print(f"PPO on {dev}, {N} worlds, {T*N} samples/update, physics={'MJWarp' if a.mjwarp_worlds else 'native MuJoCo'}", flush=True)
     if not np.isfinite(a.initial_std) or a.initial_std <= 0:
         p.error("--initial-std must be finite and positive")
-    ac = ActorCritic(env.obs_dim, env.act_dim, init_std=a.initial_std).to(dev)
+    ac = ActorCritic(env.obs_dim, env.act_dim, init_std=a.initial_std,
+                     balanced_commands=bool(a.command_span_deg)).to(dev)
     if a.init_controller and not ckpt:
         # Transfer the policy mean. The previous value function and exploration
         # variance describe a different reward and task.

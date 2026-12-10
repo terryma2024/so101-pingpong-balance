@@ -28,7 +28,7 @@ class ReleaseTrialTest(unittest.TestCase):
             out = Path(directory)
             log = CameraLog(stream, out, 10., observer, center)
             try:
-                for stamp, point in [(9., [45., 0.]), (10., [30., 0.]), (11., [24., 32.]),
+                for stamp, point in [(9., [85., 0.]), (10., [79., 0.]), (11., [48., 64.]),
                                      (39., [3., 1.]), (40., [1., 0.]), (41., [np.nan, np.nan])]:
                     stream.rows.append((stamp, jpg, center + point))
                     log.drain()

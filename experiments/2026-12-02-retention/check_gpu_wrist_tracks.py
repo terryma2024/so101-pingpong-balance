@@ -27,9 +27,17 @@ def first_motion(times, offsets, valid):
     return {"time_s": float(times[i]), "displacement_mm": offsets[i].tolist()}
 
 
-def replay(clip, params, *, roll_angle_gain=1.0, include_track=False):
+def replay(
+    clip,
+    params,
+    *,
+    roll_angle_gain=1.0,
+    include_track=False,
+    before=BEFORE,
+    after=AFTER,
+):
     env = PulseEnv()
-    t = np.arange(round(30 * (BEFORE + AFTER)) + 1) / 30 - BEFORE
+    t = np.arange(round(30 * (before + after)) + 1) / 30 - before
     motor = np.column_stack(
         [np.interp(t, clip["t"], v) for v in np.asarray(clip["enc"]).T]
     )
@@ -45,7 +53,8 @@ def replay(clip, params, *, roll_angle_gain=1.0, include_track=False):
                 "start_mm": clip["start_mm"],
                 "start_counts": motor[0].astype(int),
                 "hold_counts": clip["hold"],
-                "velocity_mm_s": [0, 0],
+                "velocity_mm_s": clip.get("velocity_mm_s", [0, 0]),
+                **({"spin_ratio": clip["spin_ratio"]} if "spin_ratio" in clip else {}),
                 "grade_deg": env.base_grade + [dq[4], -sum(dq[1:4])] + p[4:6],
                 "shape": p[6:9],
                 "center_offset_m": p[9],
@@ -88,7 +97,7 @@ def replay(clip, params, *, roll_angle_gain=1.0, include_track=False):
         end = (
             t[len(path) - 1]
             if w.fall_s is None
-            else min(t[len(path) - 1], w.fall_s - BEFORE)
+            else min(t[len(path) - 1], w.fall_s - before)
         )
         error[f > end] = 120
         predicted = first_motion(f, pred - clip["start_mm"], f <= end)
@@ -98,7 +107,9 @@ def replay(clip, params, *, roll_angle_gain=1.0, include_track=False):
         row = {
             "model": list(params)[i // 2],
             "driven": i % 2 == 0,
-            "before_rmse": float(np.sqrt(np.mean(error[f <= 0] ** 2))),
+            "before_rmse": float(np.sqrt(np.mean(error[f <= 0] ** 2)))
+            if np.any(f <= 0)
+            else None,
             "rmse": float(np.sqrt(np.mean(error[f > 0] ** 2))),
             "pred_moved": predicted is not None,
             "real_moved": observed is not None,
