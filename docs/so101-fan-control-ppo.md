@@ -29,7 +29,7 @@ MuJoCo 用半径 $`R=80`$ mm 的扁圆柱表示拍面的碰撞区域，整支球
 
 ```math
 \begin{aligned}
-E&=[e_u,e_w],\qquad p=E^\top(x_b-c)=(u,w)^\top,\\
+E&=[e_u,e_w],\qquad p=E^\top(x_b-c)=(u,w)^\top,\\[2pt]
 \rho&=\|p\|_2=\sqrt{u^2+w^2},\qquad h=n^\top(x_b-c).
 \end{aligned}
 ```
@@ -99,9 +99,9 @@ a=\frac{g\sin\theta}{1+I/(mr_b^2)}
 
 ```math
 \begin{aligned}
-a_t&=\operatorname{clip}(z_t,-1,1),\\
+a_t&=\mathrm{clip}(z_t,-1,1),\\[2pt]
 q^{\mathrm{cmd}}_{t+1}
- &=\operatorname{clip}(q^{\mathrm{cmd}}_t+0.04\,a_{t-d},q_{\min},q_{\max}).
+ &=\mathrm{clip}(q^{\mathrm{cmd}}_t+0.04\,a_{t-d},q_{\min},q_{\max}).
 \end{aligned}
 ```
 
@@ -119,8 +119,8 @@ q^{\mathrm{cmd}}_{t+1}
 
 ```math
 \begin{aligned}
-r_t={}&1-\min(\rho_t/R,1)-0.05\|v^W_{b,t}\|_2\\
- &-0.01\|a_t-a_{t-1}\|_2^2\\
+r_t={}&1-\min(\rho_t/R,1)-0.05\|v^W_{b,t}\|_2\\[2pt]
+ &-0.01\|a_t-a_{t-1}\|_2^2\\[2pt]
  &-0.1\left\|\frac{q_t-q_0}{0.349}\right\|_2^2
  -5\,\mathbf{1}_{\mathrm{terminated}} .
 \end{aligned}
@@ -136,7 +136,7 @@ r_t={}&1-\min(\rho_t/R,1)-0.05\|v^W_{b,t}\|_2\\
 
 前四个例子若出现在同一拍且未终止，合计约 0.63 分。动作变化项约束发出的指令，即使延迟队列里还有旧动作等待执行，也按最新两条指令计算。
 
-当 $`\rho>70`$ mm（即 $`R-r_b/2`$）或 $`h`$ 超出 $`[-10,80]`$ mm 时，环境判为失球。关节加速度异常也会提前终止。**整局成功**要求运行满 300 拍、未提前终止，且末帧 $`\rho<60`$ mm。球即使在最后一拍才进入 60 mm 范围，也能通过。[终止与成功条件][up-env]
+当 $`\rho\gt 70`$ mm（即 $`R-r_b/2`$）或 $`h`$ 超出 $`[-10,80]`$ mm 时，环境判为失球。关节加速度异常也会提前终止。**整局成功**要求运行满 300 拍、未提前终止，且末帧 $`\rho\lt 60`$ mm。球即使在最后一拍才进入 60 mm 范围，也能通过。[终止与成功条件][up-env]
 
 ### PPO 怎样判断哪一步值得重复？
 
@@ -146,7 +146,7 @@ r_t={}&1-\min(\rho_t/R,1)-0.05\|v^W_{b,t}\|_2\\
 
 ```math
 \begin{aligned}
-\delta_t &= 0.1r_t+\gamma V^{\mathrm{next}}_t-V_t,\\
+\delta_t &= 0.1r_t+\gamma V^{\mathrm{next}}_t-V_t,\\[2pt]
 \hat A_t &= \delta_t+\gamma\lambda(1-b_t)\hat A_{t+1}.
 \end{aligned}
 ```
@@ -169,7 +169,7 @@ r_t={}&1-\min(\rho_t/R,1)-0.05\|v^W_{b,t}\|_2\\
 ```math
 L_{\mathrm{clip}}=\mathbb E_t\!\left[
  \min\!\left(\eta_t A_t,\,
- \operatorname{clip}(\eta_t,0.8,1.2)A_t\right)\right].
+ \mathrm{clip}(\eta_t,0.8,1.2)A_t\right)\right].
 ```
 
 ![正优势时，密度比超过 1.2 不再加分。负优势时，密度比降到 0.8 以下也不再加分。反方向的变化仍会降低目标值。](figures/ppo-clip.svg)
@@ -274,8 +274,8 @@ S24 给原有 29 维观测增加了三组量。前两组帮助网络判断球是
 
 ```math
 \begin{aligned}
-y_t &= \tanh\!\big(f(s_t)-f(0)\big),\\
-a_t &= \operatorname{clip}(y_t-T_t/S,-1,1),\\
+y_t &= \tanh\!\big(f(s_t)-f(0)\big),\\[2pt]
+a_t &= \mathrm{clip}(y_t-T_t/S,-1,1),\\[2pt]
 T_{t+1} &= T_t+0.006\,a_t .
 \end{aligned}
 ```
@@ -303,7 +303,7 @@ r_{\mathrm{pred}}=0.8\exp\!\left[-\frac12\left(\frac{d}{22}\right)^2\right].
 
 先把速度乘以时间得到位移，再加到当前位置，取向量长度得到预测距离 $`d`$。22 mm 决定分数随距离下降的快慢。图中两颗球的预测距离分别为 2 mm 和 26 mm，对应约 0.80 分和 0.40 分。这样，即使球还在圈内，向外冲得太快也会少得分。外推只用于训练打分，下一拍实际位置仍由动力学模型计算。
 
-回中后还要持续留球。设 $`k`$ 是越界后本段连续在圈内的采样数。只有 $`k>0`$ 时，每拍才额外得到 $`2+\min(k/300,1)`$ 分。连续 150 拍时每拍加 2.5 分，达到 300 拍后每拍加 3 分。出圈就清零，推前静止没有这项奖励。达到两项时长且未失球时另加 20 分。训练把总奖励乘以 0.15 后再计算优势。[单推奖励与计时][braking]
+回中后还要持续留球。设 $`k`$ 是越界后本段连续在圈内的采样数。只有 $`k\gt 0`$ 时，每拍才额外得到 $`2+\min(k/300,1)`$ 分。连续 150 拍时每拍加 2.5 分，达到 300 拍后每拍加 3 分。出圈就清零，推前静止没有这项奖励。达到两项时长且未失球时另加 20 分。训练把总奖励乘以 0.15 后再计算优势。[单推奖励与计时][braking]
 
 ![同一段轨迹中，1 秒后预测误差对当前优势的权重，标准球拍约为 0.16，S24 约为 0.64。](figures/ppo-gae.svg)
 
