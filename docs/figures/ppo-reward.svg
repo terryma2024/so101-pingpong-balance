@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="316" viewBox="0 0 960 316" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>单步位置奖励与终止、成功条件的区别</title>
+<rect width="960" height="316" fill="#f8fafc" rx="14"/>
+<text x="480" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">标准球拍 · 位置得分随离心距离线性下降</text>
+<rect x="100" y="78" width="600" height="155" rx="0" fill="#e0f3ec"/>
+<rect x="700" y="78" width="100" height="155" rx="0" fill="#fff0e1"/>
+<rect x="800" y="78" width="100" height="155" rx="0" fill="#f6dfdb"/>
+<path d="M100.00 78.00 L100.00 233.00" stroke="#c8d7e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="100" y="257" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">0</text>
+<path d="M300.00 78.00 L300.00 233.00" stroke="#c8d7e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="300" y="257" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">20</text>
+<path d="M500.00 78.00 L500.00 233.00" stroke="#c8d7e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="500" y="257" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">40</text>
+<path d="M700.00 78.00 L700.00 233.00" stroke="#c8d7e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="700" y="257" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">60</text>
+<path d="M800.00 78.00 L800.00 233.00" stroke="#c8d7e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="800" y="257" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">70</text>
+<path d="M900.00 78.00 L900.00 233.00" stroke="#c8d7e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="900" y="257" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">80</text>
+<path d="M100.00 233.00 L900.00 233.00" stroke="#c8d7e1" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="239" text-anchor="end" fill="#4d6477" font-size="17" font-weight="400">0</text>
+<path d="M100.00 155.50 L900.00 155.50" stroke="#c8d7e1" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="161.5" text-anchor="end" fill="#4d6477" font-size="17" font-weight="400">0.5</text>
+<path d="M100.00 78.00 L900.00 78.00" stroke="#c8d7e1" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="85" y="84" text-anchor="end" fill="#4d6477" font-size="17" font-weight="400">1</text>
+<path d="M100.00 78.00 L900.00 233.00" stroke="#26649d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="300.00" cy="116.75" r="6" fill="#26649d" stroke="none" stroke-width="2"/>
+<text x="315" y="103" text-anchor="start" fill="#26649d" font-size="19" font-weight="400">20 mm 得 0.75 分</text>
+<text x="360" y="210" text-anchor="middle" fill="#007567" font-size="20" font-weight="400">末帧须小于 60 mm</text>
+<text x="806" y="111" text-anchor="middle" fill="#ba4c12" font-size="19" font-weight="400">超过 70 mm</text>
+<text x="806" y="137" text-anchor="middle" fill="#ba4c12" font-size="19" font-weight="400">按失球终止</text>
+<text x="480" y="294" text-anchor="middle" fill="#4d6477" font-size="19" font-weight="400">球心投影距拍面中心的距离（mm）</text>
+</svg>

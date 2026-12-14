@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>S24 如何处理 41 维观测并生成关节动作</title>
+<rect width="960" height="344" fill="#f8fafc" rx="14"/>
+<rect x="26" y="22" width="335" height="82" rx="8" fill="#e8f1fa"/>
+<text x="193.5" y="54" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">球、关节与动作历史</text>
+<text x="193.5" y="84" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">29 维</text>
+<rect x="26" y="125" width="335" height="82" rx="8" fill="#e8f1fa"/>
+<text x="193.5" y="157" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">平均球位与跟踪误差</text>
+<text x="193.5" y="187" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">2 + 5 维</text>
+<rect x="26" y="228" width="335" height="82" rx="8" fill="#fff0e1"/>
+<text x="193.5" y="260" text-anchor="middle" fill="#ba4c12" font-size="22" font-weight="600">已发目标偏移 ÷ 行程</text>
+<text x="193.5" y="290" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">5 维</text>
+<path d="M361 63 H396 V166 H361" stroke="#26649d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M396.00 115.00 L449.00 115.00" stroke="#26649d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M439.24 109.92 L449.00 115.00 L439.24 120.08" stroke="#26649d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="459" y="74" width="198" height="82" rx="8" fill="#e0f3ec"/>
+<text x="558.0" y="106" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">策略网络</text>
+<text x="558.0" y="136" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">读取 36 维</text>
+<path d="M667.00 115.00 L758.00 115.00" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M748.24 109.92 L758.00 115.00 L748.24 120.08" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="768" y="74" width="169" height="82" rx="8" fill="#e0f3ec"/>
+<text x="852.5" y="106" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">期望偏移</text>
+<text x="852.5" y="136" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">归一化</text>
+<path d="M852.00 163.00 L852.00 218.00" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M857.08 208.24 L852.00 218.00 L846.92 208.24" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M372.00 269.00 L758.00 269.00" stroke="#ba4c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M748.24 263.92 L758.00 269.00 L748.24 274.08" stroke="#ba4c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="557" y="256" text-anchor="middle" fill="#ba4c12" font-size="20" font-weight="400">减去已发目标</text>
+<rect x="768" y="228" width="169" height="82" rx="8" fill="#e0f3ec"/>
+<text x="852.5" y="260" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">动作限幅</text>
+<text x="852.5" y="290" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">逐轴累加</text>
+<text x="479" y="32" text-anchor="start" fill="#4d6477" font-size="18" font-weight="400">训练时，价值网络读取全部 41 维</text>
+</svg>

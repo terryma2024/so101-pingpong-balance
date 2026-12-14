@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>PPO 的裁剪目标对正负优势的作用不同</title>
+<rect width="960" height="320" fill="#f8fafc" rx="14"/>
+<path d="M480.00 20.00 L480.00 300.00" stroke="#c8d7e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="237" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">正优势 A = +1</text>
+<rect x="161" y="67" width="140" height="156" rx="0" fill="#e8f1fa"/>
+<text x="56.0" y="249" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">0.5</text>
+<path d="M56.00 223.00 L406.00 223.00" stroke="#c8d7e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="46" y="229.0" text-anchor="end" fill="#4d6477" font-size="16" font-weight="400">0.5</text>
+<text x="161.0" y="249" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">0.8</text>
+<path d="M161.00 67.00 L161.00 223.00" stroke="#26649d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+<text x="231.0" y="249" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">1</text>
+<path d="M56.00 145.00 L406.00 145.00" stroke="#c8d7e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="46" y="151.0" text-anchor="end" fill="#4d6477" font-size="16" font-weight="400">1</text>
+<text x="301.0" y="249" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">1.2</text>
+<path d="M301.00 67.00 L301.00 223.00" stroke="#26649d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+<text x="406.0" y="249" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">1.5</text>
+<path d="M56.00 67.00 L406.00 67.00" stroke="#c8d7e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="46" y="73.0" text-anchor="end" fill="#4d6477" font-size="16" font-weight="400">1.5</text>
+<path d="M56.00 223.00 L406.00 67.00" stroke="#4d6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M56.00 223.00 L301.00 113.80 L406.00 113.80" stroke="#007567" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="350" y="144" text-anchor="middle" fill="#007567" font-size="18" font-weight="400">平台 1.2</text>
+<text x="717" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">负优势 A = −1</text>
+<rect x="641" y="67" width="140" height="156" rx="0" fill="#e8f1fa"/>
+<text x="536.0" y="249" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">0.5</text>
+<path d="M536.00 67.00 L886.00 67.00" stroke="#c8d7e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="526" y="73.0" text-anchor="end" fill="#4d6477" font-size="16" font-weight="400">−0.5</text>
+<text x="641.0" y="249" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">0.8</text>
+<path d="M641.00 67.00 L641.00 223.00" stroke="#26649d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+<text x="711.0" y="249" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">1</text>
+<path d="M536.00 145.00 L886.00 145.00" stroke="#c8d7e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="526" y="151.0" text-anchor="end" fill="#4d6477" font-size="16" font-weight="400">−1</text>
+<text x="781.0" y="249" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">1.2</text>
+<path d="M781.00 67.00 L781.00 223.00" stroke="#26649d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+<text x="886.0" y="249" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">1.5</text>
+<path d="M536.00 223.00 L886.00 223.00" stroke="#c8d7e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="526" y="229.0" text-anchor="end" fill="#4d6477" font-size="16" font-weight="400">−1.5</text>
+<path d="M536.00 67.00 L886.00 223.00" stroke="#4d6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M536.00 113.80 L641.00 113.80 L886.00 223.00" stroke="#ba4c12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="604" y="145" text-anchor="middle" fill="#ba4c12" font-size="18" font-weight="400">平台 −0.8</text>
+<text x="480" y="294" text-anchor="middle" fill="#4d6477" font-size="19" font-weight="400">横轴为新旧概率密度比，纵轴为单样本目标值。虚线延长段表示未裁剪的结果。</text>
+</svg>

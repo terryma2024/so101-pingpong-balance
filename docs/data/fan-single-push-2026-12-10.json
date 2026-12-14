@@ -1,0 +1,967 @@
+{
+  "source_root": "ai-station:/home/matianyi/Projects/so101-pingpong-balance",
+  "source_directory": "outputs/real-handover",
+  "onsite": "onsite-20261210-153421",
+  "ruler": "ruler-20261210-215526",
+  "notes": [
+    "Selected fields only. Times relative to five-axis takeover.",
+    "dwell.json uses 10 mm. dwell-20mm.json uses the calibration active during that trial.",
+    "20mm_replay comes from ruler-replay.json for trials 3–8. Trials 9–10 used ruler calibration live.",
+    "Joint order: shoulder pan, shoulder lift, elbow, wrist pitch, wrist roll."
+  ],
+  "criteria": {
+    "radius_mm": 20.0,
+    "center_strictly_over_s": 10.0,
+    "retained_from_settled_strictly_over_s": 60.0,
+    "touches": 1
+  },
+  "verified_hardware_passes": 0,
+  "audit_source": "archived-single-push-audit.json",
+  "previous_day": [
+    {
+      "trial": "trial-20261209-145506",
+      "side_span_s": 95.05179823888466,
+      "insufficient_because": "stationary handover with no push; no exit"
+    },
+    {
+      "trial": "trial-20261209-145801",
+      "side_span_s": 46.620665370021015,
+      "insufficient_because": "synchronized video covers less than 60 s"
+    },
+    {
+      "trial": "trial-20261209-150656",
+      "side_span_s": 23.106294562108815,
+      "insufficient_because": "synchronized video covers less than 60 s"
+    },
+    {
+      "trial": "trial-20261209-152808",
+      "side_span_s": 41.7600351809524,
+      "insufficient_because": "video covers only 41.76 s; later hand disturbance near control time 36 s"
+    },
+    {
+      "trial": "trial-20261209-153448",
+      "side_span_s": 83.97020864486694,
+      "insufficient_because": "several operator disturbances"
+    },
+    {
+      "trial": "trial-20261209-154006",
+      "side_span_s": 12.378602440934628,
+      "insufficient_because": "synchronized video covers less than 60 s"
+    },
+    {
+      "trial": "trial-20261209-154639",
+      "side_span_s": 14.086781703867018,
+      "insufficient_because": "synchronized video covers less than 60 s"
+    },
+    {
+      "trial": "trial-20261209-155012",
+      "side_span_s": 43.81235291506164,
+      "insufficient_because": "synchronized video covers less than 60 s"
+    },
+    {
+      "trial": "trial-20261209-155939",
+      "side_span_s": 27.31952024786733,
+      "insufficient_because": "synchronized video covers less than 60 s"
+    }
+  ],
+  "trials": [
+    {
+      "round": 1,
+      "trial": "trial-20261210-154238",
+      "controller": "outputs/controller/real-handover-slope-s16/candidate-0300.pt",
+      "dwell.json": {
+        "log": "logs/real_154306.npz",
+        "controller": "e37159d386791b4c8782a1b23082a350e912226d815ab63e6c7655bad452479a",
+        "push_s": 8.52,
+        "release_s": 9.03,
+        "next_contact_s": null,
+        "last_active_frame_s": 8.601664847927168,
+        "stop": "ball not seen for 4 frames",
+        "longest_center_s": 0.0
+      }
+    },
+    {
+      "round": 2,
+      "trial": "trial-20261210-154700",
+      "controller": "outputs/controller/real-handover-slope-s16/candidate-0300.pt",
+      "dwell.json": {
+        "log": "logs/real_154738.npz",
+        "controller": "e37159d386791b4c8782a1b23082a350e912226d815ab63e6c7655bad452479a",
+        "push_s": 10.2,
+        "release_s": 10.8,
+        "next_contact_s": null,
+        "last_active_frame_s": 25.291515751043335,
+        "stop": "ball estimate 6.2 cm from centre",
+        "longest_center_s": 0.0
+      }
+    },
+    {
+      "round": 3,
+      "trial": "trial-20261210-160315",
+      "controller": "weights/fan_handover_braking_5axis.pt",
+      "dwell.json": {
+        "log": "logs/real_160534.npz",
+        "controller": "39e52041025aa2b316e860b970bf25b1403f6e4c7f62a9117dc2ef88664411d6",
+        "push_s": 18.01,
+        "release_s": 18.31,
+        "next_contact_s": 35.71,
+        "last_active_frame_s": 99.92442673514597,
+        "stop": "time",
+        "longest_center_s": 0.8840763049665838
+      },
+      "20mm_replay": {
+        "original_wrist_s": 0.0,
+        "ruler_wrist_s": 0.0,
+        "ruler_side_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "trial": "trial-20261210-210248",
+      "controller": "outputs/controller/real-handover-settled-s20/candidate-0100.pt",
+      "dwell.json": {
+        "log": "logs/real_210404.npz",
+        "controller": "d752ee7d2e0a3fef7587bf093731524a72e1d2eac71257ae8c8e05bb7af922fc",
+        "push_s": 13.4,
+        "release_s": 13.7,
+        "next_contact_s": null,
+        "last_active_frame_s": 21.17426871485077,
+        "stop": "ball estimate 6.4 cm from centre",
+        "longest_center_s": 0.0
+      },
+      "20mm_replay": {
+        "original_wrist_s": 0.4000486971344799,
+        "ruler_wrist_s": 0.6640405200887471,
+        "ruler_side_s": [
+          0.5000451398082078,
+          0.5000451398082078,
+          0.5000451398082078,
+          0.5000451398082078
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "trial": "trial-20261210-211017",
+      "controller": "outputs/controller/real-handover-settled-s20/candidate-0100.pt",
+      "dwell.json": {
+        "log": "logs/real_211154.npz",
+        "controller": "d752ee7d2e0a3fef7587bf093731524a72e1d2eac71257ae8c8e05bb7af922fc",
+        "push_s": 9.01,
+        "release_s": 9.56,
+        "next_contact_s": null,
+        "last_active_frame_s": 51.58428285899572,
+        "stop": "ball estimate 8.0 cm from centre",
+        "longest_center_s": 0.4880009659100324
+      },
+      "20mm_replay": {
+        "original_wrist_s": 0.9279972519725561,
+        "ruler_wrist_s": 1.6401293170638382,
+        "ruler_side_s": [
+          1.6040767449885607,
+          1.6040767449885607,
+          1.6040767449885607,
+          1.6040767449885607
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "trial": "trial-20261210-211903",
+      "controller": "outputs/controller/real-handover-projection-s21/candidate-0060.pt",
+      "dwell-20mm.json": {
+        "return_radius_mm": 20.0,
+        "log": "logs/real_212134.npz",
+        "controller": "a67209d569473cf45d37b56e54f0a02f0b8f313d9e387f623c47b1c8a03a5509",
+        "push_s": 10.4,
+        "release_s": 10.7,
+        "next_contact_s": null,
+        "last_active_frame_s": 83.68114375206642,
+        "stop": "ball estimate 8.4 cm from centre",
+        "longest_center_s": 3.3203298070002347,
+        "settled_s": 0.0,
+        "last_verified_on_tray_s": 85.2,
+        "retained_from_settled_s": 85.2,
+        "retained_from_release_s": 74.5,
+        "passed_from_settled": false,
+        "passed_from_release": false
+      },
+      "dwell.json": {
+        "log": "logs/real_212134.npz",
+        "controller": "a67209d569473cf45d37b56e54f0a02f0b8f313d9e387f623c47b1c8a03a5509",
+        "push_s": 10.4,
+        "release_s": 10.7,
+        "next_contact_s": null,
+        "last_active_frame_s": 83.68114375206642,
+        "stop": "ball estimate 8.4 cm from centre",
+        "longest_center_s": 0.8839570588897914,
+        "settled_s": 0.0,
+        "last_verified_on_tray_s": 85.2,
+        "retained_from_settled_s": 85.2,
+        "retained_from_release_s": 74.5,
+        "passed_from_settled": false,
+        "passed_from_release": false
+      },
+      "20mm_replay": {
+        "original_wrist_s": 3.3203298070002347,
+        "ruler_wrist_s": 3.8082438660785556,
+        "ruler_side_s": [
+          3.660304238088429,
+          3.7602801700122654,
+          3.7602801700122654,
+          3.7602801700122654
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "trial": "trial-20261210-213527",
+      "controller": "outputs/controller/real-handover-retain10-s22/candidate-0180.pt",
+      "dwell-20mm.json": {
+        "return_radius_mm": 20.0,
+        "log": "logs/real_213721.npz",
+        "controller": "81acfadbcb26baf9229adab835f453fd00f355892557de952b805d50f7cc0381",
+        "push_s": 10.24,
+        "release_s": 10.64,
+        "next_contact_s": null,
+        "last_active_frame_s": 25.067103239009157,
+        "stop": "ball estimate 8.1 cm from centre",
+        "longest_center_s": 1.2840357839595526,
+        "settled_s": -84.11,
+        "last_verified_on_tray_s": 26.22,
+        "retained_from_settled_s": 110.33,
+        "retained_from_release_s": 15.579999999999998,
+        "passed_from_settled": false,
+        "passed_from_release": false
+      },
+      "20mm_replay": {
+        "original_wrist_s": 1.2840357839595526,
+        "ruler_wrist_s": 2.1721556938719004,
+        "ruler_side_s": [
+          2.1041234978474677,
+          2.1041234978474677,
+          2.1041234978474677,
+          2.1041234978474677
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "trial": "trial-20261210-214710",
+      "controller": "outputs/controller/real-handover-release20-s23/candidate-0160.pt",
+      "dwell-20mm.json": {
+        "return_radius_mm": 20.0,
+        "log": "logs/real_214737.npz",
+        "controller": "3273c7424b5a8b529f22aca4a5d270f34fd1425815297f11afbceae7296ac17a",
+        "push_s": 7.75,
+        "release_s": 8.11,
+        "next_contact_s": null,
+        "last_active_frame_s": 12.0542766621802,
+        "stop": "ball estimate 8.8 cm from centre",
+        "longest_center_s": 0.26400062907487154,
+        "settled_s": -9.43,
+        "last_verified_on_tray_s": 13.42,
+        "retained_from_settled_s": 22.85,
+        "retained_from_release_s": 5.3100000000000005,
+        "passed_from_settled": false,
+        "passed_from_release": false
+      },
+      "20mm_replay": {
+        "original_wrist_s": 0.26400062907487154,
+        "ruler_wrist_s": 0.30796333495527506,
+        "ruler_side_s": [
+          0.25196226802654564,
+          0.25196226802654564,
+          0.25196226802654564,
+          0.25196226802654564
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "trial": "trial-20261210-221015",
+      "controller": "outputs/controller/real-handover-release20-s23/candidate-0160.pt",
+      "dwell-20mm.json": {
+        "return_radius_mm": 20.0,
+        "log": "logs/real_221225.npz",
+        "controller": "3273c7424b5a8b529f22aca4a5d270f34fd1425815297f11afbceae7296ac17a",
+        "push_s": 10.85,
+        "release_s": 11.16,
+        "next_contact_s": 66.25,
+        "last_active_frame_s": 72.6972363840323,
+        "stop": "ball estimate 8.0 cm from centre",
+        "longest_center_s": 0.0,
+        "settled_s": -52.35,
+        "last_verified_on_tray_s": 66.15,
+        "retained_from_settled_s": 118.5,
+        "retained_from_release_s": 54.99000000000001,
+        "passed_from_settled": false,
+        "passed_from_release": false
+      },
+      "ruler-cross-check.json": {
+        "wrist_dwell_s": 0.0,
+        "wrist_intervals": [],
+        "first_measured_exit_s": 13.557933580130339,
+        "side_dwell_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "side_intervals_model_0": []
+      },
+      "plateau-tilt.json": {
+        "interval_s": "37-65.6",
+        "wrist_ball_mm": [
+          20.105030560362994,
+          64.21488379463813
+        ],
+        "encoder_median_deg": [
+          -0.08791208791208793,
+          -1.5824175824175768,
+          0.1758241758241752,
+          0.439560439560438,
+          0.35164835164835173
+        ],
+        "side_tip_median_deg": [
+          0.6331186904916828,
+          0.5615531828307507,
+          0.4879515332634424,
+          0.42897330862522853
+        ]
+      }
+    },
+    {
+      "round": 10,
+      "trial": "trial-20261210-222141",
+      "controller": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "dwell-20mm.json": {
+        "return_radius_mm": 20.0,
+        "log": "logs/real_222318.npz",
+        "controller": "d86526abc91d58fe6c951c47361dd4dbb579bdd59c4de57da9bd9e620b72ec4a",
+        "push_s": 13.43,
+        "release_s": 13.88,
+        "next_contact_s": null,
+        "last_active_frame_s": 25.5989770910237,
+        "stop": "ball estimate 8.3 cm from centre",
+        "longest_center_s": 4.6483187531121075,
+        "settled_s": -65.67,
+        "last_verified_on_tray_s": 25.61,
+        "retained_from_settled_s": 91.28,
+        "retained_from_release_s": 11.729999999999999,
+        "passed_from_settled": false,
+        "passed_from_release": false
+      },
+      "ruler-cross-check.json": {
+        "wrist_dwell_s": 4.6483187531121075,
+        "wrist_intervals": [
+          [
+            14.75432535680011,
+            15.726361064007506
+          ],
+          [
+            15.906391572905704,
+            15.906391572905704
+          ],
+          [
+            17.234479213831946,
+            21.882797966944054
+          ]
+        ],
+        "first_measured_exit_s": 14.310252805938944,
+        "side_dwell_s": [
+          4.512189608998597,
+          4.512189608998597,
+          4.512189608998597,
+          4.512189608998597
+        ],
+        "side_intervals_model_0": [
+          [
+            14.88402957492508,
+            15.584079877007753
+          ],
+          [
+            17.340220000827685,
+            21.85240960982628
+          ]
+        ]
+      },
+      "center-departure-tilt.json": {
+        "interval_s": "21.4-21.8",
+        "wrist_ball_mm": [
+          10.208796815896761,
+          2.8230079968801824
+        ],
+        "encoder_median_deg": [
+          0.08791208791208788,
+          -1.4065934065934087,
+          -0.2637362637362646,
+          0.1758241758241752,
+          1.1868131868131866
+        ],
+        "side_tip_median_deg": [
+          1.0651056509100827,
+          0.888455035243222,
+          0.7214150559493133,
+          0.5845514195663429
+        ]
+      }
+    }
+  ],
+  "ruler-check.json": {
+    "xy_mm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        16.716294235593878,
+        -2.511213986565763
+      ],
+      [
+        6.685164228540175,
+        32.207572342482806
+      ]
+    ],
+    "radius_mm": [
+      0.0,
+      16.90386608611393,
+      32.89405929584879
+    ],
+    "error_mm": [
+      0.0,
+      4.133874603022871,
+      13.91819827633966
+    ]
+  },
+  "wrist_map": [
+    [
+      1.1602587482632203,
+      0.09046499890433145
+    ],
+    [
+      -0.24082908818026572,
+      0.6021946149541646
+    ]
+  ],
+  "wrist-ruler-metric.json": [
+    [
+      -67.70654912274571,
+      -74.75039503335937
+    ],
+    [
+      20.341484951811207,
+      -3.396704598516997
+    ],
+    [
+      58.26926396036092,
+      102.46887979865919
+    ]
+  ],
+  "real_222318.npz": {
+    "home_deg": [
+      0.4835164835164835,
+      -36.967032967032964,
+      15.780219780219781,
+      23.032967032967033,
+      3.120879120879121
+    ],
+    "hold_goal_deg": [
+      0.1318681318681319,
+      -37.05494505494506,
+      10.857142857142858,
+      20.65934065934066,
+      3.2967032967032965
+    ]
+  },
+  "S24": {
+    "command_span_deg": 2.5,
+    "action_scale": 0.006,
+    "tracking_obs": true,
+    "handover_braking": {
+      "seed": 24713,
+      "play": "hardware/my_follower_loaded_play.json",
+      "stationary": "logs/real_221015_dry.npz",
+      "worlds": 256,
+      "initial": "outputs/controller/real-handover-tip-s24/initialized.pt",
+      "lr": 6.5e-05,
+      "initial_std": 0.11,
+      "loaded_variation": true,
+      "register_limit": 5.0,
+      "tracking_plant": "outputs/real-handover/onsite-20261210-153421/evening-five-axis-plant.json",
+      "breakaway_reward": true,
+      "breakaway_reward_version": 2,
+      "long_credit": true,
+      "measured_roll": true,
+      "plateau_log": null,
+      "rest_slope_reward": false,
+      "single_push": true,
+      "return_radius_mm": 20.0,
+      "center_dwell_required_s": 10.0,
+      "retention_required_s": 60.0,
+      "retention_origin": "settled"
+    },
+    "tip_recovery_initialization": {
+      "source": "outputs/controller/real-handover-release20-s23/candidate-0160.pt",
+      "position": "ruler marked",
+      "distal_trial": "logs/real_221225.npz"
+    }
+  },
+  "s24-0080-native-20mm.json": {
+    "controller": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+    "return_radius_mm": 20.0,
+    "sha256": "d86526abc91d58fe6c951c47361dd4dbb579bdd59c4de57da9bd9e620b72ec4a",
+    "split": "holdout",
+    "fan_variations": "all",
+    "seed": 67421,
+    "horizon_s": 75.0,
+    "requested_pushes": 1,
+    "start_settled": true,
+    "recorded_camera": true,
+    "summary": {
+      "ppo": {
+        "n": 64,
+        "pushed": 64,
+        "exited": 59,
+        "survived": 32,
+        "recovered": 1,
+        "strict_over_60s": 7,
+        "passed_center_and_retention": 11
+      },
+      "freeze-roll": {
+        "n": 64,
+        "pushed": 64,
+        "exited": 62,
+        "survived": 26,
+        "recovered": 0,
+        "strict_over_60s": 1,
+        "passed_center_and_retention": 3
+      },
+      "freeze-pitch": {
+        "n": 64,
+        "pushed": 64,
+        "exited": 61,
+        "survived": 31,
+        "recovered": 0,
+        "strict_over_60s": 6,
+        "passed_center_and_retention": 8
+      }
+    }
+  },
+  "train-s24.log": "80 steps=3932160 mean_reward=5.010 kl=0.0033",
+  "s25-0080-native-20mm.json": {
+    "controller": "outputs/controller/real-handover-capture-s25/candidate-0080.pt",
+    "return_radius_mm": 20.0,
+    "sha256": "4ded7edb0aeed2a3e53558d5e56900758b1bbabeb6f38501ddfb1b15889f9db9",
+    "split": "holdout",
+    "fan_variations": "all",
+    "seed": 67421,
+    "horizon_s": 75.0,
+    "requested_pushes": 1,
+    "start_settled": true,
+    "recorded_camera": true,
+    "summary": {
+      "ppo": {
+        "n": 64,
+        "pushed": 64,
+        "exited": 60,
+        "survived": 34,
+        "recovered": 0,
+        "strict_over_60s": 5,
+        "passed_center_and_retention": 14
+      },
+      "freeze-pitch": {
+        "n": 64,
+        "pushed": 64,
+        "exited": 62,
+        "survived": 32,
+        "recovered": 0,
+        "strict_over_60s": 2,
+        "passed_center_and_retention": 8
+      },
+      "freeze-roll": {
+        "n": 64,
+        "pushed": 64,
+        "exited": 63,
+        "survived": 23,
+        "recovered": 0,
+        "strict_over_60s": 1,
+        "passed_center_and_retention": 3
+      }
+    }
+  },
+  "train-s25.log": "80 steps=3932160 mean_reward=5.904 kl=0.0024",
+  "s24-tip-holdout.json": [
+    {
+      "checkpoint": "outputs/controller/real-handover-release20-s23/candidate-0160.pt",
+      "seed": 83257,
+      "n": 384,
+      "mode": "settled single push",
+      "passed": 56,
+      "survived": 286
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-release20-s23/candidate-0160.pt",
+      "seed": 83257,
+      "n": 384,
+      "mode": "five_axes",
+      "consistent": 266,
+      "reproduced_rest": 248,
+      "actual_obs_preferred_angles_deg": [
+        -0.15746623277664185,
+        -1.6930108070373535,
+        0.12546733021736145,
+        0.46568232774734497,
+        0.3997657299041748
+      ],
+      "released": 0,
+      "entered": 0,
+      "dwell": 0,
+      "survived": 248,
+      "median_early_pitch_change_deg": 0.0
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-release20-s23/candidate-0160.pt",
+      "seed": 83257,
+      "n": 384,
+      "mode": "freeze_pitch",
+      "consistent": 266,
+      "reproduced_rest": 248,
+      "actual_obs_preferred_angles_deg": [
+        -0.15746623277664185,
+        -1.6930108070373535,
+        0.12546733021736145,
+        0.46568232774734497,
+        0.3997657299041748
+      ],
+      "released": 0,
+      "entered": 0,
+      "dwell": 0,
+      "survived": 248,
+      "median_early_pitch_change_deg": 0.0
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-release20-s23/candidate-0160.pt",
+      "seed": 69415,
+      "n": 384,
+      "mode": "settled single push",
+      "passed": 64,
+      "survived": 291
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-release20-s23/candidate-0160.pt",
+      "seed": 69415,
+      "n": 384,
+      "mode": "five_axes",
+      "consistent": 243,
+      "reproduced_rest": 231,
+      "actual_obs_preferred_angles_deg": [
+        -0.15746623277664185,
+        -1.6930108070373535,
+        0.12546733021736145,
+        0.46568232774734497,
+        0.3997657299041748
+      ],
+      "released": 0,
+      "entered": 0,
+      "dwell": 0,
+      "survived": 230,
+      "median_early_pitch_change_deg": 0.0
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-release20-s23/candidate-0160.pt",
+      "seed": 69415,
+      "n": 384,
+      "mode": "freeze_pitch",
+      "consistent": 243,
+      "reproduced_rest": 231,
+      "actual_obs_preferred_angles_deg": [
+        -0.15746623277664185,
+        -1.6930108070373535,
+        0.12546733021736145,
+        0.46568232774734497,
+        0.3997657299041748
+      ],
+      "released": 0,
+      "entered": 0,
+      "dwell": 0,
+      "survived": 230,
+      "median_early_pitch_change_deg": 0.0
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "seed": 83257,
+      "n": 384,
+      "mode": "settled single push",
+      "passed": 57,
+      "survived": 265
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "seed": 83257,
+      "n": 384,
+      "mode": "five_axes",
+      "consistent": 266,
+      "reproduced_rest": 248,
+      "actual_obs_preferred_angles_deg": [
+        -0.44163912534713745,
+        -1.8116666078567505,
+        0.030517108738422394,
+        -0.9914394617080688,
+        0.5143627524375916
+      ],
+      "released": 205,
+      "entered": 184,
+      "dwell": 144,
+      "survived": 205,
+      "median_early_pitch_change_deg": -0.7847585010849497
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "seed": 83257,
+      "n": 384,
+      "mode": "freeze_pitch",
+      "consistent": 266,
+      "reproduced_rest": 248,
+      "actual_obs_preferred_angles_deg": [
+        -0.44163912534713745,
+        -1.8116666078567505,
+        0.030517108738422394,
+        -0.9914394617080688,
+        0.5143627524375916
+      ],
+      "released": 15,
+      "entered": 10,
+      "dwell": 0,
+      "survived": 227,
+      "median_early_pitch_change_deg": 0.0
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "seed": 69415,
+      "n": 384,
+      "mode": "settled single push",
+      "passed": 63,
+      "survived": 259
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "seed": 69415,
+      "n": 384,
+      "mode": "five_axes",
+      "consistent": 243,
+      "reproduced_rest": 231,
+      "actual_obs_preferred_angles_deg": [
+        -0.44163912534713745,
+        -1.8116666078567505,
+        0.030517108738422394,
+        -0.9914394617080688,
+        0.5143627524375916
+      ],
+      "released": 196,
+      "entered": 179,
+      "dwell": 135,
+      "survived": 188,
+      "median_early_pitch_change_deg": -0.7712087631040405
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "seed": 69415,
+      "n": 384,
+      "mode": "freeze_pitch",
+      "consistent": 243,
+      "reproduced_rest": 231,
+      "actual_obs_preferred_angles_deg": [
+        -0.44163912534713745,
+        -1.8116666078567505,
+        0.030517108738422394,
+        -0.9914394617080688,
+        0.5143627524375916
+      ],
+      "released": 21,
+      "entered": 12,
+      "dwell": 0,
+      "survived": 206,
+      "median_early_pitch_change_deg": 0.0
+    }
+  ],
+  "s25-center-holdout.json": [
+    {
+      "checkpoint": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "seed": 94871,
+      "n": 512,
+      "from_center_over10": 357,
+      "reproduces_departure": 5,
+      "paired_rescued": 0,
+      "reproduced_stranded": 324,
+      "tip_over10": 189,
+      "single_push_both": 102,
+      "survived": 350
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-capture-s25/candidate-0080.pt",
+      "seed": 94871,
+      "n": 512,
+      "from_center_over10": 362,
+      "reproduces_departure": 5,
+      "paired_rescued": 1,
+      "reproduced_stranded": 324,
+      "tip_over10": 155,
+      "single_push_both": 93,
+      "survived": 378
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "seed": 50231,
+      "n": 512,
+      "from_center_over10": 352,
+      "reproduces_departure": 4,
+      "paired_rescued": 0,
+      "reproduced_stranded": 298,
+      "tip_over10": 169,
+      "single_push_both": 101,
+      "survived": 344
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-capture-s25/candidate-0080.pt",
+      "seed": 50231,
+      "n": 512,
+      "from_center_over10": 350,
+      "reproduces_departure": 4,
+      "paired_rescued": 0,
+      "reproduced_stranded": 298,
+      "tip_over10": 131,
+      "single_push_both": 98,
+      "survived": 355
+    }
+  ],
+  "tip-direction-single-push.json": [
+    {
+      "checkpoint": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "seed": 60121,
+      "n": 384,
+      "direction": "toward tip +/-15 degrees",
+      "speed_mm_s": [
+        20,
+        55
+      ],
+      "settled_before_push": 381,
+      "exited": 275,
+      "survived": 268,
+      "passed_center_and_retention": 34
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-tip-s24/candidate-0080.pt",
+      "seed": 47229,
+      "n": 384,
+      "direction": "toward tip +/-15 degrees",
+      "speed_mm_s": [
+        20,
+        55
+      ],
+      "settled_before_push": 382,
+      "exited": 270,
+      "survived": 278,
+      "passed_center_and_retention": 42
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-capture-s25/candidate-0080.pt",
+      "seed": 60121,
+      "n": 384,
+      "direction": "toward tip +/-15 degrees",
+      "speed_mm_s": [
+        20,
+        55
+      ],
+      "settled_before_push": 381,
+      "exited": 274,
+      "survived": 278,
+      "passed_center_and_retention": 34
+    },
+    {
+      "checkpoint": "outputs/controller/real-handover-capture-s25/candidate-0080.pt",
+      "seed": 47229,
+      "n": 384,
+      "direction": "toward tip +/-15 degrees",
+      "speed_mm_s": [
+        20,
+        55
+      ],
+      "settled_before_push": 382,
+      "exited": 273,
+      "survived": 286,
+      "passed_center_and_retention": 42
+    }
+  ],
+  "outputs/fan-variations": {
+    "holdout-new-all-108681.json": {
+      "seed": 108681,
+      "n": 64,
+      "pushed": 64,
+      "exited": 64,
+      "survived": 64,
+      "recovered": 35
+    },
+    "holdout-new-all-125681.json": {
+      "seed": 125681,
+      "n": 64,
+      "pushed": 64,
+      "exited": 63,
+      "survived": 63,
+      "recovered": 30
+    },
+    "holdout-new-all-91681.json": {
+      "seed": 91681,
+      "n": 64,
+      "pushed": 63,
+      "exited": 62,
+      "survived": 64,
+      "recovered": 42
+    },
+    "holdout-new-all.json": {
+      "seed": 74681,
+      "n": 64,
+      "pushed": 64,
+      "exited": 64,
+      "survived": 63,
+      "recovered": 37
+    },
+    "holdout-old-all-108681.json": {
+      "seed": 108681,
+      "n": 64,
+      "pushed": 63,
+      "exited": 62,
+      "survived": 63,
+      "recovered": 34
+    },
+    "holdout-old-all-125681.json": {
+      "seed": 125681,
+      "n": 64,
+      "pushed": 64,
+      "exited": 63,
+      "survived": 64,
+      "recovered": 37
+    },
+    "holdout-old-all-91681.json": {
+      "seed": 91681,
+      "n": 64,
+      "pushed": 62,
+      "exited": 59,
+      "survived": 64,
+      "recovered": 33
+    },
+    "holdout-old-all.json": {
+      "seed": 74681,
+      "n": 64,
+      "pushed": 64,
+      "exited": 64,
+      "survived": 63,
+      "recovered": 38
+    }
+  }
+}

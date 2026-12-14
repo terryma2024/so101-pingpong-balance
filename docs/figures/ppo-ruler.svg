@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="346" viewBox="0 0 960 346" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>标尺在两个方向上的位移与旧腕视读数</title>
+<rect width="960" height="346" fill="#f8fafc" rx="14"/>
+<path d="M498.00 20.00 L498.00 326.00" stroke="#c8d7e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="249" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">旧标定 · 两个方向都有偏差</text>
+<text x="727" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">标尺校正 · 以中心为原点</text>
+<path d="M58.00 256.00 L400.00 256.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M390.24 250.92 L400.00 256.00 L390.24 261.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M124.00 300.00 L124.00 59.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M118.92 68.76 L124.00 59.00 L129.08 68.76" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="409" y="263" text-anchor="start" fill="#4d6477" font-size="19" font-weight="400">右</text>
+<text x="111" y="79" text-anchor="end" fill="#4d6477" font-size="19" font-weight="400">扇尖</text>
+<circle cx="124.00" cy="256.00" r="5" fill="#192f46" stroke="none" stroke-width="2"/>
+<text x="112" y="281" text-anchor="end" fill="#4d6477" font-size="17" font-weight="400">0</text>
+<circle cx="224.00" cy="256.00" r="7" fill="#ffffff" stroke="#007567" stroke-width="3"/>
+<circle cx="124.00" cy="156.00" r="7" fill="#ffffff" stroke="#007567" stroke-width="3"/>
+<path d="M124.00 256.00 L207.58 268.56" stroke="#ba4c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M198.69 262.08 L207.58 268.56 L197.18 272.13" stroke="#ba4c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M124.00 256.00 L157.43 94.96" stroke="#ba4c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M150.47 103.48 L157.43 94.96 L160.42 105.55" stroke="#ba4c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="176" y="96" text-anchor="start" fill="#ba4c12" font-size="19" font-weight="400">(6.69, 32.21)</text>
+<text x="222" y="291" text-anchor="start" fill="#ba4c12" font-size="19" font-weight="400">(16.72, −2.51)</text>
+<path d="M559.00 256.00 L901.00 256.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M891.24 250.92 L901.00 256.00 L891.24 261.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M625.00 300.00 L625.00 59.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M619.92 68.76 L625.00 59.00 L630.08 68.76" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="910" y="263" text-anchor="start" fill="#4d6477" font-size="19" font-weight="400">右</text>
+<text x="612" y="79" text-anchor="end" fill="#4d6477" font-size="19" font-weight="400">扇尖</text>
+<circle cx="625.00" cy="256.00" r="5" fill="#192f46" stroke="none" stroke-width="2"/>
+<text x="613" y="281" text-anchor="end" fill="#4d6477" font-size="17" font-weight="400">0</text>
+<circle cx="725.00" cy="256.00" r="7" fill="#ffffff" stroke="#007567" stroke-width="3"/>
+<circle cx="625.00" cy="156.00" r="7" fill="#ffffff" stroke="#007567" stroke-width="3"/>
+<path d="M625.00 256.00 L725.00 256.00" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M715.24 250.92 L725.00 256.00 L715.24 261.08" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M625.00 256.00 L625.00 156.00" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M619.92 165.76 L625.00 156.00 L630.08 165.76" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="642" y="146" text-anchor="start" fill="#007567" font-size="20" font-weight="400">(0, 20)</text>
+<text x="740" y="245" text-anchor="start" fill="#007567" font-size="20" font-weight="400">(20, 0)</text>
+<text x="480" y="331" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">绿圈为标尺位置，橙色箭头为原腕视测量向量，坐标单位为 mm。</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="358" viewBox="0 0 960 358" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>四瓣扇的回中范围与第十轮计时</title>
+<rect width="960" height="358" fill="#f8fafc" rx="14"/>
+<text x="186" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">扇面俯视 · 单位 mm</text>
+<path d="M370.00 20.00 L370.00 338.00" stroke="#c8d7e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="166" y="281" width="40" height="61" rx="8" fill="#b4ccda"/>
+<path d="M317.00 186.00 L316.72 194.50 L315.83 202.96 L314.23 211.31 L311.79 219.44 L308.41 227.21 L304.10 234.51 L298.97 241.22 L293.25 247.34 L287.22 252.96 L281.16 258.25 L275.30 263.43 L269.73 268.73 L264.43 274.30 L259.25 280.16 L253.96 286.22 L248.34 292.25 L242.22 297.97 L235.51 303.10 L228.21 307.41 L220.44 310.79 L212.31 313.23 L203.96 314.83 L195.50 315.72 L187.00 316.00 L178.50 315.72 L170.04 314.83 L161.69 313.23 L153.56 310.79 L145.79 307.41 L138.49 303.10 L131.78 297.97 L125.66 292.25 L120.04 286.22 L114.75 280.16 L109.57 274.30 L104.27 268.73 L98.70 263.43 L92.84 258.25 L86.78 252.96 L80.75 247.34 L75.03 241.22 L69.90 234.51 L65.59 227.21 L62.21 219.44 L59.77 211.31 L58.17 202.96 L57.28 194.50 L57.00 186.00 L57.28 177.50 L58.17 169.04 L59.77 160.69 L62.21 152.56 L65.59 144.79 L69.90 137.49 L75.03 130.78 L80.75 124.66 L86.78 119.04 L92.84 113.75 L98.70 108.57 L104.27 103.27 L109.57 97.70 L114.75 91.84 L120.04 85.78 L125.66 79.75 L131.78 74.03 L138.49 68.90 L145.79 64.59 L153.56 61.21 L161.69 58.77 L170.04 57.17 L178.50 56.28 L187.00 56.00 L195.50 56.28 L203.96 57.17 L212.31 58.77 L220.44 61.21 L228.21 64.59 L235.51 68.90 L242.22 74.03 L248.34 79.75 L253.96 85.78 L259.25 91.84 L264.43 97.70 L269.73 103.27 L275.30 108.57 L281.16 113.75 L287.22 119.04 L293.25 124.66 L298.97 130.78 L304.10 137.49 L308.41 144.79 L311.79 152.56 L314.23 160.69 L315.83 169.04 L316.72 177.50 L317.00 186.00" stroke="#26649d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#e8f1fa"/>
+<circle cx="187.00" cy="186.00" r="104" fill="none" stroke="#ba4c12" stroke-width="2"/>
+<circle cx="187.00" cy="186.00" r="26" fill="#e0f3ec" stroke="#007567" stroke-width="2"/>
+<circle cx="187.00" cy="186.00" r="4" fill="#007567" stroke="none" stroke-width="2"/>
+<text x="187" y="108" text-anchor="middle" fill="#ba4c12" font-size="19" font-weight="400">80 停令线</text>
+<text x="187" y="241" text-anchor="middle" fill="#007567" font-size="19" font-weight="400">20 回中圈</text>
+<text x="667" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">第十轮 · 两种留球时长</text>
+<text x="414" y="85" text-anchor="start" fill="#26649d" font-size="19" font-weight="400">中心停稳</text>
+<text x="414" y="110" text-anchor="start" fill="#4d6477" font-size="18" font-weight="400">−65.67 s</text>
+<text x="805" y="85" text-anchor="end" fill="#007567" font-size="19" font-weight="400">松手</text>
+<text x="805" y="110" text-anchor="end" fill="#4d6477" font-size="18" font-weight="400">13.88 s</text>
+<text x="927" y="85" text-anchor="end" fill="#192f46" font-size="19" font-weight="400">仍在扇面</text>
+<text x="927" y="110" text-anchor="end" fill="#4d6477" font-size="18" font-weight="400">25.61 s</text>
+<path d="M415.00 141.00 L415.00 275.00" stroke="#c8d7e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+<path d="M855.00 141.00 L855.00 275.00" stroke="#c8d7e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+<path d="M920.00 141.00 L920.00 275.00" stroke="#c8d7e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+<path d="M415.00 140.00 L920.00 140.00" stroke="#192f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M415.00 190.00 L920.00 190.00" stroke="#26649d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M855.00 258.00 L920.00 258.00" stroke="#007567" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M806.00 105.00 L855.00 140.00" stroke="#007567" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="415.00" cy="140.00" r="6" fill="#26649d" stroke="none" stroke-width="2"/>
+<circle cx="855.00" cy="140.00" r="6" fill="#007567" stroke="none" stroke-width="2"/>
+<circle cx="920.00" cy="140.00" r="6" fill="#192f46" stroke="none" stroke-width="2"/>
+<text x="661" y="178" text-anchor="middle" fill="#26649d" font-size="20" font-weight="600">从停稳起 ≥ 91.28 s</text>
+<text x="840" y="265" text-anchor="end" fill="#007567" font-size="20" font-weight="600">从松手起 ≥ 11.73 s</text>
+<text x="662" y="317" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">时间零点为接管时刻，推前等待也计入留球。</text>
+</svg>

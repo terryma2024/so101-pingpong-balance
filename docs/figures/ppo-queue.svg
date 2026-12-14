@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>延迟两拍时，发出的动作先排队再改变目标角</title>
+<rect width="960" height="290" fill="#f8fafc" rx="14"/>
+<text x="480" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">单轴示例 · 延迟两拍，初始目标偏移为零</text>
+<text x="240" y="84" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">第 1 拍</text>
+<rect x="179" y="99" width="122" height="44" rx="8" fill="#fff0e1"/>
+<text x="240" y="129" text-anchor="middle" fill="#ba4c12" font-size="22" font-weight="400">+0.5</text>
+<rect x="179" y="201" width="122" height="44" rx="8" fill="#e8f1fa"/>
+<text x="240" y="231" text-anchor="middle" fill="#4d6477" font-size="22" font-weight="400">0</text>
+<text x="385" y="84" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">第 2 拍</text>
+<rect x="324" y="99" width="122" height="44" rx="8" fill="#e8f1fa"/>
+<text x="385" y="129" text-anchor="middle" fill="#4d6477" font-size="22" font-weight="400">0</text>
+<rect x="324" y="201" width="122" height="44" rx="8" fill="#e8f1fa"/>
+<text x="385" y="231" text-anchor="middle" fill="#4d6477" font-size="22" font-weight="400">0</text>
+<text x="530" y="84" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">第 3 拍</text>
+<rect x="469" y="99" width="122" height="44" rx="8" fill="#e8f1fa"/>
+<text x="530" y="129" text-anchor="middle" fill="#4d6477" font-size="22" font-weight="400">0</text>
+<rect x="469" y="201" width="122" height="44" rx="8" fill="#e0f3ec"/>
+<text x="530" y="231" text-anchor="middle" fill="#007567" font-size="22" font-weight="400">+0.02</text>
+<text x="675" y="84" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">第 4 拍</text>
+<rect x="614" y="99" width="122" height="44" rx="8" fill="#e8f1fa"/>
+<text x="675" y="129" text-anchor="middle" fill="#4d6477" font-size="22" font-weight="400">0</text>
+<rect x="614" y="201" width="122" height="44" rx="8" fill="#e0f3ec"/>
+<text x="675" y="231" text-anchor="middle" fill="#007567" font-size="22" font-weight="400">+0.02</text>
+<text x="820" y="84" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">第 5 拍</text>
+<rect x="759" y="99" width="122" height="44" rx="8" fill="#e8f1fa"/>
+<text x="820" y="129" text-anchor="middle" fill="#4d6477" font-size="22" font-weight="400">0</text>
+<rect x="759" y="201" width="122" height="44" rx="8" fill="#e0f3ec"/>
+<text x="820" y="231" text-anchor="middle" fill="#007567" font-size="22" font-weight="400">+0.02</text>
+<text x="25" y="128" text-anchor="start" fill="#192f46" font-size="20" font-weight="400">本拍发出</text>
+<text x="25" y="230" text-anchor="start" fill="#192f46" font-size="20" font-weight="400">更新后目标</text>
+<path d="M240.00 148.00 L530.00 195.00" stroke="#ba4c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M521.18 188.42 L530.00 195.00 L519.56 198.45" stroke="#ba4c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="474" y="166" text-anchor="middle" fill="#ba4c12" font-size="18" font-weight="400">等待约 67 ms</text>
+<text x="480" y="276" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">目标偏移以 rad 计。后续动作取零，目标保持，关节仍可能继续运动。</text>
+</svg>

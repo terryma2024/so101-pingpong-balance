@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="325" viewBox="0 0 960 325" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>三条评测路径对球状态的不同处理</title>
+<rect width="960" height="325" fill="#f8fafc" rx="14"/>
+<text x="23" y="99" text-anchor="start" fill="#192f46" font-size="21" font-weight="600">状态仿真</text>
+<rect x="142" y="66" width="279" height="53" rx="8" fill="#e8f1fa"/>
+<text x="281.5" y="100" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">仿真球位 + 误差模型</text>
+<path d="M431.00 92.00 L472.00 92.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M462.24 86.92 L472.00 92.00 L462.24 97.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="482" y="66" width="153" height="53" rx="8" fill="#e0f3ec"/>
+<text x="558.5" y="100" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">差分估速</text>
+<text x="661" y="100" text-anchor="middle" fill="#4d6477" font-size="24" font-weight="400">+</text>
+<rect x="687" y="66" width="151" height="53" rx="8" fill="#e8f1fa"/>
+<text x="762.5" y="100" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">模拟关节</text>
+<path d="M848.00 92.00 L878.00 92.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M868.24 86.92 L878.00 92.00 L868.24 97.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="23" y="184" text-anchor="start" fill="#192f46" font-size="21" font-weight="600">视觉仿真</text>
+<rect x="142" y="151" width="279" height="53" rx="8" fill="#e8f1fa"/>
+<text x="281.5" y="185" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">渲染图像 → 检测与估计</text>
+<path d="M431.00 177.00 L472.00 177.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M462.24 171.92 L472.00 177.00 L462.24 182.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="482" y="151" width="153" height="53" rx="8" fill="#e0f3ec"/>
+<text x="558.5" y="185" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">差分估速</text>
+<text x="661" y="185" text-anchor="middle" fill="#4d6477" font-size="24" font-weight="400">+</text>
+<rect x="687" y="151" width="151" height="53" rx="8" fill="#e8f1fa"/>
+<text x="762.5" y="185" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">模拟关节</text>
+<path d="M848.00 177.00 L878.00 177.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M868.24 171.92 L878.00 177.00 L868.24 182.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="23" y="269" text-anchor="start" fill="#192f46" font-size="21" font-weight="600">真机</text>
+<rect x="142" y="236" width="279" height="53" rx="8" fill="#e8f1fa"/>
+<text x="281.5" y="270" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">腕相机 → 检测与估计</text>
+<path d="M431.00 262.00 L472.00 262.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M462.24 256.92 L472.00 262.00 L462.24 267.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="482" y="236" width="153" height="53" rx="8" fill="#e0f3ec"/>
+<text x="558.5" y="270" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">差分估速</text>
+<text x="661" y="270" text-anchor="middle" fill="#4d6477" font-size="24" font-weight="400">+</text>
+<rect x="687" y="236" width="151" height="53" rx="8" fill="#e8f1fa"/>
+<text x="762.5" y="270" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">实物编码器</text>
+<path d="M848.00 262.00 L878.00 262.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M868.24 256.92 L878.00 262.00 L868.24 267.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="889" y="66" width="53" height="223" rx="8" fill="#e0f3ec"/>
+<text x="915" y="126" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">同</text>
+<text x="915" y="164" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">一</text>
+<text x="915" y="202" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">策</text>
+<text x="915" y="240" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">略</text>
+<text x="281" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">球位从哪里来</text>
+<text x="660" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">球状态与关节读数</text>
+</svg>

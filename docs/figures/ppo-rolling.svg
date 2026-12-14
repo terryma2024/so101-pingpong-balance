@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="342" viewBox="0 0 960 342" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>球心在拍面上的投影与斜面滚动受力</title>
+<rect width="960" height="342" fill="#f8fafc" rx="14"/>
+<path d="M446.00 20.00 L446.00 322.00" stroke="#c8d7e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="222" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">俯视 · 随拍面移动的坐标</text>
+<text x="702" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">侧视 · 坡度放大示意</text>
+<circle cx="200.00" cy="191.00" r="116" fill="#e8f1fa" stroke="#26649d" stroke-width="2"/>
+<path d="M57.00 191.00 L363.00 191.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M353.24 185.92 L363.00 191.00 L353.24 196.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M200.00 315.00 L200.00 58.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M194.92 67.76 L200.00 58.00 L205.08 67.76" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="382" y="199" text-anchor="middle" fill="#26649d" font-size="22" font-weight="400">u</text>
+<text x="180" y="69" text-anchor="middle" fill="#26649d" font-size="22" font-weight="400">w</text>
+<path d="M267.00 126.00 L267.00 191.00" stroke="#007567" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 5"/>
+<path d="M200.00 126.00 L267.00 126.00" stroke="#007567" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 5"/>
+<path d="M200.00 191.00 L265.00 128.00" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M254.46 131.14 L265.00 128.00 L261.53 138.44" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="200.00" cy="191.00" r="5" fill="#192f46" stroke="none" stroke-width="2"/>
+<circle cx="267.00" cy="126.00" r="10" fill="#ba4c12" stroke="none" stroke-width="2"/>
+<text x="283" y="102" text-anchor="middle" fill="#ba4c12" font-size="19" font-weight="400">球心投影</text>
+<text x="174" y="214" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">中心</text>
+<text x="236" y="175" text-anchor="middle" fill="#007567" font-size="22" font-weight="400">ρ</text>
+<path d="M488.00 164.00 L917.00 279.00" stroke="#192f46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M488.00 164.00 L645.00 164.00" stroke="#4d6477" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 5"/>
+<path d="M569 164 A81 81 0 0 1 566 185" stroke="#26649d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="594" y="186" text-anchor="middle" fill="#26649d" font-size="22" font-weight="400">θ</text>
+<circle cx="714.00" cy="163.00" r="57" fill="#fff0e1" stroke="#ba4c12" stroke-width="3"/>
+<circle cx="714.00" cy="163.00" r="5" fill="#192f46" stroke="none" stroke-width="2"/>
+<path d="M714.00 163.00 L714.00 286.00" stroke="#192f46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M719.08 276.24 L714.00 286.00 L708.92 276.24" stroke="#192f46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="744" y="287" text-anchor="middle" fill="#192f46" font-size="21" font-weight="400">mg</text>
+<path d="M699.00 218.00 L610.00 194.00" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M618.10 201.44 L610.00 194.00 L620.74 191.64" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="570" y="220" text-anchor="middle" fill="#007567" font-size="19" font-weight="400">静摩擦</text>
+<path d="M699.00 218.00 L740.00 65.00" stroke="#26649d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M732.57 73.11 L740.00 65.00 L742.38 75.74" stroke="#26649d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="803" y="84" text-anchor="middle" fill="#26649d" font-size="19" font-weight="400">支持力</text>
+<path d="M786.00 182.00 L898.00 212.00" stroke="#ba4c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M889.89 204.57 L898.00 212.00 L887.26 214.38" stroke="#ba4c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="851" y="173" text-anchor="middle" fill="#ba4c12" font-size="19" font-weight="400">下坡方向</text>
+<text x="694" y="324" text-anchor="middle" fill="#4d6477" font-size="19" font-weight="400">静摩擦提供滚动所需的力矩</text>
+</svg>

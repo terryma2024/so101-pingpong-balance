@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="336" viewBox="0 0 960 336" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>外推位置把穿过中心的速度也纳入评分</title>
+<rect width="960" height="336" fill="#f8fafc" rx="14"/>
+<text x="480" y="38" text-anchor="middle" fill="#192f46" font-size="23" font-weight="600">同样距中心 5 mm，按当前速度外推 0.35 秒</text>
+<rect x="312" y="79" width="400" height="88" rx="0" fill="#e0f3ec"/>
+<path d="M220.00 123.00 L885.00 123.00" stroke="#4d6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M512.00 80.00 L512.00 133.00" stroke="#007567" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+<path d="M312.00 118.00 L312.00 128.00" stroke="#192f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="312" y="156" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">−20</text>
+<path d="M512.00 118.00 L512.00 128.00" stroke="#192f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="512" y="156" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">0</text>
+<path d="M712.00 118.00 L712.00 128.00" stroke="#192f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="712" y="156" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">+20</text>
+<text x="33" y="118" text-anchor="start" fill="#192f46" font-size="21" font-weight="600">向中心滚动</text>
+<text x="33" y="146" text-anchor="start" fill="#4d6477" font-size="19" font-weight="400">−20 mm/s</text>
+<circle cx="562.00" cy="123.00" r="9" fill="#26649d" stroke="none" stroke-width="2"/>
+<path d="M562.00 123.00 L492.00 123.00" stroke="#ba4c12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M501.76 128.08 L492.00 123.00 L501.76 117.92" stroke="#ba4c12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="492.00" cy="123.00" r="6" fill="#ba4c12" stroke="none" stroke-width="2"/>
+<text x="480" y="107" text-anchor="end" fill="#ba4c12" font-size="19" font-weight="400">−2 mm</text>
+<text x="562" y="107" text-anchor="middle" fill="#26649d" font-size="18" font-weight="400">+5</text>
+<rect x="312" y="196" width="400" height="88" rx="0" fill="#e0f3ec"/>
+<path d="M220.00 240.00 L885.00 240.00" stroke="#4d6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M512.00 197.00 L512.00 250.00" stroke="#007567" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 4"/>
+<path d="M312.00 235.00 L312.00 245.00" stroke="#192f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="312" y="273" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">−20</text>
+<path d="M512.00 235.00 L512.00 245.00" stroke="#192f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="512" y="273" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">0</text>
+<path d="M712.00 235.00 L712.00 245.00" stroke="#192f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="712" y="273" text-anchor="middle" fill="#4d6477" font-size="17" font-weight="400">+20</text>
+<text x="33" y="235" text-anchor="start" fill="#192f46" font-size="21" font-weight="600">向外滚动</text>
+<text x="33" y="263" text-anchor="start" fill="#4d6477" font-size="19" font-weight="400">+60 mm/s</text>
+<circle cx="562.00" cy="240.00" r="9" fill="#26649d" stroke="none" stroke-width="2"/>
+<path d="M562.00 240.00 L772.00 240.00" stroke="#ba4c12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M762.24 234.92 L772.00 240.00 L762.24 245.08" stroke="#ba4c12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="772.00" cy="240.00" r="6" fill="#ba4c12" stroke="none" stroke-width="2"/>
+<text x="782" y="224" text-anchor="start" fill="#ba4c12" font-size="19" font-weight="400">+26 mm</text>
+<text x="562" y="224" text-anchor="middle" fill="#26649d" font-size="18" font-weight="400">+5</text>
+<text x="480" y="318" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">绿色为回中范围，蓝点为当前球位，橙点为匀速外推位置。仅画一个方向。</text>
+</svg>

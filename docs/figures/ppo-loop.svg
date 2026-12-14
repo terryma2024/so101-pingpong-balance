@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="265" viewBox="0 0 960 265" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>原版控制器的感知、发令与反馈</title>
+<rect width="960" height="265" fill="#f8fafc" rx="14"/>
+<rect x="25" y="46" width="175" height="82" rx="8" fill="#e8f1fa"/>
+<text x="112.5" y="78" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">腕相机</text>
+<text x="112.5" y="108" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">橙球色块</text>
+<rect x="240" y="46" width="188" height="82" rx="8" fill="#e8f1fa"/>
+<text x="334.0" y="78" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">球位估计</text>
+<text x="334.0" y="108" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">三帧定位 + 差分</text>
+<path d="M207.00 87.00 L233.00 87.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M223.24 81.92 L233.00 87.00 L223.24 92.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="468" y="46" width="185" height="82" rx="8" fill="#e0f3ec"/>
+<text x="560.5" y="78" text-anchor="middle" fill="#007567" font-size="22" font-weight="600">五轴策略</text>
+<text x="560.5" y="108" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">每秒决策 30 次</text>
+<path d="M435.00 87.00 L461.00 87.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M451.24 81.92 L461.00 87.00 L451.24 92.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="693" y="46" width="242" height="82" rx="8" fill="#e8f1fa"/>
+<text x="814.0" y="78" text-anchor="middle" fill="#26649d" font-size="22" font-weight="600">机械臂与球拍</text>
+<text x="814.0" y="108" text-anchor="middle" fill="#4d6477" font-size="18" font-weight="400">目标角 → 关节运动</text>
+<path d="M660.00 87.00 L686.00 87.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M676.24 81.92 L686.00 87.00 L676.24 92.08" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M814 128 V222 H112 V140" stroke="#4d6477" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M112.00 160.00 L112.00 136.00" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M106.92 145.76 L112.00 136.00 L117.08 145.76" stroke="#4d6477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="276" y="200" width="356" height="42" rx="8" fill="#f8fafc"/>
+<text x="454" y="228" text-anchor="middle" fill="#4d6477" font-size="19" font-weight="400">拍面倾斜或平移，下一帧球位随之改变</text>
+<path d="M743 128 V168 H560 V141" stroke="#007567" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M560.00 162.00 L560.00 136.00" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M554.92 145.76 L560.00 136.00 L565.08 145.76" stroke="#007567" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="585" y="148" width="135" height="38" rx="8" fill="#f8fafc"/>
+<text x="652" y="175" text-anchor="middle" fill="#007567" font-size="19" font-weight="400">编码器反馈</text>
+<text x="555" y="27" text-anchor="middle" fill="#007567" font-size="18" font-weight="400">最近三拍动作</text>
+<path d="M641.00 12.00 L641.00 38.00" stroke="#007567" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M646.08 28.24 L641.00 38.00 L635.92 28.24" stroke="#007567" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
